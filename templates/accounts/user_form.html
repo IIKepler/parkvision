@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">GESTIÓN DE ACCESO</span><h1>{{ title }}</h1><p>Los cambios se guardan localmente y quedan registrados.</p></div></div>
+<section class="card form-card"><form method="post" class="stack-form" data-loading>{% csrf_token %}{% include 'partials/form_fields.html' %}<div class="form-actions"><button class="primary" type="submit" data-loading-label="Guardando…">Guardar cambios</button><a class="secondary" href="{% if user.is_administrator %}{% url 'user_list' %}{% else %}{% url 'dashboard' %}{% endif %}">Cancelar</a></div></form></section>
+{% endblock %}

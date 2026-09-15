@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112b42">
+  <title>{% block title %}{{ title }} · ParkVision IA{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/brand.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'img/brand.svg' %}" width="42" height="42" alt=""><span>ParkVision <b>IA</b><small>SUPERVISIÓN LOCAL</small></span></a>
+    <div class="workspace-label">ESPACIO DE TRABAJO</div>
+    <nav class="nav-list">
+      <a href="{% url 'dashboard' %}" {% if nav == 'dashboard' %}aria-current="page"{% endif %}><span aria-hidden="true">⌂</span> Inicio</a>
+      <a href="{% url 'monitoring' %}" {% if nav == 'monitoring' %}aria-current="page"{% endif %}><span aria-hidden="true">▣</span> Monitoreo</a>
+      <span class="nav-pending"><span aria-hidden="true">◉</span> Cámaras <small>Pendiente</small></span>
+      {% if user.is_administrator %}<span class="nav-pending"><span aria-hidden="true">▧</span> Zonas <small>Pendiente</small></span>{% endif %}
+      <span class="nav-pending"><span aria-hidden="true">♧</span> Alertas <small>Pendiente</small></span>
+      <a href="{% url 'audit_history' %}" {% if nav == 'history' %}aria-current="page"{% endif %}><span aria-hidden="true">◷</span> Historial</a>
+      {% if user.is_administrator %}
+      <span class="nav-pending"><span aria-hidden="true">▤</span> Reportes <small>Pendiente</small></span>
+      <div class="nav-divider"></div>
+      <a href="{% url 'user_list' %}" {% if nav == 'users' %}aria-current="page"{% endif %}><span aria-hidden="true">♙</span> Usuarios</a>
+      <a href="{% url 'configuration' %}" {% if nav == 'settings' %}aria-current="page"{% endif %}><span aria-hidden="true">⚙</span> Configuración</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-bottom"><span class="local-dot"></span> Infraestructura local<small>Incremento {{ increment }} · Acceso y gestión</small></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="topbar-place"><button class="menu-toggle secondary" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">☰</button><button class="theme-toggle secondary" type="button" data-theme-toggle aria-label="Cambiar tema" aria-pressed="false">☾ Oscuro</button><span>{{ installation.name|default:"ParkVision IA" }}<small>{{ installation.parking_name|default:"Plataforma local" }}</small></span></div>
+      <div class="account"><span class="avatar" aria-hidden="true">{{ user.username|first|upper }}</span><span class="account-name">{{ user.get_full_name }}<small>{{ user.get_role_display }}</small></span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout" type="submit">Salir <span aria-hidden="true">↗</span></button></form></div>
+    </header>
+    <main id="main" class="main-content">
+      {% if local_http %}<div class="environment-note">Entorno de desarrollo · HTTP en este equipo. Utiliza HTTPS para operar en la red local.</div>{% endif %}
+      {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="app-footer"><span>ParkVision IA <span class="footer-dot">·</span> Datos dentro de tu recinto</span><a href="{% url 'own_password' %}">Cambiar mi contraseña</a></footer>
+  </div>
+</div>
+{% endblock %}
+</body>
+</html>

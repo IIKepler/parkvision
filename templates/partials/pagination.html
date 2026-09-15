@@ -1,0 +1,2 @@
+{% load parkvision %}
+<div class="pagination"><span>{{ page_obj.paginator.count }} registro{{ page_obj.paginator.count|pluralize:"s" }}{% if page_obj.paginator.count %} · Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}{% endif %}</span><nav aria-label="Páginas">{% if page_obj.has_previous %}<a class="secondary" href="{% page_url page_obj.previous_page_number %}">← Anterior</a>{% endif %}{% if page_obj.has_next %}<a class="secondary" href="{% page_url page_obj.next_page_number %}">Siguiente →</a>{% endif %}</nav></div>
