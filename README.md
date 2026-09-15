@@ -25,28 +25,6 @@ Este proyecto se enfoca en un primer paso muy importante: preparar la base de la
 
 La solución sigue siendo un prototipo académico y no reemplaza un sistema operativo completo de vigilancia.
 
-## Inicio rápido en Windows
-
-Desde PowerShell en la carpeta del proyecto:
-
-```powershell
-python -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-& .\.venv\Scripts\python.exe scripts/configure.py --local-http --port 55432
-& .\.venv\Scripts\python.exe scripts/portable_postgres.py prepare
-& .\.venv\Scripts\python.exe scripts/portable_postgres.py start
-& .\.venv\Scripts\python.exe manage.py migrate
-& .\.venv\Scripts\python.exe manage.py collectstatic --noinput
-& .\.venv\Scripts\python.exe manage.py initial_admin
-& .\.venv\Scripts\python.exe -m uvicorn config.asgi:application --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers
-```
-
-Luego abre la aplicación en:
-
-http://127.0.0.1:8000
-
-El comando `initial_admin` pedirá un usuario y una contraseña. No hay una contraseña fija predefinida y no se crea un registro público para cualquiera.
-
 ## ¿Cómo se usa este proyecto?
 
 Es un punto de partida para una aplicación que, más adelante, ayudará a:
@@ -55,17 +33,6 @@ Es un punto de partida para una aplicación que, más adelante, ayudará a:
 - administrar usuarios y permisos,
 - revisar accesos y acciones,
 - preparar la base para análisis visual real.
-
-## Verificación básica
-
-```powershell
-& .\.venv\Scripts\python.exe -m ruff check .
-& .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
-& .\.venv\Scripts\python.exe -m coverage run manage.py test --noinput -v 2
-& .\.venv\Scripts\python.exe -m coverage report
-```
-
-Estas pruebas validan la base del sistema y la parte administrativa. La información detallada de lo que se probó y lo que quedó pendiente está en [docs/VALIDACION.md](docs/VALIDACION.md).
 
 ## Documentación
 
