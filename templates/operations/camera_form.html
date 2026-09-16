@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">CÁMARA SIMULADA</span><h1>{{ title }}</h1>{% if upload %}<p>MP4 · Máximo 1 GB por archivo</p>{% endif %}</div><a class="text-link" href="{% url 'camera_list' %}">Volver a cámaras</a></div>
+<form method="post" enctype="multipart/form-data" class="stack-form video-form" data-loading {% if upload %}data-video-upload{% endif %}>
+  {% csrf_token %}
+  {% include 'partials/form_fields.html' %}
+  {% if upload %}<p class="upload-status muted" aria-live="polite" data-upload-status></p>{% endif %}
+  <div class="form-actions"><button class="primary" type="submit" data-loading-label="Guardando…">{% if upload %}Guardar video{% else %}Guardar cambios{% endif %}</button><a class="secondary" href="{% url 'camera_list' %}">Cancelar</a></div>
+</form>
+{% endblock %}

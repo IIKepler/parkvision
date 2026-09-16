@@ -1,5 +1,22 @@
-{% extends 'base.html' %}{% block content %}
-<div class="page-heading"><div><span class="eyebrow">SUPERVISIÓN</span><h1>Monitoreo del recinto</h1><p>El estado de las fuentes de video se mostrará aquí.</p></div><span class="badge warning">Captura pendiente</span></div>
-<section class="card"><div class="empty-parking"><div class="empty-icon" aria-hidden="true">◉</div><h2>No hay una fuente de video habilitada</h2><p>Este primer incremento implementa el acceso y la administración. La conexión de cámaras y la reproducción de videos autorizados se desarrollarán en el incremento 02.</p><a href="{% url 'dashboard' %}" class="secondary">Volver al inicio</a></div></section>
-<div class="three-columns"><section class="card source-card"><span class="badge neutral">Cámara real</span><h2>Fuentes del recinto</h2><p>RTSP cuando el equipo sea compatible. Las credenciales nunca se enviarán al navegador.</p><small>Pendiente de implementar y probar con hardware.</small></section><section class="card source-card"><span class="badge neutral">Video local</span><h2>Análisis autorizado</h2><p>Archivos guardados dentro del recinto, identificados como video local analizado realmente.</p><small>Pendiente: reproductor, modelo y video autorizado.</small></section><section class="card source-card"><span class="badge neutral">Datos sintéticos</span><h2>Demostración identificada</h2><p>Los datos ficticios se etiquetarán explícitamente y no demostrarán precisión ni rendimiento.</p><small>No hay detecciones sintéticas cargadas.</small></section></div>
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">SUPERVISIÓN</span><h1>Monitoreo del recinto</h1><p>{{ page_obj.paginator.count }} cámara{{ page_obj.paginator.count|pluralize:"s" }} simulada{{ page_obj.paginator.count|pluralize:"s" }} · Sin análisis de ocupación</p></div>
+  <div class="source-actions"><a class="secondary" href="{% url 'camera_list' %}">Cámaras</a>{% if user.is_administrator %}<a class="primary" href="{% url 'camera_create' %}">Agregar video</a>{% endif %}</div>
+</div>
+{% if page_obj %}
+<div class="video-grid">
+  {% for source in page_obj %}
+  <article class="video-source" data-video-source>
+    <header class="video-heading"><div><h2>{{ source.name }}</h2><p>{{ source.location|default:"Sin ubicación" }}</p></div><span class="badge neutral">Video local</span></header>
+    <video class="video-screen" controls muted autoplay loop playsinline preload="metadata" aria-label="{{ source.name }}" src="{% url 'camera_stream' source.pk %}"></video>
+    <div class="video-error" data-video-error hidden role="alert">No se puede reproducir este archivo. Comprueba que siga disponible y que su formato sea compatible con el navegador (MP4 con H.264).</div>
+    <footer class="video-controls"><span class="playback-status" data-video-status aria-live="polite">Cargando…</span><label class="loop-option"><input type="checkbox" checked data-video-loop> Repetir</label><button class="secondary icon-button" type="button" data-video-retry aria-label="Recargar video" title="Recargar video">↻</button></footer>
+  </article>
+  {% endfor %}
+</div>
+{% include 'partials/pagination.html' %}
+{% else %}
+<section class="video-empty"><h2>No hay cámaras simuladas visibles</h2>{% if user.is_administrator %}<a class="primary" href="{% url 'camera_create' %}">Agregar video</a>{% else %}<p>Esperando una fuente del administrador.</p>{% endif %}</section>
+{% endif %}
 {% endblock %}

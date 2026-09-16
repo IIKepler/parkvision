@@ -33,6 +33,20 @@ El guardia puede:
 - cambiar su propia contraseña,
 - cerrar sesión al terminar la jornada.
 
+## Videos como cámaras simuladas
+
+1. Como administrador, abrir **Cámaras > Agregar video**.
+2. Completar nombre, ubicación opcional y archivo `.mp4` de hasta 1 GB.
+3. Guardar y abrir **Monitoreo**. Se admiten varias fuentes, con seis reproductores por página.
+4. Los controles permiten pausar, avanzar y cambiar el volumen; **Repetir** controla el bucle.
+5. **Editar** permite cambiar nombre, ubicación y visibilidad. **Retirar** pide confirmación antes de retirar la copia almacenada por ParkVision, sin tocar el archivo original.
+
+Los guardias pueden consultar y reproducir fuentes visibles; las modificaciones requieren administrador. Las altas, cambios y retiros quedan en Historial. Los videos están en `runtime/evidence/videos/`, fuera de Git y sin una ruta pública `/media/`.
+
+La reproducción depende del códec del archivo y el navegador. MP4 con H.264 es la opción de prueba; un archivo no compatible o ausente muestra **No disponible**, nunca un estacionamiento libre. No hay detección ni análisis automático en este incremento.
+
+El botón de sol/luna cambia entre tema claro y oscuro. La preferencia se conserva en ese navegador y también se aplica al login.
+
 ## Mensajes comunes
 
 ### Error de usuario o contraseña

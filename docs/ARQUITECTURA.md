@@ -66,6 +66,14 @@ Esto permite mantener orden y evitar cambios accidentales.
 
 ## Qué viene después
 
+### Reproducción local del incremento 02
+
+PostgreSQL guarda los metadatos de `VideoSource`. Los archivos se guardan bajo `MEDIA_ROOT` (por defecto `runtime/evidence`); Compose usa un volumen persistente separado. No existe acceso público directo a esos archivos.
+
+Django comprueba la sesión y los permisos en cada solicitud y entrega bloques mediante un iterador asíncrono con soporte de rangos HTTP. El navegador realiza la decodificación y reproducción. La aplicación web no ejecuta captura, inferencia ni transcodificación; el futuro procesamiento de video sigue previsto como proceso separado.
+
+La cabecera y extensión del contenedor y el tamaño se comprueban al cargar. Esto no certifica los códecs ni el contenido completo: los errores de reproducción se muestran en cada fuente.
+
 En etapas futuras se agregará la parte de visión artificial y cámaras. Eso incluirá:
 
 - lectura de video o flujo en vivo,

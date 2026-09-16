@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#112b42">
   <title>{% block title %}{{ title }} · ParkVision IA{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'img/brand.svg' %}">
+  <script src="{% static 'js/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
   <script src="{% static 'js/app.js' %}" defer></script>
 </head>
 <body>
@@ -19,7 +21,7 @@
     <nav class="nav-list">
       <a href="{% url 'dashboard' %}" {% if nav == 'dashboard' %}aria-current="page"{% endif %}><span aria-hidden="true">⌂</span> Inicio</a>
       <a href="{% url 'monitoring' %}" {% if nav == 'monitoring' %}aria-current="page"{% endif %}><span aria-hidden="true">▣</span> Monitoreo</a>
-      <span class="nav-pending"><span aria-hidden="true">◉</span> Cámaras <small>Pendiente</small></span>
+      <a href="{% url 'camera_list' %}" {% if nav == 'cameras' %}aria-current="page"{% endif %}><span aria-hidden="true">◉</span> Cámaras</a>
       {% if user.is_administrator %}<span class="nav-pending"><span aria-hidden="true">▧</span> Zonas <small>Pendiente</small></span>{% endif %}
       <span class="nav-pending"><span aria-hidden="true">♧</span> Alertas <small>Pendiente</small></span>
       <a href="{% url 'audit_history' %}" {% if nav == 'history' %}aria-current="page"{% endif %}><span aria-hidden="true">◷</span> Historial</a>
@@ -30,11 +32,11 @@
       <a href="{% url 'configuration' %}" {% if nav == 'settings' %}aria-current="page"{% endif %}><span aria-hidden="true">⚙</span> Configuración</a>
       {% endif %}
     </nav>
-    <div class="sidebar-bottom"><span class="local-dot"></span> Infraestructura local<small>Incremento {{ increment }} · Acceso y gestión</small></div>
+    <div class="sidebar-bottom"><span class="local-dot"></span> Infraestructura local<small>Incremento {{ increment }} · Videos locales</small></div>
   </aside>
   <div class="main-shell">
     <header class="topbar">
-      <div class="topbar-place"><button class="menu-toggle secondary" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">☰</button><button class="theme-toggle secondary" type="button" data-theme-toggle aria-label="Cambiar tema" aria-pressed="false">☾ Oscuro</button><span>{{ installation.name|default:"ParkVision IA" }}<small>{{ installation.parking_name|default:"Plataforma local" }}</small></span></div>
+      <div class="topbar-place"><button class="menu-toggle secondary" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">☰</button><button class="theme-toggle secondary" type="button" data-theme-toggle aria-label="Activar modo oscuro" title="Activar modo oscuro" aria-pressed="false">☾</button><span>{{ installation.name|default:"ParkVision IA" }}<small>{{ installation.parking_name|default:"Plataforma local" }}</small></span></div>
       <div class="account"><span class="avatar" aria-hidden="true">{{ user.username|first|upper }}</span><span class="account-name">{{ user.get_full_name }}<small>{{ user.get_role_display }}</small></span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout" type="submit">Salir <span aria-hidden="true">↗</span></button></form></div>
     </header>
     <main id="main" class="main-content">

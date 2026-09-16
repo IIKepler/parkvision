@@ -12,7 +12,7 @@ from accounts.permissions import administrator_required
 from accounts.services import locked_administrator
 
 from .forms import AuditFilterForm, InstallationForm
-from .models import AuditEvent, Installation
+from .models import AuditEvent, Installation, VideoSource
 
 
 @login_required
@@ -26,6 +26,7 @@ def dashboard(request):
         "nav": "dashboard",
         "updated_at": timezone.now(),
         "recent_events": own_events[:5],
+        "video_count": VideoSource.objects.filter(is_enabled=True).count(),
     }
     if admin:
         context.update(
@@ -40,7 +41,16 @@ def dashboard(request):
 
 @login_required
 def monitoring(request):
-    return render(request, "operations/monitoring.html", {"title": "Monitoreo", "nav": "monitoring"})
+    sources = VideoSource.objects.filter(is_enabled=True)
+    return render(
+        request,
+        "operations/monitoring.html",
+        {
+            "title": "Monitoreo",
+            "nav": "monitoring",
+            "page_obj": Paginator(sources, 6).get_page(request.GET.get("page")),
+        },
+    )
 
 
 @login_required
@@ -94,7 +104,7 @@ def health(request):
         cursor.execute("SELECT 1")
         cursor.fetchone()
     return JsonResponse(
-        {"application": "ok", "database": "postgresql", "increment": 1, "vision": "pendiente"}
+        {"application": "ok", "database": "postgresql", "increment": 2, "vision": "pendiente"}
     )
 
 

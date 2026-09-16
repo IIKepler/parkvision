@@ -27,7 +27,7 @@ El proyecto busca crear una base útil para:
 | Etapa | Objetivo | Estado |
 |---|---|---|
 | 1 | Entorno, base de datos, usuarios y permisos | Realizado |
-| 2 | Cámaras y visualización de estado | Pendiente |
+| 2 | Cámaras y visualización de estado | Parcial: videos MP4 locales y reproducción; RTSP y zonas pendientes |
 | 3 | Detección y ocupación | Pendiente |
 | 4 | Reglas, alertas y validación | Pendiente |
 | 5 | Historial operativo y reportes | Pendiente |

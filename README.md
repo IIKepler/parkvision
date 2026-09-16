@@ -14,6 +14,9 @@ Este proyecto se enfoca en un primer paso muy importante: preparar la base de la
 - Historial de acciones y acceso con filtros.
 - Registro de auditoría para mantener un control ordenado.
 - Preparación para ejecutar el sistema localmente con PostgreSQL.
+- Biblioteca de videos MP4 como cámaras simuladas: carga, edición, desactivación y retiro por administrador.
+- Monitoreo de varios videos con reproducción en bucle, pausa y avance; disponible para guardias.
+- Modo claro y oscuro persistente, también en el login.
 
 ## ¿Qué todavía no está implementado?
 

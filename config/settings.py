@@ -104,7 +104,8 @@ STORAGES = {
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
 # No existe ruta pública /media/. Las evidencias tendrán un endpoint autorizado.
-MEDIA_ROOT = BASE_DIR / "runtime" / "evidence"
+MEDIA_ROOT = Path(os.getenv("PARKVISION_MEDIA_ROOT", BASE_DIR / "runtime" / "evidence"))
+VIDEO_MAX_UPLOAD_BYTES = 1024 * 1024 * 1024
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"

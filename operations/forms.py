@@ -2,9 +2,36 @@ from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django import forms
+from django.conf import settings
 from django.utils import timezone
 
-from .models import AuditEvent, Installation
+from .models import AuditEvent, Installation, VideoSource
+
+
+class VideoSourceForm(forms.ModelForm):
+    class Meta:
+        model = VideoSource
+        fields = ["name", "location", "video", "is_enabled"]
+        widgets = {"video": forms.FileInput(attrs={"accept": ".mp4,video/mp4"})}
+
+    def clean_video(self):
+        video = self.cleaned_data["video"]
+        if not video.name.lower().endswith(".mp4"):
+            raise forms.ValidationError("Selecciona un archivo con extensión .mp4.")
+        if video.size > settings.VIDEO_MAX_UPLOAD_BYTES:
+            raise forms.ValidationError("El video supera el límite de 1 GB.")
+        # Comprobación del contenedor; el navegador valida y decodifica las pistas.
+        header = video.read(12)
+        video.seek(0)
+        if len(header) < 12 or header[4:8] != b"ftyp":
+            raise forms.ValidationError("El archivo no tiene una cabecera de video MP4 válida.")
+        return video
+
+
+class VideoSourceEditForm(forms.ModelForm):
+    class Meta:
+        model = VideoSource
+        fields = ["name", "location", "is_enabled"]
 
 
 class InstallationForm(forms.ModelForm):

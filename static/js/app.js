@@ -38,22 +38,37 @@ if (menu) {
     }
   });
 }
-const themeToggle = document.querySelector('[data-theme-toggle]');
-const savedTheme = localStorage.getItem('parkvision-theme');
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-const applyTheme = (theme) => {
-  document.body.setAttribute('data-theme', theme);
-  if (themeToggle) {
-    themeToggle.textContent = theme === 'dark' ? '☀ Claro' : '☾ Oscuro';
-    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  }
-  localStorage.setItem('parkvision-theme', theme);
-};
-applyTheme(initialTheme);
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const current = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(current);
+document.querySelectorAll('[data-video-source]').forEach((source) => {
+  const video = source.querySelector('video');
+  const status = source.querySelector('[data-video-status]');
+  const error = source.querySelector('[data-video-error]');
+  const update = (label) => { status.textContent = label; };
+  video.addEventListener('playing', () => { error.hidden = true; update('Reproduciendo'); });
+  video.addEventListener('pause', () => { if (!video.error) update('En pausa'); });
+  video.addEventListener('waiting', () => update('Cargando…'));
+  video.addEventListener('ended', () => update('Finalizado'));
+  video.addEventListener('loadeddata', () => { if (video.paused) update('En pausa'); });
+  const failed = () => { error.hidden = false; update('No disponible'); };
+  video.addEventListener('error', failed);
+  if (video.error) failed();
+  else if (video.readyState >= 2) update(video.paused ? 'En pausa' : 'Reproduciendo');
+  source.querySelector('[data-video-loop]').addEventListener('change', (event) => {
+    video.loop = event.target.checked;
   });
-}
+  source.querySelector('[data-video-retry]').addEventListener('click', () => {
+    error.hidden = true;
+    update('Cargando…');
+    video.load();
+    video.play().catch(() => { if (!video.error) update('En pausa'); });
+  });
+});
+document.querySelectorAll('[data-video-upload]').forEach((form) => {
+  const input = form.querySelector('input[type="file"]');
+  const status = form.querySelector('[data-upload-status]');
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    input.setCustomValidity(file && file.size > 1024 ** 3 ? 'El video supera el límite de 1 GB.' : '');
+    status.textContent = file ? `${file.name} · ${(file.size / 1024 ** 2).toFixed(1)} MB` : '';
+  });
+  form.addEventListener('submit', () => { status.textContent = 'Subiendo video…'; });
+});

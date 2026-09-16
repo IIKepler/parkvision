@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading"><div><h1>Retirar video</h1><p>{{ source.name }}</p></div></div>
+<form method="post" class="stack-form video-form" data-loading>
+  {% csrf_token %}
+  <p>Se retirará esta cámara simulada y su copia de video guardada en ParkVision.</p>
+  <div class="form-actions"><button class="primary danger-button" type="submit" data-loading-label="Retirando…">Retirar video</button><a class="secondary" href="{% url 'camera_list' %}">Cancelar</a></div>
+</form>
+{% endblock %}

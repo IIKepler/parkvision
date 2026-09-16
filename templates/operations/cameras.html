@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">FUENTES LOCALES</span><h1>Cámaras</h1><p>{{ page_obj.paginator.count }} video{{ page_obj.paginator.count|pluralize:"s" }} · Simulación local</p></div>
+  {% if user.is_administrator %}<a class="primary" href="{% url 'camera_create' %}">Agregar video</a>{% endif %}
+</div>
+{% if page_obj %}
+<div class="source-list">
+  {% for source in page_obj %}
+  <article class="source-row">
+    <div class="source-description"><h2>{{ source.name }}</h2><p>{{ source.location|default:"Sin ubicación" }}</p><small>{{ source.size|filesizeformat }} · {{ source.created_at|date:"d M Y, H:i" }}</small></div>
+    <span class="badge {% if source.is_enabled %}success{% else %}neutral{% endif %}">{% if source.is_enabled %}Visible{% else %}Desactivada{% endif %}</span>
+    <div class="source-actions">
+      <a class="secondary" href="{% url 'monitoring' %}">Monitoreo</a>
+      {% if user.is_administrator %}<a href="{% url 'camera_edit' source.pk %}">Editar</a><a class="danger-link" href="{% url 'camera_delete' source.pk %}">Retirar</a>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% include 'partials/pagination.html' %}
+{% else %}
+<section class="video-empty"><h2>No hay videos agregados</h2>{% if user.is_administrator %}<a class="primary" href="{% url 'camera_create' %}">Agregar video</a>{% else %}<p>Esperando una fuente del administrador.</p>{% endif %}</section>
+{% endif %}
+{% endblock %}

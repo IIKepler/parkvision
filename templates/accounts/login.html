@@ -10,6 +10,7 @@
     <div class="login-story-footer"><span class="local-dot"></span> Operación local. Información bajo tu control.</div>
   </section>
   <section class="login-form-section">
+    <button class="theme-toggle secondary login-theme" type="button" data-theme-toggle aria-label="Activar modo oscuro" aria-pressed="false" title="Activar modo oscuro">☾</button>
     <div class="login-card"><span class="badge neutral">ACCESO AL RECINTO</span><h2>Bienvenido de nuevo</h2><p class="muted login-intro">Ingresa con la cuenta asignada por tu administrador.</p>
     <form method="post" class="stack-form" data-loading>{% csrf_token %}
       {% if form.non_field_errors %}<div class="message error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
@@ -20,7 +21,7 @@
     </form>
     <p class="login-help">¿Necesitas acceso o recuperar tu contraseña?<br>Contacta al administrador de tu organización.</p>
     <div class="login-privacy"><span aria-hidden="true">◇</span><span>Acceso protegido por roles<small>Sin autenticación externa ni servicios en la nube.</small></span></div>
-    {% if local_http %}<p class="dev-label">Desarrollo local · HTTP · Incremento 01</p>{% endif %}
+    {% if local_http %}<p class="dev-label">Desarrollo local · HTTP · Incremento {{ increment }}</p>{% endif %}
     </div>
     <p class="login-footer">PARKVISION IA <span>Plataforma de supervisión local</span></p>
   </section>

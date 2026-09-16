@@ -1,3 +1,5 @@
+import uuid
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -35,6 +37,9 @@ class AuditEvent(models.Model):
         USER_UPDATED = "user_updated", "Usuario actualizado"
         PASSWORD_CHANGED = "password_changed", "Contraseña cambiada"
         SETTINGS_UPDATED = "settings_updated", "Configuración actualizada"
+        VIDEO_CREATED = "video_created", "Video agregado"
+        VIDEO_UPDATED = "video_updated", "Video actualizado"
+        VIDEO_DELETED = "video_deleted", "Video retirado"
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     actor = models.ForeignKey(
@@ -67,3 +72,23 @@ class AuditEvent(models.Model):
 
     def delete(self, *args, **kwargs):
         raise ValidationError("La auditoría no se elimina desde la aplicación.")
+
+
+def video_upload_path(instance, filename):
+    return f"videos/{uuid.uuid4().hex}.mp4"
+
+
+class VideoSource(models.Model):
+    name = models.CharField("nombre de la cámara", max_length=120)
+    location = models.CharField("ubicación", max_length=160, blank=True)
+    video = models.FileField("archivo MP4", upload_to=video_upload_path, max_length=100)
+    size = models.PositiveBigIntegerField(editable=False)
+    is_enabled = models.BooleanField("Visible en Monitoreo", default=True)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+
+    def __str__(self):
+        return self.name
