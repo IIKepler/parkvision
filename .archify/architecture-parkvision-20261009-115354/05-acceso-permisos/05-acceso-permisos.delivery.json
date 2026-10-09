@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "297f381f-b219-4095-bede-86fc664e6450",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\05-acceso-permisos\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\05-acceso-permisos\\05-acceso-permisos.html",
+  "specification": {
+    "sha256": "f1e010456e2d622569325f7ffac6627d6323dff5f425a7a2359b13c701faa337",
+    "bytes": 35675
+  },
+  "artifact": {
+    "sha256": "796d53ef550d8389461a32cdf399cd5c64be842068efb1650129744e78842283",
+    "bytes": 762257
+  }
+}

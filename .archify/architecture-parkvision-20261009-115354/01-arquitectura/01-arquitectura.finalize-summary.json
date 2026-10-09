@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\01-arquitectura\\candidate.json",
+    "sha256": "72ca3526c2dd5122d43bff0f0fdd24f0cc1b8e4d0debae9b5d4325a205c25b50",
+    "bytes": 33932
+  },
+  "artifact": {
+    "path": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\01-arquitectura\\01-arquitectura.html",
+    "sha256": "f0596d988b8d1460cefa4e8b69fe9906226b525e9724573ef9645801e164afd4",
+    "bytes": 757398
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\01-arquitectura\\01-arquitectura.finalize.json",
+    "summaryReceipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\01-arquitectura\\01-arquitectura.finalize-summary.json",
+    "browserCheckReceipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\01-arquitectura\\01-arquitectura.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.0.1",
+    "availableVersion": "3.0.1",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-09T15:00:52.425Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2739,
+  "layoutReviewRecommendation": {
+    "action": "inspect-leading-space",
+    "evidence": {
+      "measured": true,
+      "emptyTopPx": 160,
+      "emptyTopRatio": 0.276,
+      "occupiedTop": 160,
+      "viewBoxTop": 0,
+      "canvasHeight": 580,
+      "typicalNodeHeight": 72,
+      "reviewSuggested": true
+    },
+    "reason": "Measured content, including routes and labels, leaves a large empty area above the diagram. This is a composition suggestion, not a failed gate.",
+    "repair": "Check whether that leading space is intentional. If not, reposition the connected scene nearer the canvas origin while retaining room for its actual boundaries, labels and return routes. Preserve all meaning and user-fixed geometry, then rerun finalize. No screenshot is required."
+  }
+}

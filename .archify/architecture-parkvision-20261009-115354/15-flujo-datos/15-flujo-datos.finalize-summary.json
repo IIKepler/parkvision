@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\candidate.json",
+    "sha256": "ca8abc998c6bf03b7a074080bbe8da01819560f7d521839e13424016bd53d4ac",
+    "bytes": 35458
+  },
+  "artifact": {
+    "path": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\15-flujo-datos.html",
+    "sha256": "9ccafb147d7d3a12dee59bf533bcdb3967c8edd782e8bd06c74ded41ff72eecc",
+    "bytes": 759770
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\15-flujo-datos.finalize.json",
+    "summaryReceipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\15-flujo-datos.finalize-summary.json",
+    "browserCheckReceipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\15-flujo-datos.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.0.1",
+    "availableVersion": "3.0.1",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-09T15:00:52.425Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3961,
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "weights-infer",
+            "from": "weights",
+            "to": "infer",
+            "label": "Pesos",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "weights → infer needs 3 bends: move node weights or infer so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

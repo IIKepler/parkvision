@@ -336,8 +336,10 @@ class AccessTests(TestCase):
         response = self.client.get(reverse("dashboard"))
         self.assertEqual(response.context["active_users"], 2)
         self.assertEqual(response.context["active_guards"], 1)
-        self.assertContains(response, "Sin observación")
-        self.assertContains(response, "No evaluado")
+        self.assertContains(response, "Sin zonas configuradas")
+        self.assertContains(response, "No representa ocupación en vivo")
+        self.assertEqual(response.context["zone_count"], 0)
+        self.assertEqual(response.context["pending_alerts"], 0)
         self.assertNotContains(response, "90 %")
 
     def test_security_headers_and_authenticated_health(self):

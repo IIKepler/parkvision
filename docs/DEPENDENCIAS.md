@@ -33,15 +33,18 @@ Las dependencias principales del proyecto incluyen:
 - Uvicorn
 - dotenv
 - librerías de desarrollo como Ruff y Coverage
+- ReportLab 4.4.3 para PDF local, Pillow 12.3.0 y charset-normalizer 3.5.1; pypdf 6.10.0 solo para validación de desarrollo.
+
+Los reportes usan Platypus y tablas con encabezados repetidos según la [documentación oficial de ReportLab](https://docs.reportlab.com/reportlab/userguide/ch7_tables/). No se consultan servicios externos para generar documentos.
 
 Estas herramientas ya están configuradas para que la aplicación pueda correr de forma local y probarse con usuarios reales, aunque no es aún un sistema completo de vigilancia.
 
 ## Qué falta por definir
 
-Más adelante se agregará trabajo con visión artificial, lo que implica partes como:
+La integración opcional usa Ultralytics 8.4.157, PyTorch 2.11.0, torchvision 0.26.0, OpenCV 5.0.0.93 y NumPy 2.5.2, fijados en `requirements-vision.txt`. Los pesos YOLO26s, SHA-256 y licencia AGPL-3.0/alternativa Enterprise están documentados en [VISION.md](VISION.md). No se asigna por ello licencia al código propio.
 
-- YOLO
-- OpenCV
+Otras piezas siguen pendientes según necesidad:
+
 - FFmpeg
 - Redis
 - canales de mensajes
@@ -60,6 +63,8 @@ Antes de integrar modelos o uso de video inteligente, conviene:
 
 ## Regla importante
 
+El icono local `static/img/bell.svg` procede de [Lucide](https://github.com/lucide-icons/lucide/blob/main/icons/bell.svg), bajo ISC. Su aviso se conserva en `static/img/lucide-LICENSE.txt`. No carga recursos desde CDN ni añade una dependencia de ejecución; no cambia la licencia del código propio.
+
 No se debe descargar ni usar modelos, videos o imágenes de terceros sin permiso. Tampoco conviene publicar evidencia, cámaras reales o datos sensibles en GitHub.
 
-La parte de modelos y detección automática aún no está activa en este proyecto; se documenta como preparación para etapas futuras.
+La detección de vehículos en MP4 está integrada. La ocupación y RTSP permanecen pendientes.

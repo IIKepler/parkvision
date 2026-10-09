@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8be617af-f24a-41ca-8fec-e4448865a904",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\07-eliminar-camara\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\07-eliminar-camara\\07-eliminar-camara.html",
+  "specification": {
+    "sha256": "1c628f4e262e8af98127e4fa6cec86a48eb6c0c333c5a71fd880883cbfff61d1",
+    "bytes": 35009
+  },
+  "artifact": {
+    "sha256": "5adcfae2d06c96deabb46a3cfd02a03935130a0a9bac994a83d043fd0aa9a776",
+    "bytes": 759103
+  }
+}

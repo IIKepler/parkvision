@@ -1,5 +1,7 @@
 # Manual de uso
 
+Zonas sobre MP4, revisión de alertas y exportación PDF se describen en [ZONAS.md](ZONAS.md). No requieren sitio piloto para probar el flujo; sus resultados no acreditan ocupación ni precisión en terreno.
+
 ## Para empezar
 
 Cuando el sistema está listo, el administrador crea el primer usuario principal. Desde ese momento, la aplicación permite manejar la parte operativa del estacionamiento.
@@ -43,7 +45,7 @@ El guardia puede:
 
 Los guardias pueden consultar y reproducir fuentes visibles; las modificaciones requieren administrador. Las altas, cambios y retiros quedan en Historial. Los videos están en `runtime/evidence/videos/`, fuera de Git y sin una ruta pública `/media/`.
 
-La reproducción depende del códec del archivo y el navegador. MP4 con H.264 es la opción de prueba; un archivo no compatible o ausente muestra **No disponible**, nunca un estacionamiento libre. No hay detección ni análisis automático en este incremento.
+La reproducción depende del códec del archivo y el navegador. MP4 con H.264 es la opción de prueba; un archivo no compatible o ausente muestra **No disponible**, nunca un estacionamiento libre. El administrador puede solicitar y cancelar análisis YOLO; al terminar aparecen recuadros sincronizados que se pueden mostrar u ocultar. Requiere el procesador descrito en [VISION.md](VISION.md). No calcula ocupación.
 
 El botón de sol/luna cambia entre tema claro y oscuro. La preferencia se conserva en ese navegador y también se aplica al login.
 

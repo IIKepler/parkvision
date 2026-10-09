@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4ffa976c-9329-4261-807f-ea4da8299ae5",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\02-despliegue-local\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\02-despliegue-local\\02-despliegue-local.html",
+  "specification": {
+    "sha256": "e2af2fb540f9878f067aca60739834b93bc2de21388e71f18676ac19e37acd34",
+    "bytes": 33307
+  },
+  "artifact": {
+    "sha256": "6f2a7ebeb825d05a54d0de61f3b4d36607977b40da527b246d5f34e0a0fef165",
+    "bytes": 754900
+  }
+}

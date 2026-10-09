@@ -8,7 +8,9 @@ class SignInForm(AuthenticationForm):
     username = forms.CharField(
         label="Usuario",
         max_length=150,
-        widget=forms.TextInput(attrs={"autofocus": True, "autocomplete": "username"}),
+        widget=forms.TextInput(
+            attrs={"autocomplete": "username", "autocapitalize": "none", "spellcheck": "false"}
+        ),
     )
     password = forms.CharField(
         label="Contraseña",

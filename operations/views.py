@@ -12,7 +12,8 @@ from accounts.permissions import administrator_required
 from accounts.services import locked_administrator
 
 from .forms import AuditFilterForm, InstallationForm
-from .models import AuditEvent, Installation, VideoSource
+from .models import AuditEvent, Installation, VideoSource, ZoneEvaluation
+from .zone_views import visible_alerts, visible_zones, zone_summary
 
 
 @login_required
@@ -21,12 +22,20 @@ def dashboard(request):
     own_events = AuditEvent.objects.select_related("actor", "subject")
     if not admin:
         own_events = own_events.filter(actor=request.user)
+    zones = visible_zones(request.user)
+    dashboard_zones = list(zones[:8])
+    for zone in dashboard_zones:
+        zone.summary = zone_summary(zone)
     context = {
         "title": "Resumen general" if admin else "Mi puesto de supervisión",
         "nav": "dashboard",
         "updated_at": timezone.now(),
         "recent_events": own_events[:5],
         "video_count": VideoSource.objects.filter(is_enabled=True).count(),
+        "zone_count": zones.count(),
+        "dashboard_zones": dashboard_zones,
+        "pending_alerts": visible_alerts(request.user).filter(state="pending").count(),
+        "evaluation_count": ZoneEvaluation.objects.filter(zone__in=zones, status="completed").count(),
     }
     if admin:
         context.update(
@@ -104,7 +113,7 @@ def health(request):
         cursor.execute("SELECT 1")
         cursor.fetchone()
     return JsonResponse(
-        {"application": "ok", "database": "postgresql", "increment": 2, "vision": "pendiente"}
+        {"application": "ok", "database": "postgresql", "increment": 4, "vision": "zonas_alertas_mp4"}
     )
 
 

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\candidate.json",
+    "sha256": "6ee49021898cc836fa6e18139ecf981bfdcf3417327c1817082641400240b16a",
+    "bytes": 33672
+  },
+  "artifact": {
+    "path": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\03-compose.html",
+    "sha256": "f8dd3405b1892a87376aceca349b3ca2e55ffd2a4db73fff4c625dc93f98fe13",
+    "bytes": 756701
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\03-compose.finalize.json",
+    "summaryReceipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\03-compose.finalize-summary.json",
+    "browserCheckReceipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\03-compose.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.0.1",
+    "availableVersion": "3.0.1",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-09T15:00:52.425Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5343
+}

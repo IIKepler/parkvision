@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7a414113-b592-4135-afee-65e60fa2cda7",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\10-secuencia-yolo\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\10-secuencia-yolo\\10-secuencia-yolo.html",
+  "specification": {
+    "sha256": "5ff733cafc15bc364142ec022d4d52c0545f82f6692ade8213f72c2238d8963f",
+    "bytes": 33944
+  },
+  "artifact": {
+    "sha256": "e49618f605209f6c79f0f7598fcb9d6fed67853a486b3dd2cbb632b35cb24595",
+    "bytes": 758320
+  }
+}

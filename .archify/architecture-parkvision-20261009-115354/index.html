@@ -1,0 +1,86 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParkVision IA · Colección de diagramas</title><style>
+:root{color-scheme:light dark;--bg:#f3f6f5;--card:#fff;--ink:#152c2b;--muted:#54706d;--line:#d7e5e1;--accent:#087d68}
+@media(prefers-color-scheme:dark){:root{--bg:#0d181a;--card:#142428;--ink:#e9f4f1;--muted:#adc3bd;--line:#2d4446;--accent:#68d9bc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,sans-serif}
+main{max-width:1180px;margin:auto;padding:48px 28px}header{max-width:880px;margin-bottom:32px}.eyebrow{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:12px 0 20px;letter-spacing:-.035em}p{color:var(--muted)}
+a{color:var(--accent);text-underline-offset:4px}.summary{border:1px solid var(--line);border-radius:12px;padding:14px 20px;background:var(--card);margin:24px 0}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}input,select{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}input{flex:1;min-width:200px}select{min-width:210px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;position:relative}article h2{font-size:21px;line-height:1.3;margin:18px 0 24px;min-height:54px}article h2 a{color:var(--ink);text-decoration:none}article h2 a:hover{text-decoration:underline}
+.kind{font-size:12px;font-weight:700;color:var(--accent)}.number{position:absolute;right:24px;top:22px;color:var(--muted);font:14px ui-monospace,monospace}.links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.open{font-weight:700}
+details{margin-top:32px;padding:20px;border:1px solid var(--line);border-radius:12px}summary{cursor:pointer;font-weight:700}code{overflow-wrap:anywhere;font-size:13px}footer{font-size:13px;color:var(--muted);margin-top:30px}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+</style></head><body><main><header><div class="eyebrow">ParkVision IA · Código local · 9 de octubre de 2026</div>
+<h1>El proyecto, en 16 diagramas</h1><p>Arquitectura, despliegue, modelo de datos y los recorridos de acceso, cámaras, YOLO, zonas, alertas y reportes. Cada diagrama es un HTML independiente con tema claro/oscuro, exploración y exportación de imágenes.</p></header>
+<div class="summary"><strong>16 de 16 con validación automática aprobada.</strong> Referencias del código, esquema, composición y navegador verificados. No se realizó revisión visual manual.</div>
+<div class="toolbar"><input id="search" type="search" aria-label="Buscar diagramas" placeholder="Buscar: YOLO, cámaras, datos…"><select id="type" aria-label="Filtrar por tipo"><option value="all">Todos los tipos</option><option value="architecture">Arquitectura</option><option value="workflow">Flujos de trabajo</option><option value="sequence">Secuencias</option><option value="lifecycle">Estados</option><option value="dataflow">Flujos de datos</option></select></div>
+<p id="count" aria-live="polite">16 diagramas</p><section class="grid" aria-label="Diagramas"><article data-type="architecture" data-search="arquitectura general">
+      <span class="kind">Arquitectura</span><span class="number">01</span>
+      <h2><a href="01-arquitectura/01-arquitectura.html">Arquitectura general</a></h2>
+      <div class="links"><a class="open" href="01-arquitectura/01-arquitectura.html">Abrir diagrama ↗</a>
+      <a href="01-arquitectura/candidate.json">JSON editable</a></div></article><article data-type="architecture" data-search="despliegue local">
+      <span class="kind">Arquitectura</span><span class="number">02</span>
+      <h2><a href="02-despliegue-local/02-despliegue-local.html">Despliegue local</a></h2>
+      <div class="links"><a class="open" href="02-despliegue-local/02-despliegue-local.html">Abrir diagrama ↗</a>
+      <a href="02-despliegue-local/candidate.json">JSON editable</a></div></article><article data-type="architecture" data-search="despliegue declarado en compose">
+      <span class="kind">Arquitectura</span><span class="number">03</span>
+      <h2><a href="03-compose/03-compose.html">Despliegue declarado en Compose</a></h2>
+      <div class="links"><a class="open" href="03-compose/03-compose.html">Abrir diagrama ↗</a>
+      <a href="03-compose/candidate.json">JSON editable</a></div></article><article data-type="architecture" data-search="modelo de datos operativos">
+      <span class="kind">Arquitectura</span><span class="number">04</span>
+      <h2><a href="04-modelo-operativo/04-modelo-operativo.html">Modelo de datos operativos</a></h2>
+      <div class="links"><a class="open" href="04-modelo-operativo/04-modelo-operativo.html">Abrir diagrama ↗</a>
+      <a href="04-modelo-operativo/candidate.json">JSON editable</a></div></article><article data-type="workflow" data-search="acceso y permisos">
+      <span class="kind">Flujo de trabajo</span><span class="number">05</span>
+      <h2><a href="05-acceso-permisos/05-acceso-permisos.html">Acceso y permisos</a></h2>
+      <div class="links"><a class="open" href="05-acceso-permisos/05-acceso-permisos.html">Abrir diagrama ↗</a>
+      <a href="05-acceso-permisos/candidate.json">JSON editable</a></div></article><article data-type="workflow" data-search="carga y reproducción de cámaras">
+      <span class="kind">Flujo de trabajo</span><span class="number">06</span>
+      <h2><a href="06-camaras/06-camaras.html">Carga y reproducción de cámaras</a></h2>
+      <div class="links"><a class="open" href="06-camaras/06-camaras.html">Abrir diagrama ↗</a>
+      <a href="06-camaras/candidate.json">JSON editable</a></div></article><article data-type="workflow" data-search="eliminación confirmada de cámaras">
+      <span class="kind">Flujo de trabajo</span><span class="number">07</span>
+      <h2><a href="07-eliminar-camara/07-eliminar-camara.html">Eliminación confirmada de cámaras</a></h2>
+      <div class="links"><a class="open" href="07-eliminar-camara/07-eliminar-camara.html">Abrir diagrama ↗</a>
+      <a href="07-eliminar-camara/candidate.json">JSON editable</a></div></article><article data-type="workflow" data-search="arranque y supervisión local">
+      <span class="kind">Flujo de trabajo</span><span class="number">08</span>
+      <h2><a href="08-arranque/08-arranque.html">Arranque y supervisión local</a></h2>
+      <div class="links"><a class="open" href="08-arranque/08-arranque.html">Abrir diagrama ↗</a>
+      <a href="08-arranque/candidate.json">JSON editable</a></div></article><article data-type="workflow" data-search="zonas y reglas de presencia">
+      <span class="kind">Flujo de trabajo</span><span class="number">09</span>
+      <h2><a href="09-zonas-reglas/09-zonas-reglas.html">Zonas y reglas de presencia</a></h2>
+      <div class="links"><a class="open" href="09-zonas-reglas/09-zonas-reglas.html">Abrir diagrama ↗</a>
+      <a href="09-zonas-reglas/candidate.json">JSON editable</a></div></article><article data-type="sequence" data-search="solicitud y procesamiento yolo">
+      <span class="kind">Secuencia</span><span class="number">10</span>
+      <h2><a href="10-secuencia-yolo/10-secuencia-yolo.html">Solicitud y procesamiento YOLO</a></h2>
+      <div class="links"><a class="open" href="10-secuencia-yolo/10-secuencia-yolo.html">Abrir diagrama ↗</a>
+      <a href="10-secuencia-yolo/candidate.json">JSON editable</a></div></article><article data-type="sequence" data-search="avisos, consultas y revisión">
+      <span class="kind">Secuencia</span><span class="number">11</span>
+      <h2><a href="11-secuencia-avisos/11-secuencia-avisos.html">Avisos, consultas y revisión</a></h2>
+      <div class="links"><a class="open" href="11-secuencia-avisos/11-secuencia-avisos.html">Abrir diagrama ↗</a>
+      <a href="11-secuencia-avisos/candidate.json">JSON editable</a></div></article><article data-type="sequence" data-search="generación de reportes pdf">
+      <span class="kind">Secuencia</span><span class="number">12</span>
+      <h2><a href="12-secuencia-reportes/12-secuencia-reportes.html">Generación de reportes PDF</a></h2>
+      <div class="links"><a class="open" href="12-secuencia-reportes/12-secuencia-reportes.html">Abrir diagrama ↗</a>
+      <a href="12-secuencia-reportes/candidate.json">JSON editable</a></div></article><article data-type="lifecycle" data-search="estados del análisis de video">
+      <span class="kind">Estados</span><span class="number">13</span>
+      <h2><a href="13-estados-analisis/13-estados-analisis.html">Estados del análisis de video</a></h2>
+      <div class="links"><a class="open" href="13-estados-analisis/13-estados-analisis.html">Abrir diagrama ↗</a>
+      <a href="13-estados-analisis/candidate.json">JSON editable</a></div></article><article data-type="lifecycle" data-search="revisión de alertas de presencia">
+      <span class="kind">Estados</span><span class="number">14</span>
+      <h2><a href="14-estados-alertas/14-estados-alertas.html">Revisión de alertas de presencia</a></h2>
+      <div class="links"><a class="open" href="14-estados-alertas/14-estados-alertas.html">Abrir diagrama ↗</a>
+      <a href="14-estados-alertas/candidate.json">JSON editable</a></div></article><article data-type="dataflow" data-search="flujo de datos de video y detección">
+      <span class="kind">Flujo de datos</span><span class="number">15</span>
+      <h2><a href="15-flujo-datos/15-flujo-datos.html">Flujo de datos de video y detección</a></h2>
+      <div class="links"><a class="open" href="15-flujo-datos/15-flujo-datos.html">Abrir diagrama ↗</a>
+      <a href="15-flujo-datos/candidate.json">JSON editable</a></div></article><article data-type="dataflow" data-search="entrenamiento y validación opcionales">
+      <span class="kind">Flujo de datos</span><span class="number">16</span>
+      <h2><a href="16-entrenamiento/16-entrenamiento.html">Entrenamiento y validación opcionales</a></h2>
+      <div class="links"><a class="open" href="16-entrenamiento/16-entrenamiento.html">Abrir diagrama ↗</a>
+      <a href="16-entrenamiento/candidate.json">JSON editable</a></div></article></section>
+<details><summary>Alcance, fuentes y validación</summary><p>Los diagramas representan el código actual del proyecto. Compose describe una configuración disponible, sin un servicio de inferencia declarado. El entrenamiento es una herramienta opcional; no se presenta como un modelo entrenado ni validado en terreno. RTSP, reservas y ocupación real siguen pendientes.</p>
+<p>Las referencias se comprobaron contra una copia local del código, incluyendo los cambios sin commit. La copia no contiene .env, videos, pesos, bases ni logs. Las referencias están en modo local; el commit de evidencia no se publicó.</p><p>Commit original: <code>c8deb38fba2ccd5e9c230efefc3cd9984a4e8ade</code><br>Copia de evidencia: <code>cf820840afbbe5d3eb67c1cf3c92f992904c85cf</code></p>
+<p><a href="validation-receipts.json">Recibos y hashes de los 16 diagramas</a> · <a href="source-manifest.json">Manifiesto de fuentes</a> · <a href="README.md">Guía de la colección</a></p></details>
+<footer>Generado con Archify 3.0.1. Los controles automáticos no equivalen a una validación de precisión de YOLO o del estacionamiento en terreno.</footer></main>
+<script>const q=document.querySelector('#search'),type=document.querySelector('#type'),cards=[...document.querySelectorAll('article')];function filter(){let n=0;for(const c of cards){const ok=(type.value==='all'||type.value===c.dataset.type)&&c.dataset.search.includes(q.value.trim().toLocaleLowerCase('es'));c.hidden=!ok;if(ok)n++}document.querySelector('#count').textContent=n+' diagramas'}q.addEventListener('input',filter);type.addEventListener('change',filter)</script></body></html>

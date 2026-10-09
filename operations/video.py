@@ -17,7 +17,7 @@ from accounts.permissions import administrator_required
 from accounts.services import locked_administrator
 
 from .forms import VideoSourceEditForm, VideoSourceForm
-from .models import AuditEvent, VideoSource
+from .models import AuditEvent, PresenceAlert, ProcessingAlert, VideoSource, ZoneEvaluation
 
 logger = logging.getLogger(__name__)
 
@@ -116,11 +116,19 @@ def remove_video_file(storage, name):
 @require_http_methods(["GET", "POST"])
 def camera_delete(request, pk):
     source = get_object_or_404(VideoSource, pk=pk)
-    if request.method == "POST":
+    if request.method == "POST" and request.POST.get("confirm_delete") == "yes":
         with transaction.atomic():
             actor = locked_administrator(request.user)
             source = get_object_or_404(VideoSource.objects.select_for_update(), pk=pk)
             storage, name = source.video.storage, source.video.name
+            # Lock worker results before deleting their protected dependencies.
+            list(source.analyses.select_for_update().values_list("pk", flat=True))
+            evaluations = ZoneEvaluation.objects.filter(analysis__source=source)
+            list(evaluations.select_for_update().values_list("pk", flat=True))
+            PresenceAlert.objects.filter(evaluation__in=evaluations).delete()
+            ProcessingAlert.objects.filter(analysis__source=source).delete()
+            evaluations.delete()
+            source.zones.all().delete()
             AuditEvent.objects.create(
                 actor=actor,
                 action=AuditEvent.Action.VIDEO_DELETED,
@@ -128,13 +136,15 @@ def camera_delete(request, pk):
             )
             source.delete()
             transaction.on_commit(lambda: remove_video_file(storage, name))
-        messages.success(request, "Video retirado de la biblioteca.")
+        messages.success(request, "Cámara eliminada junto con su video y todos sus datos asociados.")
         return redirect("camera_list")
+    if request.method == "POST":
+        messages.error(request, "Debes confirmar que deseas eliminar la cámara y sus datos asociados.")
     return render(
         request,
         "operations/camera_delete.html",
         {
-            "title": "Retirar video",
+            "title": "Eliminar cámara",
             "nav": "cameras",
             "source": source,
         },

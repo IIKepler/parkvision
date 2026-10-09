@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "08155768-f8ee-4631-b315-e67094f271cc",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\09-zonas-reglas\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\09-zonas-reglas\\09-zonas-reglas.html",
+  "specification": {
+    "sha256": "4ce8680c33090ea8d89c5e4e15819942f1964c66febbbdd0195723d59dfaf0a7",
+    "bytes": 34844
+  },
+  "artifact": {
+    "sha256": "1634a93c70252ecb52edf288b59c367c41ddde42cab6191d5a572aa64ed9de47",
+    "bytes": 759600
+  }
+}

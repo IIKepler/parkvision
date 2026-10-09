@@ -9,9 +9,13 @@
   {% for source in page_obj %}
   <article class="video-source" data-video-source>
     <header class="video-heading"><div><h2>{{ source.name }}</h2><p>{{ source.location|default:"Sin ubicación" }}</p></div><span class="badge neutral">Video local</span></header>
-    <video class="video-screen" controls muted autoplay loop playsinline preload="metadata" aria-label="{{ source.name }}" src="{% url 'camera_stream' source.pk %}"></video>
+    <div class="video-stage" data-video-stage>
+      <video class="video-screen" controls controlslist="nofullscreen" muted autoplay loop playsinline preload="metadata" aria-label="{{ source.name }}" src="{% url 'camera_stream' source.pk %}"></video>
+      <canvas class="detection-overlay" aria-hidden="true"></canvas>
+    </div>
     <div class="video-error" data-video-error hidden role="alert">No se puede reproducir este archivo. Comprueba que siga disponible y que su formato sea compatible con el navegador (MP4 con H.264).</div>
-    <footer class="video-controls"><span class="playback-status" data-video-status aria-live="polite">Cargando…</span><label class="loop-option"><input type="checkbox" checked data-video-loop> Repetir</label><button class="secondary icon-button" type="button" data-video-retry aria-label="Recargar video" title="Recargar video">↻</button></footer>
+    <footer class="video-controls"><span class="playback-status" data-video-status aria-live="polite">Cargando…</span><label class="loop-option"><input type="checkbox" checked data-video-loop> Repetir</label><button class="secondary icon-button" type="button" data-video-retry aria-label="Recargar video" title="Recargar video">↻</button><button class="secondary icon-button" type="button" data-video-fullscreen aria-label="Pantalla completa" title="Pantalla completa">⛶</button></footer>
+    {% include 'partials/analysis_controls.html' with overlay=True %}
   </article>
   {% endfor %}
 </div>

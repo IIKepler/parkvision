@@ -12,8 +12,9 @@
     <span class="badge {% if source.is_enabled %}success{% else %}neutral{% endif %}">{% if source.is_enabled %}Visible{% else %}Desactivada{% endif %}</span>
     <div class="source-actions">
       <a class="secondary" href="{% url 'monitoring' %}">Monitoreo</a>
-      {% if user.is_administrator %}<a href="{% url 'camera_edit' source.pk %}">Editar</a><a class="danger-link" href="{% url 'camera_delete' source.pk %}">Retirar</a>{% endif %}
+      {% if user.is_administrator %}<a href="{% url 'camera_edit' source.pk %}">Editar</a><a class="danger-link" href="{% url 'camera_delete' source.pk %}">Eliminar</a>{% endif %}
     </div>
+    {% include 'partials/analysis_controls.html' %}
   </article>
   {% endfor %}
 </div>

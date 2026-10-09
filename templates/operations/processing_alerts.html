@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><h1>Alertas del procesamiento</h1><a class="secondary" href="{% url 'alert_list' %}">Alertas de zonas</a></div>
+<div class="source-list">{% for alert in page_obj %}<article class="source-row"><div class="source-description"><h2>{{ alert.get_kind_display }}</h2><p>{{ alert.analysis.source.name }} · {{ alert.created_at|date:"d M Y H:i:s" }}</p><p>{{ alert.reason }}</p><small>{% if alert.resolved_at %}Finalizada{% elif alert.acknowledged_at %}Revisada{% else %}Pendiente{% endif %}</small></div><a class="secondary" href="{% url 'processing_alert_detail' alert.pk %}">Revisar</a></article>{% empty %}<p>Sin alertas de procesamiento registradas.</p>{% endfor %}</div>
+{% include 'partials/pagination.html' %}{% endblock %}

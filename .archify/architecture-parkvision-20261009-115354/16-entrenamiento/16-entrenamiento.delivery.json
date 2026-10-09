@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "fe9df841-c302-4563-a0b0-ed0f635a06b5",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\16-entrenamiento\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\16-entrenamiento\\16-entrenamiento.html",
+  "specification": {
+    "sha256": "2f239504172165d7c7cc20771d8a023242a9ae05fd9d6a98076c10403062aa8f",
+    "bytes": 33650
+  },
+  "artifact": {
+    "sha256": "033c9fed9c47fd62d955d44fce763c3948b4d507717e4a7da3c9bb9a615a937b",
+    "bytes": 755369
+  }
+}

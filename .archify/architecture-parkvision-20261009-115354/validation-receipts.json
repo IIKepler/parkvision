@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "01-arquitectura",
+    "diagram_type": "architecture",
+    "title": "Arquitectura general",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\01-arquitectura\\01-arquitectura.html",
+    "specification_sha256": "72ca3526c2dd5122d43bff0f0fdd24f0cc1b8e4d0debae9b5d4325a205c25b50",
+    "artifact_sha256": "f0596d988b8d1460cefa4e8b69fe9906226b525e9724573ef9645801e164afd4",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\01-arquitectura\\01-arquitectura.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\01-arquitectura\\01-arquitectura.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "02-despliegue-local",
+    "diagram_type": "architecture",
+    "title": "Despliegue local",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\02-despliegue-local\\02-despliegue-local.html",
+    "specification_sha256": "e2af2fb540f9878f067aca60739834b93bc2de21388e71f18676ac19e37acd34",
+    "artifact_sha256": "6f2a7ebeb825d05a54d0de61f3b4d36607977b40da527b246d5f34e0a0fef165",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\02-despliegue-local\\02-despliegue-local.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\02-despliegue-local\\02-despliegue-local.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "03-compose",
+    "diagram_type": "architecture",
+    "title": "Despliegue declarado en Compose",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\03-compose.html",
+    "specification_sha256": "6ee49021898cc836fa6e18139ecf981bfdcf3417327c1817082641400240b16a",
+    "artifact_sha256": "f8dd3405b1892a87376aceca349b3ca2e55ffd2a4db73fff4c625dc93f98fe13",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\03-compose.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\03-compose.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "04-modelo-operativo",
+    "diagram_type": "architecture",
+    "title": "Modelo de datos operativos",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\04-modelo-operativo\\04-modelo-operativo.html",
+    "specification_sha256": "4a4965c39536a43ebd79f7ec8381156a0cdb287d2e529a234d024063f07f125c",
+    "artifact_sha256": "1f72b89d289d659bb1404305cfde9be982287cd62a8a38561dfbc79eb9797fc1",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\04-modelo-operativo\\04-modelo-operativo.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\04-modelo-operativo\\04-modelo-operativo.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "05-acceso-permisos",
+    "diagram_type": "workflow",
+    "title": "Acceso y permisos",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\05-acceso-permisos\\05-acceso-permisos.html",
+    "specification_sha256": "f1e010456e2d622569325f7ffac6627d6323dff5f425a7a2359b13c701faa337",
+    "artifact_sha256": "796d53ef550d8389461a32cdf399cd5c64be842068efb1650129744e78842283",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\05-acceso-permisos\\05-acceso-permisos.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\05-acceso-permisos\\05-acceso-permisos.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "06-camaras",
+    "diagram_type": "workflow",
+    "title": "Carga y reproducción de cámaras",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\06-camaras\\06-camaras.html",
+    "specification_sha256": "37268226cf9d8cf48fa87be7a25b1c36236084c3be0f106ca85fa67f0106d061",
+    "artifact_sha256": "19d928fb6e20a24cb5d70d7b685b3992ffaa8fe27133ff6f6c0cd91ff021e592",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\06-camaras\\06-camaras.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\06-camaras\\06-camaras.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "07-eliminar-camara",
+    "diagram_type": "workflow",
+    "title": "Eliminación confirmada de cámaras",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\07-eliminar-camara\\07-eliminar-camara.html",
+    "specification_sha256": "1c628f4e262e8af98127e4fa6cec86a48eb6c0c333c5a71fd880883cbfff61d1",
+    "artifact_sha256": "5adcfae2d06c96deabb46a3cfd02a03935130a0a9bac994a83d043fd0aa9a776",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\07-eliminar-camara\\review-1\\07-eliminar-camara.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\07-eliminar-camara\\review-1\\07-eliminar-camara.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "08-arranque",
+    "diagram_type": "workflow",
+    "title": "Arranque y supervisión local",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\08-arranque\\08-arranque.html",
+    "specification_sha256": "cc01e15bf780a1e23b4b934a4a1375c81f2719ca9463306b6ea1fdb6d84d3e19",
+    "artifact_sha256": "ff5bbf9f27ea3c394b6a07833f0eb4204d072307cef361bb4d261457258cd77b",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\08-arranque\\08-arranque.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\08-arranque\\08-arranque.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "09-zonas-reglas",
+    "diagram_type": "workflow",
+    "title": "Zonas y reglas de presencia",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\09-zonas-reglas\\09-zonas-reglas.html",
+    "specification_sha256": "4ce8680c33090ea8d89c5e4e15819942f1964c66febbbdd0195723d59dfaf0a7",
+    "artifact_sha256": "1634a93c70252ecb52edf288b59c367c41ddde42cab6191d5a572aa64ed9de47",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\09-zonas-reglas\\09-zonas-reglas.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\09-zonas-reglas\\09-zonas-reglas.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "10-secuencia-yolo",
+    "diagram_type": "sequence",
+    "title": "Solicitud y procesamiento YOLO",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\10-secuencia-yolo\\10-secuencia-yolo.html",
+    "specification_sha256": "5ff733cafc15bc364142ec022d4d52c0545f82f6692ade8213f72c2238d8963f",
+    "artifact_sha256": "e49618f605209f6c79f0f7598fcb9d6fed67853a486b3dd2cbb632b35cb24595",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\10-secuencia-yolo\\review-1\\10-secuencia-yolo.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\10-secuencia-yolo\\review-1\\10-secuencia-yolo.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "11-secuencia-avisos",
+    "diagram_type": "sequence",
+    "title": "Avisos, consultas y revisión",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\11-secuencia-avisos\\11-secuencia-avisos.html",
+    "specification_sha256": "61773fd034e515938e1e3a4267238b0fb2f988143d2ef2c9fbbe1274ef65a73b",
+    "artifact_sha256": "ebb0bda4dc3e57be181a2910012f27b2020917d2b41e26f855b0c0f81beab321",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\11-secuencia-avisos\\11-secuencia-avisos.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\11-secuencia-avisos\\11-secuencia-avisos.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "12-secuencia-reportes",
+    "diagram_type": "sequence",
+    "title": "Generación de reportes PDF",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\12-secuencia-reportes\\12-secuencia-reportes.html",
+    "specification_sha256": "f54fc63322479bb01b2fa04e8cf96d472cb380d776c2b2c295daab49fbe4f63a",
+    "artifact_sha256": "acc544f11f3aff2b26307b74c89eb19dfd55b2c69d1277047be55831719e578b",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\12-secuencia-reportes\\review-1\\12-secuencia-reportes.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\12-secuencia-reportes\\review-1\\12-secuencia-reportes.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "13-estados-analisis",
+    "diagram_type": "lifecycle",
+    "title": "Estados del análisis de video",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\13-estados-analisis\\13-estados-analisis.html",
+    "specification_sha256": "884cd5bd7fab581ff866722f2ace7b1f5a14dc542cb4bb40b3a002dc1c1a2d25",
+    "artifact_sha256": "552f3db5f3df19bd4287d3e3ec480d319cae9910978035601a0840986e7c5e03",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\13-estados-analisis\\13-estados-analisis.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\13-estados-analisis\\13-estados-analisis.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "14-estados-alertas",
+    "diagram_type": "lifecycle",
+    "title": "Revisión de alertas de presencia",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\14-estados-alertas\\14-estados-alertas.html",
+    "specification_sha256": "f372538aeab51745317a7ed2037cadf4cbe48a490428b70ba94e014e77b1e6ed",
+    "artifact_sha256": "a1ad8454ce8c31475697eb5c224bff84f031cbead67e949a7e0687e59baf226f",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\14-estados-alertas\\14-estados-alertas.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\14-estados-alertas\\14-estados-alertas.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "15-flujo-datos",
+    "diagram_type": "dataflow",
+    "title": "Flujo de datos de video y detección",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\15-flujo-datos.html",
+    "specification_sha256": "ca8abc998c6bf03b7a074080bbe8da01819560f7d521839e13424016bd53d4ac",
+    "artifact_sha256": "9ccafb147d7d3a12dee59bf533bcdb3967c8edd782e8bd06c74ded41ff72eecc",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\15-flujo-datos.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\15-flujo-datos.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  },
+  {
+    "slug": "16-entrenamiento",
+    "diagram_type": "dataflow",
+    "title": "Entrenamiento y validación opcionales",
+    "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\16-entrenamiento\\16-entrenamiento.html",
+    "specification_sha256": "2f239504172165d7c7cc20771d8a023242a9ae05fd9d6a98076c10403062aa8f",
+    "artifact_sha256": "033c9fed9c47fd62d955d44fce763c3948b4d507717e4a7da3c9bb9a615a937b",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browser_evidence": "passed",
+    "visual_review": "not_requested",
+    "receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\16-entrenamiento\\16-entrenamiento.finalize.json",
+    "browser_receipt": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\16-entrenamiento\\16-entrenamiento.browser-check.json",
+    "quality": "showcase",
+    "diagnostics": []
+  }
+]

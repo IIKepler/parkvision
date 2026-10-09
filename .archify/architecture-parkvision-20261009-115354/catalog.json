@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "01-arquitectura",
+    "type": "architecture",
+    "title": "Arquitectura general"
+  },
+  {
+    "slug": "02-despliegue-local",
+    "type": "architecture",
+    "title": "Despliegue local"
+  },
+  {
+    "slug": "03-compose",
+    "type": "architecture",
+    "title": "Despliegue declarado en Compose"
+  },
+  {
+    "slug": "04-modelo-operativo",
+    "type": "architecture",
+    "title": "Modelo de datos operativos"
+  },
+  {
+    "slug": "05-acceso-permisos",
+    "type": "workflow",
+    "title": "Acceso y permisos"
+  },
+  {
+    "slug": "06-camaras",
+    "type": "workflow",
+    "title": "Carga y reproducción de cámaras"
+  },
+  {
+    "slug": "07-eliminar-camara",
+    "type": "workflow",
+    "title": "Eliminación confirmada de cámaras"
+  },
+  {
+    "slug": "08-arranque",
+    "type": "workflow",
+    "title": "Arranque y supervisión local"
+  },
+  {
+    "slug": "09-zonas-reglas",
+    "type": "workflow",
+    "title": "Zonas y reglas de presencia"
+  },
+  {
+    "slug": "10-secuencia-yolo",
+    "type": "sequence",
+    "title": "Solicitud y procesamiento YOLO"
+  },
+  {
+    "slug": "11-secuencia-avisos",
+    "type": "sequence",
+    "title": "Avisos, consultas y revisión"
+  },
+  {
+    "slug": "12-secuencia-reportes",
+    "type": "sequence",
+    "title": "Generación de reportes PDF"
+  },
+  {
+    "slug": "13-estados-analisis",
+    "type": "lifecycle",
+    "title": "Estados del análisis de video"
+  },
+  {
+    "slug": "14-estados-alertas",
+    "type": "lifecycle",
+    "title": "Revisión de alertas de presencia"
+  },
+  {
+    "slug": "15-flujo-datos",
+    "type": "dataflow",
+    "title": "Flujo de datos de video y detección"
+  },
+  {
+    "slug": "16-entrenamiento",
+    "type": "dataflow",
+    "title": "Entrenamiento y validación opcionales"
+  }
+]

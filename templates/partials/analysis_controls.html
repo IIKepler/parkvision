@@ -1,0 +1,12 @@
+<section class="analysis-panel" data-analysis-panel data-status-url="{% url 'analysis_status' source.pk %}">
+  <div class="analysis-summary"><span class="badge neutral" data-analysis-label>Consultando análisis…</span><small data-analysis-meta></small></div>
+  <progress class="analysis-progress" data-analysis-progress max="100" value="0" aria-label="Progreso del análisis" hidden></progress>
+  <p class="analysis-error" data-analysis-error role="alert" hidden></p>
+  <div class="analysis-actions">
+    {% if user.is_administrator %}
+    <form method="post" action="{% url 'analysis_start' source.pk %}" data-analysis-action="start">{% csrf_token %}<button class="secondary" type="submit">Analizar video</button></form>
+    <form method="post" action="{% url 'analysis_cancel' source.pk %}" data-analysis-action="cancel" hidden>{% csrf_token %}<button class="secondary" type="submit">Cancelar análisis</button></form>
+    {% endif %}
+    {% if overlay %}<label class="loop-option"><input type="checkbox" data-detections-toggle checked disabled> Mostrar detecciones</label><span class="detection-count" data-detection-count></span>{% endif %}
+  </div>
+</section>

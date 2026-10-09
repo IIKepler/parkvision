@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "228ccff3-c8ac-4d13-a095-0a62c3e48e74",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\15-flujo-datos\\15-flujo-datos.html",
+  "specification": {
+    "sha256": "ca8abc998c6bf03b7a074080bbe8da01819560f7d521839e13424016bd53d4ac",
+    "bytes": 35458
+  },
+  "artifact": {
+    "sha256": "9ccafb147d7d3a12dee59bf533bcdb3967c8edd782e8bd06c74ded41ff72eecc",
+    "bytes": 759770
+  }
+}

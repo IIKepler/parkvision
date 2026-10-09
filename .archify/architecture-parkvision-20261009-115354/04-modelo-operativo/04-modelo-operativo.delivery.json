@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7653ff99-be83-4c97-a4f1-d534936ed1e2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\04-modelo-operativo\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\04-modelo-operativo\\04-modelo-operativo.html",
+  "specification": {
+    "sha256": "4a4965c39536a43ebd79f7ec8381156a0cdb287d2e529a234d024063f07f125c",
+    "bytes": 34540
+  },
+  "artifact": {
+    "sha256": "1f72b89d289d659bb1404305cfde9be982287cd62a8a38561dfbc79eb9797fc1",
+    "bytes": 759505
+  }
+}

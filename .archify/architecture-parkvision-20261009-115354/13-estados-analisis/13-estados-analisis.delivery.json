@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "eb74b5e9-16f1-4c33-956b-f9f52f32bc3e",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\13-estados-analisis\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\13-estados-analisis\\13-estados-analisis.html",
+  "specification": {
+    "sha256": "884cd5bd7fab581ff866722f2ace7b1f5a14dc542cb4bb40b3a002dc1c1a2d25",
+    "bytes": 34130
+  },
+  "artifact": {
+    "sha256": "552f3db5f3df19bd4287d3e3ec480d319cae9910978035601a0840986e7c5e03",
+    "bytes": 759958
+  }
+}

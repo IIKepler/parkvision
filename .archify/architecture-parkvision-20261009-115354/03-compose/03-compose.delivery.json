@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "36109a89-66e5-4dd4-b1e0-edc90fc06dbb",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\03-compose\\03-compose.html",
+  "specification": {
+    "sha256": "6ee49021898cc836fa6e18139ecf981bfdcf3417327c1817082641400240b16a",
+    "bytes": 33672
+  },
+  "artifact": {
+    "sha256": "f8dd3405b1892a87376aceca349b3ca2e55ffd2a4db73fff4c625dc93f98fe13",
+    "bytes": 756701
+  }
+}

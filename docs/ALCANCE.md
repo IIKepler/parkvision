@@ -27,13 +27,15 @@ El proyecto busca crear una base útil para:
 | Etapa | Objetivo | Estado |
 |---|---|---|
 | 1 | Entorno, base de datos, usuarios y permisos | Realizado |
-| 2 | Cámaras y visualización de estado | Parcial: videos MP4 locales y reproducción; RTSP y zonas pendientes |
-| 3 | Detección y ocupación | Pendiente |
-| 4 | Reglas, alertas y validación | Pendiente |
-| 5 | Historial operativo y reportes | Pendiente |
+| 2 | Cámaras y visualización de estado | Parcial: videos MP4 y zonas rectangulares; RTSP pendiente |
+| 3 | Detección y ocupación | Parcial: vehículos y presencia en zonas; disponibilidad real pendiente |
+| 4 | Reglas, alertas y validación | Parcial: presencia prolongada en MP4 y revisión humana; terreno pendiente |
+| 5 | Historial operativo y reportes | Parcial: historial de evaluaciones y alertas, PDF por análisis |
 | 6 | Respaldo, recuperación y pruebas finales | Pendiente |
 
 ## Reglas importantes para el siguiente desarrollo
+
+La eliminación de cámaras simuladas está disponible para administradores con confirmación explícita. Elimina permanentemente el video y sus análisis, detecciones, zonas, evaluaciones y alertas; conserva la auditoría. La desactivación sigue disponible para conservar datos.
 
 1. Una reserva administrativa no significa que el vehículo esté autorizado automáticamente.
 2. Si una cámara falla, no se debe asumir que el espacio está libre.
@@ -43,6 +45,6 @@ El proyecto busca crear una base útil para:
 
 ## Qué está validado y qué no
 
-Lo que ya se comprobó en la primera etapa es la administración del sistema: login, permisos, usuarios y auditoría. Lo que falta por probar es la parte de video, detección, ocupación real y alertas automáticas.
+Se comprobó administración, MP4, temas, YOLO, zonas, reglas con detecciones conocidas, revisión de alertas y PDF. No existe sitio piloto. Falta medir precisión con anotaciones, ocupación real, RTSP y desempeño en terreno. Detalle en VALIDACION.md y ZONAS.md.
 
 Esto significa que el proyecto todavía tiene una parte importante por completar antes de hablar de resultados operativos reales.

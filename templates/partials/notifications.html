@@ -1,0 +1,12 @@
+{% load static %}
+<aside id="notification-panel" popover="auto" class="notification-center" data-notifications data-feed="{% url 'notification_feed' %}" data-user="{{ user.pk }}" aria-labelledby="notification-title">
+  <form hidden data-notification-token>{% csrf_token %}</form>
+  <div class="notification-heading"><h2 id="notification-title">Avisos <span data-alert-count>0</span></h2><button class="secondary notification-close" type="button" data-notification-close title="Cerrar avisos" aria-label="Cerrar avisos">×</button></div>
+  <label class="notification-sound"><input type="checkbox" data-alert-sound> Sonido</label>
+  <p class="notification-status" data-alert-status role="status">Consultando alertas…</p>
+  <p class="notification-status" data-sound-status role="status">Sonido desactivado</p>
+  <div data-alert-items></div>
+  <nav class="notification-links" aria-label="Historial de alertas"><a href="{% url 'alert_list' %}">Zonas</a><a href="{% url 'processing_alert_list' %}">Procesamiento</a></nav>
+</aside>
+<p class="sr-only" data-alert-announcement aria-live="polite" aria-atomic="true"></p>
+<script src="{% static 'js/notifications.js' %}" defer></script>

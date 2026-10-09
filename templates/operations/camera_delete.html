@@ -1,9 +1,12 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="page-heading"><div><h1>Retirar video</h1><p>{{ source.name }}</p></div></div>
+<div class="page-heading"><div><h1>Eliminar cámara</h1><p>{{ source.name }}</p></div></div>
 <form method="post" class="stack-form video-form" data-loading>
   {% csrf_token %}
-  <p>Se retirará esta cámara simulada y su copia de video guardada en ParkVision.</p>
-  <div class="form-actions"><button class="primary danger-button" type="submit" data-loading-label="Retirando…">Retirar video</button><a class="secondary" href="{% url 'camera_list' %}">Cancelar</a></div>
+  <p><strong>¿De verdad quieres eliminar la cámara «{{ source.name }}»?</strong></p>
+  <p>Esta acción es permanente. Se perderán el video guardado, todos sus análisis y detecciones, las zonas, sus evaluaciones y las alertas con sus revisiones y notas. Ya no podrás generar reportes de esta cámara.</p>
+  <p>Solo se conservará el registro de auditoría de las acciones realizadas. Los reportes que ya hayas descargado no se eliminan de tu equipo.</p>
+  <label><input type="checkbox" name="confirm_delete" value="yes" required> Entiendo que se perderán los datos asociados y quiero eliminar esta cámara.</label>
+  <div class="form-actions"><button class="primary danger-button" type="submit" data-loading-label="Eliminando…">Sí, eliminar cámara y sus datos</button><a class="secondary" href="{% url 'camera_list' %}">Cancelar</a></div>
 </form>
 {% endblock %}

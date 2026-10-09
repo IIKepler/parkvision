@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">PRUEBAS SOBRE MP4</span><h1>Zonas</h1><p>{{ page_obj.paginator.count }} zonas · Sin validación en sitio piloto</p></div>{% if user.is_administrator %}<a class="primary" href="{% url 'zone_create' %}">Nueva zona</a>{% endif %}</div>
+<div class="source-list">{% for zone in page_obj %}
+<article class="source-row" data-zone-row data-status-url="{% url 'zone_status' zone.pk %}">
+<div class="source-description"><h2>{{ zone.name }}</h2><p>{{ zone.source.name }} · Revisión {{ zone.revision }} · Umbral {{ zone.threshold_seconds }} s</p><small data-zone-detail>{{ zone.summary.detail }}</small></div>
+<span class="badge {% if zone.is_enabled %}neutral{% else %}warning{% endif %}" data-zone-label>{{ zone.summary.label }}</span>
+{% if not zone.is_enabled %}<span class="badge neutral">Inactiva</span>{% endif %}
+{% if user.is_administrator %}<div class="source-actions"><a href="{% url 'zone_edit' zone.pk %}">Editar</a>{% if zone.is_enabled %}<form method="post" action="{% url 'zone_evaluate' zone.pk %}">{% csrf_token %}<button class="secondary" type="submit">Evaluar detecciones</button></form>{% endif %}</div>{% endif %}
+</article>{% empty %}<div class="video-empty"><h2>Sin zonas configuradas</h2><p>Videos disponibles en la biblioteca de cámaras.</p><a class="secondary" href="{% url 'camera_list' %}">Ver cámaras</a></div>{% endfor %}</div>
+{% include 'partials/pagination.html' %}
+<script src="{% static 'js/zones.js' %}" defer></script>
+{% endblock %}

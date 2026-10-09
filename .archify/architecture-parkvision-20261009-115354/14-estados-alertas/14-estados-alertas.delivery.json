@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a32bb2b4-3abe-4fb3-b56f-67aef80d6aa6",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\14-estados-alertas\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\14-estados-alertas\\14-estados-alertas.html",
+  "specification": {
+    "sha256": "f372538aeab51745317a7ed2037cadf4cbe48a490428b70ba94e014e77b1e6ed",
+    "bytes": 32616
+  },
+  "artifact": {
+    "sha256": "a1ad8454ce8c31475697eb5c224bff84f031cbead67e949a7e0687e59baf226f",
+    "bytes": 753597
+  }
+}

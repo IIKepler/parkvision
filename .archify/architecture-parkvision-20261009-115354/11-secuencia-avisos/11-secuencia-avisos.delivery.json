@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4367e49e-f0da-4acf-b7b0-64f0797dfb70",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\11-secuencia-avisos\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\11-secuencia-avisos\\11-secuencia-avisos.html",
+  "specification": {
+    "sha256": "61773fd034e515938e1e3a4267238b0fb2f988143d2ef2c9fbbe1274ef65a73b",
+    "bytes": 32989
+  },
+  "artifact": {
+    "sha256": "ebb0bda4dc3e57be181a2910012f27b2020917d2b41e26f855b0c0f81beab321",
+    "bytes": 752814
+  }
+}

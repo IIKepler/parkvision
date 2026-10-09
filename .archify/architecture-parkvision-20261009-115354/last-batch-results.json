@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "07-eliminar-camara",
+    "exit": 0,
+    "status": "pass",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "diagnostics": [],
+    "recommendations": {
+      "visualReviewRecommendation": {
+        "action": "inspect-route-readability",
+        "signals": {
+          "routesOverSuggestedBends": 1,
+          "routesOverSuggestedStretch": 1
+        },
+        "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+        "affectedRoutes": {
+          "crossings": [],
+          "detours": [
+            {
+              "relationship": {
+                "id": "confirm-keep",
+                "from": "confirm",
+                "to": "keep",
+                "label": "No",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "bends": 2,
+              "stretch": 9.081
+            },
+            {
+              "relationship": {
+                "id": "confirm-lock",
+                "from": "confirm",
+                "to": "lock",
+                "label": "Sí",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "bends": 3,
+              "stretch": 1.24,
+              "directCorridorBlockers": [
+                {
+                  "id": "keep",
+                  "label": "Cancelar / no confirmar",
+                  "box": [
+                    444,
+                    217,
+                    170,
+                    52
+                  ]
+                }
+              ]
+            }
+          ],
+          "truncated": false
+        },
+        "hints": [
+          "confirm → keep needs 2 bends: move node confirm or keep so they share a row or column with matching centers, or sit diagonally with a clear corner."
+        ],
+        "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+      }
+    }
+  }
+]

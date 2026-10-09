@@ -8,7 +8,16 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from accounts.models import User
-from operations.models import AuditEvent, VideoSource
+from operations.models import (
+    AuditEvent,
+    DetectionFrame,
+    ParkingZone,
+    PresenceAlert,
+    ProcessingAlert,
+    VideoAnalysis,
+    VideoSource,
+    ZoneEvaluation,
+)
 
 MP4_HEADER = b"\x00\x00\x00\x18ftypisom\x00\x00\x00\x00isommp42"
 PAYLOAD = MP4_HEADER + b"fixture-container-only" * 10
@@ -163,7 +172,81 @@ class VideoTests(TestCase):
         self.assertEqual(self.client.get(url).status_code, 200)
         self.assertTrue(VideoSource.objects.filter(pk=source.pk).exists())
         with self.captureOnCommitCallbacks(execute=True):
-            self.assertRedirects(self.client.post(url), reverse("camera_list"))
+            self.assertRedirects(self.client.post(url, {"confirm_delete": "yes"}), reverse("camera_list"))
         self.assertFalse(Path(source.video.path).exists())
         self.assertFalse(VideoSource.objects.exists())
         self.assertTrue(AuditEvent.objects.filter(action="video_deleted").exists())
+
+    def test_delete_requires_confirmation_and_cancel_preserves_data(self):
+        source = self.source()
+        url = reverse("camera_delete", args=[source.pk])
+        response = self.client.get(url)
+        self.assertContains(response, "¿De verdad quieres eliminar")
+        self.assertContains(response, "Esta acción es permanente")
+        self.assertContains(response, 'name="confirm_delete"')
+        self.assertContains(response, reverse("camera_list"))
+        for data in [{}, {"confirm_delete": "no"}]:
+            self.assertContains(self.client.post(url, data), "Debes confirmar")
+        self.assertTrue(VideoSource.objects.filter(pk=source.pk).exists())
+        self.assertTrue(Path(source.video.path).exists())
+        self.assertFalse(AuditEvent.objects.filter(action="video_deleted").exists())
+
+    def test_confirmed_delete_removes_related_data_and_preserves_other_camera(self):
+        source = self.source()
+        self.upload()
+        other = VideoSource.objects.exclude(pk=source.pk).get()
+        zone = ParkingZone.objects.create(source=source, name="Zona A")
+        analysis = VideoAnalysis.objects.create(source=source, status="running")
+        DetectionFrame.objects.create(analysis=analysis, timestamp_ms=0, boxes=[])
+        evaluation = ZoneEvaluation.objects.create(
+            zone=zone,
+            analysis=analysis,
+            revision=1,
+            zone_name=zone.name,
+            bounds=zone.bounds,
+            threshold_seconds=10,
+            status="running",
+        )
+        PresenceAlert.objects.create(
+            evaluation=evaluation,
+            start_ms=0,
+            end_ms=11000,
+            state="confirmed",
+            reviewed_by=self.admin,
+            note="Revisada",
+        )
+        ProcessingAlert.objects.create(analysis=analysis, kind="stalled", reason="Sin resultados")
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertRedirects(
+                self.client.post(reverse("camera_delete", args=[source.pk]), {"confirm_delete": "yes"}),
+                reverse("camera_list"),
+            )
+        for model in [
+            ParkingZone,
+            VideoAnalysis,
+            DetectionFrame,
+            ZoneEvaluation,
+            PresenceAlert,
+            ProcessingAlert,
+        ]:
+            self.assertFalse(model.objects.exists())
+        self.assertFalse(Path(source.video.path).exists())
+        self.assertTrue(VideoSource.objects.filter(pk=other.pk).exists())
+        self.assertTrue(Path(other.video.path).exists())
+        self.assertTrue(
+            AuditEvent.objects.filter(action="video_created", details__video_id=source.pk).exists()
+        )
+        self.assertTrue(
+            AuditEvent.objects.filter(action="video_deleted", details__video_id=source.pk).exists()
+        )
+        self.assertEqual(self.client.get(reverse("camera_stream", args=[source.pk])).status_code, 404)
+
+    def test_delete_failure_rolls_back_related_data_and_keeps_file(self):
+        source = self.source()
+        zone = ParkingZone.objects.create(source=source, name="Zona A")
+        with patch("operations.video.AuditEvent.objects.create", side_effect=RuntimeError("rollback")):
+            with self.assertRaises(RuntimeError):
+                self.client.post(reverse("camera_delete", args=[source.pk]), {"confirm_delete": "yes"})
+        self.assertTrue(VideoSource.objects.filter(pk=source.pk).exists())
+        self.assertTrue(ParkingZone.objects.filter(pk=zone.pk).exists())
+        self.assertTrue(Path(source.video.path).exists())

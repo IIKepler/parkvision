@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2b43bd57-f841-4508-a88b-df6be4cffdf6",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\06-camaras\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\architecture-parkvision-20261009-115354\\06-camaras\\06-camaras.html",
+  "specification": {
+    "sha256": "37268226cf9d8cf48fa87be7a25b1c36236084c3be0f106ca85fa67f0106d061",
+    "bytes": 34502
+  },
+  "artifact": {
+    "sha256": "19d928fb6e20a24cb5d70d7b685b3992ffaa8fe27133ff6f6c0cd91ff021e592",
+    "bytes": 758505
+  }
+}

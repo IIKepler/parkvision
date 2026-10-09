@@ -1,0 +1,139 @@
+"""Authenticated observation of local processing faults and pending zone alerts."""
+
+from datetime import timedelta
+
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db import transaction
+from django.db.models import F, Q
+from django.db.models.functions import Coalesce
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.http import require_GET, require_POST
+
+from accounts.models import User
+
+from .models import AuditEvent, Installation, ParkingZone, ProcessingAlert, VideoAnalysis
+from .zone_views import visible_alerts
+
+
+def visible_jobs(user):
+    jobs = VideoAnalysis.objects.select_related("source")
+    return jobs if user.is_administrator else jobs.filter(source__is_enabled=True)
+
+
+def processing_alerts(user):
+    return ProcessingAlert.objects.filter(analysis__in=visible_jobs(user)).select_related("analysis__source")
+
+
+def observe_processing(user):
+    now = timezone.now()
+    jobs = visible_jobs(user)
+    stalled = (
+        jobs.filter(status__in=["queued", "running"])
+        .annotate(last_result=Coalesce("result_at", "started_at", "created_at"))
+        .filter(last_result__lt=now - timedelta(seconds=30))
+    )
+    for job in stalled.exclude(processing_alerts__kind=ProcessingAlert.Kind.STALLED).iterator():
+        ProcessingAlert.objects.get_or_create(
+            analysis=job,
+            kind=ProcessingAlert.Kind.STALLED,
+            defaults={
+                "reason": "El análisis lleva más de 30 segundos sin entregar resultados. Revisa el procesador local."
+            },
+        )
+    for job in jobs.filter(status="failed").exclude(processing_alerts__kind=ProcessingAlert.Kind.FAILED).iterator():
+        ProcessingAlert.objects.get_or_create(
+            analysis=job,
+            kind=ProcessingAlert.Kind.FAILED,
+            defaults={"reason": job.error or "El procesamiento se interrumpió sin un motivo disponible."},
+        )
+    processing_alerts(user).filter(kind="stalled", resolved_at=None).filter(
+        ~Q(analysis__status__in=["queued", "running"]) | Q(analysis__result_at__gt=F("created_at"))
+    ).update(resolved_at=now)
+
+
+@login_required
+@require_POST
+def notification_feed(request):
+    # POST + CSRF: checking also records newly observed processing incidents.
+    observe_processing(request.user)
+    presence = visible_alerts(request.user).filter(state="pending")
+    technical = processing_alerts(request.user).filter(acknowledged_at=None, resolved_at=None)
+    items = [
+        {
+            "id": f"zone-{alert.pk}",
+            "title": alert.evaluation.get_rule_display(),
+            "reason": alert.reason,
+            "source": alert.evaluation.analysis.source.name,
+            "zone": alert.evaluation.zone_name,
+            "created_at": alert.created_at.isoformat(),
+            "detail": f"MP4 · {alert.start_seconds} s · duración {alert.duration_seconds} s",
+            "sound": alert.evaluation.rule != ParkingZone.Rule.PRESENCE,
+            "url": reverse("alert_detail", args=[alert.pk]),
+        }
+        for alert in presence.select_related("evaluation__analysis__source")[:20]
+    ]
+    items.extend(
+        {
+            "id": f"processing-{alert.pk}",
+            "title": alert.get_kind_display(),
+            "reason": alert.reason,
+            "source": alert.analysis.source.name,
+            "zone": "",
+            "created_at": alert.created_at.isoformat(),
+            "detail": f"Análisis #{alert.analysis_id}",
+            "sound": alert.kind == "stalled",
+            "url": reverse("processing_alert_detail", args=[alert.pk]),
+        }
+        for alert in technical[:20]
+    )
+    items.sort(key=lambda item: item["created_at"], reverse=True)
+    return JsonResponse({"items": items, "total": presence.count() + technical.count()})
+
+
+@login_required
+@require_GET
+def processing_alert_list(request):
+    return render(
+        request,
+        "operations/processing_alerts.html",
+        {
+            "title": "Alertas del procesamiento",
+            "nav": "alerts",
+            "page_obj": Paginator(processing_alerts(request.user), 20).get_page(request.GET.get("page")),
+        },
+    )
+
+
+@login_required
+@require_GET
+def processing_alert_detail(request, pk):
+    alert = get_object_or_404(processing_alerts(request.user), pk=pk)
+    return render(
+        request,
+        "operations/processing_alert.html",
+        {
+            "title": "Alerta del procesamiento",
+            "nav": "alerts",
+            "alert": alert,
+        },
+    )
+
+
+@login_required
+@require_POST
+def processing_alert_acknowledge(request, pk):
+    with transaction.atomic():
+        Installation.objects.select_for_update().get(pk=1)
+        actor = get_object_or_404(User, pk=request.user.pk, is_active=True)
+        alert = get_object_or_404(processing_alerts(actor).select_for_update(of=("self",)), pk=pk)
+        if alert.acknowledged_at is None:
+            alert.acknowledged_at, alert.acknowledged_by = timezone.now(), actor
+            alert.save(update_fields=["acknowledged_at", "acknowledged_by"])
+            AuditEvent.objects.create(
+                actor=actor, action="alert_reviewed", details={"processing_alert_id": pk}
+            )
+    return redirect("processing_alert_detail", pk=pk)

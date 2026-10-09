@@ -7,6 +7,16 @@ document.querySelectorAll('[data-password-toggle]').forEach((button) => {
     button.setAttribute('aria-pressed', String(visible));
   });
 });
+const loginErrors = document.querySelector('[data-login-errors]');
+if (loginErrors) loginErrors.focus();
+const loginPassword = document.querySelector('.access-form input[name="password"]');
+const capsWarning = document.querySelector('[data-caps-warning]');
+if (loginPassword && capsWarning) {
+  const checkCaps = (event) => { capsWarning.hidden = !event.getModifierState('CapsLock'); };
+  loginPassword.addEventListener('keydown', checkCaps);
+  loginPassword.addEventListener('keyup', checkCaps);
+  loginPassword.addEventListener('blur', () => { capsWarning.hidden = true; });
+}
 document.querySelectorAll('form[data-loading]').forEach((form) => {
   form.addEventListener('submit', () => {
     const button = form.querySelector('[data-loading-label]');
@@ -26,16 +36,19 @@ window.addEventListener('pageshow', () => {
 });
 const menu = document.querySelector('.menu-toggle');
 if (menu) {
+  const closeMenu = () => {
+    document.body.classList.remove('menu-open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.focus();
+  };
+  document.querySelector('[data-menu-close]')?.addEventListener('click', closeMenu);
   menu.addEventListener('click', () => {
     const expanded = menu.getAttribute('aria-expanded') !== 'true';
     menu.setAttribute('aria-expanded', String(expanded));
     document.body.classList.toggle('menu-open', expanded);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      document.body.classList.remove('menu-open');
-      menu.setAttribute('aria-expanded', 'false');
-    }
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') closeMenu();
   });
 }
 document.querySelectorAll('[data-video-source]').forEach((source) => {

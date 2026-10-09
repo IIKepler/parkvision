@@ -106,6 +106,11 @@ STORAGES = {
 # No existe ruta pública /media/. Las evidencias tendrán un endpoint autorizado.
 MEDIA_ROOT = Path(os.getenv("PARKVISION_MEDIA_ROOT", BASE_DIR / "runtime" / "evidence"))
 VIDEO_MAX_UPLOAD_BYTES = 1024 * 1024 * 1024
+VISION_MODEL_PATH = Path(os.getenv("PARKVISION_MODEL_PATH", BASE_DIR / "runtime" / "models" / "yolo26s.pt"))
+VISION_DEVICE = os.getenv("PARKVISION_VISION_DEVICE", "auto")
+VISION_IMAGE_SIZE = int(os.getenv("PARKVISION_IMAGE_SIZE", "1280"))
+if VISION_IMAGE_SIZE not in {640, 960, 1280}:
+    raise ImproperlyConfigured("PARKVISION_IMAGE_SIZE debe ser 640, 960 o 1280.")
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"

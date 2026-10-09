@@ -1,29 +1,22 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}Iniciar sesión · ParkVision IA{% endblock %}
 {% block body %}
-<main id="main" class="login-layout">
-  <section class="login-story" aria-label="ParkVision IA">
-    <a class="brand" href="{% url 'login' %}"><img src="{% static 'img/brand.svg' %}" width="44" height="44" alt=""><span>ParkVision <b>IA</b><small>SUPERVISIÓN LOCAL</small></span></a>
-    <div class="login-story-content"><span class="eyebrow light">VISIBILIDAD PARA TU OPERACIÓN</span><h1>Una visión clara.<br>Un recinto<br><em>mejor conectado.</em></h1><p>Monitoreo y gestión de estacionamientos,<br>desde la infraestructura de tu organización.</p>
-    <div class="parking-illustration" aria-hidden="true"><div class="map-label">PARKVISION / VISIÓN DEL PROYECTO</div><div class="parking-row"><i></i><i class="car"></i><i></i><i class="car muted-car"></i></div><div class="parking-lane">→<span>↓</span>→</div><div class="parking-row bottom-row"><i class="car muted-car"></i><i></i><i class="car"></i><i></i></div><div class="map-caption">Ilustración conceptual · sin datos de cámaras</div></div>
-    </div>
-    <div class="login-story-footer"><span class="local-dot"></span> Operación local. Información bajo tu control.</div>
-  </section>
-  <section class="login-form-section">
-    <button class="theme-toggle secondary login-theme" type="button" data-theme-toggle aria-label="Activar modo oscuro" aria-pressed="false" title="Activar modo oscuro">☾</button>
-    <div class="login-card"><span class="badge neutral">ACCESO AL RECINTO</span><h2>Bienvenido de nuevo</h2><p class="muted login-intro">Ingresa con la cuenta asignada por tu administrador.</p>
-    <form method="post" class="stack-form" data-loading>{% csrf_token %}
-      {% if form.non_field_errors %}<div class="message error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+<div class="access-layout">
+  <header class="access-header">
+    <a class="access-brand" href="{% url 'login' %}" aria-label="ParkVision IA, inicio de sesión"><img src="{% static 'img/brand.svg' %}" width="48" height="48" alt=""><span>ParkVision <b>IA</b></span></a>
+    <button class="secondary access-theme" type="button" data-theme-toggle aria-label="Activar modo oscuro" aria-pressed="false" title="Activar modo oscuro"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-text>Modo oscuro</span></button>
+  </header>
+  <main id="main" class="access-main">
+    <div class="access-title"><span class="access-kicker">Acceso al estacionamiento</span><h1>Iniciar sesión</h1></div>
+    <form method="post" class="stack-form access-form" data-loading>{% csrf_token %}
+      {% if form.non_field_errors %}<div class="message error" role="alert" tabindex="-1" data-login-errors>{{ form.non_field_errors }}</div>{% endif %}
       <div class="field"><label for="{{ form.username.id_for_label }}">Usuario</label>{{ form.username }}{{ form.username.errors }}</div>
-      <div class="field"><label for="{{ form.password.id_for_label }}">Contraseña</label><div class="password-wrapper">{{ form.password }}<button type="button" class="password-toggle" data-password-toggle aria-controls="{{ form.password.id_for_label }}" aria-pressed="false">Mostrar</button></div>{{ form.password.errors }}</div>
+      <div class="field"><label for="{{ form.password.id_for_label }}">Contraseña</label><div class="password-wrapper">{{ form.password }}<button type="button" class="password-toggle" data-password-toggle aria-controls="{{ form.password.id_for_label }}" aria-pressed="false">Mostrar</button></div>{{ form.password.errors }}<p class="access-caps" data-caps-warning role="status" hidden>Bloqueo de mayúsculas activado.</p></div>
       {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-      <button class="primary login-submit" type="submit" data-loading-label="Ingresando…">Ingresar al panel <span aria-hidden="true">→</span></button>
+      <button class="primary access-submit" type="submit" data-loading-label="Ingresando…">Ingresar al panel</button>
     </form>
-    <p class="login-help">¿Necesitas acceso o recuperar tu contraseña?<br>Contacta al administrador de tu organización.</p>
-    <div class="login-privacy"><span aria-hidden="true">◇</span><span>Acceso protegido por roles<small>Sin autenticación externa ni servicios en la nube.</small></span></div>
-    {% if local_http %}<p class="dev-label">Desarrollo local · HTTP · Incremento {{ increment }}</p>{% endif %}
-    </div>
-    <p class="login-footer">PARKVISION IA <span>Plataforma de supervisión local</span></p>
-  </section>
-</main>
+    <p class="access-help">¿Olvidaste tu contraseña?<br>Contacta al administrador del estacionamiento.</p>
+  </main>
+  <footer class="access-footer">ParkVision IA <span aria-hidden="true">·</span> Supervisión local</footer>
+</div>
 {% endblock %}

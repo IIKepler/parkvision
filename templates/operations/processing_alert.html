@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><h1>{{ alert.get_kind_display }}</h1><a class="secondary" href="{% url 'processing_alert_list' %}">Volver a alertas</a></div>
+<p>{{ alert.analysis.source.name }} · Análisis #{{ alert.analysis_id }}</p><p>Registrada {{ alert.created_at|date:"d M Y H:i:s" }}</p><p>{{ alert.reason }}</p>
+{% if alert.resolved_at %}<p>Incidente finalizado {{ alert.resolved_at|date:"d M Y H:i:s" }}.</p>{% endif %}
+{% if alert.acknowledged_at %}<p>Revisada por {{ alert.acknowledged_by.username }} · {{ alert.acknowledged_at|date:"d M Y H:i:s" }}</p>{% else %}<form method="post" action="{% url 'processing_alert_acknowledge' alert.pk %}">{% csrf_token %}<button class="primary" type="submit">Marcar como revisada</button></form>{% endif %}
+<p><a class="secondary" href="{% url 'monitoring' %}">Ver monitoreo</a></p>
+{% endblock %}

@@ -7,7 +7,7 @@ ParkVision IA está pensado como una aplicación web local para administrar un e
 1. La interfaz que usa el administrador o el guardia.
 2. La lógica que controla usuarios, permisos y configuración.
 3. La base de datos que guarda información importante.
-4. El futuro sistema de cámaras y detección automática.
+4. El procesador local de MP4 y detección YOLO, independiente del web.
 
 ## Cómo se ve hoy
 
@@ -70,13 +70,17 @@ Esto permite mantener orden y evitar cambios accidentales.
 
 PostgreSQL guarda los metadatos de `VideoSource`. Los archivos se guardan bajo `MEDIA_ROOT` (por defecto `runtime/evidence`); Compose usa un volumen persistente separado. No existe acceso público directo a esos archivos.
 
-Django comprueba la sesión y los permisos en cada solicitud y entrega bloques mediante un iterador asíncrono con soporte de rangos HTTP. El navegador realiza la decodificación y reproducción. La aplicación web no ejecuta captura, inferencia ni transcodificación; el futuro procesamiento de video sigue previsto como proceso separado.
+Django comprueba sesión y permisos en cada solicitud y entrega bloques mediante un iterador asíncrono con rangos HTTP. El navegador decodifica y reproduce; la aplicación web no ejecuta inferencia ni transcodificación.
 
 La cabecera y extensión del contenedor y el tamaño se comprueban al cargar. Esto no certifica los códecs ni el contenido completo: los errores de reproducción se muestran en cada fuente.
 
-En etapas futuras se agregará la parte de visión artificial y cámaras. Eso incluirá:
+### Análisis local del incremento 03
 
-- lectura de video o flujo en vivo,
+El comando `analyze_videos` corre separado de Uvicorn. Toma la cola `VideoAnalysis`, decodifica MP4 con OpenCV, ejecuta YOLO localmente y guarda `DetectionFrame` en PostgreSQL. El navegador consulta resultados mediante endpoints autenticados y dibuja un canvas sincronizado. Un bloqueo asesor impide procesadores duplicados; cada lote verifica el estado para respetar cancelaciones. Ver [VISION.md](VISION.md).
+
+Siguen pendientes:
+
+- flujo en vivo RTSP,
 - detección de ocupación,
 - reglas por zona u horario,
 - alertas y validación humana,

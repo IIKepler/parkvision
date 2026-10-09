@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">DOCUMENTACIÓN LOCAL</span><h1>Reportes PDF</h1><p>Resultados de pruebas sobre MP4 · Sin sitio piloto</p></div></div>
+<form method="get" class="zone-filter">{% include 'partials/form_fields.html' %}<button class="secondary" type="submit">Filtrar</button></form>
+<div class="source-list">{% for analysis in page_obj %}<article class="source-row"><div class="source-description"><h2>{{ analysis.source.name }}</h2><p>Análisis #{{ analysis.pk }} · {{ analysis.samples }} muestras · {{ analysis.model_name }}</p><small>{{ analysis.finished_at|date:"d M Y H:i" }}</small></div><form method="post" action="{% url 'report_pdf' analysis.pk %}">{% csrf_token %}<button type="submit" class="secondary">↓ Exportar PDF</button></form></article>{% empty %}<div class="video-empty"><h2>Sin análisis completados</h2><a class="secondary" href="{% url 'monitoring' %}">Ver monitoreo</a></div>{% endfor %}</div>
+{% include 'partials/pagination.html' %}{% endblock %}
