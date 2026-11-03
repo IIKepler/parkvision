@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ParkVision IA · Modelo de datos · catálogo lógico",
+    "output": ".archify/suite-parkvision-20261027-120000/06-modelo-datos/06-modelo-datos.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Relaciones completas",
+      "items": [
+        "Selección de relaciones de dominio; inventario exhaustivo en relaciones-datos.md.",
+        "Vista lógica equivalente a ER; omite tablas internas de Django.",
+        "ParkingExpiry.zone_key es un número, no FK; snapshots de zonas en JSON."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura y evidencia",
+      "items": [
+        "Instantánea local del 27-10-2026; no equivale al commit remoto.",
+        "Inspección estática: no acredita operación ni precisión en terreno.",
+        "Interfaz del visor con fallback inglés; contenido en español."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "VideoSource",
+      "type": "database",
+      "label": "VideoSource",
+      "sublabel": "Modelo Django",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "id": "VideoAnalysis",
+      "type": "database",
+      "label": "VideoAnalysis",
+      "sublabel": "Modelo Django",
+      "pos": [
+        430,
+        60
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "id": "DetectionFrame",
+      "type": "database",
+      "label": "DetectionFrame",
+      "sublabel": "Modelo Django",
+      "pos": [
+        820,
+        60
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "id": "ParkingZone",
+      "type": "database",
+      "label": "ParkingZone",
+      "sublabel": "Modelo Django",
+      "pos": [
+        40,
+        270
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "id": "ZoneEvaluation",
+      "type": "database",
+      "label": "ZoneEvaluation",
+      "sublabel": "Modelo Django",
+      "pos": [
+        430,
+        270
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "id": "PresenceAlert",
+      "type": "database",
+      "label": "PresenceAlert",
+      "sublabel": "Modelo Django",
+      "pos": [
+        820,
+        270
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 259
+        }
+      ]
+    },
+    {
+      "id": "ProcessingAlert",
+      "type": "database",
+      "label": "ProcessingAlert",
+      "sublabel": "Modelo Django",
+      "pos": [
+        820,
+        690
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 299
+        }
+      ]
+    },
+    {
+      "id": "EntryEvent",
+      "type": "database",
+      "label": "EntryEvent",
+      "sublabel": "Modelo Django",
+      "pos": [
+        40,
+        900
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 317
+        }
+      ]
+    },
+    {
+      "id": "SimulationSession",
+      "type": "database",
+      "label": "SimulationSession",
+      "sublabel": "Modelo Django",
+      "pos": [
+        40,
+        480
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 344
+        }
+      ]
+    },
+    {
+      "id": "Visit",
+      "type": "database",
+      "label": "Visit",
+      "sublabel": "Modelo Django",
+      "pos": [
+        430,
+        480
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 369
+        }
+      ]
+    },
+    {
+      "id": "VisitAlert",
+      "type": "database",
+      "label": "VisitAlert",
+      "sublabel": "Modelo Django",
+      "pos": [
+        820,
+        480
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 406
+        }
+      ]
+    },
+    {
+      "id": "ParkingPlayback",
+      "type": "database",
+      "label": "ParkingPlayback",
+      "sublabel": "Modelo Django",
+      "pos": [
+        40,
+        690
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 421
+        }
+      ]
+    },
+    {
+      "id": "ParkingExpiry",
+      "type": "database",
+      "label": "ParkingExpiry",
+      "sublabel": "Modelo Django",
+      "pos": [
+        430,
+        690
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 439
+        }
+      ]
+    },
+    {
+      "id": "Installation",
+      "type": "database",
+      "label": "Installation",
+      "sublabel": "Modelo Django",
+      "pos": [
+        40,
+        1110
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "AuditEvent",
+      "type": "database",
+      "label": "AuditEvent",
+      "sublabel": "Modelo Django",
+      "pos": [
+        820,
+        900
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "id": "VisionWorker",
+      "type": "database",
+      "label": "VisionWorker",
+      "sublabel": "Modelo Django",
+      "pos": [
+        430,
+        1110
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "id": "User",
+      "type": "database",
+      "label": "User",
+      "sublabel": "AbstractUser + rol",
+      "pos": [
+        430,
+        900
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "accounts/models.py",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "LoginThrottle",
+      "type": "security",
+      "label": "LoginThrottle",
+      "sublabel": "Bloqueo de acceso",
+      "pos": [
+        820,
+        1110
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "accounts/models.py",
+          "line": 34
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "VideoSource-VideoAnalysis",
+      "from": "VideoSource",
+      "to": "VideoAnalysis",
+      "label": "1 : N"
+    },
+    {
+      "id": "VideoAnalysis-DetectionFrame",
+      "from": "VideoAnalysis",
+      "to": "DetectionFrame",
+      "label": "1 : N"
+    },
+    {
+      "id": "ParkingZone-ZoneEvaluation",
+      "from": "ParkingZone",
+      "to": "ZoneEvaluation",
+      "label": "1 : N"
+    },
+    {
+      "id": "ZoneEvaluation-PresenceAlert",
+      "from": "ZoneEvaluation",
+      "to": "PresenceAlert",
+      "label": "1 : N"
+    },
+    {
+      "id": "SimulationSession-Visit",
+      "from": "SimulationSession",
+      "to": "Visit",
+      "label": "1 : N"
+    },
+    {
+      "id": "Visit-VisitAlert",
+      "from": "Visit",
+      "to": "VisitAlert",
+      "label": "1 : 0..1"
+    },
+    {
+      "id": "ParkingPlayback-ParkingExpiry",
+      "from": "ParkingPlayback",
+      "to": "ParkingExpiry",
+      "label": "1 : N"
+    },
+    {
+      "id": "User-AuditEvent",
+      "from": "User",
+      "to": "AuditEvent",
+      "label": "0..1 : N"
+    }
+  ]
+}

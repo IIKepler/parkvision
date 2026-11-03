@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'css/visits.css' %}">
+<div class="page-heading"><div><h1>Historial de visitas</h1><p>La gestión de ingresos y salidas está en Monitoreo, dentro de cada cámara.</p></div><a class="primary" href="{% url 'monitoring' %}">Ir a Monitoreo</a></div>
+<div class="source-list">{% for session in sessions %}<article class="source-row"><div><h2>{{ session.analysis.source.name }}</h2><p>{{ session.created_at|date:'d/m/Y H:i' }} · {% if session.archived %}Archivada{% else %}Disponible{% endif %}</p></div><a class="secondary" href="{% url 'simulation_detail' session.pk %}">Revisar visitas</a></article>{% empty %}<p>No hay sesiones registradas. Selecciona una cámara en Monitoreo para comenzar.</p>{% endfor %}</div>
+<nav class="visit-pagination">{% if sessions.has_previous %}<a href="?sessions_page={{ sessions.previous_page_number }}">Anteriores</a>{% endif %}{% if sessions.has_next %}<a href="?sessions_page={{ sessions.next_page_number }}">Siguientes</a>{% endif %}</nav>
+{% endblock %}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cd362ab3-a92e-4984-bd37-5ab4e1681abd",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\02-permanencia\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\02-permanencia\\02-permanencia.html",
+  "specification": {
+    "sha256": "a5b2195a9a8d96cad5622f009d1b37a7903ea8a35908c6cf71df672e05c32c78",
+    "bytes": 4112
+  },
+  "artifact": {
+    "sha256": "4dc95bb2f14b0a4800cdf2133b47631788ee18742a1f6a85cfda0b4b13f897b6",
+    "bytes": 750842
+  }
+}

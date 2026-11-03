@@ -1,0 +1,17 @@
+<div class="visit-form-panel">
+<h2 tabindex="-1" data-visit-panel-title>Registrar visita</h2>
+<p class="muted">{{ entry.evaluation.zone_name }} · Ingreso observado {{ entry.timecode|slice:":8" }}</p>
+<section data-entry-evidence data-time="{{ entry.timestamp_ms }}">
+  <div class="zone-stage"><video controls muted playsinline preload="metadata" aria-label="Video del paso seleccionado" src="{% url 'camera_stream' session.analysis.source_id %}"></video><canvas class="preview-overlay" aria-label="Ubicación del vehículo en el instante registrado"></canvas></div>
+  {{ entry.box|json_script:"entry-box" }}
+  <p class="message error" data-evidence-error hidden>No se pudo mostrar la grabación. Revisa la fuente antes de confirmar el ingreso.</p>
+</section>
+{% if entry.initial_observation %}<p class="visit-confirm-note">Observado dentro de la zona; el cruce no está comprobado. Confirma el ingreso antes de registrar.</p>{% endif %}
+<form method="post" action="{% url 'visit_register' session.pk entry.pk %}{% if request.GET.panel == '1' %}?panel=1{% endif %}" data-visit-form class="stack-form">
+{% csrf_token %}{{ form.non_field_errors }}
+<div class="visit-duration"><div class="field"><label for="{{ form.duration.id_for_label }}">Tiempo autorizado</label>{{ form.duration }}{{ form.duration.errors }}</div><div class="field"><label for="{{ form.unit.id_for_label }}">Unidad</label>{{ form.unit }}{{ form.unit.errors }}</div></div>
+<label class="visit-confirm">{{ form.confirm_entry }} <span>Confirmo que este vehículo ingresó como visita</span></label>{{ form.confirm_entry.errors }}
+<p class="muted visit-confirm-note">El plazo comienza en el ingreso observado, no al guardar. Si ya venció, se generará un aviso.</p>
+<details class="visit-tools"><summary>Ver detalles</summary><p>{{ session.analysis.source.name }} · Análisis #{{ session.analysis_id }} · Seguimiento #{{ entry.track_id }} · Sesión #{{ session.pk }}</p></details>
+<div class="form-actions"><button class="primary" type="submit">Registrar visita</button><a class="secondary" data-visit-modal-cancel href="{% url 'monitoring' %}?source={{ session.analysis.source_id }}&amp;visits=1&amp;session={{ session.pk }}#visits">Cancelar</a></div>
+</form></div>

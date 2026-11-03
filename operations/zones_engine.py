@@ -1,18 +1,20 @@
 """Reglas sobre detecciones de MP4; no infiere disponibilidad ni identidad."""
 
 import logging
+from copy import deepcopy
 
 from django.db import transaction
 from django.utils import timezone
 
-from .models import ParkingZone, PresenceAlert, VideoAnalysis, VideoSource, ZoneEvaluation
+from .models import EntryEvent, ParkingZone, PresenceAlert, VideoAnalysis, VideoSource, ZoneEvaluation
 from .vision import heartbeat
+from .zone_geometry import polygon_covers_center, polygon_from_vertices
 
 
 def enqueue_zone(zone, analysis):
     if not zone.is_enabled or analysis.status != "completed" or zone.source_id != analysis.source_id:
         return None
-    if zone.rule != ParkingZone.Rule.PRESENCE and not zone.restriction_active:
+    if not zone.is_entry and zone.rule != ParkingZone.Rule.PRESENCE and not zone.restriction_active:
         return None
     threshold = 5 if zone.rule == ParkingZone.Rule.PERSON else 30
     evaluation, _ = ZoneEvaluation.objects.get_or_create(
@@ -22,6 +24,9 @@ def enqueue_zone(zone, analysis):
         defaults={
             "zone_name": zone.name,
             "bounds": zone.bounds,
+            "vertices": deepcopy(zone.vertices),
+            "is_entry": zone.is_entry,
+            "alerts_enabled": zone.rule == ParkingZone.Rule.PRESENCE or zone.restriction_active,
             "rule": zone.rule,
             "threshold_seconds": zone.threshold_seconds
             if zone.rule == ParkingZone.Rule.PRESENCE
@@ -57,7 +62,9 @@ def claim_evaluation():
     return evaluation
 
 
-def contains_vehicle(bounds, boxes, rule=ParkingZone.Rule.PRESENCE):
+def contains_vehicle(bounds, boxes, rule=ParkingZone.Rule.PRESENCE, vertices=None, *, polygon=None):
+    if vertices is not None and polygon is None:
+        polygon = polygon_from_vertices(vertices)
     x, y, width, height = [value / 100 for value in bounds]
     aliases = {"Auto": "car", "Moto": "motorcycle", "Bus": "bus", "Camión": "truck", "Persona": "person"}
     kinds = {"person"} if rule == ParkingZone.Rule.PERSON else {"car", "motorcycle", "bus", "truck"}
@@ -65,8 +72,14 @@ def contains_vehicle(bounds, boxes, rule=ParkingZone.Rule.PRESENCE):
     legacy = {0: "person", 2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
     return any(
         box.get("kind", aliases.get(box.get("label"), legacy.get(box.get("class_id")))) in kinds
-        and x <= (box["xyxy"][0] + box["xyxy"][2]) / 2 <= x + width
-        and y <= (box["xyxy"][1] + box["xyxy"][3]) / 2 <= y + height
+        and (
+            polygon_covers_center(polygon, box)
+            if polygon is not None
+            else (
+                x <= (box["xyxy"][0] + box["xyxy"][2]) / 2 <= x + width
+                and y <= (box["xyxy"][1] + box["xyxy"][3]) / 2 <= y + height
+            )
+        )
         for box in boxes
     )
 
@@ -78,7 +91,11 @@ def evaluate(evaluation):
         analysis = evaluation.analysis
         if analysis.status != "completed":
             raise ValueError("El análisis de origen no está completo.")
-        if evaluation.rule == ParkingZone.Rule.PERSON and "person" not in analysis.detected_classes:
+        if (
+            evaluation.alerts_enabled
+            and evaluation.rule == ParkingZone.Rule.PERSON
+            and "person" not in analysis.detected_classes
+        ):
             ZoneEvaluation.objects.filter(pk=evaluation.pk, status="running").update(
                 status="failed",
                 error="Este análisis no incluyó personas. Reanaliza con un modelo que incluya person.",
@@ -89,6 +106,8 @@ def evaluate(evaluation):
         samples = positives = longest = 0
         start = last = None
         intervals = []
+        entries, previous = [], {}
+        polygon = polygon_from_vertices(evaluation.vertices) if evaluation.vertices is not None else None
 
         def close_interval():
             nonlocal longest
@@ -101,12 +120,41 @@ def evaluate(evaluation):
                     if evaluation.rule == ParkingZone.Rule.PRESENCE
                     else duration > threshold
                 )
-                if reached:
+                if reached and evaluation.alerts_enabled:
                     intervals.append((start, last))
 
         for frame in analysis.frames.order_by("timestamp_ms").iterator(chunk_size=500):
             timestamp = frame.timestamp_ms
-            positive = contains_vehicle(evaluation.bounds, frame.boxes, evaluation.rule)
+            if evaluation.is_entry and analysis.tracking_enabled:
+                for box in frame.boxes:
+                    track_id, kind = box.get("track_id"), box.get("kind")
+                    if not isinstance(track_id, int) or isinstance(track_id, bool) or track_id <= 0:
+                        continue
+                    if kind not in {"person", "car", "truck", "bus", "motorcycle"}:
+                        continue
+                    category = "person" if kind == "person" else "vehicle"
+                    key = (track_id, category)
+                    inside = contains_vehicle(
+                        evaluation.bounds,
+                        [box],
+                        ParkingZone.Rule.PERSON if category == "person" else ParkingZone.Rule.PRESENCE,
+                        polygon=polygon,
+                    )
+                    last_seen = previous.get(key)
+                    known = last_seen is not None and timestamp - last_seen[0] <= maximum_gap
+                    if inside and (not known or not last_seen[1]):
+                        entries.append(
+                            EntryEvent(
+                                evaluation=evaluation,
+                                track_id=track_id,
+                                kind=category,
+                                timestamp_ms=timestamp,
+                                initial_observation=not known,
+                                box=box["xyxy"],
+                            )
+                        )
+                    previous[key] = (timestamp, inside)
+            positive = contains_vehicle(evaluation.bounds, frame.boxes, evaluation.rule, polygon=polygon)
             if start is not None and (not positive or timestamp - last > maximum_gap):
                 close_interval()
                 start = last = None
@@ -128,6 +176,7 @@ def evaluate(evaluation):
             PresenceAlert.objects.bulk_create(
                 [PresenceAlert(evaluation=current, start_ms=a, end_ms=b) for a, b in intervals]
             )
+            EntryEvent.objects.bulk_create(entries)
             current.status = "completed"
             current.samples, current.positive_samples, current.longest_ms = samples, positives, longest
             current.finished_at = timezone.now()

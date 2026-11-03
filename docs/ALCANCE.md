@@ -1,6 +1,15 @@
 # Alcance del proyecto
 
+## Ampliación autorizada 007 · 17-10-2026
+
+Incluye ocupación estimada por plaza en MP4, contornos manuales editables, clasificación explícita de visitas, límite inicial de dos horas y avisos internos; prueba manual con escala acelerada diferenciada. Rediseño sobrio y legible con navegación por secciones. Sustituye cualquier descripción histórica de ocupación MP4 como no implementada; ocupación real certificada, RTSP e identidad siguen fuera del incremento. [Spec](../specs/007-monitoreo-estacionamientos/spec.md).
+
+
+Desde el 10 de octubre de 2026, los requisitos detallados se organizan en [especificaciones](../specs/README.md) y se relacionan con pruebas en [TRAZABILIDAD](TRAZABILIDAD.md). La adopción documental no amplía el alcance funcional ni convierte los pendientes en trabajo autorizado. Se preservan las etapas históricas de este documento.
+
 ## ¿Qué busca resolver ParkVision IA?
+
+Incremento autorizado el 14 de octubre de 2026: [006 entradas y visitas MP4](../specs/006-entradas-visitas-mp4/spec.md), con registro manual de visita, plazo y salida, y aviso visual usando reloj del video. No amplía el alcance a identidad, autorizaciones automáticas, RTSP ni ocupación certificada. No sustituye los objetivos históricos siguientes.
 
 ParkVision IA nació como una idea para ayudar a organizaciones que administran estacionamientos privados. La necesidad principal es sencilla: tener mejor control del ingreso, la ocupación, la seguridad y la trazabilidad sin depender de procesos manuales.
 
@@ -27,7 +36,7 @@ El proyecto busca crear una base útil para:
 | Etapa | Objetivo | Estado |
 |---|---|---|
 | 1 | Entorno, base de datos, usuarios y permisos | Realizado |
-| 2 | Cámaras y visualización de estado | Parcial: videos MP4 y zonas rectangulares; RTSP pendiente |
+| 2 | Cámaras y visualización de estado | Parcial: videos MP4 y zonas rectangulares/poligonales; RTSP pendiente |
 | 3 | Detección y ocupación | Parcial: vehículos y presencia en zonas; disponibilidad real pendiente |
 | 4 | Reglas, alertas y validación | Parcial: presencia prolongada en MP4 y revisión humana; terreno pendiente |
 | 5 | Historial operativo y reportes | Parcial: historial de evaluaciones y alertas, PDF por análisis |

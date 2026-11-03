@@ -1,0 +1,24 @@
+# Validación 002
+
+Base inspeccionada: `089a4d6`, 10 de octubre de 2026. La adopción documental inicial no ejecutó pruebas funcionales. Posteriormente el usuario autorizó T-002-06; su ejecución actual se registra abajo. Fuente histórica: [VALIDACION](../../docs/VALIDACION.md), 16/21 de septiembre, 2/8/9 de octubre. Los conteos backend son globales, no exclusivos de esta spec.
+
+| Requisito | Prueba o evidencia existente | Alcance y límite |
+|---|---|---|
+| RF-002-01 | [test_video.py](../../operations/tests/test_video.py): `test_multiple_uploads_persist_files_and_audit`, `test_invalid_extension_header_empty_and_size_are_rejected`, `test_upload_failure_removes_orphan_file` | Carga/validación/fallo controlado; no todos los códecs |
+| RF-002-02 | Mismo archivo: `test_guard_reads_but_cannot_mutate_and_anonymous_cannot_stream`, `test_stream_ranges_full_head_and_invalid_requests`; [suite UI](../../scripts/check_video_ui.py) | Acceso, entrega y reproducción de fixtures |
+| RF-002-03 | [test_analysis.py](../../operations/tests/test_analysis.py): `test_queue_duplicate_retry_and_audit`, `test_completed_video_can_be_reanalyzed_after_worker_returns`, `test_worker_presence_and_cancel_prevents_late_writes` | Estados, reintento y cancelación, no capacidad multifuente de producción |
+| RF-002-04 | Mismo archivo: `test_result_windows_empty_samples_and_source_isolation`, `test_decoder_timestamps_and_empty_detections_are_persisted`, `test_bad_video_fails_without_invented_results`; suite UI | Persistencia/overlay con detector controlado; no precisión |
+| RF-002-05 | [test_runlocal.py](../../operations/tests/test_runlocal.py): `test_starts_both_and_stops_only_owned_processes`, `test_reuses_existing_worker_without_stopping_it`, `test_busy_port_does_not_start_children` | Control de procesos en casos ensayados; no SLA |
+| RF-002-06 | [test_video.py](../../operations/tests/test_video.py): `test_delete_requires_confirmation_and_cancel_preserves_data`, `test_confirmed_delete_removes_related_data_and_preserves_other_camera`, `test_delete_failure_rolls_back_related_data_and_keeps_file`; [test_analysis.py](../../operations/tests/test_analysis.py): `test_worker_survives_camera_deleted_during_analysis`; [test_zones.py](../../operations/tests/test_zones.py): `test_deleted_camera_cannot_enqueue_stale_analysis`; [suite UI](../../scripts/check_video_ui.py) | Backend histórico del 9 y ejecución de QA del 10; T-002-06 completada: cancelar, confirmación requerida en navegador/servidor, eliminación y conservación de otra fuente |
+| RNF-002-01 | Inspección de [vision.py](../../operations/vision.py), [prepare_vision.py](../../scripts/prepare_vision.py); registro histórico de MP4 de 45 s/225 muestras en VALIDACION | Procedencia/localidad y ejecución previa; no auditoría de red completa ni benchmark |
+
+Repetición futura: comandos del [método](../../docs/METODO_SDD.md), después de autorizar el cambio y preparar entorno aislado. Sin migración/deploy en esta entrega. Aceptación documental pendiente; controles actuales en [VALIDACION_SDD](../../docs/VALIDACION_SDD.md).
+
+## Ejecución de T-002-06, 10 de octubre de 2026
+
+- Antes del ajuste, 84 pruebas backend aprobadas y suite UI detenida por timeout del enlace `Retirar`. PostgreSQL estaba detenido al comenzar; se inició el servidor existente con autorización, sin reinicialización ni cambio de configuración.
+- Suite UI final aprobada en Edge 155.0.4283.45, con PostgreSQL `test_parkvision_qa_t00206_20261010`, MP4 sintéticos, medios temporales y servidor ASGI temporal. Base de QA y servidor retirados al terminar; no se usaron cámaras operativas.
+- La cámara se selecciona por nombre, sin depender del orden. GET/cancelar conservan las dos fuentes y la alerta revisada; el checkbox impide enviar desde el navegador y un POST con CSRF válido, sin confirmar, devuelve el aviso del servidor sin eliminar. Confirmar elimina la fuente elegida y su alerta; la otra fuente permanece disponible en Monitoreo.
+- Capturas de confirmación claro/oscuro a 1440, 390 y 320 px sin desbordamiento horizontal; revisión visual de escritorio claro y móvil oscuro sin solapamientos. Se conservaron las demás pruebas de la suite: acceso, roles, reproducción, recuadros, reanálisis/cancelación, zonas, revisión, PDF, avisos y horario. Cero errores JavaScript.
+- Durante el ajuste se corrigió un selector CSRF ambiguo, restringiéndolo al formulario de eliminación. Ruff aprobado. Evidencia regenerada en `runtime/ui/video-results.json` y `video-camera-delete-*.png`, excluida de Git.
+- Sin cambio funcional, migración, inferencia real, entrenamiento ni medición de precisión. No se ejecutó la suite independiente `check_theme_ui.py`; las comprobaciones horarias integradas sí se ejecutaron. Resultado backend final y comandos en [VALIDACION](../../docs/VALIDACION.md).

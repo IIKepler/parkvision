@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading"><div><h1>Eliminar zona</h1><p>{{ zone.name }} · {{ zone.source.name }}</p></div></div>
+<form method="post" class="stack-form video-form" data-loading>
+  {% csrf_token %}
+  <p><strong>¿De verdad quieres eliminar la zona «{{ zone.name }}»?</strong></p>
+  <p>Esta acción es permanente. Se perderán todas sus evaluaciones y alertas, incluidas sus revisiones y notas.</p>
+  <p>También se retirará este espacio de las sesiones de monitoreo y se eliminarán sus alertas de plazo. Se conservarán los demás espacios de cada sesión.</p>
+  <p>También se eliminarán sus pasos observados ({{ entry_history.entries }}), visitas ({{ entry_history.visits }}) y avisos de vencimiento ({{ entry_history.visit_alerts }}), incluidas las salidas registradas.</p>
+  <p><strong>Evaluaciones: {{ evaluation_count }}. Alertas: {{ alert_count }}.</strong> Estos totales pueden aumentar si hay una evaluación en curso; también se eliminará.</p>
+  <p>Se conservarán la cámara, el video, sus análisis y detecciones, las demás zonas y el registro de auditoría. Los reportes nuevos ya no incluirán esta zona; los PDF descargados no se modifican.</p>
+  <label><input type="checkbox" name="confirm_delete" value="yes" required> Entiendo que se perderá el historial y quiero eliminar esta zona.</label>
+  <div class="form-actions"><button class="primary danger-button" type="submit" data-loading-label="Eliminando…">{% include 'partials/icon.html' with name='trash' %}Sí, eliminar zona y su historial</button><a class="secondary" href="{% url 'zone_list' %}">Cancelar</a></div>
+</form>
+{% endblock %}

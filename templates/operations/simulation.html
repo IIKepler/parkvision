@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'css/visits.css' %}">
+<div class="page-heading"><div><h1>Visitas · {{ session.analysis.source.name }}</h1><p>Revisión de ingresos sobre grabación.</p></div><a class="secondary" href="{% url 'monitoring' %}?source={{ session.analysis.source_id }}">Volver a Monitoreo</a></div>
+{% include 'operations/visit_workspace.html' %}
+<script src="{% static 'js/visit_evidence.js' %}" defer></script><script src="{% static 'js/visits.js' %}" defer></script>
+{% endblock %}

@@ -50,14 +50,25 @@ def dashboard(request):
 
 @login_required
 def monitoring(request):
+    from .visit_views import monitor_context
+
     sources = VideoSource.objects.filter(is_enabled=True)
+    selected = (
+        sources.filter(pk=request.GET.get("source")).first()
+        if request.GET.get("source", "").isdigit()
+        else sources.filter(zones__is_parking=True, zones__is_enabled=True).distinct().first()
+        or sources.first()
+    )
     return render(
         request,
         "operations/monitoring.html",
         {
             "title": "Monitoreo",
             "nav": "monitoring",
-            "page_obj": Paginator(sources, 6).get_page(request.GET.get("page")),
+            "sources": sources,
+            "selected_source": selected,
+            "page_obj": [selected] if selected else [],
+            **monitor_context(request, selected),
         },
     )
 

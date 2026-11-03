@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'css/visits.css' %}">
+<section class="card visit-form-page">{% include 'operations/visit_register_panel.html' %}</section>
+<script src="{% static 'js/visit_evidence.js' %}" defer></script>
+{% endblock %}

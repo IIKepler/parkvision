@@ -14,7 +14,7 @@ def timecode(milliseconds):
     return f"{seconds // 3600:02}:{seconds // 60 % 60:02}:{seconds % 60:02}.{milliseconds % 1000:03}"
 
 
-def build_report(installation, analysis, evaluations, alerts):
+def build_report(installation, analysis, evaluations, alerts, visits=()):
     output = BytesIO()
     styles = getSampleStyleSheet()
     styles.add(ParagraphStyle(name="SmallReport", fontSize=8, leading=11, spaceAfter=5))
@@ -68,7 +68,8 @@ def build_report(installation, analysis, evaluations, alerts):
     for item in evaluations:
         rows.append(
             [
-                f"{item.zone_name} / r{item.revision}",
+                f"{item.zone_name} / r{item.revision}\n"
+                + (f"Polígono ({len(item.vertices)} puntos)" if item.vertices is not None else "Rectángulo"),
                 item.get_status_display(),
                 f"{item.positive_samples} / {item.samples}",
                 timecode(item.longest_ms),
@@ -90,7 +91,9 @@ def build_report(installation, analysis, evaluations, alerts):
             [
                 paragraph(f"Alerta #{alert.pk} - {item.zone_name} (r{item.revision})", styles["Heading3"]),
                 paragraph(alert.reason),
-                paragraph(f"Registrada: {timezone.localtime(alert.created_at).strftime('%d-%m-%Y %H:%M:%S %Z')}"),
+                paragraph(
+                    f"Registrada: {timezone.localtime(alert.created_at).strftime('%d-%m-%Y %H:%M:%S %Z')}"
+                ),
                 paragraph(
                     f"Tiempo del video: {timecode(alert.start_ms)} a {timecode(alert.end_ms)} | Duración observada: {alert.duration_seconds} s | Umbral: {item.threshold_seconds} s"
                 ),
@@ -100,12 +103,44 @@ def build_report(installation, analysis, evaluations, alerts):
                 paragraph(f"Nota: {alert.note or 'Sin nota'}"),
             ]
         )
+    if visits:
+        story.extend([Spacer(1, 4 * mm), paragraph("Visitas registradas por el guardia", styles["Heading2"])])
+        for visit in visits:
+            story.extend(
+                [
+                    paragraph(
+                        f"Visita #{visit.pk} · Sesión #{visit.session_id} · {visit.entry.evaluation.zone_name}",
+                        styles["Heading3"],
+                    ),
+                    paragraph(
+                        f"Seguimiento local #{visit.entry.track_id} · Ingreso confirmado MP4: {timecode(visit.entry.timestamp_ms)} · Límite: {timecode(visit.due_ms)}"
+                    ),
+                    paragraph(
+                        f"Registrada por: {visit.registered_by.username} · {timezone.localtime(visit.created_at).strftime('%d-%m-%Y %H:%M:%S %Z')}"
+                    ),
+                    paragraph(
+                        f"Salida MP4: {visit.closed_timecode} · Responsable: {visit.closed_by.username if visit.closed_by else 'Sin salida registrada'}"
+                    ),
+                ]
+            )
+            alert = getattr(visit, "expiry_alert", None)
+            if alert:
+                story.append(
+                    paragraph(
+                        f"Aviso de vencimiento observado en {timecode(alert.observed_ms)} MP4 · {'Revisado' if alert.acknowledged_at else 'Pendiente'}. {alert.reason}"
+                    )
+                )
+        story.append(
+            paragraph(
+                "Visita y salida confirmadas manualmente. Los IDs de seguimiento son locales al análisis, no identifican personas o vehículos entre cámaras. Un plazo excedido no demuestra presencia actual ni infracción."
+            )
+        )
     story.extend(
         [
             Spacer(1, 4 * mm),
             paragraph("Criterio y límites", styles["Heading2"]),
             paragraph(
-                "Presencia: centro de una caja de la clase configurada dentro del rectángulo. Una muestra vacía o una interrupción de muestreo corta el intervalo. No se identifica a la misma persona o vehículo entre fotogramas. Una alerta puede combinar objetos sucesivos y requiere revisión humana."
+                "Presencia: centro de una caja de la clase configurada dentro del contorno de la zona (rectángulo o polígono, incluido su borde), según la revisión evaluada. Una muestra vacía o una interrupción de muestreo corta el intervalo. No se identifica a la misma persona o vehículo entre fotogramas. Una alerta puede combinar objetos sucesivos y requiere revisión humana."
             ),
             paragraph(
                 "Los tiempos son posiciones dentro del MP4, no horas reales del recinto. No se calcula ocupación certificada, espacios libres ni reservas. La falta de detección nunca equivale a libre. Las revisiones de zonas quedan conservadas; un cambio de configuración requiere una nueva evaluación."

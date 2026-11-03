@@ -76,7 +76,10 @@ class VideoTests(TestCase):
             self.assertEqual(source.size, len(PAYLOAD))
         self.assertEqual(AuditEvent.objects.filter(action="video_created").count(), 2)
         self.assertContains(self.client.get(reverse("audit_history")), "Acceso norte")
-        self.assertContains(self.client.get(reverse("monitoring")), "<video", count=2)
+        monitoring = self.client.get(reverse("monitoring"))
+        self.assertContains(monitoring, "<video", count=1)
+        for source in VideoSource.objects.all():
+            self.assertContains(monitoring, f'<option value="{source.pk}"')
 
     def test_invalid_extension_header_empty_and_size_are_rejected(self):
         for filename, data in [("video.exe", PAYLOAD), ("video.mp4", b"not-mp4"), ("video.mp4", b"")]:

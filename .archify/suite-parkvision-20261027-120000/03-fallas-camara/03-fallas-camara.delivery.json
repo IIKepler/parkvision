@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f5679475-04a8-429d-8542-7db6b3855e60",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\03-fallas-camara\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\03-fallas-camara\\03-fallas-camara.html",
+  "specification": {
+    "sha256": "c61f106fb82a156ca739486e2d8f8e9651e181c1df3eac2d64bc0a3c31d7d9a6",
+    "bytes": 4320
+  },
+  "artifact": {
+    "sha256": "db7ee633baa1937a6423fca2d024e5ce9a1a6558a91c70335051653f44382dd0",
+    "bytes": 751018
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ParkVision IA · Atención de fallas · procesamiento MP4",
+    "output": ".archify/suite-parkvision-20261027-120000/03-fallas-camara/03-fallas-camara.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Cobertura y laguna",
+      "items": [
+        "Implementado: incidentes de procesamiento MP4; no detecta caída de cámara RTSP.",
+        "Reconocimiento humano no repara el trabajo ni implica resolución.",
+        "Resolver stalled no exige reconocimiento previo: resultado posterior al aviso o trabajo fuera de queued/running.",
+        "Propuesta pendiente: diagnóstico de cámara física, asignación técnica y prueba de recuperación.",
+        "Feed depende de consultas del navegador; no hay vigilancia autónoma con navegador cerrado."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura y evidencia",
+      "items": [
+        "Instantánea local del 27-10-2026; no equivale al commit remoto.",
+        "Inspección estática: no acredita operación ni precisión en terreno.",
+        "Interfaz del visor con fallback inglés; contenido en español."
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "web",
+      "label": "Feed e incidentes locales"
+    },
+    {
+      "id": "human",
+      "label": "Operador autorizado"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observe",
+      "type": "backend",
+      "label": "Consultar feed",
+      "sublabel": "POST autenticado + CSRF",
+      "sources": [
+        {
+          "path": "operations/notifications.py",
+          "line": 63
+        }
+      ],
+      "lane": "web",
+      "col": 0,
+      "width": 180
+    },
+    {
+      "id": "classify",
+      "type": "backend",
+      "label": "Observar trabajos",
+      "sublabel": "Sin resultado >30 s o failed",
+      "sources": [
+        {
+          "path": "operations/notifications.py",
+          "line": 34
+        }
+      ],
+      "lane": "web",
+      "col": 1,
+      "width": 180
+    },
+    {
+      "id": "record",
+      "type": "backend",
+      "label": "Persistir incidente",
+      "sublabel": "Único por análisis y tipo",
+      "sources": [
+        {
+          "path": "operations/notifications.py",
+          "line": 43
+        }
+      ],
+      "lane": "web",
+      "col": 2,
+      "width": 180
+    },
+    {
+      "id": "detail",
+      "type": "backend",
+      "label": "Revisar diagnóstico",
+      "sublabel": "Procesador y archivo local",
+      "sources": [
+        {
+          "path": "operations/notifications.py",
+          "line": 153
+        }
+      ],
+      "lane": "human",
+      "col": 3,
+      "width": 180
+    },
+    {
+      "id": "ack",
+      "type": "backend",
+      "label": "Reconocer aviso",
+      "sublabel": "Guarda actor y auditoría",
+      "sources": [
+        {
+          "path": "operations/notifications.py",
+          "line": 169
+        }
+      ],
+      "lane": "human",
+      "col": 4,
+      "width": 180
+    },
+    {
+      "id": "resolve",
+      "type": "backend",
+      "label": "Resolver stalled",
+      "sublabel": "Resultado nuevo o fin de trabajo",
+      "sources": [
+        {
+          "path": "operations/notifications.py",
+          "line": 58
+        }
+      ],
+      "lane": "web",
+      "col": 5,
+      "width": 180
+    }
+  ],
+  "edges": [
+    {
+      "id": "observe-classify",
+      "to": "classify",
+      "label": "",
+      "from": "observe"
+    },
+    {
+      "id": "classify-record",
+      "to": "record",
+      "label": "Si incidente",
+      "from": "classify"
+    },
+    {
+      "id": "record-detail",
+      "to": "detail",
+      "label": "",
+      "from": "record"
+    },
+    {
+      "id": "detail-ack",
+      "to": "ack",
+      "label": "",
+      "from": "detail"
+    },
+    {
+      "id": "classify-resolve",
+      "from": "classify",
+      "to": "resolve",
+      "label": "stalled recuperado",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ]
+}

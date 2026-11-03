@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6347f91a-3c20-45e5-804b-8182624ca58c",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\07-topologia\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\07-topologia\\07-topologia.html",
+  "specification": {
+    "sha256": "866996568899ee67e9a73dc83abe48a538931da7363a9e385766d8e58c5dee71",
+    "bytes": 3679
+  },
+  "artifact": {
+    "sha256": "5635e1e4188811861936efd9eddbd4b417f994eb1b5ba439df00a78b3fc605e3",
+    "bytes": 752440
+  }
+}

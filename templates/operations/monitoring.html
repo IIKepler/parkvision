@@ -1,26 +1,43 @@
-{% extends 'base.html' %}
-{% block content %}
-<div class="page-heading">
-  <div><span class="eyebrow">SUPERVISIÓN</span><h1>Monitoreo del recinto</h1><p>{{ page_obj.paginator.count }} cámara{{ page_obj.paginator.count|pluralize:"s" }} simulada{{ page_obj.paginator.count|pluralize:"s" }} · Sin análisis de ocupación</p></div>
-  <div class="source-actions"><a class="secondary" href="{% url 'camera_list' %}">Cámaras</a>{% if user.is_administrator %}<a class="primary" href="{% url 'camera_create' %}">Agregar video</a>{% endif %}</div>
-</div>
-{% if page_obj %}
-<div class="video-grid">
-  {% for source in page_obj %}
-  <article class="video-source" data-video-source>
-    <header class="video-heading"><div><h2>{{ source.name }}</h2><p>{{ source.location|default:"Sin ubicación" }}</p></div><span class="badge neutral">Video local</span></header>
-    <div class="video-stage" data-video-stage>
-      <video class="video-screen" controls controlslist="nofullscreen" muted autoplay loop playsinline preload="metadata" aria-label="{{ source.name }}" src="{% url 'camera_stream' source.pk %}"></video>
-      <canvas class="detection-overlay" aria-hidden="true"></canvas>
-    </div>
-    <div class="video-error" data-video-error hidden role="alert">No se puede reproducir este archivo. Comprueba que siga disponible y que su formato sea compatible con el navegador (MP4 con H.264).</div>
-    <footer class="video-controls"><span class="playback-status" data-video-status aria-live="polite">Cargando…</span><label class="loop-option"><input type="checkbox" checked data-video-loop> Repetir</label><button class="secondary icon-button" type="button" data-video-retry aria-label="Recargar video" title="Recargar video">↻</button><button class="secondary icon-button" type="button" data-video-fullscreen aria-label="Pantalla completa" title="Pantalla completa">⛶</button></footer>
-    {% include 'partials/analysis_controls.html' with overlay=True %}
-  </article>
-  {% endfor %}
-</div>
-{% include 'partials/pagination.html' %}
+{% extends 'base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'css/visits.css' %}">
+<div class="page-heading"><div><span class="eyebrow">SUPERVISIÓN DEL ESTACIONAMIENTO</span><h1>Monitoreo de espacios</h1><p>Grabaciones MP4 · Selecciona una cámara y revisa sus espacios.</p></div></div>
+{% if sources %}<form class="camera-picker" method="get"><label for="monitor-camera">Cámara para revisar</label><select id="monitor-camera" name="source">{% for camera in sources %}<option value="{{ camera.pk }}" {% if camera.pk == selected_source.pk %}selected{% endif %}>{{ camera.name }} · {{ camera.location|default:"Video local" }}</option>{% endfor %}</select><button class="primary">Mostrar cámara</button></form>{% endif %}
+{% if selected_source %}<nav class="section-tabs" aria-label="Revisión de cámara"><a class="{% if not visit_review %}primary{% else %}secondary{% endif %}" {% if not visit_review %}aria-current="page"{% endif %} href="{% url 'monitoring' %}?source={{ selected_source.pk }}">Espacios</a><a class="{% if visit_review %}primary{% else %}secondary{% endif %}" {% if visit_review %}aria-current="page"{% endif %} href="{% url 'monitoring' %}?source={{ selected_source.pk }}{% if visit_session %}&amp;visits=1&amp;session={{ visit_session.pk }}{% endif %}#visits">Visitas</a></nav>{% endif %}
+{% if visit_review %}
+<section id="visits"><div class="visit-context-heading"><div><h2>Visitas · {{ selected_source.name }}</h2><p class="muted">Revisión de ingresos sobre grabación.</p></div><a class="secondary" href="{% url 'monitoring' %}?source={{ selected_source.pk }}">Volver a espacios</a></div>
+{% include 'operations/visit_workspace.html' %}</section>
 {% else %}
-<section class="video-empty"><h2>No hay cámaras simuladas visibles</h2>{% if user.is_administrator %}<a class="primary" href="{% url 'camera_create' %}">Agregar video</a>{% else %}<p>Esperando una fuente del administrador.</p>{% endif %}</section>
+{% for source in page_obj %}
+<article class="video-source parking-monitor" data-video-source data-parking-monitor data-state-url="{% url 'parking_state' source.pk %}" data-control-url="{% url 'parking_control' source.pk %}">
+<header class="video-heading"><div><h2>{{ source.name }}</h2><p>{{ source.location|default:"Grabación local" }}</p></div><span class="badge neutral" data-parking-origin>MP4 · Sin sesión</span></header>
+<div class="parking-workspace"><div class="parking-media"><div class="video-stage" data-video-stage>
+<video class="video-screen" controls controlslist="nofullscreen" muted playsinline preload="metadata" aria-label="{{ source.name }}" src="{% url 'camera_stream' source.pk %}"></video><canvas class="detection-overlay" aria-hidden="true"></canvas><canvas class="parking-overlay" aria-hidden="true"></canvas></div>
+<div class="video-error" data-video-error hidden role="alert">El archivo no se puede reproducir. Comprueba su disponibilidad y formato.</div>
+<p class="parking-observation" data-parking-observation role="status"></p>
+<div class="parking-legend"><span class="status-free">● Libre estimado</span><span class="status-occupied">■ Ocupado</span><span>◇ Sin evaluar: sin contorno</span></div>
+<footer class="video-controls"><span data-video-status>En pausa</span><button class="secondary" type="button" data-video-retry>Recargar video</button><button class="secondary" type="button" data-video-fullscreen>Pantalla completa</button></footer>
+<p class="parking-footnote">Detección estimada sobre grabación. Los espacios sin evaluación no tienen contorno y se indican en la lista; no se consideran libres. No identifica vehículos.</p>
+<details class="analysis-disclosure"><summary>Herramientas de análisis local</summary>{% include 'partials/analysis_controls.html' with overlay=True parking=True %}</details>
+</div><aside class="parking-session" aria-label="Sesión de monitoreo">
+<div class="monitor-help"><span class="eyebrow">VIDEO Y MONITOREO</span><h2>Revisar la cámara</h2><p>Puedes ver la grabación sin iniciar el monitoreo.</p></div>
+<button class="primary parking-play" type="button" data-parking-play>▶ Reproducir video</button>
+<p class="parking-play-help">Para detener la grabación, pulsa Pausar video.</p>
+<div class="monitor-session-card"><h3>Monitoreo de espacios</h3><p data-parking-description>Actívalo para revisar espacios y controlar tiempos de visita.</p>
+<button class="secondary" type="button" data-parking-resume>Iniciar monitoreo</button>
+<div class="parking-clock"><span>Tiempo monitoreado</span><strong data-parking-clock>00:00:00</strong><small data-parking-position>Video en 00:00:00</small></div>
+<p data-parking-notice role="status">Ver el video no inicia el control de visitas.</p></div>
+<p class="parking-save-status" data-parking-save role="status"></p>
+<details class="parking-options"><summary>Opciones de prueba</summary><div class="parking-new"><p>Solo para hacer una prueba o comenzar un nuevo registro.</p><label for="parking-mode">Tipo de monitoreo</label><select id="parking-mode"><option value="detection">Automático: detectar en el video</option><option value="manual">Prueba manual: marcar entradas y salidas</option></select><div data-parking-manual-options hidden><label for="parking-scale">Velocidad de la prueba manual</label><select id="parking-scale"><option value="60">Rápida: 2 minutos equivalen a 2 horas</option><option value="1">Normal: tiempo del video</option></select><label class="loop-option"><input type="checkbox" data-video-loop> Repetir video durante la prueba</label></div><button class="secondary" type="button" data-parking-create>Comenzar un registro nuevo</button><small>Los registros y las alertas anteriores se conservan.</small></div></details>
+<p class="analysis-error" data-parking-error hidden role="alert"></p>
+</aside></div>
+<section class="parking-spaces"><div class="card-heading"><div><h2>Estado de los espacios</h2><p>El contador comienza al confirmar ocupación en un espacio configurado para visitas.</p></div></div><div class="parking-space-grid" data-parking-spaces></div></section>
+<div data-parking-alerts aria-live="polite"></div>
+{% csrf_token %}
+</article>
+{% empty %}<section class="video-empty"><h2>No hay videos visibles</h2>{% if user.is_administrator %}<a class="primary" href="{% url 'camera_create' %}">Agregar video MP4</a>{% endif %}</section>{% endfor %}
+{% if selected_source %}{% include 'operations/visit_hub.html' %}{% endif %}
 {% endif %}
+<script src="{% static 'js/parking.js' %}" defer></script>
+<script src="{% static 'js/visit_evidence.js' %}" defer></script>
+<script src="{% static 'js/visits.js' %}" defer></script>
 {% endblock %}

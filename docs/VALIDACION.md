@@ -1,5 +1,76 @@
 # Validación y pruebas
 
+## Monitoreo de estacionamientos (17 de octubre de 2026)
+
+146 pruebas backend completas aprobadas y 21 focalizadas finales; PostgreSQL aislado. Edge 155 verifica modo manual/detección, vencimiento acelerado, pausa, búsqueda, recarga y reconocimiento; claro/oscuro a 1440/390/320, cero errores JS. 41 polígonos operativos, ninguno clasificado de visitas sin confirmación. Migración 0012 y respaldo custom restaurado en otra base; filas anteriores de 13 tablas conservadas. Web/worker locales iniciados. [Evidencia, incidencias corregidas y límites](../specs/007-monitoreo-estacionamientos/validation.md). Precisión y aceptación del usuario pendientes.
+
+
+## Entradas y visitas MP4 (14 de octubre de 2026)
+
+121 pruebas backend antes y 135 después, aprobadas contra PostgreSQL aislado. Incluye límites temporales, salida manual, registro tardío, permisos/CSRF, snapshots, eliminación y migración aditiva. ByteTrack real probado con cajas sintéticas; no se mide precisión YOLO. Edge 155 verifica visita, reloj compartido, aviso fuera de Monitoreo y PDF. Suite anterior completa aprobada tras corregir una carrera de interfaz al cancelar inmediatamente después de solicitar análisis: ambos botones quedan deshabilitados durante la solicitud. Se mantienen roles, polígonos, Perfil/tema y avisos previos.
+
+0011 aplicada con autorización y respaldo custom; comparación de registros anteriores de diez tablas sin cambios. Web HTTP 200 y worker con bloqueo/heartbeat vigente; sin migraciones pendientes. Ruff de aplicación/config/tests/scripts, dependencias y esquema correctos; `ruff check .` también alcanza scripts antiguos de `.archify` y encuentra 15 incidencias ajenas, no modificadas. [Evidencia, archivos, incidencias y límites](../specs/006-entradas-visitas-mp4/validation.md).
+
+## Eliminación de zonas (14 de octubre de 2026)
+
+115 ejecuciones backend antes y 121 después, aprobadas en PostgreSQL aislado; seis casos nuevos cubren confirmación, permisos/CSRF, aislamiento entre zonas, revisiones, rollback y worker intercalado. Suite UI completa Edge 155 aprobada, lista/confirmación en claro/oscuro a 1440/390/320 px, teclado, cancelación, PDF actualizado y cámara conservada. Cero errores JavaScript. No se eliminaron zonas operativas. Ruff, estáticos y consistencia de migraciones correctos; 0010 de choices (SQL no-op) aplicada con autorización tras respaldo y comparación sin cambios de ocho tablas. Aplicación local HTTP 200, worker disponible y sin migraciones pendientes. [Archivos, evidencia y límites](../specs/003-zonas-avisos-reportes/validation.md).
+
+## Zonas poligonales (13 de octubre de 2026)
+
+87 pruebas base aprobadas antes; 115 ejecuciones finales aprobadas (9 casos nuevos más 19 regresiones heredadas repetidas). Validación geométrica, centro/borde frente a envolvente, snapshots, permisos, JSON inválido, PDF y migración aditiva probados en PostgreSQL aislado. Suite Edge 155 completa en escritorio/móvil y claro/oscuro, prueba táctil/bandas negras y capturas revisadas; cero errores JavaScript. PDF renderizado e inspeccionado. Ruff, dependencias, estáticos y consistencia de migraciones correctos.
+
+0009 aplicada con autorización después de respaldo custom (631015 bytes); filas de ocho tablas conservadas. Web local HTTP 200, procesador con bloqueo real/heartbeat vigente, sin migraciones pendientes. No se midió precisión ni se entrenó YOLO; restauración integral del respaldo no probada. Archivos, incidencias iniciales corregidas, comandos/evidencia y límites en [validación 003](../specs/003-zonas-avisos-reportes/validation.md).
+
+## Nombre Perfil T-005-05 (11 de octubre de 2026)
+
+Tres pruebas de cuenta antes/después aprobadas en PostgreSQL separado; suite UI completa aprobada en Edge 155, ambos roles, temas y escritorio/móvil, cero errores JavaScript. Solo etiquetas de dos templates, pruebas y documentación; sin CSS/JS ni cambios de permisos. [Evidencia y límites](../specs/005-diseno-espacio-personal/validation.md).
+
+## Ubicación del tema T-005-04 (11 de octubre de 2026)
+
+Botón claro/oscuro devuelto a la barra superior por petición explícita; el resto del menú se conserva. Tres pruebas de cuenta antes/después aprobadas contra PostgreSQL; suite UI completa aprobada en Edge 155, con teclado, tema visible fuera del menú, ambos roles, escritorio/móvil, persistencia y horario integrado. Cero errores JavaScript, Ruff y diff correctos. Primer intento interrumpido por espera de Cancelado en análisis sintético; repetición sin modificar ese flujo aprobada. Capturas revisadas; sin cambios de CSS/JS, esquema o datos. Detalles y pruebas no repetidas en [validación 005](../specs/005-diseno-espacio-personal/validation.md).
+
+## Diseño y Mi espacio T-005-03 (11 de octubre de 2026)
+
+- Integración autorizada tras aprobar la maqueta. Backend: **84 pruebas antes y 87 después**, correctas contra PostgreSQL; ejecución posterior de 25,430 s. Tres pruebas nuevas comprueban acciones comunes, logout no disponible por GET, permisos efectivos y ausencia del menú en acceso anónimo.
+- Suite `scripts/check_video_ui.py` completa antes y después en Edge **155.0.4283.45**. Nuevas comprobaciones: teclado, Escape/cierre y foco, clic fuera, contenido sin desplazamiento, navegación real a usuarios/configuración, permisos de guardia, tema desde el menú, logout y exclusión con avisos. Una alerta nueva abre los avisos y retrae Mi espacio. Se mantiene la prueba de aviso sin robar foco al formulario.
+- Claro/oscuro a 1440, 390 y 320 px; acceso también 1024 y 768 px. Capturas de cuenta, acceso, resumen y navegación móvil inspeccionadas; iconos locales visibles, sin desbordamiento horizontal en las rutas probadas. Se conservan reproducción, recuadros, reanálisis/cancelación, edición, eliminación confirmada, zonas/revisión, PDF y sonidos selectivos. Cero errores JavaScript.
+- Suite independiente `scripts/check_theme_ui.py` aprobada: límites horarios, cambio sin recarga y sin pérdida de texto/foco, elección manual/expiración, pestañas, suspensión y almacenamiento bloqueado/inválido, America/Santiago y Asia/Tokyo. El horario 09:00/21:00 no fue modificado.
+- QA aislada `test_parkvision_qa_t00503_20261011`, archivos sintéticos temporales y servidor ASGI retirados por el runner. No se modificaron datos operativos ni se entrenó YOLO. Sin modelos, migraciones, rutas/API o dependencias nuevas.
+- Ruff y preparación de estáticos correctos. Evidencia local excluida de Git: `runtime/ui/video-results.json`, `theme-results.json` y capturas `video-*.png`. No equivale a certificación de accesibilidad, validación con mayores, precisión YOLO o sitio piloto. Se comprobó Edge, no una matriz de navegadores antiguos.
+
+Archivos y trazabilidad de esta integración: [validación 005](../specs/005-diseno-espacio-personal/validation.md).
+
+## Cierre de T-002-06 (11 de octubre de 2026)
+
+Se revisaron Git y el reporte guardado de la ejecución del 10. Ruff y `git diff --check` aprobados nuevamente; 204 enlaces locales resueltos y 43 tablas con columnas coherentes en los 33 Markdown pendientes. Único archivo no Markdown modificado: `scripts/check_video_ui.py`. Se preservó la documentación SDD pendiente. No se repitieron suites funcionales ni se comprobó disponibilidad de servicios el 11; los resultados siguientes conservan su fecha real.
+
+## T-002-06: regresión UI de eliminación (10 de octubre de 2026)
+
+- Autorizada después de la entrega documental SDD. Único cambio de código: `scripts/check_video_ui.py`; sin cambios en vistas, templates, permisos, rutas, esquema o dependencias.
+- Backend: 84 pruebas aprobadas antes (24.979 s) y después (25.463 s), contra PostgreSQL separado. Se detectaron inicialmente restricciones de conexión y luego timeout porque el servidor estaba detenido; PostgreSQL existente se inició con autorización, sin reinicializar datos. Los mensajes de video inválido y evaluación sin muestras corresponden a casos negativos de la suite, que terminó con `OK`.
+- UI antes: timeout al buscar `Retirar`, confirmando el selector obsoleto. UI final: suite completa aprobada en Edge 155.0.4283.45, cero errores JavaScript. Durante el ajuste se corrigió también el selector del CSRF, limitado al formulario de eliminación.
+- Nuevas verificaciones: selección explícita de cámara sintética por nombre; advertencia y checkbox obligatorio; cancelar conserva ambas fuentes y la alerta revisada; intento sin confirmar bloqueado por HTML y rechazado por servidor con CSRF válido; eliminación confirmada retira fuente/alerta y mantiene la otra fuente reproducible. Se mantienen las regresiones de acceso, permisos, videos, recuadros, reanálisis, zonas, revisión, PDF, avisos y horario.
+- Confirmación en claro/oscuro a 1440, 390 y 320 px, sin desbordamientos horizontales. Capturas escritorio claro y móvil oscuro inspeccionadas visualmente, sin solapamientos. Reporte y capturas en `runtime/ui/video-results.json` y `video-camera-delete-*.png`, fuera de Git.
+- `collectstatic`, Ruff sobre el script y `git diff --check` correctos; avisos de normalización CRLF/LF ya presentes en documentación. No se ejecutó `check_theme_ui.py` independiente, entrenamiento, inferencia real ni validación de campo.
+- Pruebas con base `test_parkvision_qa_t00206_20261010`, MP4 sintéticos y medios temporales. El runner eliminó su base de QA y detuvo su servidor ASGI al finalizar. PostgreSQL local queda iniciado. Ninguna cámara operativa fue eliminada; sin commit, push ni despliegue.
+
+Comandos ejecutados desde la raíz, backend y UI de forma secuencial:
+
+```powershell
+$env:POSTGRES_DB = 'parkvision_qa_t00206_20261010'
+.\.venv\Scripts\python.exe -B manage.py test accounts operations --noinput
+.\.venv\Scripts\python.exe -B manage.py collectstatic --noinput
+.\.venv\Scripts\python.exe -B scripts/check_video_ui.py
+.\.venv\Scripts\python.exe -B -m ruff check scripts/check_video_ui.py
+git diff --check
+```
+
+El override de `POSTGRES_DB` se aplicó solo a los procesos de prueba; no se editó `.env`. En una consola interactiva nueva, no reutilizar ese override para iniciar la aplicación operativa. El script y Django crean la base con prefijo `test_`; no ejecutar suites simultáneas contra el mismo nombre de QA.
+
+## Adaptación documental SDD (10 de octubre de 2026)
+
+Las specs relacionan requisitos con código y comprobaciones históricas. La entrega documental inicial no modificó comportamiento ni volvió a ejecutar suites: entonces el último registro backend era de 84 pruebas el 9 de octubre y la revisión de navegador era del 8. Se detectó el selector de retiro anterior y se propuso T-002-06, autorizada posteriormente. Controles de esa entrega en [VALIDACION_SDD](VALIDACION_SDD.md); estado consolidado y ejecuciones posteriores en [ESTADO_PROYECTO](ESTADO_PROYECTO.md).
+
 ## Eliminación confirmada de cámaras (9 de octubre de 2026)
 
 - 84 pruebas de `accounts` y `operations` aprobadas contra PostgreSQL; Ruff sin incidencias en los módulos y pruebas modificados.
@@ -76,7 +147,7 @@ Esta comprobación histórica no incluía inferencia ni el archivo del usuario; 
 
 Para repetir la revisión visual, instalar `requirements-ui.txt` y ejecutar primero `python manage.py collectstatic --noinput`. El script crea y elimina una base de prueba, inicia un servidor temporal y no modifica los registros de la base operativa.
 
-## ¿Qué se comprobó?
+## Resumen histórico de la primera etapa
 
 La primera etapa del proyecto se validó principalmente en la parte de administración y seguridad del sistema. Esto incluye:
 
@@ -96,16 +167,16 @@ La parte principal que sí se validó es la base de administración del sistema.
 - los cambios quedan registrados,
 - la app funciona con PostgreSQL local.
 
-## Qué sigue pendiente
+## Qué sigue pendiente actualmente
 
 El flujo de MP4 y YOLO está comprobado funcionalmente, pero siguen pendientes:
 
 - cámaras conectadas,
 - precisión de detección con datos anotados,
 - ocupación por visión,
-- alertas reales,
-- validación humana,
-- reportes de operación.
+- alertas sobre fuentes en vivo y autorizaciones verificables; visitas manuales con plazo MP4 disponibles desde el 14 de octubre,
+- validación de campo y usabilidad con guardias; la revisión humana de alertas MP4 ya está implementada,
+- reportes agregados de operación; la exportación PDF por análisis ya está implementada.
 
 ## Importante
 
@@ -122,3 +193,6 @@ Para las siguientes etapas, cada prueba debe documentarse con claridad:
 - qué condiciones de luz o video se usaron.
 
 Esto ayuda a mantener una evaluación honesta, útil y clara para todos.
+
+
+Corrección visual T-007-05 (17-10-2026): 15 pruebas de monitoreo aprobadas y Edge ampliado aprobado. Cero navegaciones documentales, redimensionamientos del lienzo o deshabilitaciones periódicas de controles en el ensayo de sincronización; foco/nodos conservados, contornos solo verde/rojo, desconocido sin borde y gestión solo lateral. Capturas claro/oscuro a tres anchos actualizadas y revisadas. Web 8000 sirve estáticos nuevos, worker conservado. Detalle y límites en validación 007.

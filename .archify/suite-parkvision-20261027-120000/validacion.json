@@ -1,0 +1,146 @@
+[
+  {
+    "title": "Arquitectura",
+    "type": "architecture",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\09-arquitectura\\09-arquitectura.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\09-arquitectura\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\09-arquitectura\\09-arquitectura.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "d114f454ec7fb53070fc82a216df7de2418d852954fdde2ce949d92cb2478455",
+    "artifact_sha256": "c67330898c2a3e64507e09f3b0da199565fc0bf38cf416c9782a42a67d1c7320",
+    "visualReview": "not-requested"
+  },
+  {
+    "title": "Componentes",
+    "type": "architecture",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\05-componentes\\05-componentes.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\05-componentes\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\05-componentes\\05-componentes.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "c477a52e3ad12c901f0c37f6c463be3e479775cae69973d64a5dc6dd139460ed",
+    "artifact_sha256": "936a631c04de0fee0e075b11b195dfb4c85a22e86406e1599b9c40d02f0d7daf",
+    "visualReview": "not-requested"
+  },
+  {
+    "title": "Modelo de datos",
+    "type": "architecture",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\06-modelo-datos\\06-modelo-datos.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\06-modelo-datos\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\06-modelo-datos\\review-2\\06-modelo-datos.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "c83926912fbe1c5b901d198fad4fab1835a0dde781ef52745a63c6e3a14fde5d",
+    "artifact_sha256": "54a4cf07fff2e2516bbcd1d3bf787d3ec2a4f6a81cf111e5431768623b51e371",
+    "visualReview": "not-requested"
+  },
+  {
+    "title": "Casos de uso",
+    "type": "architecture",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\04-casos-uso\\04-casos-uso.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\04-casos-uso\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\04-casos-uso\\04-casos-uso.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "e73eb6f3c50e34ebdfa8ddee863bf25721b0f20eec5f61e8a6b01df855704f73",
+    "artifact_sha256": "a7cd9486381af5096deaee36a0ceab37a6700003abfb2c148bd0dec493235067",
+    "visualReview": "not-requested"
+  },
+  {
+    "title": "Topología de comunicaciones",
+    "type": "architecture",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\07-topologia\\07-topologia.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\07-topologia\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\07-topologia\\07-topologia.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "866996568899ee67e9a73dc83abe48a538931da7363a9e385766d8e58c5dee71",
+    "artifact_sha256": "5635e1e4188811861936efd9eddbd4b417f994eb1b5ba439df00a78b3fc605e3",
+    "visualReview": "not-requested"
+  },
+  {
+    "title": "Infraestructura",
+    "type": "architecture",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\08-infraestructura\\08-infraestructura.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\08-infraestructura\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\08-infraestructura\\08-infraestructura.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "49a2453fe69a2f305f846bbb9df6cf0f997b346af194f85a19eee18da76f4597",
+    "artifact_sha256": "b9a42e413e7dda220fae334801b3e130b74f88fee5c89bba6c1f3d7ffca77c73",
+    "visualReview": "not-requested"
+  },
+  {
+    "title": "Proceso principal (equivalente a BPMN)",
+    "type": "workflow",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\01-bpmn\\01-bpmn.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\01-bpmn\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\01-bpmn\\01-bpmn.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "f3e0a3791c064347a726691c6fa16c4c6b74b8b32898a616aeb5554aa28025b6",
+    "artifact_sha256": "7f1ec8ac625c5559a49495228db39057af9c27ec141dba2260c88598e194c913",
+    "visualReview": "not-requested"
+  },
+  {
+    "title": "Control de permanencia",
+    "type": "workflow",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\02-permanencia\\02-permanencia.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\02-permanencia\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\02-permanencia\\review-2\\02-permanencia.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "a5b2195a9a8d96cad5622f009d1b37a7903ea8a35908c6cf71df672e05c32c78",
+    "artifact_sha256": "4dc95bb2f14b0a4800cdf2133b47631788ee18742a1f6a85cfda0b4b13f897b6",
+    "visualReview": "not-requested"
+  },
+  {
+    "title": "Atención de fallas (procesamiento MP4)",
+    "type": "workflow",
+    "artifact": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\03-fallas-camara\\03-fallas-camara.html",
+    "candidate": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\03-fallas-camara\\candidate.json",
+    "receipt": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\03-fallas-camara\\review-2\\03-fallas-camara.finalize-summary.json",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "candidate_sha256": "c61f106fb82a156ca739486e2d8f8e9651e181c1df3eac2d64bc0a3c31d7d9a6",
+    "artifact_sha256": "db7ee633baa1937a6423fca2d024e5ce9a1a6558a91c70335051653f44382dd0",
+    "visualReview": "not-requested"
+  }
+]

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 {{ scene.height }}" role="img" aria-label="Vista cenital demostrativa de {{ scene.source }}. Consulte la descripción de cada zona.">
+<title>Esquema sin cubiertas · {{ scene.source }}</title>
+<desc>Distribución conceptual sin escala. Contorno azul: zona de la alerta. Verde: libre estimado. Rojo: ocupado observado. Gris: no verificable. No muestra interiores ocultos.</desc>
+<defs><pattern id="unknown-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#3c4b58"/><path d="M0 10L10 0" stroke="#71818e" stroke-width="1"/></pattern></defs>
+<rect width="624" height="{{ scene.height }}" rx="18" fill="#172b38"/>
+{% for tile in scene.tiles %}<g transform="translate({{ tile.x }} {{ tile.y }})">
+<title>{{ tile.name }} · {{ tile.label }}{% if tile.target %} · Zona de la alerta{% endif %}</title>
+<rect width="132" height="136" rx="12" fill="#263d4b" stroke="{% if tile.target %}#79cfff{% else %}#536977{% endif %}" stroke-width="{% if tile.target %}4{% else %}1{% endif %}"/>
+<rect x="22" y="12" width="88" height="83" rx="5" fill="{% if tile.state == 'occupied' %}#b64a51{% elif tile.state == 'free' %}#277c64{% else %}url(#unknown-hatch){% endif %}" stroke="#d5e1e7" stroke-width="2"/>
+{% if tile.state == 'occupied' %}<rect x="47" y="22" width="38" height="62" rx="10" fill="#f4eadd"/><path d="M52 38H80V49H52ZM52 65H80V74H52Z" fill="#35576a"/>{% elif tile.state == 'free' %}<path d="M45 53L58 66L85 37" fill="none" stroke="#e4fff2" stroke-width="6"/>{% else %}<text x="66" y="66" text-anchor="middle" fill="white" font-size="36" font-family="sans-serif">?</text>{% endif %}
+{% if tile.person %}<circle cx="32" cy="45" r="6" fill="#ffe593"/><path d="M32 52V71M22 58H42M32 71L24 83M32 71L40 83" fill="none" stroke="#ffe593" stroke-width="4"/>{% endif %}
+<text x="66" y="114" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif">Zona {{ tile.number }}{% if tile.target %} · ALERTA{% endif %}</text>
+<text x="66" y="129" text-anchor="middle" fill="#d5e1e7" font-size="10" font-family="sans-serif">{{ tile.name|truncatechars:19 }}</text>
+</g>{% empty %}<text x="24" y="70" fill="white" font-size="18">Sin geometría histórica disponible</text>{% endfor %}</svg>

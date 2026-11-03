@@ -17,7 +17,8 @@ from accounts.permissions import administrator_required
 from accounts.services import locked_administrator
 
 from .forms import VideoSourceEditForm, VideoSourceForm
-from .models import AuditEvent, PresenceAlert, ProcessingAlert, VideoSource, ZoneEvaluation
+from .models import AuditEvent, PresenceAlert, ProcessingAlert, SimulationSession, VideoSource, ZoneEvaluation
+from .visits import delete_entry_history, entry_history_counts
 
 logger = logging.getLogger(__name__)
 
@@ -125,6 +126,8 @@ def camera_delete(request, pk):
             list(source.analyses.select_for_update().values_list("pk", flat=True))
             evaluations = ZoneEvaluation.objects.filter(analysis__source=source)
             list(evaluations.select_for_update().values_list("pk", flat=True))
+            delete_entry_history(evaluations)
+            SimulationSession.objects.filter(analysis__source=source).delete()
             PresenceAlert.objects.filter(evaluation__in=evaluations).delete()
             ProcessingAlert.objects.filter(analysis__source=source).delete()
             evaluations.delete()
@@ -147,6 +150,7 @@ def camera_delete(request, pk):
             "title": "Eliminar cámara",
             "nav": "cameras",
             "source": source,
+            "entry_history": entry_history_counts(ZoneEvaluation.objects.filter(analysis__source=source)),
         },
     )
 

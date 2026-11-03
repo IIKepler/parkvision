@@ -15,7 +15,10 @@ from django.views.decorators.http import require_GET, require_POST
 
 from accounts.models import User
 
-from .models import AuditEvent, Installation, ParkingZone, ProcessingAlert, VideoAnalysis
+from .models import AuditEvent, Installation, ParkingZone, ProcessingAlert, VideoAnalysis, VisitAlert
+from .parking_views import visible_expiries
+from .reports import timecode
+from .visits import observe_visits, visible_visits
 from .zone_views import visible_alerts
 
 
@@ -44,7 +47,9 @@ def observe_processing(user):
                 "reason": "El análisis lleva más de 30 segundos sin entregar resultados. Revisa el procesador local."
             },
         )
-    for job in jobs.filter(status="failed").exclude(processing_alerts__kind=ProcessingAlert.Kind.FAILED).iterator():
+    for job in (
+        jobs.filter(status="failed").exclude(processing_alerts__kind=ProcessingAlert.Kind.FAILED).iterator()
+    ):
         ProcessingAlert.objects.get_or_create(
             analysis=job,
             kind=ProcessingAlert.Kind.FAILED,
@@ -60,8 +65,10 @@ def observe_processing(user):
 def notification_feed(request):
     # POST + CSRF: checking also records newly observed processing incidents.
     observe_processing(request.user)
+    observe_visits(request.user)
     presence = visible_alerts(request.user).filter(state="pending")
     technical = processing_alerts(request.user).filter(acknowledged_at=None, resolved_at=None)
+    visits = VisitAlert.objects.filter(visit__in=visible_visits(request.user), acknowledged_at=None)
     items = [
         {
             "id": f"zone-{alert.pk}",
@@ -90,8 +97,42 @@ def notification_feed(request):
         }
         for alert in technical[:20]
     )
+    items.extend(
+        {
+            "id": f"visit-{alert.pk}",
+            "title": "Visita con tiempo excedido",
+            "reason": alert.reason,
+            "source": alert.visit.session.analysis.source.name,
+            "zone": alert.visit.entry.evaluation.zone_name,
+            "created_at": alert.created_at.isoformat(),
+            "detail": f"Visita #{alert.visit_id} · MP4 · ingreso {timecode(alert.visit.entry.timestamp_ms)} · límite {timecode(alert.visit.due_ms)} · exceso al aviso {timecode(max(0, alert.observed_ms - alert.visit.due_ms))}",
+            "sound": False,
+            "url": reverse("visit_detail", args=[alert.visit_id]),
+        }
+        for alert in visits.select_related("visit__entry__evaluation", "visit__session__analysis__source")[
+            :20
+        ]
+    )
     items.sort(key=lambda item: item["created_at"], reverse=True)
-    return JsonResponse({"items": items, "total": presence.count() + technical.count()})
+    parking = visible_expiries(request.user).filter(acknowledged_at=None)
+    items.extend(
+        {
+            "id": f"parking-{a.pk}",
+            "title": "Plazo de estacionamiento excedido",
+            "reason": "Visita con límite alcanzado. Requiere revisión del guardia.",
+            "source": a.playback.source.name,
+            "zone": a.zone_name,
+            "created_at": a.created_at.isoformat(),
+            "detail": f"{a.playback.get_mode_display()} · sesión #{a.playback_id} · límite {timecode(a.due_ms)}",
+            "sound": False,
+            "url": reverse("parking_evidence", args=[a.pk]),
+        }
+        for a in parking.order_by("-pk")[:20]
+    )
+    items.sort(key=lambda item: item["created_at"], reverse=True)
+    return JsonResponse(
+        {"items": items, "total": presence.count() + technical.count() + visits.count() + parking.count()}
+    )
 
 
 @login_required

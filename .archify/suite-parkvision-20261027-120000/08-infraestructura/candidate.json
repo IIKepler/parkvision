@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ParkVision IA · Infraestructura · variantes documentadas",
+    "output": ".archify/suite-parkvision-20261027-120000/08-infraestructura/08-infraestructura.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Estado de despliegue",
+      "items": [
+        "Configuración inspeccionada; no se ejecutó Docker ni se comprobó el host.",
+        "Compose no acredita despliegue completo de visión; CPU/GPU depende del entorno."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura y evidencia",
+      "items": [
+        "Instantánea local del 27-10-2026; no equivale al commit remoto.",
+        "Inspección estática: no acredita operación ni precisión en terreno.",
+        "Interfaz del visor con fallback inglés; contenido en español."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "local",
+      "type": "backend",
+      "label": "runlocal · host local",
+      "sublabel": "Coordina dos procesos",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/management/commands/runlocal.py",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "type": "backend",
+      "label": "Web Uvicorn",
+      "sublabel": "Proceso Python local",
+      "pos": [
+        430,
+        60
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/management/commands/runlocal.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "YOLO worker",
+      "sublabel": "Proceso Python independiente",
+      "pos": [
+        40,
+        280
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/management/commands/runlocal.py",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL local",
+      "sublabel": "Requerido antes de arrancar",
+      "pos": [
+        430,
+        280
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/management/commands/runlocal.py",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "id": "compose",
+      "type": "backend",
+      "label": "Compose alternativo",
+      "sublabel": "web + db; sin worker visión",
+      "pos": [
+        40,
+        520
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "compose.yaml",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "volumes",
+      "type": "database",
+      "label": "Volúmenes Compose",
+      "sublabel": "database / videos; certs RO",
+      "pos": [
+        430,
+        520
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "compose.yaml",
+          "line": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "local-web",
+      "to": "web",
+      "label": "Inicia",
+      "from": "local"
+    },
+    {
+      "id": "local-worker",
+      "to": "worker",
+      "label": "Inicia o reutiliza",
+      "from": "local"
+    },
+    {
+      "id": "web-pg",
+      "to": "pg",
+      "label": "Conexión",
+      "from": "web"
+    },
+    {
+      "id": "worker-pg",
+      "to": "pg",
+      "label": "Conexión",
+      "from": "worker"
+    },
+    {
+      "id": "compose-volumes",
+      "to": "volumes",
+      "label": "Persiste",
+      "from": "compose"
+    }
+  ]
+}

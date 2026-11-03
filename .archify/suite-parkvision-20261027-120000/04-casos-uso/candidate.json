@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ParkVision IA · Casos de uso · mapa de capacidades",
+    "output": ".archify/suite-parkvision-20261027-120000/04-casos-uso/04-casos-uso.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Notación y alcance",
+      "items": [
+        "Mapa equivalente; no usa actores/óvalos ni include/extend UML.",
+        "Guardia puede cambiar el límite de visitas; gestión general de zonas exige admin.",
+        "No hay actor residente ni reservas implementadas."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura y evidencia",
+      "items": [
+        "Instantánea local del 27-10-2026; no equivale al commit remoto.",
+        "Inspección estática: no acredita operación ni precisión en terreno.",
+        "Interfaz del visor con fallback inglés; contenido en español."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "admin",
+      "type": "external",
+      "label": "Administrador",
+      "sublabel": "Usuario activo con rol admin",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "accounts/models.py",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "manage",
+      "type": "backend",
+      "label": "Gestionar configuración",
+      "sublabel": "Usuarios, MP4 y zonas",
+      "pos": [
+        430,
+        60
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/video.py",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "type": "backend",
+      "label": "Solicitar análisis",
+      "sublabel": "Modelo y archivo requeridos",
+      "pos": [
+        820,
+        60
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/analysis.py",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "external",
+      "label": "Guardia / administrador",
+      "sublabel": "Sesión autenticada",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/visit_views.py",
+          "line": 245
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "type": "backend",
+      "label": "Monitorear y visitas",
+      "sublabel": "Plazos y salida confirmada",
+      "pos": [
+        430,
+        300
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/visit_views.py",
+          "line": 246
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "type": "backend",
+      "label": "Revisar avisos / PDF",
+      "sublabel": "Visibilidad por fuente",
+      "pos": [
+        820,
+        300
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/zone_views.py",
+          "line": 226
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "admin-manage",
+      "to": "manage",
+      "label": "Solo admin",
+      "from": "admin"
+    },
+    {
+      "id": "admin-analysis",
+      "to": "analysis",
+      "label": "Solo admin",
+      "from": "admin"
+    },
+    {
+      "id": "guard-monitor",
+      "to": "monitor",
+      "label": "Según visibilidad",
+      "from": "guard"
+    },
+    {
+      "id": "guard-review",
+      "to": "review",
+      "label": "Según visibilidad",
+      "from": "guard"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ParkVision IA · Topología de comunicaciones · ejecución local",
+    "output": ".archify/suite-parkvision-20261027-120000/07-topologia/07-topologia.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Configuración, no medición de red",
+      "items": [
+        "Valores por defecto; no se leyó .env ni se sondearon servicios.",
+        "Sin inventario físico, IP de cámaras, VLAN, switches ni RTSP.",
+        "Compose define otra variante HTTPS :8443; no mezclar con runlocal."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura y evidencia",
+      "items": [
+        "Instantánea local del 27-10-2026; no equivale al commit remoto.",
+        "Inspección estática: no acredita operación ni precisión en terreno.",
+        "Interfaz del visor con fallback inglés; contenido en español."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Navegador local",
+      "sublabel": "HTML / JS / canvas",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "asgi",
+      "type": "backend",
+      "label": "Uvicorn + Django",
+      "sublabel": "127.0.0.1:8000 por defecto",
+      "pos": [
+        430,
+        80
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/management/commands/runlocal.py",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "127.0.0.1:5432 por defecto",
+      "pos": [
+        430,
+        320
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "config/settings.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Worker Python",
+      "sublabel": "Sin puerto HTTP propio",
+      "pos": [
+        820,
+        320
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/management/commands/analyze_videos.py",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "type": "database",
+      "label": "Sistema de archivos",
+      "sublabel": "MP4 / pesos locales",
+      "pos": [
+        820,
+        80
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/vision.py",
+          "line": 134
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser-asgi",
+      "to": "asgi",
+      "label": "HTTP / JSON",
+      "from": "browser"
+    },
+    {
+      "id": "asgi-db",
+      "to": "db",
+      "label": "TCP / ORM",
+      "from": "asgi"
+    },
+    {
+      "id": "worker-db",
+      "to": "db",
+      "label": "TCP / ORM",
+      "from": "worker"
+    },
+    {
+      "id": "asgi-files",
+      "to": "files",
+      "label": "Entrega MP4",
+      "from": "asgi"
+    },
+    {
+      "id": "worker-files",
+      "to": "files",
+      "label": "Lee MP4 y pesos",
+      "from": "worker"
+    }
+  ]
+}

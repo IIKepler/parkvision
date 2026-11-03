@@ -2,10 +2,29 @@
 <div class="page-heading"><div><span class="eyebrow">PRUEBAS SOBRE MP4</span><h1>{{ title }}</h1></div><a class="secondary" href="{% url 'zone_list' %}">Volver a zonas</a></div>
 <form method="post" class="zone-layout" data-zone-editor>{% csrf_token %}
 <div class="zone-media">
-<div class="zone-stage"><video muted preload="metadata" {% if source %}src="{% url 'camera_stream' source.pk %}"{% endif %}></video><canvas aria-label="Área rectangular de la zona"></canvas></div>
+<fieldset class="zone-shapes"><legend>Forma de la zona</legend><div class="shape-options">{% for choice in form.shape %}<label>{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>{% endfor %}</div>{{ form.shape.errors }}</fieldset>
+{{ form.vertices }}{{ form.vertices.errors }}
+<div class="zone-stage"><video muted preload="metadata" {% if source %}src="{% url 'camera_stream' source.pk %}"{% endif %}></video><canvas aria-label="Contorno de la zona"></canvas></div>
+<div data-polygon-tools hidden>
+<div class="polygon-toolbar">
+<button type="button" class="secondary" data-polygon-close>{% include 'partials/icon.html' with name='check' %}Cerrar figura</button>
+<button type="button" class="secondary icon-button" data-polygon-undo title="Deshacer último punto" aria-label="Deshacer último punto">{% include 'partials/icon.html' with name='undo' %}</button>
+<button type="button" class="secondary icon-button" data-polygon-reset title="Reiniciar trazado" aria-label="Reiniciar trazado">{% include 'partials/icon.html' with name='reset' %}</button>
+<output data-polygon-status aria-live="polite"></output>
+</div>
+<p class="analysis-error" data-polygon-error role="alert" hidden></p>
+<details class="polygon-coordinates"><summary>Coordenadas de los puntos</summary>
+<div class="point-list" data-point-list></div>
+<div class="point-entry"><label for="new-point-x">X (%)<input id="new-point-x" type="number" min="0" max="100" step="0.1" value="50"></label><label for="new-point-y">Y (%)<input id="new-point-y" type="number" min="0" max="100" step="0.1" value="50"></label><button type="button" class="secondary icon-button" data-point-add title="Añadir punto" aria-label="Añadir punto">{% include 'partials/icon.html' with name='plus' %}</button></div>
+</details>
+<template data-point-template><div class="point-row"><span data-point-number></span><label>X (%)<input type="number" min="0" max="100" step="0.1" data-point-x></label><label>Y (%)<input type="number" min="0" max="100" step="0.1" data-point-y></label><button type="button" class="secondary icon-button" data-point-remove>{% include 'partials/icon.html' with name='trash' %}</button></div></template>
+</div>
 <div class="zone-toolbar"><button type="button" class="secondary icon-button" data-zone-play title="Reproducir o pausar" aria-label="Reproducir o pausar">▶</button><input type="range" data-zone-seek min="0" max="1" step="0.1" value="0" aria-label="Posición del video"><output data-zone-time>0.0 s</output></div>
 <p class="analysis-error" data-zone-video-error hidden>El video no está disponible.</p>
 </div>
-<div class="stack-form zone-fields">{% include 'partials/form_fields.html' %}<div class="form-actions"><button class="primary" type="submit">Guardar zona</button></div></div>
+<div class="stack-form zone-fields">
+{% if form.non_field_errors %}<div class="message error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form.visible_fields %}{% if field.name != 'shape' %}<div class="field {% if field.field.widget.input_type == 'checkbox' %}checkbox-field{% endif %}" {% if field.name == 'x' or field.name == 'y' or field.name == 'width' or field.name == 'height' %}data-rectangle-field{% endif %}><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required" aria-hidden="true"> *</span>{% endif %}</label>{{ field }}{% if field.help_text %}<p class="info-inline">{{ field.help_text }}</p>{% endif %}{{ field.errors }}</div>{% endif %}{% endfor %}
+<div class="form-actions"><button class="primary" type="submit">Guardar zona</button></div></div>
 </form><script src="{% static 'js/zones.js' %}" defer></script>
 {% endblock %}

@@ -6,7 +6,7 @@
   <p class="notification-status" data-alert-status role="status">Consultando alertas…</p>
   <p class="notification-status" data-sound-status role="status">Sonido desactivado</p>
   <div data-alert-items></div>
-  <nav class="notification-links" aria-label="Historial de alertas"><a href="{% url 'alert_list' %}">Zonas</a><a href="{% url 'processing_alert_list' %}">Procesamiento</a></nav>
+  <nav class="notification-links" aria-label="Historial de alertas"><a href="{% url 'alert_list' %}">Zonas</a><a href="{% url 'parking_alerts' %}">Plazos de visitas</a><a href="{% url 'processing_alert_list' %}">Procesamiento</a></nav>
 </aside>
 <p class="sr-only" data-alert-announcement aria-live="polite" aria-atomic="true"></p>
 <script src="{% static 'js/notifications.js' %}" defer></script>

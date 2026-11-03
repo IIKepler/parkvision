@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ParkVision IA · Arquitectura local",
+    "output": ".archify/suite-parkvision-20261027-120000/09-arquitectura/09-arquitectura.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Límite actual",
+      "items": [
+        "Sin cámara en vivo, nube ni inferencia remota.",
+        "Web y worker comparten PostgreSQL; no hay broker externo."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura y evidencia",
+      "items": [
+        "Instantánea local del 27-10-2026; no equivale al commit remoto.",
+        "Inspección estática: no acredita operación ni precisión en terreno.",
+        "Interfaz del visor con fallback inglés; contenido en español."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Navegador",
+      "sublabel": "Administrador / guardia",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "type": "backend",
+      "label": "Django ASGI",
+      "sublabel": "Permisos y operaciones",
+      "pos": [
+        430,
+        80
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "config/urls.py",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Colas, estado y detecciones",
+      "pos": [
+        430,
+        300
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "config/settings.py",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Procesador separado",
+      "sublabel": "OpenCV / YOLO / ByteTrack",
+      "pos": [
+        820,
+        300
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/vision.py",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "id": "mp4",
+      "type": "database",
+      "label": "MP4 privados",
+      "sublabel": "Archivos locales",
+      "pos": [
+        820,
+        80
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "sources": [
+        {
+          "path": "operations/video.py",
+          "line": 187
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ui-web",
+      "to": "web",
+      "label": "HTTP local",
+      "from": "ui"
+    },
+    {
+      "id": "web-db",
+      "to": "db",
+      "label": "ORM",
+      "from": "web"
+    },
+    {
+      "id": "worker-db",
+      "to": "db",
+      "label": "Cola y resultados",
+      "from": "worker"
+    },
+    {
+      "id": "web-mp4",
+      "to": "mp4",
+      "label": "Rangos autenticados",
+      "from": "web"
+    },
+    {
+      "id": "worker-mp4",
+      "to": "mp4",
+      "label": "Lectura local",
+      "from": "worker"
+    }
+  ]
+}

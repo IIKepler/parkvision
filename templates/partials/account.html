@@ -1,0 +1,14 @@
+<section id="account-panel" popover="auto" class="account-panel" data-account-panel aria-labelledby="account-title">
+  <div class="account-heading">
+    <div><h2 id="account-title">Perfil</h2><p>{{ user.get_full_name|default:user.username }}</p><small>{{ user.get_role_display }}</small></div>
+    <button class="secondary icon-button" type="button" data-account-close aria-label="Cerrar perfil" title="Cerrar perfil">{% include 'partials/icon.html' with name='close' %}</button>
+  </div>
+  <nav class="account-actions" aria-label="Opciones de perfil">
+    {% if user.is_administrator %}
+    <a href="{% url 'user_list' %}" data-account-manage {% if nav == 'users' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='users' %}<span>Gestionar<small>Usuarios y permisos</small></span></a>
+    <a href="{% url 'configuration' %}" data-account-settings {% if nav == 'settings' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='settings' %}<span>Configurar<small>Datos del recinto</small></span></a>
+    {% endif %}
+    <a href="{% url 'own_password' %}">{% include 'partials/icon.html' with name='key' %}<span>Cambiar contraseña</span></a>
+  </nav>
+  <form method="post" action="{% url 'logout' %}" class="account-signout">{% csrf_token %}<button type="submit">{% include 'partials/icon.html' with name='logout' %}<span>Cerrar sesión</span></button></form>
+</section>

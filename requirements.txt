@@ -12,6 +12,8 @@ uvicorn==0.53.0
 click==8.5.0
 h11==0.16.0
 reportlab==4.4.3
+shapely==2.1.2
+numpy==2.5.2
 pillow==12.3.0
 charset-normalizer==3.5.1
 # click necesita colorama en Windows con algunas versiones.

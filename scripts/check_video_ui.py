@@ -134,6 +134,12 @@ def main():
                             page.get_by_role("button", name="Ingresar al panel").click()
                             expect(page).to_have_url(base + "/")
 
+                        def logout():
+                            if not page.locator("[data-account-panel]").is_visible():
+                                page.locator("[data-account-toggle]").click()
+                            page.get_by_role("button", name="Cerrar sesión", exact=True).click()
+                            expect(page).to_have_url(base + "/acceso/")
+
                         def capture(name):
                             page.evaluate(
                                 "() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => {})))"
@@ -150,13 +156,16 @@ def main():
                             raise AssertionError(expression)
 
                         def set_theme(theme):
-                            page.evaluate("""theme => {
+                            page.evaluate(
+                                """theme => {
                                 const next = new Date();
                                 const hour = next.getHours();
                                 next.setHours(hour < 9 ? 9 : hour < 21 ? 21 : 33, 0, 0, 0);
                                 localStorage.setItem('parkvision-theme-schedule',
                                     JSON.stringify({theme, until: next.getTime()}));
-                            }""", theme)
+                            }""",
+                                theme,
+                            )
 
                         for width in [1440, 1024, 768, 390, 320]:
                             page.set_viewport_size({"width": width, "height": 900})
@@ -193,6 +202,59 @@ def main():
                         capture("login-error-mobile")
                         page.set_viewport_size({"width": 1440, "height": 1000})
                         login("video.admin")
+                        account = page.locator("[data-account-panel]")
+                        account_toggle = page.locator("[data-account-toggle]")
+                        expect(account).to_be_hidden()
+                        expect(page.get_by_role("button", name="Perfil", exact=True)).to_be_visible()
+                        bounds = page.locator(".main-content").bounding_box()
+                        account_toggle.focus()
+                        page.keyboard.press("Enter")
+                        expect(account).to_be_visible()
+                        expect(account.get_by_role("heading", name="Perfil", exact=True)).to_be_visible()
+                        expect(
+                            account.get_by_role("button", name="Cerrar perfil", exact=True)
+                        ).to_be_visible()
+                        expect(account_toggle).to_have_attribute("aria-expanded", "true")
+                        assert page.locator(".main-content").bounding_box() == bounds
+                        page.keyboard.press("Escape")
+                        expect(account).to_be_hidden()
+                        expect(account_toggle).to_be_focused()
+                        account_toggle.click()
+                        page.locator("[data-account-close]").click()
+                        expect(account).to_be_hidden()
+                        expect(account_toggle).to_be_focused()
+                        account_toggle.click()
+                        page.locator(".page-heading h1").click()
+                        expect(account).to_be_hidden()
+                        account_toggle.click()
+                        page.locator("[data-account-manage]").click()
+                        expect(page).to_have_url(base + "/usuarios/")
+                        account_toggle.click()
+                        page.locator("[data-account-settings]").click()
+                        expect(page).to_have_url(base + "/configuracion/")
+                        initial = page.locator("html").get_attribute("data-theme")
+                        theme_toggle = page.locator(".topbar-place [data-theme-toggle]")
+                        expect(account).to_be_hidden()
+                        expect(account.locator("[data-theme-toggle]")).to_have_count(0)
+                        expect(theme_toggle).to_be_visible()
+                        theme_toggle.focus()
+                        page.keyboard.press("Space")
+                        changed = "dark" if initial == "light" else "light"
+                        expect(page.locator("html")).to_have_attribute("data-theme", changed)
+                        expect(theme_toggle).to_be_focused()
+                        expect(theme_toggle).to_have_attribute("aria-pressed", str(changed == "dark").lower())
+                        expect(account).to_be_hidden()
+                        account_toggle.click()
+                        expect(account).to_be_visible()
+                        page.locator("[data-notification-toggle]").click()
+                        expect(account).to_be_hidden()
+                        expect(page.locator("[data-notifications]")).to_be_visible()
+                        account_toggle.click()
+                        expect(page.locator("[data-notifications]")).to_be_hidden()
+                        expect(account).to_be_visible()
+                        page.reload()
+                        expect(account).to_be_hidden()
+                        expect(page.locator("html")).to_have_attribute("data-theme", changed)
                         for name in ["Acceso norte", "Estacionamiento sur"]:
                             page.goto(base + "/camaras/nueva/")
                             page.locator("#id_name").fill(name)
@@ -300,6 +362,200 @@ def main():
                         report["zones_alerts_pdf"] = (
                             "Zona dibujada, evaluación de fixture, revisión humana y PDF verificados"
                         )
+                        # Polygon editing and historical alert geometry use synthetic detections only.
+                        page.goto(base + "/zonas/nueva/")
+                        page.locator("#id_source").select_option(label="Acceso norte")
+                        page.locator("#id_name").fill("Polígono QA de perspectiva")
+                        page.locator("#id_threshold_seconds").fill("1")
+                        page.get_by_role("radio", name="Polígono", exact=True).check()
+                        wait_for_video("document.querySelector('video').readyState >= 2")
+                        canvas = page.locator(".zone-stage canvas")
+
+                        def mark_point(x, y):
+                            area = canvas.bounding_box()
+                            page.mouse.click(
+                                area["x"] + area["width"] * x / 100, area["y"] + area["height"] * y / 100
+                            )
+
+                        def polygon_points():
+                            return json.loads(page.locator("#id_vertices").input_value())
+
+                        # Open paths cannot be saved, even if they already have three vertices.
+                        for x, y in [(5, 5), (95, 5), (90, 90)]:
+                            mark_point(x, y)
+                        page.get_by_role("button", name="Guardar zona", exact=True).click()
+                        expect(page.locator("[data-polygon-error]")).to_be_visible()
+                        expect(page).to_have_url(base + "/zonas/nueva/")
+                        page.get_by_role("button", name="Deshacer último punto").click()
+                        assert len(polygon_points()) == 2
+                        for x, y in [(95, 60), (65, 90), (5, 90)]:
+                            mark_point(x, y)
+                        page.get_by_role("button", name="Cerrar figura", exact=True).click()
+                        expect(page.locator("[data-polygon-status]")).to_contain_text("Contorno cerrado")
+                        assert len(polygon_points()) == 5
+                        area = canvas.bounding_box()
+                        page.mouse.move(area["x"] + area["width"] * 0.95, area["y"] + area["height"] * 0.6)
+                        page.mouse.down()
+                        page.mouse.move(
+                            area["x"] + area["width"] * 0.9, area["y"] + area["height"] * 0.6, steps=4
+                        )
+                        page.mouse.up()
+                        assert abs(polygon_points()[2][0] - 90) < 0.5
+                        page.get_by_text("Coordenadas de los puntos", exact=True).click()
+                        page.get_by_role("spinbutton", name="Punto 3, X (%)", exact=True).fill("88")
+                        assert polygon_points()[2][0] == 88
+                        saved_points = polygon_points()
+                        for width in [1440, 390, 320]:
+                            page.set_viewport_size({"width": width, "height": 900})
+                            assert polygon_points() == saved_points
+                            capture(f"polygon-editor-{width}")
+                        page.get_by_role("button", name="Guardar zona", exact=True).click()
+                        expect(page).to_have_url(base + "/zonas/")
+                        row = page.locator(".source-row").filter(has_text="Polígono QA de perspectiva")
+                        row.get_by_role("link", name="Editar", exact=True).click()
+                        polygon_edit_url = page.url
+                        expect(page.get_by_role("radio", name="Polígono", exact=True)).to_be_checked()
+                        assert polygon_points() == saved_points
+                        # Numeric-only creation, removal, reset and source changes remain usable.
+                        page.get_by_role("button", name="Reiniciar trazado").click()
+                        assert polygon_points() == []
+                        page.get_by_text("Coordenadas de los puntos", exact=True).click()
+                        for x, y in [(10, 10), (90, 10), (50, 90)]:
+                            page.locator("#new-point-x").fill(str(x))
+                            page.locator("#new-point-y").fill(str(y))
+                            page.get_by_role("button", name="Añadir punto", exact=True).click()
+                        page.get_by_role("button", name="Cerrar figura", exact=True).click()
+                        page.get_by_role("button", name="Eliminar punto 2", exact=True).click()
+                        expect(page.locator("[data-polygon-status]")).to_contain_text("Trazado abierto")
+                        # Leaving without saving preserves the stored contour.
+                        page.get_by_role("link", name="Volver a zonas").click()
+                        page.goto(polygon_edit_url)
+                        assert polygon_points() == saved_points
+                        for width in [1440, 390, 320]:
+                            page.set_viewport_size({"width": width, "height": 900})
+                            for theme in ["light", "dark"]:
+                                set_theme(theme)
+                                page.reload()
+                                wait_for_video("document.querySelector('video').readyState >= 2")
+                                expect(canvas).to_have_attribute("data-shape", "polygon")
+                                expect(canvas).to_have_attribute("data-point-count", "5")
+                                assert canvas.evaluate(
+                                    "c => c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i) => i%4===3 && v>0)"
+                                )
+                                capture(f"polygon-saved-{theme}-{width}")
+
+                        with ThreadPoolExecutor(max_workers=1) as executor:
+                            polygon_alert_id = executor.submit(process_zone_fixture).result()
+                        page.goto(base + f"/alertas/{polygon_alert_id}/")
+                        expect(canvas).to_have_attribute("data-shape", "polygon")
+                        assert (
+                            page.locator("#zone-vertices").evaluate("e => JSON.parse(e.textContent)")
+                            == saved_points
+                        )
+                        page.locator("#id_state").select_option("confirmed")
+                        page.locator("#id_note").fill("Polígono sintético revisado.")
+                        page.get_by_role("button", name="Registrar revisión").click()
+                        page.goto(polygon_edit_url)
+                        page.get_by_role("radio", name="Rectángulo", exact=True).check()
+                        page.get_by_role("button", name="Guardar zona", exact=True).click()
+                        expect(page).to_have_url(base + "/zonas/")
+                        page.goto(base + f"/alertas/{polygon_alert_id}/")
+                        expect(canvas).to_have_attribute("data-shape", "polygon")
+                        assert (
+                            page.locator("#zone-vertices").evaluate("e => JSON.parse(e.textContent)")
+                            == saved_points
+                        )
+                        capture("polygon-historical-alert")
+                        page.goto(base + "/reportes/")
+                        report_row = page.locator(".source-row").filter(has_text="Acceso norte")
+                        with page.expect_download() as polygon_pdf:
+                            report_row.get_by_role("button", name="Exportar PDF").click()
+                        polygon_pdf.value.save_as(OUTPUT / "polygon-zones-report.pdf")
+                        polygon_text = "\n".join(
+                            p.extract_text() for p in PdfReader(OUTPUT / "polygon-zones-report.pdf").pages
+                        )
+                        assert "Polígono (5 puntos)" in polygon_text and "Rectángulo" in polygon_text
+                        page.goto(base + "/zonas/nueva/")
+                        page.get_by_role("radio", name="Polígono", exact=True).check()
+                        wait_for_video("document.querySelector('video').readyState >= 2")
+                        mark_point(20, 20)
+                        page.locator("#id_source").select_option(label="Estacionamiento sur")
+                        assert polygon_points() == []
+                        report["polygon_zones"] = (
+                            "Trazado 5 puntos, cierre obligatorio, arrastre/coordenadas, deshacer/reiniciar, cancelación, cambio de fuente, persistencia, rectángulos, snapshots de alertas y PDF; 1440/390/320 claro/oscuro"
+                        )
+                        page.goto(base + "/zonas/")
+                        deleted_zone = page.locator(".source-row").filter(
+                            has_text="Polígono QA de perspectiva"
+                        )
+                        delete_link = deleted_zone.get_by_role("link", name="Eliminar zona", exact=True)
+                        zone_delete_url = base + delete_link.get_attribute("href")
+                        delete_link.focus()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(zone_delete_url)
+                        zone_confirmation = page.get_by_role("checkbox", name="Entiendo que se perderá")
+                        expect(zone_confirmation).not_to_be_checked()
+                        expect(zone_confirmation).to_have_attribute("required", "")
+                        expect(page.locator("form.stack-form")).to_contain_text("Esta acción es permanente")
+                        for width in [1440, 390, 320]:
+                            page.set_viewport_size({"width": width, "height": 900})
+                            for theme in ["light", "dark"]:
+                                set_theme(theme)
+                                page.goto(base + "/zonas/")
+                                capture(f"zone-delete-list-{theme}-{width}")
+                                delete_link.click()
+                                capture(f"zone-delete-confirm-{theme}-{width}")
+                        page.get_by_role("link", name="Cancelar", exact=True).click()
+                        expect(deleted_zone).to_be_visible()
+                        assert page.request.get(base + f"/alertas/{polygon_alert_id}/").status == 200
+                        delete_link.click()
+                        zone_delete_button = page.get_by_role(
+                            "button", name="Sí, eliminar zona y su historial"
+                        )
+                        zone_delete_button.click()
+                        expect(page).to_have_url(zone_delete_url)
+                        assert zone_confirmation.evaluate("e => e.validity.valueMissing")
+                        expect(zone_delete_button).to_be_enabled()
+                        response = page.request.post(
+                            zone_delete_url,
+                            form={
+                                "csrfmiddlewaretoken": page.locator(
+                                    'form.stack-form input[name="csrfmiddlewaretoken"]'
+                                ).input_value()
+                            },
+                        )
+                        assert response.status == 200 and "Debes confirmar" in response.text()
+                        assert page.request.get(base + f"/alertas/{polygon_alert_id}/").status == 200
+                        zone_confirmation.focus()
+                        page.keyboard.press("Space")
+                        expect(zone_confirmation).to_be_checked()
+                        zone_delete_button.click()
+                        expect(page).to_have_url(base + "/zonas/")
+                        expect(deleted_zone).to_have_count(0)
+                        expect(page.locator(".source-row")).to_have_count(1)
+                        assert page.request.get(zone_delete_url).status == 404
+                        assert page.request.get(base + f"/alertas/{polygon_alert_id}/").status == 404
+                        assert page.request.get(base + f"/alertas/{alert_id}/").status == 200
+                        page.goto(base + "/reportes/")
+                        with page.expect_download() as after_delete_pdf:
+                            report_row.get_by_role("button", name="Exportar PDF").click()
+                        after_delete_pdf.value.save_as(OUTPUT / "zone-deleted-report.pdf")
+                        after_text = "\n".join(
+                            p.extract_text() for p in PdfReader(OUTPUT / "zone-deleted-report.pdf").pages
+                        )
+                        assert "Polígono QA de perspectiva" not in after_text
+                        assert "Zona QA sin sitio piloto" in after_text
+                        page.goto(base + "/monitoreo/")
+                        expect(page.locator("video")).to_have_count(2)
+                        wait_for_video(
+                            "[...document.querySelectorAll('video')].every(v => v.readyState >= 2)"
+                        )
+                        report["confirmed_zone_deletion"] = (
+                            "Confirmación por teclado, cancelar/POST sin confirmar conservan historial; "
+                            "borrado aislado, PDF actualizado, cámara reproducible; "
+                            "lista y confirmación 1440/390/320 claro/oscuro"
+                        )
+                        page.set_viewport_size({"width": 1440, "height": 1000})
                         # Operational notifications arrive away from the camera panel.
                         page.goto(base + "/configuracion/")
                         expect(page.locator("[data-alert-status]")).to_have_text("Sin alertas pendientes")
@@ -365,6 +621,8 @@ def main():
                         ):
                             expect(popup).to_be_hidden()
                         expect(popup).to_be_hidden()
+                        account_toggle.click()
+                        expect(account).to_be_visible()
 
                         def seed_stall():
                             from datetime import timedelta
@@ -387,6 +645,9 @@ def main():
                         expect(page.locator("[data-alert-items]")).to_contain_text(
                             "Procesamiento sin resultados", timeout=15000
                         )
+                        expect(popup).to_be_visible()
+                        expect(account).to_be_hidden()
+                        expect(account_toggle).to_have_attribute("aria-expanded", "false")
                         assert page.evaluate("window.qaTones") == 2, (
                             "La alerta de procesamiento debe sonar una vez"
                         )
@@ -503,11 +764,46 @@ def main():
                                         "dashboard",
                                     }:
                                         capture(f"{name}-{theme}-{width}")
+                                    if name == "dashboard":
+                                        expect(theme_toggle).to_be_visible()
+                                        assert theme_toggle.bounding_box()["height"] >= 44
+                                        theme_toggle.click()
+                                        expect(page.locator("html")).to_have_attribute(
+                                            "data-theme", "dark" if theme == "light" else "light"
+                                        )
+                                        theme_toggle.click()
+                                        expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                                        account_toggle.click()
+                                        expect(account).to_be_visible()
+                                        for target in account.locator("a, button").all():
+                                            assert target.bounding_box()["height"] >= 44
+                                        rect = account.bounding_box()
+                                        assert rect["x"] >= 0 and rect["x"] + rect["width"] <= width
+                                        capture(f"account-{theme}-{width}")
+                                        page.locator("[data-account-close]").click()
+                                        if width <= 800:
+                                            page.locator(".menu-toggle").click()
+                                            expect(page.locator("body")).to_have_class("menu-open")
+                                            capture(f"navigation-{theme}-{width}")
+                                            page.locator("[data-menu-close]").click()
+                                            expect(page.locator(".menu-toggle")).to_have_attribute(
+                                                "aria-expanded", "false"
+                                            )
                                 report["viewports"].append({"width": width, "theme": theme, "result": "ok"})
                         page.goto(base + "/monitoreo/")
                         panel = page.locator("[data-analysis-panel]").first
                         expect(panel.locator("[data-analysis-label]")).to_have_text("Completado")
-                        panel.get_by_role("button", name="Volver a analizar", exact=True).click()
+                        status_url = base + panel.get_attribute("data-status-url")
+                        held_status = []
+                        page.route(status_url, lambda route: held_status.append(route))
+                        with page.expect_request(lambda request: request.url == status_url):
+                            panel.get_by_role("button", name="Volver a analizar", exact=True).click()
+                        expect(
+                            panel.get_by_role("button", name="Cancelar análisis", exact=True)
+                        ).to_be_disabled()
+                        assert held_status
+                        held_status.pop().continue_()
+                        page.unroute(status_url)
                         expect(page.locator("[data-analysis-label]").first).to_have_text("En cola")
                         expect(page.locator("[data-analysis-meta]").first).to_contain_text(
                             "Análisis en espera"
@@ -515,33 +811,143 @@ def main():
                         expect(page.locator(".detection-overlay").first).to_have_attribute(
                             "data-box-count", "0"
                         )
-                        page.get_by_role("button", name="Cancelar análisis", exact=True).first.click()
+                        with page.expect_response(
+                            lambda response: response.request.method == "POST" and "cancelar" in response.url
+                        ) as cancelled:
+                            panel.get_by_role("button", name="Cancelar análisis", exact=True).click()
+                        assert cancelled.value.ok
                         expect(page.locator("[data-analysis-label]").first).to_have_text("Cancelado")
                         page.goto(base + "/camaras/")
-                        page.get_by_role("link", name="Editar", exact=True).first.click()
+                        page.locator(".source-row").filter(has_text="Acceso norte").get_by_role(
+                            "link", name="Editar", exact=True
+                        ).click()
                         page.locator("#id_name").fill("Camara editada QA")
                         page.locator("#id_is_enabled").uncheck()
                         page.get_by_role("button", name="Guardar cambios").click()
                         page.goto(base + "/monitoreo/")
                         expect(page.locator("video")).to_have_count(1)
-                        page.get_by_role("button", name="Salir").click()
+                        logout()
                         expect(page.locator("html")).to_have_attribute("data-theme", "dark")
                         capture("login-dark-mobile")
                         page.get_by_role("button", name="Activar modo claro").click()
                         page.reload()
                         expect(page.locator("html")).to_have_attribute("data-theme", "light")
                         login("video.guard")
+                        expect(theme_toggle).to_be_visible()
+                        account_toggle.click()
+                        expect(account.locator("[data-account-manage]")).to_have_count(0)
+                        expect(account.locator("[data-account-settings]")).to_have_count(0)
+                        expect(account.get_by_role("link", name="Cambiar contraseña")).to_be_visible()
+                        capture("account-guard-mobile")
+                        page.locator("[data-account-close]").click()
+                        for route in ["/usuarios/", "/configuracion/"]:
+                            assert page.request.get(base + route).status == 403
+                        assert page.request.get(zone_delete_url).status == 403
+                        page.goto(base + "/zonas/")
+                        expect(page.get_by_role("link", name="Eliminar zona", exact=True)).to_have_count(0)
                         page.goto(base + "/monitoreo/")
                         expect(page.locator("video")).to_have_count(1)
                         expect(page.get_by_role("link", name="Agregar video")).to_have_count(0)
                         assert page.goto(base + "/camaras/nueva/").status == 403
-                        page.get_by_role("button", name="Salir").click()
+                        logout()
                         login("video.admin")
                         page.goto(base + "/camaras/")
-                        page.get_by_role("link", name="Retirar", exact=True).first.click()
-                        page.get_by_role("button", name="Retirar video", exact=True).click()
+                        source_row = page.locator(".source-row").filter(has_text="Camara editada QA")
+                        source_row.get_by_role("link", name="Eliminar", exact=True).click()
+                        delete_url = page.url
+                        expect(
+                            page.get_by_role("heading", name="Eliminar cámara", exact=True)
+                        ).to_be_visible()
+                        expect(page.locator("form.stack-form")).to_contain_text("Esta acción es permanente")
+                        confirmation = page.get_by_role("checkbox", name="Entiendo que se perderán")
+                        expect(confirmation).not_to_be_checked()
+                        expect(confirmation).to_have_attribute("required", "")
+                        for width in [1440, 390, 320]:
+                            page.set_viewport_size({"width": width, "height": 900})
+                            for theme in ["light", "dark"]:
+                                set_theme(theme)
+                                page.reload()
+                                expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                                capture(f"camera-delete-{theme}-{width}")
+                        page.get_by_role("link", name="Cancelar", exact=True).click()
+                        expect(page).to_have_url(base + "/camaras/")
+                        expect(page.locator(".source-row")).to_have_count(2)
+                        expect(source_row).to_be_visible()
+                        assert page.request.get(base + f"/alertas/{alert_id}/").status == 200
+
+                        source_row.get_by_role("link", name="Eliminar", exact=True).click()
+                        delete_button = page.get_by_role(
+                            "button", name="Sí, eliminar cámara y sus datos", exact=True
+                        )
+                        delete_requests = []
+
+                        def track_delete(request):
+                            if request.method == "POST" and request.url == delete_url:
+                                delete_requests.append(request.url)
+
+                        page.on("request", track_delete)
+                        delete_button.click()
+                        expect(page).to_have_url(delete_url)
+                        assert confirmation.evaluate("e => e.validity.valueMissing")
+                        expect(delete_button).to_be_enabled()
+                        assert not delete_requests, "El checkbox debe impedir el POST sin confirmar"
+                        page.remove_listener("request", track_delete)
+
+                        # Comprobar tambien el servidor, sin depender de la validacion HTML.
+                        response = page.request.post(
+                            delete_url,
+                            form={
+                                "csrfmiddlewaretoken": page.locator(
+                                    'form.stack-form input[name="csrfmiddlewaretoken"]'
+                                ).input_value()
+                            },
+                        )
+                        assert response.status == 200
+                        assert "Debes confirmar" in response.text()
+                        page.goto(base + "/camaras/")
+                        expect(page.locator(".source-row")).to_have_count(2)
+                        expect(source_row).to_be_visible()
+                        assert page.request.get(base + f"/alertas/{alert_id}/").status == 200
+
+                        source_row.get_by_role("link", name="Eliminar", exact=True).click()
+                        confirmation.check()
+                        delete_button.click()
+                        expect(page).to_have_url(base + "/camaras/")
                         expect(page.locator(".source-row")).to_have_count(1)
+                        expect(source_row).to_have_count(0)
+                        expect(page.locator(".source-row h2")).to_have_text("Estacionamiento sur")
+                        assert page.request.get(delete_url).status == 404
+                        assert page.request.get(base + f"/alertas/{alert_id}/").status == 404
+                        page.goto(base + "/monitoreo/")
+                        expect(page.locator("video")).to_have_count(1)
+                        wait_for_video("document.querySelector('video').readyState >= 2")
+                        report["confirmed_camera_deletion"] = (
+                            "Cancelar y POST sin confirmar conservan fuentes y alerta revisada; "
+                            "checkbox obligatorio; confirmacion elimina solo la fuente elegida; "
+                            "otra fuente reproducible; claro/oscuro a 1440, 390 y 320 px"
+                        )
                         context.close()
+                        touch = browser.new_context(viewport={"width": 390, "height": 900}, has_touch=True)
+                        page = touch.new_page()
+                        page.on("pageerror", lambda error: errors.append(str(error)))
+                        page.goto(base + "/acceso/")
+                        login("video.admin")
+                        page.goto(base + "/zonas/nueva/")
+                        page.get_by_role("radio", name="Polígono", exact=True).check()
+                        wait_for_video("document.querySelector('video').readyState >= 2")
+                        page.locator(".zone-stage").evaluate("e => e.style.aspectRatio = '1 / 1'")
+                        area = page.locator(".zone-stage canvas").bounding_box()
+                        # A tap in the letterbox is not a vertex on the recorded frame.
+                        page.touchscreen.tap(area["x"] + area["width"] / 2, area["y"] + 5)
+                        assert polygon_points() == []
+                        for x, y in [(0.15, 0.32), (0.85, 0.32), (0.5, 0.72), (0.15, 0.32)]:
+                            page.touchscreen.tap(
+                                area["x"] + area["width"] * x, area["y"] + area["height"] * y
+                            )
+                        expect(page.locator("[data-polygon-status]")).to_contain_text("Contorno cerrado")
+                        assert len(polygon_points()) == 3
+                        capture("polygon-touch-letterbox")
+                        touch.close()
                         blocked = browser.new_context()
                         blocked.add_init_script(
                             "Object.defineProperty(window, 'localStorage', {get() { throw new DOMException('Blocked', 'SecurityError'); }});"
@@ -559,7 +965,9 @@ def main():
                         page = automatic.new_page()
                         page.on("pageerror", lambda error: errors.append(str(error)))
                         for hour, theme in [(9, "light"), (21, "dark")]:
-                            page.clock.set_fixed_time(datetime.fromisoformat(f"2026-10-08T{hour:02}:00:00-03:00"))
+                            page.clock.set_fixed_time(
+                                datetime.fromisoformat(f"2026-10-08T{hour:02}:00:00-03:00")
+                            )
                             page.goto(base + "/acceso/")
                             expect(page.locator("html")).to_have_attribute("data-theme", theme)
                             for width in [1440, 320]:
@@ -568,9 +976,18 @@ def main():
                             login("video.admin")
                             expect(page.locator("html")).to_have_attribute("data-theme", theme)
                             capture(f"automatic-dashboard-{theme}-320")
-                            page.get_by_role("button", name="Salir").click()
+                            logout()
                         automatic.close()
-                        report["automatic_theme"] = "09:00 claro y 21:00 oscuro en acceso y panel; reloj America/Santiago"
+                        report["automatic_theme"] = (
+                            "09:00 claro y 21:00 oscuro en acceso y panel; reloj America/Santiago"
+                        )
+                        report["account_workspace"] = (
+                            "Menú por teclado, Escape, clic fuera, cierre y foco; sin desplazar contenido; "
+                            "permisos admin/guardia, rutas reales, logout POST, tema visible en barra superior, "
+                            "etiquetas Perfil, teclado y persistencia sin abrir el perfil, "
+                            "exclusión con avisos y apertura automática de alertas; claro/oscuro "
+                            "a 1440, 390 y 320 px; navegación móvil verificada"
+                        )
                         browser.close()
                         assert not errors, errors
                         report["javascript_errors"] = errors

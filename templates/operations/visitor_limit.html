@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">VISITAS</span><h1>Tiempo permitido para visitas</h1><p>{{ zone.name }} · {{ zone.source.name }}</p></div></div>
+<form method="post" class="stack-form access-main" style="max-width:640px">{% csrf_token %}
+<p>Indica cuánto tiempo puede permanecer una visita en este espacio.</p>
+{% include 'partials/form_fields.html' %}
+<p class="info-inline">Entre 1 minuto y 7 días. El nuevo límite se aplica al iniciar un nuevo monitoreo. Las sesiones y alertas anteriores conservan su límite.</p>
+<div class="form-actions"><button class="primary" type="submit">Guardar límite</button><a class="secondary" href="{% url 'zone_list' %}">Cancelar</a></div></form>
+{% endblock %}

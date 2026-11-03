@@ -2,11 +2,15 @@
 
 Zonas sobre MP4, revisión de alertas y exportación PDF se describen en [ZONAS.md](ZONAS.md). No requieren sitio piloto para probar el flujo; sus resultados no acreditan ocupación ni precisión en terreno.
 
+Para designar entradas, registrar visitas en minutos/horas y recibir avisos según el reloj del MP4, consultar [VISITAS.md](VISITAS.md). Ingreso y salida son confirmaciones manuales; el reloj de simulación es distinto de la reproducción libre.
+
 ## Para empezar
 
 Cuando el sistema está listo, el administrador crea el primer usuario principal. Desde ese momento, la aplicación permite manejar la parte operativa del estacionamiento.
 
 ## Usuario administrador
+
+Abrir **Perfil**, en la barra superior. **Gestionar** abre usuarios y permisos; **Configurar** abre los datos del recinto. El menú también reúne cambio de contraseña y **Cerrar sesión**. Se cierra con la X, Escape o clic fuera, sin desplazar el contenido. Guardia conserva las acciones de su cuenta, no las administrativas. La navegación operativa sigue en el lateral; en móvil se abre con el botón de menú.
 
 El administrador puede:
 
@@ -47,7 +51,7 @@ Los guardias pueden consultar y reproducir fuentes visibles; las modificaciones 
 
 La reproducción depende del códec del archivo y el navegador. MP4 con H.264 es la opción de prueba; un archivo no compatible o ausente muestra **No disponible**, nunca un estacionamiento libre. El administrador puede solicitar y cancelar análisis YOLO; al terminar aparecen recuadros sincronizados que se pueden mostrar u ocultar. Requiere el procesador descrito en [VISION.md](VISION.md). No calcula ocupación.
 
-El botón de sol/luna cambia entre tema claro y oscuro. La preferencia se conserva en ese navegador y también se aplica al login.
+El tema cambia automáticamente según la hora del equipo: claro de 09:00 a 21:00, oscuro el resto. En la barra superior, junto al nombre del recinto, el botón de sol/luna permite cambiarlo hasta el siguiente límite horario sin abrir **Perfil**; la elección se conserva al navegar y también se aplica al login, donde el botón está visible sin iniciar sesión.
 
 ## Mensajes comunes
 

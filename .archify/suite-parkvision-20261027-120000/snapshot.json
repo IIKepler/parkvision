@@ -1,0 +1,122 @@
+{
+  "upstream_head": "089a4d69d13273495a411ba6b5cbaabb0e387aed",
+  "snapshot_revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "6787fc22d985288f87c91cd909e45c1bd762c74ebc0899431a0548c7d31769f0"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "0d20a287b913cbd6a3c8f7716540d921bddd01a6aae41ae695374ade7e954a51"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "c31d880289e3c2ca4dc45f0f3074a1e5113dd65c8f41a5cc545b139aa063ca1f"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "a1731b07aa90867623104c9076e0b850349d1ba6344ccd69eb06a1a087c8a152"
+    },
+    {
+      "path": "config/settings.py",
+      "sha256": "b08fcadb2f88e5549b169420bfa57d9dafb69b6d280d3dacf32d534dcd2e55a5"
+    },
+    {
+      "path": "config/urls.py",
+      "sha256": "9a6029d19d24bc593def960a318194cdd238a1143cdfa6b61a804ed3edcfcf2f"
+    },
+    {
+      "path": "accounts/models.py",
+      "sha256": "e53096898239c828a28ead81a2360dd4329e9414ef2507765d0f2f1a1740f0d3"
+    },
+    {
+      "path": "accounts/permissions.py",
+      "sha256": "8b6285451d85b481e071a009b1b9a4a0f9a142db7101f98e8b716b5b1018dbad"
+    },
+    {
+      "path": "accounts/views.py",
+      "sha256": "09cd3c199bc4d00ed04d79d0f93185e2e76f5f88dc384db4a87f2c703dc4e330"
+    },
+    {
+      "path": "accounts/services.py",
+      "sha256": "ae4fad244f17febaf73b6b704ced58c3fbaccf439d065a5c4d3aeb7ed83d6b06"
+    },
+    {
+      "path": "operations/models.py",
+      "sha256": "2536f94079a3bcd2f1e501342e37280c9bfba930db7af092ff76ef80649dfa82"
+    },
+    {
+      "path": "operations/video.py",
+      "sha256": "990958a9069a0a36f25f46ee132efff3bfdc29956cd39ac7190c43d6b8823ff6"
+    },
+    {
+      "path": "operations/analysis.py",
+      "sha256": "3d68f4b868e641bd49b208efac2dd43891413367a15192d0f8bd21c86a4fdb8f"
+    },
+    {
+      "path": "operations/vision.py",
+      "sha256": "3f9eb4d388a31cae9457def0945f1e770b42bba4d5b7ed1fab5ff6abf1b4492c"
+    },
+    {
+      "path": "operations/parking.py",
+      "sha256": "f090c7cf382b2c1b8fcfdef8815ec68382c04b8c789958c7c4018d6d1ea5d946"
+    },
+    {
+      "path": "operations/parking_views.py",
+      "sha256": "4c449ed78df042608626beca416ea7bc10713268cdab5d955e2431e2496cd884"
+    },
+    {
+      "path": "operations/visits.py",
+      "sha256": "7566c57ead1c65d0ad66aad8e4844adcec3131ed5fa5c16947f1e29a5e6d374e"
+    },
+    {
+      "path": "operations/visit_views.py",
+      "sha256": "53132d421849dfb8d769e4e01c0cdf2e3265b14bdf24f3f5f7cbf2301815e312"
+    },
+    {
+      "path": "operations/notifications.py",
+      "sha256": "6982efa940896132562a9a2ebfacbf42d4f17583ca7e7f6704014d91034576a1"
+    },
+    {
+      "path": "operations/zones_engine.py",
+      "sha256": "1968d874af80ddb69c10d12dd73dfba3a964caf3b8fc6c536fdacf51f5763693"
+    },
+    {
+      "path": "operations/zone_views.py",
+      "sha256": "d81227b6d479ce2ca3b7dc3e9d083f2d4d84a61fa71efe0fc5bad571059bbe99"
+    },
+    {
+      "path": "operations/reports.py",
+      "sha256": "86685e25a79e80a933a06dcfe4e12c9ea4da21dfb9b56f0ce68846fda63c912f"
+    },
+    {
+      "path": "operations/management/commands/runlocal.py",
+      "sha256": "f7a0ea12394fd3c04f6403f794d3287d23298e9f4b029b1b20655a7ff769b23e"
+    },
+    {
+      "path": "operations/management/commands/analyze_videos.py",
+      "sha256": "f1a34ba96e273fdc7e60363c85aa6293017b3d6c5af68a221b40809a5b382bc1"
+    },
+    {
+      "path": "docs/ARQUITECTURA.md",
+      "sha256": "4b7702c51b91c0aa506cb6be71d348c8e129f74ecfa76185f4771324e2894069"
+    },
+    {
+      "path": "docs/ALCANCE.md",
+      "sha256": "d86beb41906498eca12b4ef76e9916c4b9ce0731bef6892255d8cdf83ad6fd06"
+    },
+    {
+      "path": "docs/TRAZABILIDAD.md",
+      "sha256": "0392f9a43961406ab42844538fdd27e017416e236d8010410da9469f9dde60a3"
+    },
+    {
+      "path": "docs/ESTADO_PROYECTO.md",
+      "sha256": "0110ad489b001cbbe75c563a946e684e0a7211e1ababd87b66744e3f64cc889e"
+    },
+    {
+      "path": "docs/VALIDACION.md",
+      "sha256": "45f909d2ec994f7edfeb116e5874cbfa8395a03c6fd218d9c8dc330e2fbb981f"
+    }
+  ]
+}

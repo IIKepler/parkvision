@@ -3,6 +3,7 @@ import uuid
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.timezone import now as timezone_now
 
 
 class Installation(models.Model):
@@ -44,8 +45,12 @@ class AuditEvent(models.Model):
         ANALYSIS_CANCELLED = "analysis_cancelled", "Análisis cancelado"
         ZONE_SAVED = "zone_saved", "Zona guardada"
         ZONE_EVALUATED = "zone_evaluated", "Evaluación de zona solicitada"
+        ZONE_DELETED = "zone_deleted", "Zona eliminada"
         ALERT_REVIEWED = "alert_reviewed", "Alerta revisada"
         REPORT_EXPORTED = "report_exported", "Reporte PDF exportado"
+        SIMULATION_CHANGED = "simulation_changed", "Simulación actualizada"
+        VISIT_REGISTERED = "visit_registered", "Visita registrada"
+        VISIT_CLOSED = "visit_closed", "Salida de visita confirmada"
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     actor = models.ForeignKey(
@@ -130,6 +135,7 @@ class VideoAnalysis(models.Model):
     error = models.CharField(max_length=300, blank=True)
     result_at = models.DateTimeField(null=True)
     detected_classes = models.JSONField(default=list)
+    tracking_enabled = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["-id"]
@@ -175,8 +181,13 @@ class ParkingZone(models.Model):
     y = models.FloatField("arriba (%)", default=10)
     width = models.FloatField("ancho (%)", default=30)
     height = models.FloatField("alto (%)", default=30)
+    vertices = models.JSONField("puntos del polígono", null=True, blank=True, default=None)
     threshold_seconds = models.PositiveIntegerField("umbral de presencia (segundos)", default=10)
     is_enabled = models.BooleanField("zona activa", default=True)
+    is_entry = models.BooleanField("zona de entrada", default=False)
+    is_parking = models.BooleanField("espacio de estacionamiento", default=False)
+    is_visitor = models.BooleanField("uso de visitas", default=False)
+    visitor_limit_seconds = models.PositiveIntegerField("límite de visitas (segundos)", default=7200)
     rule = models.CharField("regla de alerta", max_length=24, choices=Rule.choices, default=Rule.PRESENCE)
     restriction_active = models.BooleanField("restricción activa", default=False)
     revision = models.PositiveIntegerField(default=1, editable=False)
@@ -189,15 +200,28 @@ class ParkingZone(models.Model):
     def clean(self):
         import math
 
+        if self.vertices is not None:
+            from .zone_geometry import polygon_from_vertices
+
+            try:
+                polygon = polygon_from_vertices(self.vertices)
+            except ValidationError as exc:
+                raise ValidationError({"vertices": exc.messages}) from exc
+            left, top, right, bottom = polygon.bounds
+            self.x, self.y, self.width, self.height = left, top, right - left, bottom - top
         bounds = [self.x, self.y, self.width, self.height]
         if any(value is None or not math.isfinite(value) for value in bounds):
             raise ValidationError("Las coordenadas deben ser números finitos.")
-        if self.x < 0 or self.y < 0 or self.width < 1 or self.height < 1:
+        if self.vertices is None and (self.x < 0 or self.y < 0 or self.width < 1 or self.height < 1):
             raise ValidationError("El área debe medir al menos 1 % y quedar dentro del video.")
         if self.x + self.width > 100.00001 or self.y + self.height > 100.00001:
             raise ValidationError("El área debe quedar dentro del video.")
         if not 1 <= (self.threshold_seconds or 0) <= 86400:
             raise ValidationError("El umbral debe estar entre 1 y 86400 segundos.")
+        if not 60 <= (self.visitor_limit_seconds or 0) <= 604800:
+            raise ValidationError("El límite de visitas debe estar entre un minuto y siete días.")
+        if self.is_visitor and (not self.is_parking or self.is_entry):
+            raise ValidationError("Una zona de visitas debe ser un estacionamiento y no una entrada.")
 
     @property
     def bounds(self):
@@ -210,8 +234,13 @@ class ZoneEvaluation(models.Model):
     revision = models.PositiveIntegerField()
     zone_name = models.CharField(max_length=100)
     bounds = models.JSONField()
+    vertices = models.JSONField(null=True, blank=True, default=None)
+    is_entry = models.BooleanField(default=False)
+    alerts_enabled = models.BooleanField(default=True)
     threshold_seconds = models.PositiveIntegerField()
-    rule = models.CharField(max_length=24, choices=ParkingZone.Rule.choices, default=ParkingZone.Rule.PRESENCE)
+    rule = models.CharField(
+        max_length=24, choices=ParkingZone.Rule.choices, default=ParkingZone.Rule.PRESENCE
+    )
     status = models.CharField(max_length=12, choices=VideoAnalysis.Status.choices, default="queued")
     created_at = models.DateTimeField(auto_now_add=True)
     finished_at = models.DateTimeField(null=True)
@@ -259,7 +288,9 @@ class PresenceAlert(models.Model):
     @property
     def reason(self):
         if self.evaluation.rule == ParkingZone.Rule.PERSON:
-            return "Persona detectada en zona con restricción activa. Requiere revisión; no identifica intrusos."
+            return (
+                "Persona detectada en zona con restricción activa. Requiere revisión; no identifica intrusos."
+            )
         if self.evaluation.rule == ParkingZone.Rule.VEHICLE:
             return "Vehículo en zona restringida. Autorización no verificable: requiere revisión; no acredita infracción."
         return "Presencia prolongada de vehículos. Requiere revisión."
@@ -281,3 +312,140 @@ class ProcessingAlert(models.Model):
     class Meta:
         ordering = ["-created_at", "-pk"]
         constraints = [models.UniqueConstraint(fields=["analysis", "kind"], name="processing_alert_once")]
+
+
+class EntryEvent(models.Model):
+    class Kind(models.TextChoices):
+        PERSON = "person", "Persona"
+        VEHICLE = "vehicle", "Vehículo"
+
+    evaluation = models.ForeignKey(ZoneEvaluation, on_delete=models.PROTECT, related_name="entries")
+    track_id = models.PositiveIntegerField()
+    kind = models.CharField(max_length=12, choices=Kind.choices)
+    timestamp_ms = models.PositiveBigIntegerField()
+    initial_observation = models.BooleanField(default=False)
+    box = models.JSONField()
+
+    class Meta:
+        ordering = ["timestamp_ms", "pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["evaluation", "track_id", "kind", "timestamp_ms"], name="entry_track_time"
+            )
+        ]
+
+    @property
+    def timecode(self):
+        from .reports import timecode
+
+        return timecode(self.timestamp_ms)
+
+
+class SimulationSession(models.Model):
+    analysis = models.ForeignKey(VideoAnalysis, on_delete=models.PROTECT, related_name="simulations")
+    evaluations = models.ManyToManyField(ZoneEvaluation, related_name="simulations")
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+    position_ms = models.PositiveBigIntegerField(default=0)
+    anchor_at = models.DateTimeField(default=timezone_now)
+    running = models.BooleanField(default=False)
+    archived = models.BooleanField(default=False)
+    version = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["-pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["analysis"], condition=models.Q(archived=False), name="one_active_simulation"
+            )
+        ]
+
+    def clock_ms(self, now=None):
+        now = now or timezone_now()
+        elapsed = max(0, int((now - self.anchor_at).total_seconds() * 1000)) if self.running else 0
+        return min(self.analysis.duration_ms, self.position_ms + elapsed)
+
+
+class Visit(models.Model):
+    session = models.ForeignKey(SimulationSession, on_delete=models.PROTECT, related_name="visits")
+    entry = models.ForeignKey(EntryEvent, on_delete=models.PROTECT, related_name="visits")
+    duration_seconds = models.PositiveIntegerField()
+    due_ms = models.PositiveBigIntegerField()
+    registered_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="registered_visits"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    closed_ms = models.PositiveBigIntegerField(null=True)
+    closed_at = models.DateTimeField(null=True)
+    closed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, related_name="closed_visits"
+    )
+
+    class Meta:
+        ordering = ["-pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["session", "entry"], name="visit_session_entry"),
+            models.CheckConstraint(
+                condition=models.Q(duration_seconds__gt=0), name="visit_positive_duration"
+            ),
+        ]
+
+    @property
+    def due_timecode(self):
+        from .reports import timecode
+
+        return timecode(self.due_ms)
+
+    @property
+    def closed_timecode(self):
+        from .reports import timecode
+
+        return timecode(self.closed_ms) if self.closed_ms is not None else "Sin salida registrada"
+
+
+class VisitAlert(models.Model):
+    visit = models.OneToOneField(Visit, on_delete=models.PROTECT, related_name="expiry_alert")
+    observed_ms = models.PositiveBigIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    acknowledged_at = models.DateTimeField(null=True)
+    acknowledged_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+
+    @property
+    def reason(self):
+        return "Tiempo autorizado excedido; sin salida registrada al emitir el aviso. Requiere revisión."
+
+
+class ParkingPlayback(models.Model):
+    source = models.ForeignKey(VideoSource, on_delete=models.CASCADE, related_name="parking_playbacks")
+    analysis = models.ForeignKey(VideoAnalysis, null=True, on_delete=models.SET_NULL)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+    mode = models.CharField(max_length=12, choices=[("detection", "Detección MP4"), ("manual", "Prueba manual")])
+    speed = models.PositiveSmallIntegerField(default=1)
+    cursor_ms = models.PositiveBigIntegerField(default=0)
+    clock_ms = models.PositiveBigIntegerField(default=0)
+    version = models.PositiveIntegerField(default=0)
+    zones = models.JSONField(default=list)
+    timeline = models.JSONField(default=list)
+    states = models.JSONField(default=dict)
+
+    class Meta:
+        ordering = ["-pk"]
+
+
+class ParkingExpiry(models.Model):
+    playback = models.ForeignKey(ParkingPlayback, on_delete=models.CASCADE, related_name="expiries")
+    zone_key = models.PositiveBigIntegerField()
+    stay = models.PositiveIntegerField()
+    zone_name = models.CharField(max_length=100)
+    started_ms = models.PositiveBigIntegerField()
+    due_ms = models.PositiveBigIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    acknowledged_at = models.DateTimeField(null=True)
+    acknowledged_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["playback", "zone_key", "stay"], name="parking_expiry_stay")]

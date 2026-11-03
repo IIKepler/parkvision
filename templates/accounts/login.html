@@ -7,7 +7,7 @@
     <button class="secondary access-theme" type="button" data-theme-toggle aria-label="Activar modo oscuro" aria-pressed="false" title="Activar modo oscuro"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-text>Modo oscuro</span></button>
   </header>
   <main id="main" class="access-main">
-    <div class="access-title"><span class="access-kicker">Acceso al estacionamiento</span><h1>Iniciar sesión</h1></div>
+    <div class="access-title"><span class="access-kicker">Acceso al estacionamiento</span><h1>Iniciar sesión</h1><p class="muted">Bienvenido a ParkVision IA.</p></div>
     <form method="post" class="stack-form access-form" data-loading>{% csrf_token %}
       {% if form.non_field_errors %}<div class="message error" role="alert" tabindex="-1" data-login-errors>{{ form.non_field_errors }}</div>{% endif %}
       <div class="field"><label for="{{ form.username.id_for_label }}">Usuario</label>{{ form.username }}{{ form.username.errors }}</div>

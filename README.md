@@ -2,11 +2,14 @@
 
 ParkVision IA es un prototipo para ayudar a organizar y controlar el uso de estacionamientos privados. La idea es facilitar la administración, la seguridad y la trazabilidad sin depender de herramientas externas.
 
-Esta versión incluye usuarios, permisos, historial, cámaras simuladas con MP4, detección YOLO, zonas rectangulares, alertas de presencia prolongada con revisión humana y reportes PDF. No hay sitio piloto: la ocupación real y las cámaras en vivo no están validadas.
+Esta versión incluye usuarios, permisos, historial, cámaras simuladas con MP4, detección YOLO, zonas rectangulares/poligonales, alertas de presencia prolongada con revisión humana y reportes PDF. No hay sitio piloto: la ocupación real y las cámaras en vivo no están validadas.
+
+Desde el 17 de octubre: monitoreo por cámara con espacios delineados, ocupación estimada desde detecciones guardadas y prueba manual diferenciada. Contadores automáticos para plazas configuradas como visitas, límite inicial de dos horas, escala de ensayo y alertas internas persistentes. [Cómo configurar y probar](docs/MONITOREO_ESTACIONAMIENTOS.md).
 
 ## ¿Qué ya está listo?
 
 - Inicio de sesión y cierre de sesión.
+- Interfaz clara/oscura con control de tema en la barra superior y menú retráctil **Perfil**: contraseña y salida; gestionar usuarios y configurar el recinto solo para administradores.
 - Roles para administrador y guardia.
 - Creación, edición y desactivación de usuarios.
 - Cambios de contraseña y control de acceso por permisos.
@@ -19,15 +22,18 @@ Esta versión incluye usuarios, permisos, historial, cámaras simuladas con MP4,
 - Tema automático según la hora del equipo: claro de 09:00 a 21:00 y oscuro el resto del día, también en el login. El botón manual conserva la elección hasta el siguiente cambio horario.
 - Análisis YOLO26s en un proceso independiente, con cola, progreso y cancelación.
 - Recuadros de vehículos sincronizados con la reproducción y conservados en PostgreSQL.
-- Zonas rectangulares editables sobre el MP4, con revisiones y umbral de presencia.
+- Zonas rectangulares o poligonales de 3 a 20 puntos sobre el MP4, con ajuste de vértices, revisiones y umbral de presencia.
+- Eliminación de zona y su historial con confirmación explícita del administrador; conserva cámara, video, detecciones, otras zonas y auditoría.
 - Alertas de prueba confirmables o descartables por administrador y guardia.
 - Exportación PDF por análisis, con resultados, revisión humana y límites de validez.
+- Zonas de entrada, pasos de personas/vehículos con seguimiento local y visitas confirmadas por el guardia, en minutos u horas. Gestión simplificada en Monitoreo → Visitas; registro y salida en panel compacto, historial y datos técnicos plegados.
+- Reloj compartido del MP4, salida manual y aviso visual de plazo excedido fuera de Monitoreo; visitas incluidas en PDF. [Uso y límites](docs/VISITAS.md).
 
 ## ¿Qué todavía no está implementado?
 
 - Carga de cámaras en tiempo real.
-- Detección automática de ocupación.
-- Reservas y permanencias.
+- Ocupación de terreno validada; la estimación sobre MP4 sí está implementada.
+- Reservas y permanencias reales en un sitio piloto; las visitas simuladas sobre MP4 sí están implementadas.
 - Reglas operativas avanzadas y validación de precisión en un sitio piloto.
 - Retención de evidencias, reportes agregados y respaldos automáticos.
 
@@ -52,6 +58,11 @@ Es un punto de partida para una aplicación que, más adelante, ayudará a:
 
 ## Documentación
 
+- [Estado actual y siguiente paso](docs/ESTADO_PROYECTO.md)
+- [Especificaciones por capacidad y mejora](specs/README.md)
+- [Método de trabajo SDD](docs/METODO_SDD.md)
+- [Registro de decisiones](docs/DECISIONES.md)
+- [Posibles mejoras no autorizadas](docs/ROADMAP.md)
 - [Estado completo, versiones exactas y decisiones técnicas para el informe](docs/PROYECTO_Y_DECISIONES_TECNICAS.md)
 - [Acceso accesible y avisos del turno](docs/AVISOS.md)
 - [Entrenamiento y validación local de YOLO](docs/ENTRENAMIENTO.md)
@@ -67,6 +78,7 @@ Es un punto de partida para una aplicación que, más adelante, ayudará a:
 - [Preparación para GitHub](docs/GITHUB.md)
 - [Alcance del proyecto](docs/ALCANCE.md)
 - [Trazabilidad de objetivos](docs/TRAZABILIDAD.md)
+- [Validación de la adaptación documental SDD](docs/VALIDACION_SDD.md)
 
 ## Importante
 

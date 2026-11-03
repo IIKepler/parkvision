@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><h1>Eliminar {{ zones|length }} zonas seleccionadas</h1><p>Revisa esta lista antes de continuar.</p></div></div>
+<form method="post" class="stack-form video-form" data-loading>{% csrf_token %}<input type="hidden" name="selection_token" value="{{ selection_token }}">
+<ul class="zone-delete-names">{% for zone in zones %}<li><strong>{{ zone.name }}</strong> · {{ zone.source.name }}</li>{% endfor %}</ul>
+<p><strong>Esta acción es permanente.</strong> Se eliminarán las zonas de esta lista y todo su historial: evaluaciones, alertas, revisiones, notas, pasos, visitas y avisos de vencimiento.</p>
+<p>Se retirarán estos espacios de las sesiones de monitoreo. Se conservarán las cámaras, videos, análisis, detecciones, las demás zonas y la auditoría. Los PDF ya descargados no cambian.</p>
+<label class="zone-delete-confirm"><input type="checkbox" name="confirm_delete" value="yes" required> Entiendo que se perderá el historial y quiero eliminar estas {{ zones|length }} zonas.</label>
+<div class="form-actions"><button class="primary danger-button" type="submit" data-loading-label="Eliminando…">Sí, eliminar {{ zones|length }} zonas y su historial</button><a class="secondary" href="{% url 'zone_list' %}">Cancelar y conservar las zonas</a></div></form>
+{% endblock %}

@@ -1,5 +1,122 @@
 # Trazabilidad del proyecto
 
+## Cámara en vivo 011 · propuesta 27-10-2026
+
+| Requisito | Tareas propuestas | Código previsto, aún inexistente | Evidencia |
+|---|---|---|---|
+| RF-011-01/02/03/04, RNF-011-02/04 | T-011-02/03/05 | modelos aditivos, live_forms/live_views, rutas y UI local | Solo inspección y documentación T-011-01 |
+| RF-011-05/06/08, RNF-011-01/03 | T-011-04 | live_capture/live_monitor, comando separado, coordinación runlocal/analyze_videos | Pruebas de reloj, captura y PostgreSQL pendientes |
+| RF-011-07 | T-011-06 | LiveExpiry y avisos internos con origen en vivo | Deduplicación/revisión y cortes pendientes |
+| Todos | T-011-07/08 | tests y manuales previstos | [Matriz y límites](../specs/011-camara-en-vivo/validation.md); sin dispositivo ni aceptación |
+
+[Spec](../specs/011-camara-en-vivo/spec.md), [plan](../specs/011-camara-en-vivo/plan.md), [tareas](../specs/011-camara-en-vivo/tasks.md). Implementación espera cierre del cuadro y continuar sobre alcance presentado. Las referencias previstas no son archivos implementados ni pruebas aprobadas.
+
+## Visitas simplificadas 010 · 21-10-2026
+
+| Requisito | Tarea | Código | Evidencia |
+|---|---|---|---|
+| RF-010-01/02/03/05 | T-010-02 | visit_views, monitoring/base, visit_hub/workspace/register_panel/detail_panel y páginas heredadas; visits.css y visits.js | test_visit_workspace; check_visit_workspace_ui |
+| RF-010-04, RNF-010-01/02 | T-010-01/03 | monitor_context GET sin escrituras, relojes separados, POST existentes, diálogo nativo y fallback | [Validación 010](../specs/010-visitas-simplificadas/validation.md) |
+
+## Incremento 007 · monitoreo de estacionamientos
+
+Solicitud directa del 17-10-2026 y dirección visual posterior autorizan implementación. [Spec](../specs/007-monitoreo-estacionamientos/spec.md), [validación](../specs/007-monitoreo-estacionamientos/validation.md).
+
+| Requisito | Tarea | Implementación | Evidencia actual |
+|---|---|---|---|
+| RF-007-01 | T-007-01/02 | ParkingZone, ZoneForm, 0012, Zonas | 41 contornos operativos editables; cero visitas inferidas |
+| RF-007-02/03 | T-007-02 | parking.build_timeline/transition, ParkingPlayback | test_parking: debounce, huecos, polígono, salida tras vencimiento |
+| RF-007-04 | T-007-02 | parking.advance, parking_views, parking.js | 120 s × 60, pausa/búsqueda/recarga, versiones y bucle |
+| RF-007-05 | T-007-02 | ParkingExpiry, notifications, parking_alerts | Alerta única, feed global y reconocimiento persistido |
+| RNF-007-01 | T-007-02/04 | API, locks, snapshots, zone_delete | CSRF/permisos, zona oculta, borrado aislado; respaldo restaurado y 13 tablas conservadas |
+| RF-007-06 | T-007-03/04 | parking.css, base, monitoring, filtros | Edge 155: 1440/390/320, temas, sin errores JS/overflow |
+
+
+## Incremento 006: entradas y visitas
+
+14 de octubre de 2026: implementación autorizada; verificación sintética, no aceptación de campo. [Plan](../specs/006-entradas-visitas-mp4/plan.md) y [validación](../specs/006-entradas-visitas-mp4/validation.md) distinguen QA y activación operativa.
+
+| Requisito | Tareas | Código | Evidencia |
+|---|---|---|---|
+| RF-006-01 | T-006-02 | models, zone_forms, zones y migración 0011 | Casilla en Edge; defaults/migración en test_visits |
+| RF-006-02 | T-006-03 | vision, zones_engine, EntryEvent | ByteTrack real con cajas controladas, transición, personas, huecos y polígono |
+| RF-006-03 | T-006-04 | visits.VisitForm, visit_views, visit_register | Duraciones, permisos, confirmación, duplicados y referencia visual |
+| RF-006-04 | T-006-04 | SimulationSession, visits.move_clock, visits.js | Frontera exacta, pausa, fin, comandos viejos, dos pestañas y snapshots |
+| RF-006-05 | T-006-05 | VisitAlert, notifications, reports | Aviso fuera de Monitoreo, sin sonido, reconocimiento distinto de salida, PDF |
+| RNF-006-01 | T-006-02/05/06 | Constraints, transacciones, zone_views, video | CSRF, historial, aislamiento, rollback y suite de regresión |
+
+Pruebas: `operations/tests/test_visits.py`, `scripts/check_visits_ui.py` y suites previas. No hay evidencia de precisión real o piloto.
+
+## RF-003-09: eliminación confirmada
+
+T-003-10 a T-003-12 completadas el 14 de octubre de 2026; elección explícita de borrado permanente con confirmación. Código: `config/urls.py`, `operations/zone_views.py`, auditoría en `models.py`/`0010_zone_deleted_audit.py`, `templates/operations/zones.html` y `zone_delete.html`. Seis casos `ZoneDeleteTests` en `test_zone_delete.py` verifican confirmación, permisos/CSRF, aislamiento, PDF, rollback y worker intercalado; `check_video_ui.py` prueba el recorrido y presentación en móvil/escritorio. 115 ejecuciones antes, 121 después y UI completa aprobada. [Evidencia y archivos](../specs/003-zonas-avisos-reportes/validation.md). Excepción autorizada a conservación RF-003-06; otras zonas/fuentes y auditoría se conservan. Sin borrados operativos de prueba ni recuperación integral ensayada.
+
+## Matriz por requisito
+
+Añadida el 10 de octubre de 2026 sobre la base `089a4d6`. Los IDs se introducen ahora sin renumerar los incrementos históricos. Las tareas documentadas de 001-003 son de reconstrucción; T-002-06 recibió autorización posterior y se completó con ejecución UI del 10. **EH**: verificación histórica, UI del 8 de octubre y backend del 9 (84 pruebas globales); **I**: inspección actual; **P**: propuesto; **E10**: ejecución del 10 tras T-002-06. EH no significa ejecución hoy ni aceptación del usuario. La suite completa fue repetida el 10; detalle, resultados y límites en VALIDACION y en el `validation.md` de cada spec.
+
+| Requisito | Tarea documental o futura | Código real / propuesta | Prueba concreta o evidencia | Estado / límite |
+|---|---|---|---|---|
+| RF-001-01 | T-001-01, T-001-03 | `accounts/views.py` | `test_login_throttles_and_recovers`, `test_logout_requires_post_and_records` | EH; no auditoría integral |
+| RF-001-02 | T-001-01, T-001-03 | `accounts/services.py`, `accounts/permissions.py` | `test_guard_cannot_read_or_mutate_administration_even_with_superuser_flags` | EH; rol comprobado en servidor |
+| RF-001-03 | T-001-01, T-001-03 | `operations/views.py`, `operations/models.py` | `test_installation_changes_are_persistent_audited_and_timezone_active`, `test_guard_history_is_scoped_and_has_date_action_filters` | EH; no inviolabilidad frente a DBA |
+| RF-001-04 | T-001-02, T-001-03 | `templates/accounts/login.html`, `static/js/app.js` | `test_accessible_login_preserves_form_contract`, `scripts/check_video_ui.py` | EH; usuarios mayores pendientes |
+| RF-001-05 | T-001-02, T-001-03 | `static/js/theme.js` | `scripts/check_theme_ui.py` | EH; depende del reloj del equipo |
+| RNF-001-01 | T-001-01, T-001-03 | `config/settings.py`, `operations/middleware.py` | `test_csrf_is_required_for_login_logout_and_mutations`, `test_security_headers_and_authenticated_health` | EH parcial; no certificación |
+| RF-002-01 | T-002-01, T-002-04 | `operations/video.py` | `test_multiple_uploads_persist_files_and_audit`, `test_invalid_extension_header_empty_and_size_are_rejected` | EH; no todos los códecs |
+| RF-002-02 | T-002-01, T-002-04 | `operations/video.py`, `static/js/app.js` | `test_stream_ranges_full_head_and_invalid_requests`, `scripts/check_video_ui.py` | EH; fuentes MP4 |
+| RF-002-03 | T-002-02, T-002-04 | `operations/analysis.py`, `operations/models.py` | `test_completed_video_can_be_reanalyzed_after_worker_returns`, `test_worker_presence_and_cancel_prevents_late_writes` | EH; no capacidad de producción medida |
+| RF-002-04 | T-002-02, T-002-04 | `operations/vision.py`, `static/js/analysis.js` | `test_decoder_timestamps_and_empty_detections_are_persisted`, suite UI | EH con fixtures; no precisión |
+| RF-002-05 | T-002-03, T-002-04 | `operations/management/commands/runlocal.py` | `test_starts_both_and_stops_only_owned_processes`, `test_reuses_existing_worker_without_stopping_it` | EH; no SLA |
+| RF-002-06 | T-002-05, T-002-04, T-002-06 | `operations/video.py`, `templates/operations/camera_delete.html`, `scripts/check_video_ui.py` | `test_confirmed_delete_removes_related_data_and_preserves_other_camera`, `test_delete_failure_rolls_back_related_data_and_keeps_file`; suite UI de confirmación/cancelación | EH + E10; T-002-06 verificada con MP4 sintéticos, sin datos operativos |
+| RNF-002-01 | T-002-02, T-002-04 | `operations/vision.py`, `scripts/prepare_vision.py` | Inspección y ejecución MP4 histórica en VALIDACION | I + historia; no auditoría de red completa |
+| RF-003-01 | T-003-01, T-003-04 | `operations/zone_forms.py`, `operations/zone_views.py` | `test_geometry_validation`, `test_edit_snapshots_old_configuration_and_queues_new_revision` | EH; sin calibración de campo |
+| RF-003-02 | T-003-01, T-003-04 | `operations/zones_engine.py` | `test_missing_or_empty_samples_break_presence`, `test_empty_detection_never_means_free` | EH; no ocupación física |
+| RF-003-03 | T-003-01, T-003-04 | `operations/zones_engine.py`, `operations/models.py` | `test_person_after_five_seconds_and_vehicle_isolation`, `test_vehicle_authorization_is_not_invented` | EH parcial; caso dedicado de vehículo exactamente 30 s no identificado |
+| RF-003-04 | T-003-02, T-003-04 | `operations/notifications.py` | `test_stall_threshold_dedup_recovery_and_failure_sound` | EH; requiere consulta desde sesión abierta |
+| RF-003-05 | T-003-02, T-003-04 | `static/js/notifications.js`, `templates/partials/notifications.html` | `test_overlay_controls_are_available_to_guard`, `scripts/check_video_ui.py` | EH; sonido físico no medido |
+| RF-003-06 | T-003-03, T-003-04 | `operations/zone_views.py`, `operations/notifications.py`, `operations/video.py` | `test_review_is_audited_and_cannot_overwrite`, `test_video_with_processing_alert_preserves_history` | EH; conservación salvo eliminación confirmada RF-002-06 |
+| RF-003-07 | T-003-03, T-003-04 | `operations/reports.py` | `test_pdf_pagination_long_text_and_markup_escape`, `test_invalid_report_filter_is_not_silently_ignored` | EH y render histórico; no reporte de piloto |
+| RNF-003-01 | T-003-03, T-003-04 | `operations/zone_views.py`, `operations/notifications.py` | `test_permissions_csrf_and_source_visibility`, `test_permissions_csrf_and_no_alerts_on_idle` | EH parcial; no auditoría integral |
+| RF-004-01 | T-004-01; futura T-004-03 | `scripts/train_vision.py` | `test_valid_dataset_and_fingerprint`, `test_duplicates_across_splits_and_downloads_rejected` | EH sintética; dataset real pendiente |
+| RF-004-02 | T-004-01; futuras T-004-04, T-004-05 | CLI existente `scripts/train_vision.py` | Inspección de train/validate; no entrenamiento completo | I; aceptación end-to-end pendiente |
+| RF-004-03 | T-004-02, T-004-03, T-004-04, T-004-06 | Protocolo propuesto, sin nuevo código | Ninguna métrica medida; validación futura definida en spec | P; no autorización de experimentos |
+| RF-004-04 | T-004-01; futura T-004-07 | Procedimiento `docs/ENTRENAMIENTO.md` | Sin ensayo de activación/recuperación de candidato | I documental; ejecución pendiente |
+| RNF-004-01 | T-004-01, T-004-02, T-004-05 | `scripts/train_vision.py`, `.gitignore` | Inspección y test de rechazo de descargas; recursos pendientes | I + EH parcial; no prueba de carga |
+
+Rutas de las definiciones y evidencias completas: [001](../specs/001-acceso-y-tema/validation.md), [002](../specs/002-videos-y-analisis/validation.md), [003](../specs/003-zonas-avisos-reportes/validation.md), [004](../specs/004-entrenamiento-y-evaluacion/validation.md). Cada carpeta enlaza spec, plan y tareas. No sumar asociaciones como porcentaje de cobertura; una prueba puede respaldar varios requisitos.
+
+## Diseño integrado del 11 de octubre
+
+| Requisito | Tareas | Código y evidencia | Límite |
+|---|---|---|---|
+| RF-005-01 | T-005-01, T-005-02, T-005-03 | `partials/account.html`, `app.js`, `workspace.css`; UI teclado/cierre/foco/sin desplazamiento | Edge con Popover nativo |
+| RF-005-02 | T-005-01, T-005-02, T-005-03 | Parcial por rol; `AccountInterfaceTests` y UI de rutas/admin/guardia/logout | Ocultar enlaces no sustituye permisos; servidor comprobado |
+| RF-005-03 | T-005-01, T-005-02, T-005-03 | Base/login/dashboard/CSS; capturas reales claro/oscuro escritorio/móvil | Sin validación con usuarios mayores |
+| RNF-005-01 | T-005-01, T-005-02, T-005-03 | 84 pruebas antes, 87 después; suites UI y horario; iconos locales ISC | No cambios de datos, esquema, API, modelos ni precisión medida |
+
+Estado, archivos y controles de maqueta e integración: [validación 005](../specs/005-diseno-espacio-personal/validation.md).
+
+Ajuste T-005-04 (RF-005-02, RF-005-03, RNF-005-01): control de tema movido de `partials/account.html` a `.topbar-place` en `base.html`. `AccountInterfaceTests` y `check_video_ui.py` comprueban ubicación, teclado, roles y persistencia; resto del menú y horario conservados. Verificado el 11 de octubre; decisión D-013.
+
+## Relación con los objetivos de alcance
+
+RF-003-08, implementada el 13 de octubre: T-003-05 a T-003-09 completadas. `zone_geometry.py`, modelos/formularios/vistas/motor, `zones.js`, plantilla/CSS de editor, evidencia y PDF; migración aditiva 0009. `test_polygon_zones.py` verifica topología, centro/borde, snapshots, permisos/PDF y migración de registros antiguos; `check_video_ui.py` verifica dibujo, ajuste, tacto/bandas negras, persistencia y revisión histórica. 87 pruebas antes y 115 ejecuciones después (9 pruebas nuevas más 19 regresiones heredadas repetidas); UI/PDF revisados. [Evidencia](../specs/003-zonas-avisos-reportes/validation.md); no mide precisión YOLO.
+
+T-005-05 (RF-005-01, RF-005-02): Perfil sustituye Mi espacio solo en textos de `base.html` y `partials/account.html`, con etiquetas accesibles coherentes. `AccountInterfaceTests` comprueba textos nuevos y ausencia del anterior; `check_video_ui.py` comprueba nombres accesibles. Decisión D-014; evidencia en validación 005.
+
+| Objetivo de ALCANCE | Specs relacionadas | Exclusión que se conserva |
+|---|---|---|
+| Acceso, roles y administración | 001 | Sin nuevos roles ni registro público |
+| Registro ordenado y trazabilidad | 001, 002, 003 | Sin garantías forenses no medidas |
+| Cámaras y detección | 002, 003, 004 | MP4 no equivale a cámara en vivo ni ocupación |
+| Historial y reportes | 003 | PDF por análisis, no estadísticas de piloto |
+| Preparar etapas futuras | 004 y ROADMAP | Propuesta no autoriza implementación |
+
+## Registro histórico por incrementos
+
+Se conserva a continuación el historial anterior a la adopción SDD. Sus fechas y estados describen cada entrega; para el estado consolidado usar [ESTADO_PROYECTO](ESTADO_PROYECTO.md) y la matriz anterior.
+
 ## ¿Qué se está siguiendo?
 
 La forma de trabajo del proyecto está ordenada por objetivos grandes y por etapas. Esto ayuda a mantener claro qué ya está funcionando, qué falta y cómo encaja cada parte.
@@ -59,7 +176,7 @@ Ajuste del 8 de octubre: columna lateral sustituida por panel superpuesto retrai
 | Solicitud | Implementación | Verificación |
 |---|---|---|
 | Retirar mensaje amarillo | Se retira el aviso del layout, sin cambiar seguridad HTTP/HTTPS | Test del panel y navegador |
-| Zonas sin sitio piloto | `ParkingZone`, editor rectangular sobre MP4 y revisiones | `test_zones.py`, canvas y formulario en Edge |
+| Zonas sin sitio piloto | `ParkingZone`, editor rectangular/poligonal sobre MP4 y revisiones | `test_zones.py`, `test_polygon_zones.py`, canvas y formulario en Edge |
 | Alertas revisables | `ZoneEvaluation`, `PresenceAlert`, regla de presencia y decisión humana | Límites temporales, huecos, vacíos, permisos y auditoría |
 | Exportación PDF | `reports.py`, ReportLab local y descarga privada por análisis | Extracción con pypdf, paginación y render con Poppler |
 
@@ -93,3 +210,27 @@ La idea es avanzar por incrementos, para no mezclar funcionalidades complejas co
 ## Importante
 
 El proyecto sigue siendo un prototipo académico y no una solución lista para uso crítico sin más validación. La trazabilidad muestra el progreso real, no promesas futuras.
+
+
+| RF-007-07/08/09 | T-007-05 | parking.js, analysis.js, monitoring y analysis_controls | Edge: solo stroke verde/rojo; desconocido transparente; navegación automática=0, resize de canvas=0, controles estables; 15 pruebas PostgreSQL |
+
+## Propuesta 008 · 20-10-2026
+
+RF-008-01 a RF-008-04 y RNF-008-01/02: [spec](../specs/008-vista-cenital-alertas/spec.md), tareas T-008-01 a T-008-04 en [tasks](../specs/008-vista-cenital-alertas/tasks.md). Código y pruebas pendientes; inspección documental en [validation](../specs/008-vista-cenital-alertas/validation.md). No autoriza implementación.
+
+### Implementación autorizada 008
+
+T-008-01 → snapshots ZoneEvaluation/ParkingPlayback y contrato en spec 008; T-008-02 → operations/alert_evidence.py; T-008-03 → zone_views.py, parking_views.py, notifications.py, rutas, plantillas alert_scene/parking_evidence, JS/CSS locales; T-008-04 → operations/tests/test_alert_evidence.py y scripts/check_alert_evidence_ui.py. RF-008-01/04 historial, RF-008-02 estados, RF-008-03 símbolos sin cubiertas/interiores no inferidos, RNF-008-01 permisos/localidad, RNF-008-02 descripción y móvil. Ver validation 008 para ejecución y límites; no equivale a aceptación del usuario.
+
+T-007-06 → RF-007-10/11: templates/operations/monitoring.html, static/js/parking.js, static/css/parking.css; scripts/check_parking_ui.py y validación 007 del 20-10-2026. Reproducción sin sesión, inicio simple y opciones de prueba cerradas; 21 regresiones PostgreSQL y Edge aprobadas.
+
+T-007-07 → RF-007-12/13: ZoneForm/VisitorLimitForm, zone_views.visitor_limit y zone_list, ruta zone_visitor_limit, plantillas de zonas/límite; test_zone_duration (5) y flujo Edge de guardia. 67 pruebas PostgreSQL; historial de validación 007 del 20-10-2026.
+
+RF-003-10 → T-003-13: zone_views.delete_locked_zone/zone_bulk_delete, ruta zone_bulk_delete, templates zones/zone_bulk_delete, zones.js y parking.css; test_zone_bulk_delete y runner check_parking_ui. 32 pruebas PostgreSQL y Edge, evidencia en validación 003 del 20-10-2026.
+
+## Rediseño transversal 009 · 20-10-2026
+
+| Requisito | Tarea | Implementación | Evidencia |
+|---|---|---|---|
+| RF-009-01, RF-009-02 | T-009-01, T-009-02 | `static/css/identity.css`, inclusión en `templates/base.html` | [Validación 009](../specs/009-estilo-petroleo-verde/validation.md) |
+| RNF-009-01, RNF-009-02 | T-009-03 | Sin cambios backend; temas, foco y estados conservados | [Validación 009](../specs/009-estilo-petroleo-verde/validation.md) |

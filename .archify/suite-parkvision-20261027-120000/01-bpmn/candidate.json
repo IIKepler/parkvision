@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ParkVision IA · Proceso principal · equivalente a BPMN",
+    "output": ".archify/suite-parkvision-20261027-120000/01-bpmn/01-bpmn.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Semántica",
+      "items": [
+        "Flujo por carriles; no BPMN 2.0 ejecutable ni archivo .bpmn.",
+        "Error y falta de resultados se detallan en atención de fallas.",
+        "Un aviso requiere revisión humana; no acredita infracción."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura y evidencia",
+      "items": [
+        "Instantánea local del 27-10-2026; no equivale al commit remoto.",
+        "Inspección estática: no acredita operación ni precisión en terreno.",
+        "Interfaz del visor con fallback inglés; contenido en español."
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "human",
+      "label": "Operador autorizado"
+    },
+    {
+      "id": "web",
+      "label": "Aplicación web"
+    },
+    {
+      "id": "worker",
+      "label": "Procesador local"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "setup",
+      "type": "backend",
+      "label": "Preparar MP4 y zonas",
+      "sublabel": "Administrador",
+      "sources": [
+        {
+          "path": "operations/video.py",
+          "line": 39
+        }
+      ],
+      "lane": "human",
+      "col": 0,
+      "width": 180
+    },
+    {
+      "id": "queue",
+      "type": "backend",
+      "label": "Solicitar análisis",
+      "sublabel": "Permiso admin; modelo local",
+      "sources": [
+        {
+          "path": "operations/analysis.py",
+          "line": 70
+        }
+      ],
+      "lane": "web",
+      "col": 1,
+      "width": 180
+    },
+    {
+      "id": "infer",
+      "type": "backend",
+      "label": "Analizar MP4",
+      "sublabel": "Persiste detecciones",
+      "sources": [
+        {
+          "path": "operations/vision.py",
+          "line": 134
+        }
+      ],
+      "lane": "worker",
+      "col": 2,
+      "width": 180
+    },
+    {
+      "id": "evaluate",
+      "type": "backend",
+      "label": "Evaluar zonas",
+      "sublabel": "Muestras y reglas fijadas",
+      "sources": [
+        {
+          "path": "operations/zones_engine.py",
+          "line": 87
+        }
+      ],
+      "lane": "worker",
+      "col": 3,
+      "width": 180
+    },
+    {
+      "id": "show",
+      "type": "backend",
+      "label": "Mostrar avisos",
+      "sublabel": "Feed autenticado",
+      "sources": [
+        {
+          "path": "operations/notifications.py",
+          "line": 65
+        }
+      ],
+      "lane": "web",
+      "col": 4,
+      "width": 180
+    },
+    {
+      "id": "review",
+      "type": "backend",
+      "label": "Revisión y PDF",
+      "sublabel": "Confirmar o descartar",
+      "sources": [
+        {
+          "path": "operations/zone_views.py",
+          "line": 248
+        }
+      ],
+      "lane": "human",
+      "col": 5,
+      "width": 180
+    }
+  ],
+  "edges": [
+    {
+      "id": "setup-queue",
+      "to": "queue",
+      "label": "",
+      "from": "setup"
+    },
+    {
+      "id": "queue-infer",
+      "to": "infer",
+      "label": "",
+      "from": "queue"
+    },
+    {
+      "id": "infer-evaluate",
+      "to": "evaluate",
+      "label": "Completado",
+      "from": "infer"
+    },
+    {
+      "id": "evaluate-show",
+      "to": "show",
+      "label": "",
+      "from": "evaluate"
+    },
+    {
+      "id": "show-review",
+      "to": "review",
+      "label": "",
+      "from": "show"
+    }
+  ]
+}

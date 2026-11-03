@@ -27,6 +27,8 @@ class AnalysisCancelled(Exception):
 
 
 class LocalDetector:
+    tracking_enabled = True
+
     def __init__(self):
         weights = settings.VISION_MODEL_PATH
         if not weights.is_file():
@@ -55,6 +57,16 @@ class LocalDetector:
         self.detected_classes = [self.model.names[key] for key in self.classes]
         if not self.classes:
             raise AnalysisError("El modelo no contiene las clases de vehículos esperadas.")
+        self.tracker = None
+
+    def start_video(self, sample_fps):
+        # Import only in the worker; no auto-install, appearance model or downloaded weights.
+        from ultralytics.trackers.byte_tracker import BYTETracker
+        from ultralytics.utils import ROOT, YAML, IterableSimpleNamespace
+
+        config = YAML.load(ROOT / "cfg" / "trackers" / "bytetrack.yaml")
+        config["track_buffer"] = max(1, int(sample_fps))
+        self.tracker = BYTETracker(IterableSimpleNamespace(**config))
 
     def detect(self, frame, confidence, image_size):
         result = self.model.predict(
@@ -79,6 +91,11 @@ class LocalDetector:
                     "confidence": round(float(box.conf.item()), 4),
                 }
             )
+        if self.tracker is not None:
+            for track in self.tracker.update(result.boxes.cpu().numpy()):
+                index = int(track[-1])
+                if 0 <= index < len(boxes):
+                    boxes[index]["track_id"] = int(track[4])
         return boxes
 
 
@@ -133,6 +150,9 @@ def process_job(job, detector=None):
         if not math.isfinite(fps) or fps <= 0:
             raise AnalysisError("El video no tiene una frecuencia de fotogramas válida.")
         sample_fps = max(1, min(job.sample_fps, int(fps)))
+        tracking = getattr(detector, "tracking_enabled", False) is True
+        if tracking:
+            detector.start_video(sample_fps)
         save_batch(
             job.pk,
             [],
@@ -142,6 +162,7 @@ def process_job(job, detector=None):
             device=detector.description,
             sample_fps=sample_fps,
             detected_classes=getattr(detector, "detected_classes", list(VEHICLES)),
+            tracking_enabled=tracking,
         )
         batch, samples, frame_index, next_ms, previous_ms = [], 0, 0, 0.0, -1.0
         last_flush = time.monotonic()

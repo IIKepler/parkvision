@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "312e72b8-646a-4bc5-b68e-c4037852c745",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\04-casos-uso\\candidate.json",
+  "output": "D:\\ParkVisionIA\\.archify\\suite-parkvision-20261027-120000\\04-casos-uso\\04-casos-uso.html",
+  "specification": {
+    "sha256": "e73eb6f3c50e34ebdfa8ddee863bf25721b0f20eec5f61e8a6b01df855704f73",
+    "bytes": 3958
+  },
+  "artifact": {
+    "sha256": "a7cd9486381af5096deaee36a0ceab37a6700003abfb2c148bd0dec493235067",
+    "bytes": 752634
+  }
+}

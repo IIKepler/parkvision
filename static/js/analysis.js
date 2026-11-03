@@ -11,6 +11,7 @@ document.querySelectorAll('[data-analysis-panel]').forEach((panel) => {
   const video = source?.querySelector('video');
   const stage = source?.querySelector('[data-video-stage]');
   const canvas = source?.querySelector('canvas');
+  const diagnostic = source?.matches('[data-parking-monitor]') ? panel.closest('details') : null;
   const ctx = canvas?.getContext('2d');
   const windows = new Map();
   let job = null, timer, controller, pendingWindow = null, lastDrawing = '', animation = null;
@@ -55,7 +56,7 @@ document.querySelectorAll('[data-analysis-panel]').forEach((panel) => {
 
   function draw() {
     if (!video || !ctx) return;
-    if (!toggle.checked || job?.status !== 'completed' || video.error || video.readyState < 2 || video.seeking) {
+    if (!toggle.checked || (diagnostic && !diagnostic.open) || job?.status !== 'completed' || video.error || video.readyState < 2 || video.seeking) {
       clear(); return;
     }
     const ms = video.currentTime * 1000;
@@ -145,7 +146,8 @@ document.querySelectorAll('[data-analysis-panel]').forEach((panel) => {
       if (submitting) return;
       submitting = true;
       revision += 1;
-      const button = form.querySelector('button'); button.disabled = true;
+      const buttons = panel.querySelectorAll('[data-analysis-action] button');
+      buttons.forEach(button => { button.disabled = true; });
       try {
         const response = await fetch(form.action, {method: 'POST', body: new FormData(form), headers: {'Accept': 'application/json'}});
         if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('La sesión expiró. Vuelve a iniciar sesión.');
@@ -153,7 +155,7 @@ document.querySelectorAll('[data-analysis-panel]').forEach((panel) => {
         if (!response.ok) throw new Error(data.message || 'No se pudo solicitar el análisis.');
         update(data); await refresh();
       } catch (failure) { error.textContent = failure.message; error.hidden = false; }
-      finally { button.disabled = false; submitting = false; }
+      finally { buttons.forEach(button => { button.disabled = false; }); submitting = false; }
     });
   });
 
@@ -166,6 +168,7 @@ document.querySelectorAll('[data-analysis-panel]').forEach((panel) => {
     ['play', 'loadeddata', 'seeked', 'timeupdate'].forEach((event) => video.addEventListener(event, startDrawing));
     ['pause', 'seeking', 'error', 'emptied'].forEach((event) => video.addEventListener(event, () => { lastDrawing = ''; draw(); }));
     toggle.addEventListener('change', () => { lastDrawing = ''; draw(); });
+    diagnostic?.addEventListener('toggle', () => { lastDrawing = ''; draw(); });
     new ResizeObserver(() => { lastDrawing = ''; draw(); }).observe(stage);
     source.querySelector('[data-video-fullscreen]').addEventListener('click', async () => {
       try {

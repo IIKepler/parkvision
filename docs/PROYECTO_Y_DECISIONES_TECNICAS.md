@@ -2,7 +2,13 @@
 
 Fecha de revisión: **8 de octubre de 2026**. Documento de contexto para continuar el desarrollo y preparar un informe académico. Describe el código y el entorno local inspeccionados; no es una certificación de seguridad, precisión ni disponibilidad.
 
+Actualización documental del 10 de octubre: [especificaciones](../specs/README.md), [decisiones](DECISIONES.md), [estado](ESTADO_PROYECTO.md) y [trazabilidad por requisito](TRAZABILIDAD.md) complementan esta síntesis. Versiones y mediciones de la fotografía original conservan su fecha del 8 de octubre. Las razones propuestas no se convierten automáticamente en decisiones confirmadas.
+
+Actualización del 13 de octubre: zonas poligonales simples de 3 a 20 vértices además de rectángulos, editor por puntos/coordenadas y snapshots históricos. Shapely **2.1.2** añadido para topología/pertenencia; GEOS **3.13.1** observado; NumPy **2.5.2** ya existente se declara también para web. Migración aditiva 0009 aplicada tras respaldo autorizado. Backend 87 pruebas antes/115 ejecuciones después, UI escritorio/móvil/táctil y PDF verificados; no implica precisión YOLO ni validación en terreno. Detalle, límites y versiones de esta mejora en [validación 003](../specs/003-zonas-avisos-reportes/validation.md) y [dependencias](DEPENDENCIAS.md). También se conserva la interfaz Perfil/tema de spec 005.
+
 ## 1. Resumen del proyecto
+
+Actualización del 14 de octubre, spec 006: zonas de entrada, categorías persona/vehículo con IDs locales ByteTrack, visitas confirmadas por guardia, duración minutos/horas, reloj MP4 compartido, salida manual, aviso visual de vencimiento y PDF. Dependencia nueva exacta **lap 0.5.13**; se conserva Ultralytics **8.4.157** y los pesos existentes. Se elige el tracker ya integrado en la biblioteca para evitar un algoritmo propio; no se usa reconocimiento de identidad. Frente a un temporizador desde el clic, el reloj MP4 permite repetir pruebas y no confunde fecha real con tiempo observado. Validación sintética: 121 pruebas base/135 finales y Edge 155; no demuestra precisión en piloto. [Uso](VISITAS.md), [decisiones](DECISIONES.md) y [evidencia](../specs/006-entradas-visitas-mp4/validation.md). Las descripciones históricas siguientes deben leerse con esta actualización.
 
 ParkVision IA es un prototipo web local para apoyar la supervisión de estacionamientos privados. Integra administración de usuarios, videos MP4 como cámaras simuladas, detección local con YOLO, zonas de observación, alertas revisables y reportes PDF. Está orientado a administradores y guardias, incluidos usuarios mayores, con controles legibles, acceso simplificado y modos de día y noche.
 
@@ -30,7 +36,7 @@ La solución conserva los videos, pesos y resultados en infraestructura local. L
 | Monitoreo | Reproducir videos, pausar, avanzar y repetir; ver recuadros sincronizados | El navegador reproduce el MP4; las detecciones visibles proceden de un análisis completado |
 | Análisis | Solicitar, cancelar y volver a analizar; consultar cola, progreso y errores | Un trabajo activo por fuente; procesador separado; un reanálisis no exige volver a cargar el archivo |
 | YOLO | Detectar autos, motos, buses, camiones y personas si el modelo contiene sus clases | Cajas y confianza, no identidad, patentes, seguimiento individual ni conteo de vehículos únicos |
-| Zonas | Dibujar/editar rectángulos sobre un video, activar reglas y evaluar presencia | Coordenadas normalizadas; revisiones conservadas en evaluaciones; no polígonos ni ocupación física certificada |
+| Zonas | Dibujar/editar rectángulos o polígonos de 3 a 20 puntos sobre un video, activar reglas y evaluar presencia | Coordenadas normalizadas; revisiones conservadas en evaluaciones; no ocupación física certificada |
 | Alertas visuales | Registrar intervalos de presencia prolongada y de zona restringida | Resultados sobre la línea temporal del MP4, no detección en vivo |
 | Avisos técnicos | Registrar procesamiento sin resultados y errores de análisis | Se observan al consultar desde una sesión abierta; no monitor autónomo con navegador cerrado |
 | Panel superpuesto | Campana con contador, apertura ante aviso nuevo, fecha, fuente/zona, motivo, enlaces y sonido selectivo | No reserva columna; X, Escape o clic fuera cierran sin revisar/borrar; consultas cada 5 segundos, sujetas al navegador |
@@ -88,7 +94,7 @@ Entrenamiento CLI independiente -> dataset local -> pesos candidatos
 3. El procesador reclama el trabajo, lee muestras con OpenCV y ejecuta el modelo local. Un bloqueo asesor de PostgreSQL impide procesadores duplicados por base.
 4. Guarda muestras, incluidas las vacías, con tiempos del video, cajas normalizadas y metadatos del modelo.
 5. El navegador consulta resultados y sincroniza el canvas con la reproducción. No mantiene cajas antiguas sobre muestras vacías.
-6. El motor de zonas evalúa la presencia en rectángulos y crea intervalos de alerta. Se usa el centro de la caja; un hueco o ausencia interrumpe el intervalo.
+6. El motor de zonas evalúa presencia en rectángulos o polígonos y crea intervalos de alerta. Se usa el centro de la caja, incluido el borde; un hueco o ausencia interrumpe el intervalo.
 7. El guardia revisa los avisos sin permanecer en Monitoreo. Las decisiones y exportaciones quedan auditadas.
 
 `runlocal` coordina web y procesador, recoge estáticos y evita dejar solo uno de sus procesos propios activo si el otro falla. PostgreSQL debe estar iniciado. `runserver` inicia únicamente la web y no sustituye al procesador YOLO.
@@ -118,12 +124,12 @@ Entidades propias principales:
 - `VideoAnalysis`: estado, progreso, tiempos, resolución, confianza, clases, dispositivo, versión y hash del modelo.
 - `DetectionFrame`: muestra temporal y cajas JSON asociadas al análisis.
 - `VisionWorker`: heartbeat del procesador.
-- `ParkingZone`: fuente, rectángulo, regla, restricción, umbral y revisión.
+- `ParkingZone`: fuente, rectángulo/vértices opcionales, regla, restricción, umbral y revisión.
 - `ZoneEvaluation`: snapshot de la configuración evaluada, análisis y resultados.
 - `PresenceAlert`: intervalo, estado y revisión humana.
 - `ProcessingAlert`: motivo técnico, fecha, resolución y reconocimiento.
 
-Las relaciones y restricciones evitan trabajos activos duplicados y evaluaciones repetidas de la misma revisión. El retiro de videos con zonas o alertas protegidas se bloquea; desactivarlos conserva el historial. Las cajas JSON no son fotografías ni identificadores biométricos. Los MP4 no se almacenan como bloques binarios en tablas.
+Las relaciones y restricciones evitan trabajos activos duplicados y evaluaciones repetidas de la misma revisión. Desde el cambio documentado el 9 de octubre, el administrador puede eliminar una cámara tras confirmar la pérdida permanente de video, análisis, detecciones, zonas, evaluaciones y alertas/revisiones. Se conserva la auditoría y no se borran PDF ya descargados; desactivar permite conservar los datos. El archivo se retira después del commit y puede quedar pendiente de limpieza si Windows lo mantiene bloqueado. Esto sustituye la protección de retiro anterior, sin cambiar el esquema. Las cajas JSON no son fotografías ni identificadores biométricos. Los MP4 no se almacenan como bloques binarios en tablas.
 
 ## 5. Versiones exactas del entorno revisado
 

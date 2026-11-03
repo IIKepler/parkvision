@@ -1,0 +1,9 @@
+<section class="alert-scene" aria-label="Comparación visual de la alerta">
+<span class="eyebrow">VISTA CENITAL DEMOSTRATIVA</span><h2>La zona de la alerta, de un vistazo</h2>
+<p>{{ scene.source }} · {% if scene.manual %}Prueba manual · instante histórico no disponible{% else %}MP4 {{ scene.seconds|floatformat:3 }} s{% endif %}</p>
+{% include 'partials/alert_scene.svg' %}
+<p class="info-inline">Distribución conceptual sin escala ni orientación geográfica. Cubiertas omitidas; los interiores ocultos no se reconstruyen. Los colores describen vehículos; la figura amarilla indica una persona detectada. El fondo no representa espacios libres.</p>
+<ul class="scene-key">{% for tile in scene.tiles %}<li><strong>Zona {{ tile.number }} · {{ tile.name }}</strong>: {{ tile.label }}{% if tile.target %} · Zona de la alerta{% endif %}</li>{% endfor %}</ul>
+<p>{{ scene.reason }}</p><p class="info-inline">La ilustración apoya la revisión; contrasta los resultados con la grabación. Las áreas sin cobertura siguen siendo no verificables.</p>
+<a class="secondary" href="?imagen=svg" download="zona-alerta.svg">Descargar imagen SVG</a>
+</section>

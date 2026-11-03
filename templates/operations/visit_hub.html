@@ -1,0 +1,8 @@
+<section id="visits" class="visit-hub card">
+  <div class="visit-context-heading"><div><h2>Visitas</h2><p>{{ visit_active_count }} sin salida registrada en esta cámara</p></div>
+  {% if visit_session %}<a class="primary" href="{% url 'monitoring' %}?source={{ selected_source.pk }}&amp;visits=1&amp;session={{ visit_session.pk }}#visits">Gestionar visitas</a>
+  {% elif not visit_setup_reason %}<form method="post" action="{% url 'simulation_create' visit_analysis.pk %}">{% csrf_token %}<input type="hidden" name="workspace" value="1"><button class="primary">Habilitar visitas</button></form>{% endif %}</div>
+  {% if visit_session %}<p class="muted">Revisa ingresos, autoriza tiempo y registra salidas. Las visitas usan su propio reloj de grabación; abrir este panel no cambia el monitoreo de plazas.</p>
+  {% elif visit_setup_reason %}<p class="muted">{{ visit_setup_reason }}</p>{% if user.is_administrator %}<a class="text-link" href="{% url 'zone_list' %}">Revisar zonas</a><span aria-hidden="true"> · </span><a class="text-link" href="{% url 'camera_list' %}">Revisar cámara y análisis</a>{% else %}<p class="muted">Solicita la preparación al administrador.</p>{% endif %}{% endif %}
+  {% if visit_sessions %}<details><summary>Historial de sesiones</summary><ul class="visit-session-history">{% for previous in visit_sessions %}<li><a href="{% url 'monitoring' %}?source={{ selected_source.pk }}&amp;visits=1&amp;session={{ previous.pk }}#visits">{{ previous.created_at|date:'d/m/Y H:i' }} · {% if previous.archived %}Archivada{% else %}Disponible{% endif %}</a></li>{% endfor %}</ul><a class="text-link" href="{% url 'visit_list' %}">Ver todo el historial</a></details>{% endif %}
+</section>

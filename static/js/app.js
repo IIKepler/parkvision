@@ -35,6 +35,21 @@ window.addEventListener('pageshow', () => {
   });
 });
 const menu = document.querySelector('.menu-toggle');
+const accountPanel = document.querySelector('[data-account-panel]');
+const accountToggle = document.querySelector('[data-account-toggle]');
+if (accountPanel && accountToggle) {
+  accountPanel.addEventListener('toggle', (event) => {
+    accountToggle.setAttribute('aria-expanded', String(event.newState === 'open'));
+  });
+  accountPanel.querySelector('[data-account-close]').addEventListener('click', () => {
+    accountPanel.hidePopover();
+    accountToggle.focus();
+  });
+  window.addEventListener('pageshow', () => {
+    if (accountPanel.matches(':popover-open')) accountPanel.hidePopover();
+    accountToggle.setAttribute('aria-expanded', 'false');
+  });
+}
 if (menu) {
   const closeMenu = () => {
     document.body.classList.remove('menu-open');

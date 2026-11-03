@@ -1,9 +1,16 @@
 from django.urls import path
 
 from accounts import views as accounts
-from operations import analysis, notifications, video, views, zone_views
+from operations import analysis, notifications, parking_views, video, views, visit_views, zone_views
 
 urlpatterns = [
+    path("zonas/eliminar-seleccion/", zone_views.zone_bulk_delete, name="zone_bulk_delete"),
+    path("zonas/<int:pk>/limite-visitas/", zone_views.visitor_limit, name="zone_visitor_limit"),
+    path("alertas/estacionamientos/<int:pk>/evidencia/", parking_views.evidence, name="parking_evidence"),
+    path("monitoreo/<int:pk>/estado/", parking_views.state, name="parking_state"),
+    path("monitoreo/<int:pk>/control/", parking_views.control, name="parking_control"),
+    path("alertas/estacionamientos/", parking_views.alerts, name="parking_alerts"),
+    path("alertas/estacionamientos/<int:pk>/reconocer/", parking_views.acknowledge, name="parking_acknowledge"),
     path("alertas/novedades/", notifications.notification_feed, name="notification_feed"),
     path("alertas/procesamiento/", notifications.processing_alert_list, name="processing_alert_list"),
     path(
@@ -17,8 +24,20 @@ urlpatterns = [
         name="processing_alert_acknowledge",
     ),
     path("zonas/", zone_views.zone_list, name="zone_list"),
+    path("visitas/", visit_views.visit_list, name="visit_list"),
+    path("visitas/analisis/<int:pk>/iniciar/", visit_views.simulation_create, name="simulation_create"),
+    path("visitas/sesion/<int:pk>/", visit_views.simulation_detail, name="simulation_detail"),
+    path("visitas/sesion/<int:pk>/estado/", visit_views.simulation_state, name="simulation_state"),
+    path("visitas/sesion/<int:pk>/control/", visit_views.simulation_control, name="simulation_control"),
+    path(
+        "visitas/sesion/<int:session_pk>/paso/<int:entry_pk>/",
+        visit_views.visit_register,
+        name="visit_register",
+    ),
+    path("visitas/<int:pk>/", visit_views.visit_detail, name="visit_detail"),
     path("zonas/nueva/", zone_views.zone_edit, name="zone_create"),
     path("zonas/<int:pk>/editar/", zone_views.zone_edit, name="zone_edit"),
+    path("zonas/<int:pk>/eliminar/", zone_views.zone_delete, name="zone_delete"),
     path("zonas/<int:pk>/evaluar/", zone_views.zone_evaluate, name="zone_evaluate"),
     path("zonas/<int:pk>/estado/", zone_views.zone_status, name="zone_status"),
     path("alertas/", zone_views.alert_list, name="alert_list"),

@@ -1,11 +1,20 @@
 {% extends 'base.html' %}{% load static %}{% block content %}
 <div class="page-heading"><div><span class="eyebrow">PRUEBAS SOBRE MP4</span><h1>Zonas</h1><p>{{ page_obj.paginator.count }} zonas · Sin validación en sitio piloto</p></div>{% if user.is_administrator %}<a class="primary" href="{% url 'zone_create' %}">Nueva zona</a>{% endif %}</div>
+<form method="get" class="camera-picker"><label for="zone-camera">Filtrar por cámara</label><select id="zone-camera" name="source"><option value="">Todas las cámaras</option>{% for camera in sources %}<option value="{{ camera.pk }}" {% if camera.pk == source_filter %}selected{% endif %}>{{ camera.name }}</option>{% endfor %}</select><button class="primary">Mostrar espacios</button><a class="secondary" href="{% url 'monitoring' %}{% if source_filter %}?source={{ source_filter }}{% endif %}">Ir a monitoreo</a></form>
+{% if user.is_administrator and page_obj %}<form method="post" action="{% url 'zone_bulk_delete' %}" id="zone-bulk-form" class="zone-selection-bar">{% csrf_token %}
+<label><input type="checkbox" data-zone-select-all> Seleccionar todas las zonas de esta página</label>
+<p data-zone-selection-count aria-live="polite">Ninguna zona seleccionada</p><button type="submit" class="secondary danger-button" data-zone-selection-submit>Eliminar seleccionadas</button><button type="button" class="secondary" data-zone-selection-clear hidden>Quitar selección</button>
+<small>La selección solo incluye esta página. Podrás revisar los nombres antes de eliminar.</small></form>{% endif %}
 <div class="source-list">{% for zone in page_obj %}
 <article class="source-row" data-zone-row data-status-url="{% url 'zone_status' zone.pk %}">
+{% if user.is_administrator %}<label class="zone-select-label"><input type="checkbox" name="zone_ids" value="{{ zone.pk }}" form="zone-bulk-form" data-zone-select aria-label="Seleccionar {{ zone.name }} · {{ zone.source.name }}"><span>Seleccionar</span></label>{% endif %}
 <div class="source-description"><h2>{{ zone.name }}</h2><p>{{ zone.source.name }} · Revisión {{ zone.revision }} · Umbral {{ zone.threshold_seconds }} s</p><small data-zone-detail>{{ zone.summary.detail }}</small></div>
 <span class="badge {% if zone.is_enabled %}neutral{% else %}warning{% endif %}" data-zone-label>{{ zone.summary.label }}</span>
 {% if not zone.is_enabled %}<span class="badge neutral">Inactiva</span>{% endif %}
-{% if user.is_administrator %}<div class="source-actions"><a href="{% url 'zone_edit' zone.pk %}">Editar</a>{% if zone.is_enabled %}<form method="post" action="{% url 'zone_evaluate' zone.pk %}">{% csrf_token %}<button class="secondary" type="submit">Evaluar detecciones</button></form>{% endif %}</div>{% endif %}
+{% if zone.is_entry %}<span class="badge neutral">Entrada</span>{% endif %}
+{% if zone.is_parking %}<span class="badge neutral">Estacionamiento{% if zone.is_visitor %} · Visitas · {{ zone.visitor_limit_label }}{% else %} · Visitas sin asignar{% endif %}</span>{% endif %}
+{% if zone.is_enabled and zone.is_parking and zone.is_visitor and not zone.is_entry %}<a class="secondary" href="{% url 'zone_visitor_limit' zone.pk %}">Cambiar límite de visitas</a>{% endif %}
+{% if user.is_administrator %}<div class="source-actions"><a href="{% url 'zone_edit' zone.pk %}">Editar</a>{% if zone.is_enabled %}<form method="post" action="{% url 'zone_evaluate' zone.pk %}">{% csrf_token %}<button class="secondary" type="submit">Evaluar detecciones</button></form>{% endif %}<a class="secondary danger-button" href="{% url 'zone_delete' zone.pk %}">{% include 'partials/icon.html' with name='trash' %}Eliminar zona</a></div>{% endif %}
 </article>{% empty %}<div class="video-empty"><h2>Sin zonas configuradas</h2><p>Videos disponibles en la biblioteca de cámaras.</p><a class="secondary" href="{% url 'camera_list' %}">Ver cámaras</a></div>{% endfor %}</div>
 {% include 'partials/pagination.html' %}
 <script src="{% static 'js/zones.js' %}" defer></script>

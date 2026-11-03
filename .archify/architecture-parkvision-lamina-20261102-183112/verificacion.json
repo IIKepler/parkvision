@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "source": "Archify candidate from previous version",
+  "checks": {
+    "components": 7,
+    "relationships": 8,
+    "keyboard_details": "pass",
+    "zoom_fit": "pass",
+    "desktop_mobile_containment": "pass",
+    "javascript_errors": [],
+    "png_export": "pass"
+  },
+  "artifacts": {
+    "parkvision-arquitectura.html": "ca661baa1dc588ea5b878055f770bc5ec8e8db8a96cef9cb3352d9acd923100c",
+    "parkvision-arquitectura.svg": "d57c47c58c7f88d37a4571e38ef6fdae192be9e4d4cc74e86d46244f777f1c00",
+    "parkvision-arquitectura.png": "0d9a65feb4a8a744cbb437f81f7f74e3db6098bcc6b70a73b2d80b519ec396e7"
+  },
+  "note": "Custom SVG presentation; this is browser verification, not a new Archify finalize receipt."
+}

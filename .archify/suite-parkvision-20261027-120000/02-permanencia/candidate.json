@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ParkVision IA · Control de permanencia · plazas MP4",
+    "output": ".archify/suite-parkvision-20261027-120000/02-permanencia/02-permanencia.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "d0e3dfdb80b1815dd106746fea17a226fd12675d",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Condiciones que cambian el resultado",
+      "items": [
+        "Sin vencimiento: la sesión sigue; cada tick vuelve a comprobar.",
+        "Hueco de muestras → desconocido; conserva inicio de permanencia. Libre confirmado cierra la permanencia.",
+        "Manual: control explícito y escala 1/60; no usa cronología detectada.",
+        "Visitas de entrada usan SimulationSession / Visit / VisitAlert, reloj independiente; no confundir con plazas."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura y evidencia",
+      "items": [
+        "Instantánea local del 27-10-2026; no equivale al commit remoto.",
+        "Inspección estática: no acredita operación ni precisión en terreno.",
+        "Interfaz del visor con fallback inglés; contenido en español."
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "web",
+      "label": "Control persistente de plazas"
+    },
+    {
+      "id": "human",
+      "label": "Operador / revisión"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "create",
+      "type": "backend",
+      "label": "Crear sesión",
+      "sublabel": "Análisis completo y zonas",
+      "sources": [
+        {
+          "path": "operations/parking_views.py",
+          "line": 63
+        }
+      ],
+      "lane": "web",
+      "col": 0,
+      "width": 160
+    },
+    {
+      "id": "timeline",
+      "type": "backend",
+      "label": "Fijar cronología",
+      "sublabel": "Ocupado 2 s / libre 3 s",
+      "sources": [
+        {
+          "path": "operations/parking.py",
+          "line": 25
+        }
+      ],
+      "lane": "web",
+      "col": 1,
+      "width": 160
+    },
+    {
+      "id": "tick",
+      "type": "backend",
+      "label": "Avanzar reloj MP4",
+      "sublabel": "Versión y posición válidas",
+      "sources": [
+        {
+          "path": "operations/parking_views.py",
+          "line": 99
+        }
+      ],
+      "lane": "web",
+      "col": 2,
+      "width": 160
+    },
+    {
+      "id": "expiry",
+      "type": "backend",
+      "label": "Comprobar plazo",
+      "sublabel": "Visita y permanencia abierta",
+      "sources": [
+        {
+          "path": "operations/parking.py",
+          "line": 70
+        }
+      ],
+      "lane": "web",
+      "col": 3,
+      "width": 160
+    },
+    {
+      "id": "alert",
+      "type": "backend",
+      "label": "Guardar aviso único",
+      "sublabel": "Sesión / plaza / permanencia",
+      "sources": [
+        {
+          "path": "operations/parking.py",
+          "line": 75
+        }
+      ],
+      "lane": "web",
+      "col": 4,
+      "width": 160
+    },
+    {
+      "id": "ack",
+      "type": "backend",
+      "label": "Revisar y reconocer",
+      "sublabel": "Operador autorizado",
+      "sources": [
+        {
+          "path": "operations/parking_views.py",
+          "line": 157
+        }
+      ],
+      "lane": "human",
+      "col": 5,
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "id": "create-timeline",
+      "to": "timeline",
+      "label": "Detección",
+      "from": "create"
+    },
+    {
+      "id": "timeline-tick",
+      "to": "tick",
+      "label": "",
+      "from": "timeline"
+    },
+    {
+      "id": "tick-expiry",
+      "to": "expiry",
+      "label": "",
+      "from": "tick"
+    },
+    {
+      "id": "expiry-alert",
+      "to": "alert",
+      "label": "Límite alcanzado",
+      "from": "expiry"
+    },
+    {
+      "id": "alert-ack",
+      "to": "ack",
+      "label": "",
+      "from": "alert"
+    }
+  ]
+}
