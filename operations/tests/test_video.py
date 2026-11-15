@@ -77,9 +77,9 @@ class VideoTests(TestCase):
         self.assertEqual(AuditEvent.objects.filter(action="video_created").count(), 2)
         self.assertContains(self.client.get(reverse("audit_history")), "Acceso norte")
         monitoring = self.client.get(reverse("monitoring"))
-        self.assertContains(monitoring, "<video", count=1)
+        self.assertContains(monitoring, "<video", count=2)
         for source in VideoSource.objects.all():
-            self.assertContains(monitoring, f'<option value="{source.pk}"')
+            self.assertContains(monitoring, f'data-source-id="{source.pk}"')
 
     def test_invalid_extension_header_empty_and_size_are_rejected(self):
         for filename, data in [("video.exe", PAYLOAD), ("video.mp4", b"not-mp4"), ("video.mp4", b"")]:
@@ -169,7 +169,9 @@ class VideoTests(TestCase):
         source.refresh_from_db()
         self.assertFalse(source.is_enabled)
         self.assertEqual(source.name, "Acceso sur")
-        self.assertNotContains(self.client.get(reverse("monitoring")), "<video")
+        response = self.client.get(reverse("monitoring"), follow=True)
+        self.assertRedirects(response, reverse("live_monitor"))
+        self.assertNotContains(response, "<video")
         self.assertTrue(AuditEvent.objects.filter(action="video_updated").exists())
         url = reverse("camera_delete", args=[source.pk])
         self.assertEqual(self.client.get(url).status_code, 200)

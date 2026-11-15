@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "df00548b-287c-49c3-bab4-6f9013cd328e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\docs\\diagramas\\revision-docente\\archify\\04b\\candidate.json",
+  "output": "D:\\ParkVisionIA\\docs\\diagramas\\revision-docente\\archify\\04b\\figura.html",
+  "specification": {
+    "sha256": "a854a1180d47eadfe459575a38be52c99ffde91ff48975fa742f408112225a6d",
+    "bytes": 4900
+  },
+  "artifact": {
+    "sha256": "8303bf3dba89774a3cc723e74f5a9227943a1e9f11046a2440ac92a11909a787",
+    "bytes": 762906
+  }
+}

@@ -39,6 +39,10 @@ def observe_processing(user):
         .annotate(last_result=Coalesce("result_at", "started_at", "created_at"))
         .filter(last_result__lt=now - timedelta(seconds=30))
     )
+    from .models import LiveCamera
+
+    if LiveCamera.objects.filter(is_enabled=True, desired="running").exists():
+        stalled = stalled.exclude(status="queued")
     for job in stalled.exclude(processing_alerts__kind=ProcessingAlert.Kind.STALLED).iterator():
         ProcessingAlert.objects.get_or_create(
             analysis=job,
@@ -129,9 +133,32 @@ def notification_feed(request):
         }
         for a in parking.order_by("-pk")[:20]
     )
+    from .live_views import visible_alerts as visible_live_alerts
+
+    live = visible_live_alerts(request.user).filter(acknowledged_at=None)
+    items.extend(
+        dict(
+            id=f"live-{a.pk}",
+            title="Plazo de plaza en vivo excedido",
+            reason=a.reason,
+            source=a.stay.session.camera.name,
+            zone=a.stay.zone_name,
+            created_at=a.created_at.isoformat(),
+            detail=f"En vivo · sesión #{a.stay.session_id} · hora del servidor",
+            sound=False,
+            url=reverse("live_history"),
+        )
+        for a in live.order_by("-pk")[:20]
+    )
     items.sort(key=lambda item: item["created_at"], reverse=True)
+    from .notification_reviews import decorate
+
+    decorate(items)
     return JsonResponse(
-        {"items": items, "total": presence.count() + technical.count() + visits.count() + parking.count()}
+        {
+            "items": items,
+            "total": presence.count() + technical.count() + visits.count() + parking.count() + live.count(),
+        }
     )
 
 

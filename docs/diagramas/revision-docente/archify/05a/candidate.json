@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 5a · Contratos entre componentes",
+    "subtitle": "UML · interfaces requeridas y provistas en el servidor de destino",
+    "output": "docs/diagramas/revision-docente/archify/05a/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "Cada conexión indica su contrato. La proyección de lectura reside en el recinto y el sincronizador toma eventos persistidos de PostgreSQL.",
+        "Red de cámaras · sesión por canal",
+        "Local · canal, secuencia, captura, recepción y validez",
+        "Local · geometría, confianza y versión del modelo",
+        "Local · instante, zona y continuidad revisable",
+        "Local · estancia, hueco e incidencia con clave única",
+        "Django presenta el motivo al guardia autenticado",
+        "Local · reintento idempotente y acuse por versión",
+        "Red · GET de zona, categoría, instante y estado"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 22, 47 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "l0",
+      "type": "external",
+      "label": "Cámaras IP",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r0",
+      "type": "backend",
+      "label": "Adaptador",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "external",
+      "label": "Captura por canal",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "backend",
+      "label": "Analítica YOLO",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "external",
+      "label": "Analítica YOLO",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "backend",
+      "label": "Seguimiento",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "external",
+      "label": "Seguimiento",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "backend",
+      "label": "Reglas",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "external",
+      "label": "Reglas",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "backend",
+      "label": "PostgreSQL",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l5",
+      "type": "external",
+      "label": "PostgreSQL",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "backend",
+      "label": "Web y alertas",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l6",
+      "type": "external",
+      "label": "Sincronizador",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r6",
+      "type": "backend",
+      "label": "Vista de lectura",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l7",
+      "type": "external",
+      "label": "API de consulta",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        812
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r7",
+      "type": "backend",
+      "label": "Cliente remoto",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        812
+      ],
+      "size": [
+        175,
+        62
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "l0",
+      "to": "r0",
+      "label": "RTSP / video"
+    },
+    {
+      "from": "l1",
+      "to": "r1",
+      "label": "Fotograma válido"
+    },
+    {
+      "from": "l2",
+      "to": "r2",
+      "label": "Cajas y clase"
+    },
+    {
+      "from": "l3",
+      "to": "r3",
+      "label": "Track del canal"
+    },
+    {
+      "from": "l4",
+      "to": "r4",
+      "label": "SQL transaccional"
+    },
+    {
+      "from": "l5",
+      "to": "r5",
+      "label": "Incidencia"
+    },
+    {
+      "from": "l6",
+      "to": "r6",
+      "label": "Evento y versión"
+    },
+    {
+      "from": "l7",
+      "to": "r7",
+      "label": "HTTPS / VPN"
+    }
+  ]
+}

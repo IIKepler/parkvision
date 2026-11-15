@@ -44,18 +44,21 @@ class RunLocalTests(SimpleTestCase):
         weights.start().is_file.return_value = True
         self.addCleanup(weights.stop)
         self.processor_running.return_value = False
-        self.worker, self.web = MagicMock(), MagicMock()
-        self.worker.poll.return_value = self.web.poll.return_value = None
-        self.subprocess.Popen.side_effect = [self.worker, self.web]
+        self.worker, self.live, self.web = MagicMock(), MagicMock(), MagicMock()
+        self.worker.poll.return_value = self.live.poll.return_value = self.web.poll.return_value = None
+        self.subprocess.Popen.side_effect = [self.worker, self.live, self.web]
         self.time.sleep.side_effect = KeyboardInterrupt
 
     def test_starts_both_and_stops_only_owned_processes(self):
         self.command.handle(port=8000)
         calls = self.subprocess.Popen.call_args_list
         self.assertEqual(calls[0].args[0][-2:], ["manage.py", "analyze_videos"])
-        self.assertIn("uvicorn", calls[1].args[0])
-        self.assertIn("127.0.0.1", calls[1].args[0])
-        self.assertEqual([call.args[0] for call in self.stop_child.call_args_list], [self.web, self.worker])
+        self.assertEqual(calls[1].args[0][-2:], ["manage.py", "monitor_live_camera"])
+        self.assertIn("uvicorn", calls[2].args[0])
+        self.assertIn("127.0.0.1", calls[2].args[0])
+        self.assertEqual(
+            [call.args[0] for call in self.stop_child.call_args_list], [self.web, self.live, self.worker]
+        )
 
     def test_reuses_existing_worker_without_stopping_it(self):
         self.processor_running.return_value = True
@@ -68,7 +71,7 @@ class RunLocalTests(SimpleTestCase):
         self.worker.poll.return_value = 1
         with self.assertRaisesMessage(CommandError, "YOLO se detuvo"):
             self.command.handle(port=8000)
-        self.assertEqual(self.stop_child.call_count, 2)
+        self.assertEqual(self.stop_child.call_count, 3)
 
     def test_failed_web_launch_cleans_up_worker(self):
         self.subprocess.Popen.side_effect = [self.worker, OSError("launch failed")]

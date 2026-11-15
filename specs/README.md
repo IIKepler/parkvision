@@ -1,5 +1,7 @@
 # Especificaciones de ParkVision IA
 
+013: [Operación en vivo y simplificación del guardia](013-operacion-vivo/spec.md), propuesta del 13-11-2026. Incluye turnos, SMS configurable y retiro definitivo MP4 solicitado. Plan y tareas preparados, implementación pendiente de aprobación conjunta. Siguiente número libre: 014.
+
 Índice creado el 10 de octubre de 2026. Complementa la documentación existente; no sustituye los incrementos históricos ni crea apps Django nuevas. Método: [SDD](../docs/METODO_SDD.md).
 
 | Spec | Capacidad | Estado documental y técnico | Autorización actual |
@@ -13,7 +15,7 @@
 
 007: [Monitoreo de estacionamientos MP4](007-monitoreo-estacionamientos/spec.md), implementado con autorización del 17-10-2026. Evidencia en su validación.
 
-Siguiente número libre: **012**, sujeto a revisar este índice antes de usarlo. Una spec puede afectar varios módulos; no obliga a crear una app.
+Siguiente número libre: **013**, sujeto a revisar este índice antes de usarlo. Una spec puede afectar varios módulos; no obliga a crear una app.
 
 Cada carpeta contiene `spec.md`, `plan.md`, `tasks.md` y `validation.md`. Las [plantillas](_templates/spec.md) son ayudas sin requisitos aprobados. No confundir los placeholders de `_templates` con pendientes de las specs reales.
 
@@ -25,4 +27,6 @@ Las reglas detalladas se mantienen en la spec; los manuales explican uso y opera
 
 010: [Visitas simples dentro de Monitoreo](010-visitas-simplificadas/spec.md), autorizada con «dale» e implementada el 21-10-2026; 172 pruebas PostgreSQL y recorrido Edge aprobados, aceptación del usuario pendiente.
 
-011: [Cámara en vivo local](011-camara-en-vivo/spec.md), propuesta documental del 27-10-2026 para una cámara Android fija, plazas y permanencia real. Sin código ni dispositivo probado; esperar cierre del cuadro comparativo e indicación de continuar sobre el alcance presentado. Red local pendiente de comprobación física. Incluye plan, tareas, matriz de validación y guía preliminar del tour posterior. Siguiente número libre: **012**.
+011: [Cámara en vivo local](011-camara-en-vivo/spec.md), implementada con aprobación conjunta 012 el 09-11-2026. Captura MJPEG, worker, zonas, permanencia y avisos verificados con fixtures; smoke con pesos locales aprobado. 0013/0014 aplicadas tras recuperación comprobada. Android real, rendimiento de campo y aceptación pendientes.
+
+012: [Monitoreo en mosaico](012-monitoreo-mosaico/spec.md), aprobado con «Si» e implementado el 09-11-2026: cuatro MP4, inicio al reproducir, Visitas aparte, dashboards por rol e integración 011. Regresión PostgreSQL y recorridos Edge aprobados; [evidencia y límites](012-monitoreo-mosaico/validation.md). Sin entrenamiento ni publicación. Próximo número libre: **013**.

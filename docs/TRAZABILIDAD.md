@@ -1,5 +1,37 @@
 # Trazabilidad del proyecto
 
+## Implementación vigente 012 + 011 · 09-11-2026
+
+Autorización del alcance conjunto: «Si». [Resultados y límites](../specs/012-monitoreo-mosaico/validation.md). Las tablas de propuesta posteriores se conservan como historia, sin renumerar HU/RF/RNF ni cambiar COBIT.
+
+| Requisito | Tareas | Código final | Comprobación |
+|---|---|---|---|
+| RF-012-01/02/07, RNF-012-01 | T-012-03/07 | views.monitoring, monitor_grid/monitor_tile, monitor_grid.css/js | 4 fichas, paginación, detalle/Escape, ambos temas, medidas DOM y móvil en check_monitor_grid_ui |
+| RF-012-03/04, RNF-012-02 | T-012-04/07 | parking_views.control ensure, parking.js | PostgreSQL: dos clientes concurrentes reutilizan; manual/finalizado/zonas incompatibles no reemplazados; UI play/pausa/manual |
+| RF-012-05 | T-012-05/07 | visit_views, visit_center, base, redirección monitoring | test_visit_workspace adaptado y check_visit_workspace_ui: registro, plazo, revisión, salida y enlaces |
+| RF-012-08/09/10/11, RNF-012-04 | T-012-11/12/13/14 | monitor_metrics, dashboard_metrics, monitor_metrics.js, HUD | counts/cobertura/desconocido, snapshots, fuentes habilitadas, GET sin mutación, payload por rol; UI guard/admin |
+| RF-012-06, RF-011-01/02/03/04, RNF-011-02/04 | T-012-06/14, T-011-03/05 | live_views, modelos Live*, rutas /monitoreo/vivo, live_monitor.html/js | auth/CSRF/roles, endpoint literal privado, geometría y prueba de imagen firmada, frescura/secuencia; UI sintética |
+| RF-011-05/06/07/08, RNF-011-01/03 | T-011-04/06/07 | live_state, live_worker, live_transport, monitor_live_camera, analyze_videos/runlocal, notifications | 2/3 s, hueco/estancia/aviso único, reconocimiento sin salida, cola MJPEG acotada, no redirects, exclusión/prioridad GPU; smoke con pesos locales |
+| RNF-012-02, RNF-011-03 | T-012-08, T-011-03/08 | migraciones 0013/0014, verify_monitor_migration | Restauración nueva y SHA-256 iguales: 27 tablas/8.694 filas previas; operativo migrado sin reinicializar |
+| RNF-012-03, RF-012-06, RF/RNF-011 | T-012-09, T-011-02/07 | Guía MONITOREO_MOSAICO_VIVO | Android/red/maqueta/rendimiento sostenido pendientes; no confundir fixture con piloto |
+| Todos | T-012-01/02/10 | specs/planes/tareas/validación, DECISIONES D-024, ESTADO, manual | Línea base 172 → regresión 194; aceptación del usuario pendiente |
+
+Sustituciones autorizadas: RF-007-10/11 (inicio al reproducir y detalle), RF-010-01/05 (ubicación de Visitas), limitadas a esa presentación/activación; historial y contratos previos conservados.
+
+## Monitoreo en mosaico 012 · propuesta 09-11-2026
+
+| Requisito | Tareas propuestas | Integración prevista | Evidencia actual |
+|---|---|---|---|
+| RF-012-01/02/07, RNF-012-01/03 | T-012-03/07 | views.monitoring, monitoring/parciales, parking.css/js, app.js/analysis.js | Inspección: una fuente por página, controles DOM obligatorios; UI de mosaico no implementada |
+| RF-012-03/04, RNF-012-02 | T-012-04/07 | parking_views.control y parking.js; operación ensure aditiva propuesta | Aclaración del usuario; create existente no es idempotente; pruebas pendientes |
+| RF-012-05 | T-012-05/07 | visit_views, visits y parciales, base, enlaces heredados | Visitas actuales integradas; traslado no implementado |
+| RF-012-06 y RF/RNF-011 | T-012-06/08/09 | Plan 011 reutilizado: modelos aditivos, captura/worker, vistas/UI, avisos | Sin cámara real ni migración nueva; pruebas sintéticas/físicas pendientes |
+| RF-012-08/09 | T-012-12/14/07 | HUD existente, monitoring/dashboard y CSS/JS locales | Solicitud de métricas/colores; no se copiaron valores de las imágenes ni se implementó aún |
+| RF-012-10/11, RNF-012-04 | T-012-11/13/14/07 | Agregador de lectura propuesto, views.dashboard, respuestas por rol y gráfico por cámara | Inspección de snapshots y feed POST; fórmulas y denominadores documentados, pruebas pendientes |
+| Todos | T-012-01/02/10 | Spec, plan, validación y documentación | Documentación preparada; pip check/manage.py check de revisión inicial aprobados, no validación del incremento |
+
+[Spec 012](../specs/012-monitoreo-mosaico/spec.md) registra sustituciones propuestas de RF-007-10/11 y RF-010-01/05, conservando IDs e historia. [Plan](../specs/012-monitoreo-mosaico/plan.md), [tareas](../specs/012-monitoreo-mosaico/tasks.md), [matriz de validación](../specs/012-monitoreo-mosaico/validation.md). No hay cambios de código aprobados por esta tabla ni aceptación inferida.
+
 ## Cámara en vivo 011 · propuesta 27-10-2026
 
 | Requisito | Tareas propuestas | Código previsto, aún inexistente | Evidencia |
@@ -234,3 +266,17 @@ RF-003-10 → T-003-13: zone_views.delete_locked_zone/zone_bulk_delete, ruta zon
 |---|---|---|---|
 | RF-009-01, RF-009-02 | T-009-01, T-009-02 | `static/css/identity.css`, inclusión en `templates/base.html` | [Validación 009](../specs/009-estilo-petroleo-verde/validation.md) |
 | RNF-009-01, RNF-009-02 | T-009-03 | Sin cambios backend; temas, foco y estados conservados | [Validación 009](../specs/009-estilo-petroleo-verde/validation.md) |
+
+T-013-09 → presentación 013: static/css/modern.css y templates/base.html; check_identity_ui.py, 192 comprobaciones aprobadas el 15-11-2026. Evidencia en specs/013-operacion-vivo/validation.md.
+
+T-013-10 → RF-013-01: templates/base.html, operations/monitor_grid.html, live_monitor.html y visit_center.html; test_visit_workspace (5) y check_visit_workspace_ui (26 capturas) aprobados 15-11-2026.
+
+T-013-11 → revisión de avisos 013: notification_reviews.py, notification_history*.html, notifications.py/js y notifications.html, modern.css, config/urls.py. Pruebas test_notification_reviews y test_notifications: 12 aprobadas. check_notification_review_ui: seis capturas, descarte/corrección y borrador estable aprobados. Evidencia en validación 013.
+
+RF-013-06 → T-013-06: retiro de cinco fuentes y archivos operativos mediante camera_delete, respaldo/restauración/fingerprint y conteos cero. Registro privado runtime/backups/retiro_mp4_20261115_081733/report.json. RF-013-02: acceso en vivo desde Monitoreo sin MP4, guía IP Webcam y prueba de imagen existente. 36 pruebas aprobadas, celular real pendiente.
+
+T-013-12 → corrección de cámara 011/013: live_worker.clear_cache/publish, live_views.frame/control y live_monitor.js/html. test_monitor_increment ampliado; 38 pruebas PostgreSQL y check_monitor_grid_ui con 23 capturas y continuidad 362 muestras/13 frames/cero blancos. Cámara física pendiente de endpoint accesible. Validación 013.
+
+T-013-13 → fluidez solicitada: static/js/live_monitor.js (100 ms, pausa en segundo plano), scripts/check_monitor_grid_ui.py (mínimo 24 imágenes en prueba de seis segundos). Resultado 55 imágenes, 362 muestras y cero blancos. Validación 013.
+
+T-013-14 → fluidez de análisis activo: live_worker.publish_preview/run, live_state.preview_payload, live_views.preview_frame, live_transport.capture con secuencia inicial y live_monitor.js/html. Recarga conservadora monitor_live_camera --resume. test_monitor_increment ampliado: 41 pruebas combinadas aprobadas. check_monitor_grid_ui: 23 capturas, analyzed_video_continuity 56 imágenes/6 s y cero blancos. Validación 013.

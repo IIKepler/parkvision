@@ -164,8 +164,8 @@ def main():
                     expect(page.locator("[data-entry-evidence] video")).to_have_js_property("readyState", 4)
 
                 login("guard")
-                page.goto(base + f"/monitoreo/?source={source.pk}")
-                expect(page.locator('.sidebar a[href="/visitas/"]')).to_have_count(0)
+                page.goto(base + f"/visitas/?source={source.pk}")
+                expect(page.locator('.sidebar a[href="/visitas/"]')).to_have_count(1)
                 page.get_by_role("button", name="Habilitar visitas").click()
                 expect(page.locator("[data-simulation]")).to_be_visible()
                 expect(page.locator("video")).to_have_count(1)
@@ -220,7 +220,7 @@ def main():
                             expect(
                                 page.get_by_role("link", name="Revisar", exact=True)
                             ).to_be_focused()
-                page.goto(base + f"/monitoreo/?source={other.pk}")
+                page.goto(base + f"/visitas/?source={other.pk}")
                 expect(
                     page.get_by_text(
                         "Configura una zona de entrada en Zonas para registrar visitas en esta cámara."

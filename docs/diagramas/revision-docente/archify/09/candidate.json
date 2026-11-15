@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 9 · Arquitectura de producción",
+    "subtitle": "Servicio para estacionamientos privados · condominio de Chillán",
+    "output": "docs/diagramas/revision-docente/archify/09/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "La ruta operativa lleva la observación al guardia. Una segunda ruta publica únicamente metadatos que el administrador remoto consulta por VPN.",
+        "Exterior y red PoE → servidor local",
+        "OpenCV, YOLO y seguimiento con identificador local",
+        "Contrastar V-01, permiso, hueco y destino observado",
+        "Servidor · incidencia, revisión y referencias a evidencia privada",
+        "Django en el servidor → puesto de conserjería · decisión humana",
+        "Servidor local · publicar proyección de metadatos",
+        "Servidor local · consulta autenticada sin teléfono ni imágenes",
+        "Perímetro VPN → equipo remoto · solo lectura"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 31, 47 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "cams",
+      "type": "external",
+      "label": "Cuatro cámaras IP",
+      "sublabel": "Exterior · red PoE",
+      "pos": [
+        60,
+        85
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "capt",
+      "type": "backend",
+      "label": "Captura por canal",
+      "sublabel": "Servidor · colas acotadas",
+      "pos": [
+        415,
+        85
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "infer",
+      "type": "backend",
+      "label": "Analítica local",
+      "sublabel": "YOLO y seguimiento",
+      "pos": [
+        770,
+        85
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "rule",
+      "type": "backend",
+      "label": "Reglas de plaza",
+      "sublabel": "Zona, permiso y huecos",
+      "pos": [
+        770,
+        240
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Evento único y revisión",
+      "pos": [
+        770,
+        395
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Django",
+      "sublabel": "Aviso y evidencia local",
+      "pos": [
+        415,
+        395
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "external",
+      "label": "Guardia",
+      "sublabel": "Puesto de conserjería",
+      "pos": [
+        60,
+        395
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "backend",
+      "label": "Sincronizador",
+      "sublabel": "Proyección versionada",
+      "pos": [
+        770,
+        550
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "api",
+      "type": "security",
+      "label": "API del recinto",
+      "sublabel": "Metadatos de lectura",
+      "pos": [
+        415,
+        550
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "remote",
+      "type": "external",
+      "label": "Administrador remoto",
+      "sublabel": "Equipo externo · VPN",
+      "pos": [
+        60,
+        550
+      ],
+      "size": [
+        176,
+        68
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "cams",
+      "to": "capt",
+      "label": "Video RTSP"
+    },
+    {
+      "from": "capt",
+      "to": "infer",
+      "label": "Frame válido"
+    },
+    {
+      "from": "infer",
+      "to": "rule",
+      "label": "Observación"
+    },
+    {
+      "from": "rule",
+      "to": "pg",
+      "label": "Evento y versión"
+    },
+    {
+      "from": "pg",
+      "to": "web",
+      "label": "Incidencia"
+    },
+    {
+      "from": "web",
+      "to": "guard",
+      "label": "Alerta local"
+    },
+    {
+      "from": "pg",
+      "to": "sync",
+      "label": "Evento único"
+    },
+    {
+      "from": "sync",
+      "to": "api",
+      "label": "Vista local"
+    },
+    {
+      "from": "api",
+      "to": "remote",
+      "label": "HTTPS por VPN"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Servidor local del condominio · propuesto",
+      "wraps": [
+        "capt",
+        "infer",
+        "rule",
+        "pg",
+        "web",
+        "sync",
+        "api"
+      ],
+      "pad": 17
+    }
+  ]
+}

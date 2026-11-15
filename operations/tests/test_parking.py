@@ -191,7 +191,7 @@ class ParkingTests(TestCase):
         self.assertEqual(self.command("tick", cursor_ms=1000).status_code, 400)
 
     def test_monitoring_and_alert_page_render(self):
-        self.assertContains(self.client.get(reverse("monitoring")), "Monitoreo de espacios")
+        self.assertContains(self.client.get(reverse("monitoring")), "data-parking-monitor")
         self.assertContains(self.client.get(reverse("parking_alerts")), "Plazos de estacionamiento")
         self.client.force_login(self.admin)
         self.assertContains(self.client.get(reverse("monitoring")), "data-account-settings")

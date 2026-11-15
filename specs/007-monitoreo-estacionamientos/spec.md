@@ -1,5 +1,7 @@
 # 007 Monitoreo de estacionamientos MP4
 
+Revisión 09-11-2026: [012](../012-monitoreo-mosaico/spec.md) propone sustituir la fuente única y RF-007-10/11 en lo relativo al play por defecto e inicio separado. El usuario aclara inicio al reproducir; la implementación de 012 sigue pendiente de aprobación. Se conserva íntegra la historia siguiente, sesiones, modo manual y reglas de estado/tiempo; no se afirma que la sustitución ya esté integrada.
+
 Autorización directa del usuario el 17-10-2026: implementar rediseño sobrio y legible para personas mayores, dibujar manualmente espacios sobre grabaciones existentes, temporizador automático de visitas (dos horas) y alertas internas. Sin mensajes externos ni cámaras en vivo. Conserva 001–006 y sus datos.
 
 - RF-007-01: espacios poligonales editables mediante Zonas, clasificación de visita explícita y límite configurable de 7200 s inicial. No inferir visitas por color o posición.
@@ -23,3 +25,5 @@ RF-007-12 (20-10-2026), solicitud directa del usuario: configurar límite de vis
 
 
 RF-007-13 (20-10-2026), aclaración explícita del usuario: «Permitir al guardia cambiar el límite de visitas». Administrador y guardia pueden usar un formulario dedicado de cantidad/unidad para zonas habilitadas de visitas; guardia solo con fuente habilitada. POST/CSRF y actor activo comprobados en servidor, bloqueo y auditoría antes/después. No permite editar geometría, clasificación, nombre u otros campos mediante ese formulario. Cambio aumenta revisión solo si varían los segundos; sesiones anteriores mantienen snapshot y el control existente exige nueva sesión al cambiar configuración. Sin migración ni modificación retroactiva de alertas.
+
+Actualización 09-11-2026: sustitución de presentación/inicio aprobada e implementada mediante 012. RF-007-10/11 conservan su historia; el mosaico activa registro automático compatible al reproducir y deja revisión/manual en detalle. Ver validación 012 para pruebas actuales.

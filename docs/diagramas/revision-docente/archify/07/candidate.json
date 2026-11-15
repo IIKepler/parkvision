@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 7 · Topología de comunicaciones",
+    "subtitle": "Red de producción · iniciador, retorno y límites de confianza",
+    "output": "docs/diagramas/revision-docente/archify/07/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "Sin Internet siguen funcionando cámaras, reglas, base local y conserjería. La consulta remota se recupera al restablecer el túnel.",
+        "VLAN cámaras vía switch PoE · TCP 554 propuesto, ACL por origen",
+        "RTSP intercalado TCP en la sesión solicitada · validar firmware",
+        "VLAN operadores → servicios · sesión, rol y CSRF en escritura",
+        "Internet → perímetro · WireGuard UDP 51820 propuesto",
+        "ACL de administración → solo metadatos · registrar y revocar acceso",
+        "Segmento de servicios · puerto privado, acceso por rol"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 26, 27 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "l0",
+      "type": "external",
+      "label": "Servidor local",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r0",
+      "type": "backend",
+      "label": "4 cámaras IP",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "external",
+      "label": "4 cámaras IP",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "backend",
+      "label": "Capturadores",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "external",
+      "label": "Puesto de guardia",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "backend",
+      "label": "Web local",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "external",
+      "label": "Equipo remoto",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "backend",
+      "label": "Gateway VPN",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "external",
+      "label": "Cliente en VPN",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "backend",
+      "label": "API de lectura",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l5",
+      "type": "external",
+      "label": "Aplicación local",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "backend",
+      "label": "PostgreSQL",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "l0",
+      "to": "r0",
+      "label": "RTSP SETUP / PLAY"
+    },
+    {
+      "from": "l1",
+      "to": "r1",
+      "label": "Video de retorno"
+    },
+    {
+      "from": "l2",
+      "to": "r2",
+      "label": "HTTPS 443"
+    },
+    {
+      "from": "l3",
+      "to": "r3",
+      "label": "VPN autenticada"
+    },
+    {
+      "from": "l4",
+      "to": "r4",
+      "label": "GET HTTPS 443"
+    },
+    {
+      "from": "l5",
+      "to": "r5",
+      "label": "SQL TCP 5432"
+    }
+  ]
+}

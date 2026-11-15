@@ -1,5 +1,9 @@
 # Alcance del proyecto
 
+## Ampliación autorizada 012 + 011 · 09-11-2026
+
+Se implementa el mosaico MP4 y los paneles por rol definidos en [012](../specs/012-monitoreo-mosaico/spec.md), y una cámara MJPEG privada con plazas/permanencia en vivo según [011](../specs/011-camara-en-vivo/spec.md). Visitas vuelve a una sección propia y reproducir activa el registro MP4 compatible; sustituye únicamente esas reglas de presentación/inicio de 007/010, conservando su historia e IDs. La cámara real y precisión siguen sin validación física; prueba sintética no equivale a piloto. [Uso/límites](MONITOREO_MOSAICO_VIVO.md). No se modifican HU/RF/RNF históricos ni COBIT 2019.
+
 ## Ampliación autorizada 007 · 17-10-2026
 
 Incluye ocupación estimada por plaza en MP4, contornos manuales editables, clasificación explícita de visitas, límite inicial de dos horas y avisos internos; prueba manual con escala acelerada diferenciada. Rediseño sobrio y legible con navegación por secciones. Sustituye cualquier descripción histórica de ocupación MP4 como no implementada; ocupación real certificada, RTSP e identidad siguen fuera del incremento. [Spec](../specs/007-monitoreo-estacionamientos/spec.md).

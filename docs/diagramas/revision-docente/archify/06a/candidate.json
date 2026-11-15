@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 6a · Datos del prototipo MP4",
+    "subtitle": "Entidad–relación · selección de relaciones físicas existentes",
+    "output": "docs/diagramas/revision-docente/archify/06a/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "21582c1856b061093cdb851de57e1780fd1e1be4",
+      "link_mode": "local-only"
+    }
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Implementado · inspección local",
+      "items": [
+        "Una visita de acceso pertenece a SimulationSession. La reproducción de plazas usa ParkingPlayback y mantiene su propio reloj.",
+        "PK id → FK source_id · cola por fuente",
+        "PK id → FK analysis_id · cajas en timestamp_ms",
+        "FK zone_id y analysis_id · snapshot por revisión",
+        "FK evaluation_id · track_id local al análisis",
+        "FK session_id y entry_id · duración y due_ms",
+        "FK visit_id única · salida opcional en Visit",
+        "FK source_id · analysis_id opcional · reloj propio",
+        "FK playback_id · únicos playback, zona y estancia"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 24 del docente.",
+        "El README identifica los cambios de la copia de trabajo."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "l0",
+      "type": "database",
+      "label": "VideoSource",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "r0",
+      "type": "database",
+      "label": "VideoAnalysis",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "database",
+      "label": "VideoAnalysis",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "database",
+      "label": "DetectionFrame",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "database",
+      "label": "ParkingZone",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "ZoneEvaluation",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "database",
+      "label": "ZoneEvaluation",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "database",
+      "label": "EntryEvent",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "database",
+      "label": "SimulationSession",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "database",
+      "label": "Visit",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "type": "database",
+      "label": "Visit",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "database",
+      "label": "VisitAlert",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "type": "database",
+      "label": "VideoSource",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "r6",
+      "type": "database",
+      "label": "ParkingPlayback",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "l7",
+      "type": "database",
+      "label": "ParkingPlayback",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        812
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    },
+    {
+      "id": "r7",
+      "type": "database",
+      "label": "ParkingExpiry",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        812
+      ],
+      "size": [
+        175,
+        62
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "l0",
+      "to": "r0",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l1",
+      "to": "r1",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l2",
+      "to": "r2",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l3",
+      "to": "r3",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l4",
+      "to": "r4",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l5",
+      "to": "r5",
+      "label": "1 → 0..1"
+    },
+    {
+      "from": "l6",
+      "to": "r6",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l7",
+      "to": "r7",
+      "label": "1 → 0..N"
+    }
+  ]
+}

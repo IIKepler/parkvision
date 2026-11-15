@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Historial de revisión</h1><p>Aviso {{ notification_key }} · Las decisiones anteriores se conservan.</p>
+<a href="{% url 'notification_history_list' %}">Todas las revisiones</a>
+<a class="secondary" href="{{ evidence_url }}">Consultar evidencia del aviso</a>
+<section class="card">{% for record in decisions %}<article><h2>{% if record.details.decision == 'confirmed' %}Confirmada{% else %}Descartada{% endif %}</h2><p>{{ record.created_at|date:'d/m/Y H:i' }} · {{ record.actor.get_full_name }}</p><p>{{ record.details.note|default:"Sin observación adicional" }}</p></article>{% empty %}<p>Sin decisiones registradas desde la tarjeta de avisos.</p>{% endfor %}</section>
+<form method="post" action="{% url 'notification_review' notification_key %}" class="stack-form" data-review-history>{% csrf_token %}
+<input type="hidden" name="version" value="{{ review_version }}"><h2>Corregir decisión</h2>
+<label for="review-decision">Decisión</label><select id="review-decision" name="decision"><option value="confirmed">Confirmar alerta</option><option value="dismissed">Descartar alerta</option></select>
+<label for="review-note">Motivo de la corrección</label><textarea id="review-note" name="note" maxlength="500" required></textarea>
+<p data-review-result role="status"></p><button class="primary">Guardar corrección</button></form>
+{% load static %}<script src="{% static 'js/notification_history.js' %}" defer></script>{% endblock %}
+

@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Figura 1b · Validación y registro",
+    "subtitle": "Detalle de las dos actividades invocadas en la figura 1a",
+    "output": "docs/diagramas/revision-docente/archify/01b/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "El ingreso confirmado inicia el plazo administrativo. Completar el contacto después conserva ese instante."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 16 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "r0",
+      "label": "Validar autorización · guardia"
+    },
+    {
+      "id": "r1",
+      "label": "Registrar ingreso · guardia"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a",
+      "lane": "r0",
+      "col": 0,
+      "type": "backend",
+      "label": "Decisión recibida",
+      "sublabel": "Inicio",
+      "width": 168
+    },
+    {
+      "id": "b",
+      "lane": "r0",
+      "col": 1,
+      "type": "backend",
+      "label": "Verificar aprobador,",
+      "sublabel": "destino y vigencia",
+      "width": 168
+    },
+    {
+      "id": "c",
+      "lane": "r0",
+      "col": 2,
+      "type": "backend",
+      "label": "Contrastar solicitud",
+      "sublabel": "con el registro del recinto",
+      "width": 168
+    },
+    {
+      "id": "d",
+      "lane": "r0",
+      "col": 3,
+      "type": "backend",
+      "label": "Resultado al proceso",
+      "sublabel": "principal",
+      "width": 168
+    },
+    {
+      "id": "e",
+      "lane": "r1",
+      "col": 0,
+      "type": "backend",
+      "label": "Permiso y plaza",
+      "sublabel": "disponibles",
+      "width": 168
+    },
+    {
+      "id": "f",
+      "lane": "r1",
+      "col": 1,
+      "type": "backend",
+      "label": "Asignar V-01 y",
+      "sublabel": "confirmar el ingreso",
+      "width": 168
+    },
+    {
+      "id": "g",
+      "lane": "r1",
+      "col": 2,
+      "type": "backend",
+      "label": "Registrar autor,",
+      "sublabel": "instante, origen y plazo de 2 h",
+      "width": 168
+    },
+    {
+      "id": "h",
+      "lane": "r1",
+      "col": 3,
+      "type": "backend",
+      "label": "Vincular contacto",
+      "sublabel": "declarado a esta estancia",
+      "width": 168
+    },
+    {
+      "id": "i",
+      "lane": "r1",
+      "col": 4,
+      "type": "backend",
+      "label": "Registro disponible",
+      "sublabel": "Fin",
+      "width": 168
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "id": "e1",
+      "from": "b",
+      "to": "c"
+    },
+    {
+      "id": "e2",
+      "from": "c",
+      "to": "d"
+    },
+    {
+      "id": "e3",
+      "from": "e",
+      "to": "f"
+    },
+    {
+      "id": "e4",
+      "from": "f",
+      "to": "g"
+    },
+    {
+      "id": "e5",
+      "from": "g",
+      "to": "h"
+    },
+    {
+      "id": "e6",
+      "from": "h",
+      "to": "i"
+    }
+  ]
+}

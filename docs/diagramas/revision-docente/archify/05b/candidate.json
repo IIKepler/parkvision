@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 5b · Aislamiento de los cuatro canales",
+    "subtitle": "Producción propuesta · ejemplo de pérdida de señal en el canal 2",
+    "output": "docs/diagramas/revision-docente/archify/05b/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "La meta debe ensayarse con cuatro inferencias simultáneas. Cortar C2 debe dejar a C1, C3 y C4 dentro de sus objetivos medidos.",
+        "Continúa entregando muestras válidas",
+        "Heartbeat vencido → hueco → reconexión con espera acotada",
+        "Su cola acotada conserva la muestra más reciente",
+        "Continúa aunque C2 reintente",
+        "systemd reinicia el worker caído y registra el hueco",
+        "Reanuda desde secuencia confirmada y deduplica el evento",
+        "Cerrar el navegador mantiene captura, análisis y registro"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 18, 36, 47 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "l0",
+      "type": "external",
+      "label": "Cámara 1",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r0",
+      "type": "backend",
+      "label": "Capturador 1",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "external",
+      "label": "Cámara 2",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "backend",
+      "label": "Capturador 2",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "external",
+      "label": "Cámara 3",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "backend",
+      "label": "Capturador 3",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "external",
+      "label": "Cámara 4",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "backend",
+      "label": "Capturador 4",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "external",
+      "label": "Supervisor local",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "backend",
+      "label": "Guardia y soporte",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l5",
+      "type": "external",
+      "label": "Worker recuperado",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "backend",
+      "label": "Persistencia",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l6",
+      "type": "external",
+      "label": "Reglas y BD",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r6",
+      "type": "backend",
+      "label": "Panel reabierto",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "l0",
+      "to": "r0",
+      "label": "Secuencia C1"
+    },
+    {
+      "from": "l1",
+      "to": "r1",
+      "label": "Corte de señal"
+    },
+    {
+      "from": "l2",
+      "to": "r2",
+      "label": "Secuencia C3"
+    },
+    {
+      "from": "l3",
+      "to": "r3",
+      "label": "Secuencia C4"
+    },
+    {
+      "from": "l4",
+      "to": "r4",
+      "label": "Heartbeat / edad"
+    },
+    {
+      "from": "l5",
+      "to": "r5",
+      "label": "Clave única"
+    },
+    {
+      "from": "l6",
+      "to": "r6",
+      "label": "Estado persistido"
+    }
+  ]
+}

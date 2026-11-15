@@ -1,0 +1,716 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="DefsParkVision" targetNamespace="urn:parkvision:capitulo3" xmlns:pv="urn:parkvision:capitulo3">
+  <bpmn:collaboration id="coll_ingreso">
+    <bpmn:participant id="participant_ingreso_solicitante" processRef="ingreso_solicitante" name="Visitante" />
+    <bpmn:participant id="participant_ingreso" processRef="ingreso" name="Condominio de Chillán" />
+    <bpmn:messageFlow id="ingreso_flow2" sourceRef="ingreso_b" targetRef="ingreso_d" name="solicitud" />
+  </bpmn:collaboration>
+  <bpmn:process id="ingreso_solicitante" name="Ingreso de una visita" isExecutable="false">
+    <bpmn:laneSet id="lanes_ingreso_solicitante">
+      <bpmn:lane id="lane_ingreso0" name="Visitante">
+        <bpmn:flowNodeRef>ingreso_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_c</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ingreso_a" name="Solicitud" />
+    <bpmn:task id="ingreso_b" name="Pedir ingreso para V-01" />
+    <bpmn:endEvent id="ingreso_c" name="Solicitud enviada" />
+    <bpmn:sequenceFlow id="ingreso_flow0" sourceRef="ingreso_a" targetRef="ingreso_b" />
+    <bpmn:sequenceFlow id="ingreso_flow1" sourceRef="ingreso_b" targetRef="ingreso_c" />
+  </bpmn:process>
+  <bpmn:process id="ingreso" name="Ingreso de una visita" isExecutable="false">
+    <bpmn:laneSet id="lanes_ingreso">
+      <bpmn:lane id="lane_ingreso1" name="Guardia">
+        <bpmn:flowNodeRef>ingreso_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_g</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_i</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_k</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_l</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_ingreso2" name="Autoridad del recinto">
+        <bpmn:flowNodeRef>ingreso_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_h</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ingreso_j</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ingreso_d" name="Solicitud recibida">
+      <bpmn:messageEventDefinition id="ingreso_d_message" />
+    </bpmn:startEvent>
+    <bpmn:task id="ingreso_e" name="Conceder o denegar permiso para V-01" />
+    <bpmn:callActivity id="ingreso_f" name="Validar autorización" calledElement="pv:validar" />
+    <bpmn:exclusiveGateway id="ingreso_g" name="¿Tiene autorización vigente?" />
+    <bpmn:endEvent id="ingreso_h" name="Ingreso rechazado" />
+    <bpmn:exclusiveGateway id="ingreso_i" name="¿Hay plaza disponible?" />
+    <bpmn:endEvent id="ingreso_j" name="Sin plaza disponible" />
+    <bpmn:callActivity id="ingreso_k" name="Asignar y registrar ingreso" calledElement="pv:registrar" />
+    <bpmn:endEvent id="ingreso_l" name="Ingreso registrado" />
+    <bpmn:sequenceFlow id="ingreso_flow3" sourceRef="ingreso_d" targetRef="ingreso_e" />
+    <bpmn:sequenceFlow id="ingreso_flow4" sourceRef="ingreso_e" targetRef="ingreso_f" name="decisión" />
+    <bpmn:sequenceFlow id="ingreso_flow5" sourceRef="ingreso_f" targetRef="ingreso_g" />
+    <bpmn:sequenceFlow id="ingreso_flow6" sourceRef="ingreso_g" targetRef="ingreso_h" name="No" />
+    <bpmn:sequenceFlow id="ingreso_flow7" sourceRef="ingreso_g" targetRef="ingreso_i" name="Sí" />
+    <bpmn:sequenceFlow id="ingreso_flow8" sourceRef="ingreso_i" targetRef="ingreso_j" name="No" />
+    <bpmn:sequenceFlow id="ingreso_flow9" sourceRef="ingreso_i" targetRef="ingreso_k" name="Sí" />
+    <bpmn:sequenceFlow id="ingreso_flow10" sourceRef="ingreso_k" targetRef="ingreso_l" />
+  </bpmn:process>
+  <bpmn:collaboration id="coll_detalle">
+    <bpmn:participant id="participant_validar" processRef="validar" name="Condominio de Chillán" />
+    <bpmn:participant id="participant_registrar" processRef="registrar" name="Condominio de Chillán" />
+  </bpmn:collaboration>
+  <bpmn:process id="validar" name="Validación y registro" isExecutable="false">
+    <bpmn:laneSet id="lanes_validar">
+      <bpmn:lane id="lane_detalle0" name="Validar autorización · guardia">
+        <bpmn:flowNodeRef>detalle_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>detalle_b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>detalle_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>detalle_d</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="detalle_a" name="Decisión recibida" />
+    <bpmn:task id="detalle_b" name="Verificar aprobador, destino y vigencia" />
+    <bpmn:task id="detalle_c" name="Contrastar solicitud con el registro del recinto" />
+    <bpmn:endEvent id="detalle_d" name="Resultado al proceso principal" />
+    <bpmn:sequenceFlow id="detalle_flow0" sourceRef="detalle_a" targetRef="detalle_b" />
+    <bpmn:sequenceFlow id="detalle_flow1" sourceRef="detalle_b" targetRef="detalle_c" />
+    <bpmn:sequenceFlow id="detalle_flow2" sourceRef="detalle_c" targetRef="detalle_d" />
+  </bpmn:process>
+  <bpmn:process id="registrar" name="Validación y registro" isExecutable="false">
+    <bpmn:laneSet id="lanes_registrar">
+      <bpmn:lane id="lane_detalle1" name="Registrar ingreso · guardia">
+        <bpmn:flowNodeRef>detalle_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>detalle_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>detalle_g</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>detalle_h</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>detalle_i</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="detalle_e" name="Permiso y plaza disponibles" />
+    <bpmn:task id="detalle_f" name="Asignar V-01 y confirmar el ingreso" />
+    <bpmn:task id="detalle_g" name="Registrar autor, instante, origen y plazo de 2 h" />
+    <bpmn:task id="detalle_h" name="Vincular contacto declarado a esta estancia" />
+    <bpmn:endEvent id="detalle_i" name="Registro disponible" />
+    <bpmn:sequenceFlow id="detalle_flow3" sourceRef="detalle_e" targetRef="detalle_f" />
+    <bpmn:sequenceFlow id="detalle_flow4" sourceRef="detalle_f" targetRef="detalle_g" />
+    <bpmn:sequenceFlow id="detalle_flow5" sourceRef="detalle_g" targetRef="detalle_h" />
+    <bpmn:sequenceFlow id="detalle_flow6" sourceRef="detalle_h" targetRef="detalle_i" />
+  </bpmn:process>
+  <bpmn:collaboration id="coll_supervisar">
+    <bpmn:participant id="participant_supervisar" processRef="supervisar" name="Condominio de Chillán" />
+  </bpmn:collaboration>
+  <bpmn:process id="supervisar" name="Supervisión de V-01" isExecutable="false">
+    <bpmn:laneSet id="lanes_supervisar">
+      <bpmn:lane id="lane_supervisar0" name="ParkVision">
+        <bpmn:flowNodeRef>supervisar_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_g</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_h</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_l</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_supervisar1" name="Guardia">
+        <bpmn:flowNodeRef>supervisar_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_i</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_j</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisar_k</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="supervisar_a" name="Nueva observación" />
+    <bpmn:exclusiveGateway id="supervisar_b" name="¿Imagen válida?" />
+    <bpmn:callActivity id="supervisar_c" name="Revisar hueco y recuperación" calledElement="pv:recuperar" />
+    <bpmn:endEvent id="supervisar_d" name="Retomar observación con revisión registrada" />
+    <bpmn:task id="supervisar_e" name="Actualizar plaza y tramo observado" />
+    <bpmn:task id="supervisar_f" name="Contrastar zona con destino V-01" />
+    <bpmn:exclusiveGateway id="supervisar_g" name="¿Salida, tránsito o vencimiento?" />
+    <bpmn:endEvent id="supervisar_h" name="Esperar otra muestra" />
+    <bpmn:task id="supervisar_i" name="Revisar permiso, evidencia y plazo administrativo" />
+    <bpmn:exclusiveGateway id="supervisar_j" name="¿Salida confirmada?" />
+    <bpmn:endEvent id="supervisar_k" name="Cerrar una estancia" />
+    <bpmn:endEvent id="supervisar_l" name="Derivar caso a 3.1.3" />
+    <bpmn:sequenceFlow id="supervisar_flow0" sourceRef="supervisar_a" targetRef="supervisar_b" />
+    <bpmn:sequenceFlow id="supervisar_flow1" sourceRef="supervisar_b" targetRef="supervisar_c" name="No" />
+    <bpmn:sequenceFlow id="supervisar_flow2" sourceRef="supervisar_c" targetRef="supervisar_d" />
+    <bpmn:sequenceFlow id="supervisar_flow3" sourceRef="supervisar_b" targetRef="supervisar_e" name="Sí" />
+    <bpmn:sequenceFlow id="supervisar_flow4" sourceRef="supervisar_e" targetRef="supervisar_f" />
+    <bpmn:sequenceFlow id="supervisar_flow5" sourceRef="supervisar_f" targetRef="supervisar_g" />
+    <bpmn:sequenceFlow id="supervisar_flow6" sourceRef="supervisar_g" targetRef="supervisar_h" name="No" />
+    <bpmn:sequenceFlow id="supervisar_flow7" sourceRef="supervisar_g" targetRef="supervisar_i" name="Sí" />
+    <bpmn:sequenceFlow id="supervisar_flow8" sourceRef="supervisar_i" targetRef="supervisar_j" />
+    <bpmn:sequenceFlow id="supervisar_flow9" sourceRef="supervisar_j" targetRef="supervisar_k" name="Sí" />
+    <bpmn:sequenceFlow id="supervisar_flow10" sourceRef="supervisar_j" targetRef="supervisar_l" name="No" />
+  </bpmn:process>
+  <bpmn:collaboration id="coll_recuperar">
+    <bpmn:participant id="participant_recuperar" processRef="recuperar" name="Condominio de Chillán" />
+  </bpmn:collaboration>
+  <bpmn:process id="recuperar" name="Hueco y recuperación" isExecutable="false">
+    <bpmn:laneSet id="lanes_recuperar">
+      <bpmn:lane id="lane_recuperar0" name="ParkVision">
+        <bpmn:flowNodeRef>recuperar_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>recuperar_b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>recuperar_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>recuperar_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>recuperar_g</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>recuperar_h</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_recuperar1" name="Guardia">
+        <bpmn:flowNodeRef>recuperar_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>recuperar_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>recuperar_i</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="recuperar_a" name="Corte u oclusión" />
+    <bpmn:task id="recuperar_b" name="Marcar desconocido y suspender tiempo observado" />
+    <bpmn:task id="recuperar_c" name="Conservar inicio, hueco y vencimiento administrativo" />
+    <bpmn:task id="recuperar_d" name="Esperar muestras válidas y abrir otro tramo" />
+    <bpmn:exclusiveGateway id="recuperar_e" name="¿Continuidad verificable?" />
+    <bpmn:task id="recuperar_f" name="Conciliar ambos tramos y excluir el hueco" />
+    <bpmn:task id="recuperar_g" name="Marcar tramo indeterminado y revisar posible sustitución" />
+    <bpmn:endEvent id="recuperar_h" name="Asociación pendiente" />
+    <bpmn:endEvent id="recuperar_i" name="Continuidad revisada" />
+    <bpmn:sequenceFlow id="recuperar_flow0" sourceRef="recuperar_a" targetRef="recuperar_b" />
+    <bpmn:sequenceFlow id="recuperar_flow1" sourceRef="recuperar_b" targetRef="recuperar_c" />
+    <bpmn:sequenceFlow id="recuperar_flow2" sourceRef="recuperar_c" targetRef="recuperar_d" />
+    <bpmn:sequenceFlow id="recuperar_flow3" sourceRef="recuperar_d" targetRef="recuperar_e" />
+    <bpmn:sequenceFlow id="recuperar_flow4" sourceRef="recuperar_e" targetRef="recuperar_f" name="Sí" />
+    <bpmn:sequenceFlow id="recuperar_flow5" sourceRef="recuperar_e" targetRef="recuperar_g" name="No" />
+    <bpmn:sequenceFlow id="recuperar_flow6" sourceRef="recuperar_g" targetRef="recuperar_h" />
+    <bpmn:sequenceFlow id="recuperar_flow7" sourceRef="recuperar_f" targetRef="recuperar_i" />
+  </bpmn:process>
+  <bpmn:collaboration id="coll_atender">
+    <bpmn:participant id="participant_atender" processRef="atender" name="Condominio de Chillán" />
+  </bpmn:collaboration>
+  <bpmn:process id="atender" name="Atención de alertas y fallas" isExecutable="false">
+    <bpmn:laneSet id="lanes_atender">
+      <bpmn:lane id="lane_atender0" name="Administración">
+        <bpmn:flowNodeRef>atender_n</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_o</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_atender1" name="Guardia">
+        <bpmn:flowNodeRef>atender_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_i</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_j</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_k</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_l</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_m</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_atender2" name="Soporte del recinto">
+        <bpmn:flowNodeRef>atender_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_g</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>atender_h</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="atender_a" name="Aviso recibido" />
+    <bpmn:exclusiveGateway id="atender_b" name="¿Falla técnica?" />
+    <bpmn:task id="atender_c" name="Recibir escalamiento y aislar canal" />
+    <bpmn:task id="atender_d" name="Reparar y comprobar muestras frescas" />
+    <bpmn:exclusiveGateway id="atender_e" name="¿Canal recuperado?" />
+    <bpmn:callActivity id="atender_f" name="Aplicar política de hueco de la figura 2b" calledElement="pv:recuperar" />
+    <bpmn:task id="atender_g" name="Registrar prueba de recuperación" />
+    <bpmn:endEvent id="atender_h" name="Falla cerrada" />
+    <bpmn:task id="atender_i" name="Verificar transición, permiso y evidencia" />
+    <bpmn:exclusiveGateway id="atender_j" name="¿Resultado de la verificación?" />
+    <bpmn:task id="atender_k" name="Confirmar y coordinar actuación con administración" />
+    <bpmn:task id="atender_l" name="Registrar decisión, motivo, hora y responsable" />
+    <bpmn:endEvent id="atender_m" name="Incidencia cerrada" />
+    <bpmn:task id="atender_n" name="Pedir antecedentes y mantener caso abierto" />
+    <bpmn:task id="atender_o" name="Aportar antecedentes para una nueva revisión" />
+    <bpmn:sequenceFlow id="atender_flow0" sourceRef="atender_a" targetRef="atender_b" />
+    <bpmn:sequenceFlow id="atender_flow1" sourceRef="atender_b" targetRef="atender_c" name="Sí" />
+    <bpmn:sequenceFlow id="atender_flow2" sourceRef="atender_b" targetRef="atender_i" name="No" />
+    <bpmn:sequenceFlow id="atender_flow3" sourceRef="atender_c" targetRef="atender_d" />
+    <bpmn:sequenceFlow id="atender_flow4" sourceRef="atender_d" targetRef="atender_e" />
+    <bpmn:sequenceFlow id="atender_flow5" sourceRef="atender_e" targetRef="atender_d" name="No · reintentar" />
+    <bpmn:sequenceFlow id="atender_flow6" sourceRef="atender_e" targetRef="atender_f" name="Sí" />
+    <bpmn:sequenceFlow id="atender_flow7" sourceRef="atender_f" targetRef="atender_g" />
+    <bpmn:sequenceFlow id="atender_flow8" sourceRef="atender_g" targetRef="atender_h" />
+    <bpmn:sequenceFlow id="atender_flow9" sourceRef="atender_i" targetRef="atender_j" />
+    <bpmn:sequenceFlow id="atender_flow10" sourceRef="atender_j" targetRef="atender_k" name="Confirmar" />
+    <bpmn:sequenceFlow id="atender_flow11" sourceRef="atender_j" targetRef="atender_l" name="Descartar" />
+    <bpmn:sequenceFlow id="atender_flow12" sourceRef="atender_k" targetRef="atender_l" />
+    <bpmn:sequenceFlow id="atender_flow13" sourceRef="atender_l" targetRef="atender_m" />
+    <bpmn:sequenceFlow id="atender_flow14" sourceRef="atender_j" targetRef="atender_n" name="Incierto" />
+    <bpmn:sequenceFlow id="atender_flow15" sourceRef="atender_n" targetRef="atender_o" />
+    <bpmn:sequenceFlow id="atender_flow16" sourceRef="atender_o" targetRef="atender_i" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram_ingreso" name="Ingreso de una visita">
+    <bpmndi:BPMNPlane id="plane_ingreso" bpmnElement="coll_ingreso">
+      <bpmndi:BPMNShape id="di_participant_ingreso_solicitante" bpmnElement="participant_ingreso_solicitante">
+        <dc:Bounds x="20.0" y="108" width="240.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_ingreso0" bpmnElement="lane_ingreso0">
+        <dc:Bounds x="20.0" y="108" width="240.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_participant_ingreso" bpmnElement="participant_ingreso">
+        <dc:Bounds x="260.0" y="108" width="480.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_ingreso1" bpmnElement="lane_ingreso1">
+        <dc:Bounds x="260.0" y="108" width="240.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_ingreso2" bpmnElement="lane_ingreso2">
+        <dc:Bounds x="500.0" y="108" width="240.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_a" bpmnElement="ingreso_a">
+        <dc:Bounds x="124.0" y="178.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_b" bpmnElement="ingreso_b">
+        <dc:Bounds x="56.0" y="266.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_c" bpmnElement="ingreso_c">
+        <dc:Bounds x="124.0" y="380.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_d" bpmnElement="ingreso_d">
+        <dc:Bounds x="364.0" y="279.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_e" bpmnElement="ingreso_e">
+        <dc:Bounds x="536.0" y="266.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_f" bpmnElement="ingreso_f">
+        <dc:Bounds x="296.0" y="367.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_g" bpmnElement="ingreso_g">
+        <dc:Bounds x="282.5" y="458.5" width="195.0" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_h" bpmnElement="ingreso_h">
+        <dc:Bounds x="604.0" y="481.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_i" bpmnElement="ingreso_i">
+        <dc:Bounds x="282.5" y="559.5" width="195.0" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_j" bpmnElement="ingreso_j">
+        <dc:Bounds x="604.0" y="582.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_k" bpmnElement="ingreso_k">
+        <dc:Bounds x="296.0" y="670.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_ingreso_l" bpmnElement="ingreso_l">
+        <dc:Bounds x="364.0" y="784.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_ingreso_flow0" bpmnElement="ingreso_flow0">
+        <di:waypoint x="140.0" y="210.0" />
+        <di:waypoint x="140.0" y="266.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow1" bpmnElement="ingreso_flow1">
+        <di:waypoint x="140.0" y="324.0" />
+        <di:waypoint x="140.0" y="380.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow2" bpmnElement="ingreso_flow2">
+        <di:waypoint x="224.0" y="295" />
+        <di:waypoint x="364.0" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow3" bpmnElement="ingreso_flow3">
+        <di:waypoint x="396.0" y="295" />
+        <di:waypoint x="536.0" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow4" bpmnElement="ingreso_flow4">
+        <di:waypoint x="620.0" y="324.0" />
+        <di:waypoint x="620.0" y="345.5" />
+        <di:waypoint x="380.0" y="345.5" />
+        <di:waypoint x="380.0" y="367.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow5" bpmnElement="ingreso_flow5">
+        <di:waypoint x="380.0" y="425.0" />
+        <di:waypoint x="380.0" y="458.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow6" bpmnElement="ingreso_flow6">
+        <di:waypoint x="477.5" y="497" />
+        <di:waypoint x="604.0" y="497" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow7" bpmnElement="ingreso_flow7">
+        <di:waypoint x="380.0" y="535.5" />
+        <di:waypoint x="380.0" y="559.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow8" bpmnElement="ingreso_flow8">
+        <di:waypoint x="477.5" y="598" />
+        <di:waypoint x="604.0" y="598" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow9" bpmnElement="ingreso_flow9">
+        <di:waypoint x="380.0" y="636.5" />
+        <di:waypoint x="380.0" y="670.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_ingreso_flow10" bpmnElement="ingreso_flow10">
+        <di:waypoint x="380.0" y="728.0" />
+        <di:waypoint x="380.0" y="784.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="diagram_detalle" name="Validación y registro">
+    <bpmndi:BPMNPlane id="plane_detalle" bpmnElement="coll_detalle">
+      <bpmndi:BPMNShape id="di_participant_validar" bpmnElement="participant_validar">
+        <dc:Bounds x="20.0" y="108" width="360.0" height="561" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_detalle0" bpmnElement="lane_detalle0">
+        <dc:Bounds x="20.0" y="108" width="360.0" height="561" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_participant_registrar" bpmnElement="participant_registrar">
+        <dc:Bounds x="380.0" y="108" width="360.0" height="561" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_detalle1" bpmnElement="lane_detalle1">
+        <dc:Bounds x="380.0" y="108" width="360.0" height="561" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_a" bpmnElement="detalle_a">
+        <dc:Bounds x="184.0" y="178.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_b" bpmnElement="detalle_b">
+        <dc:Bounds x="87.0" y="266.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_c" bpmnElement="detalle_c">
+        <dc:Bounds x="87.0" y="367.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_d" bpmnElement="detalle_d">
+        <dc:Bounds x="184.0" y="481.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_e" bpmnElement="detalle_e">
+        <dc:Bounds x="544.0" y="178.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_f" bpmnElement="detalle_f">
+        <dc:Bounds x="447.0" y="266.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_g" bpmnElement="detalle_g">
+        <dc:Bounds x="447.0" y="367.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_h" bpmnElement="detalle_h">
+        <dc:Bounds x="447.0" y="468.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_detalle_i" bpmnElement="detalle_i">
+        <dc:Bounds x="544.0" y="582.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_detalle_flow0" bpmnElement="detalle_flow0">
+        <di:waypoint x="200.0" y="210.0" />
+        <di:waypoint x="200.0" y="266.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_detalle_flow1" bpmnElement="detalle_flow1">
+        <di:waypoint x="200.0" y="324.0" />
+        <di:waypoint x="200.0" y="367.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_detalle_flow2" bpmnElement="detalle_flow2">
+        <di:waypoint x="200.0" y="425.0" />
+        <di:waypoint x="200.0" y="481.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_detalle_flow3" bpmnElement="detalle_flow3">
+        <di:waypoint x="560.0" y="210.0" />
+        <di:waypoint x="560.0" y="266.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_detalle_flow4" bpmnElement="detalle_flow4">
+        <di:waypoint x="560.0" y="324.0" />
+        <di:waypoint x="560.0" y="367.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_detalle_flow5" bpmnElement="detalle_flow5">
+        <di:waypoint x="560.0" y="425.0" />
+        <di:waypoint x="560.0" y="468.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_detalle_flow6" bpmnElement="detalle_flow6">
+        <di:waypoint x="560.0" y="526.0" />
+        <di:waypoint x="560.0" y="582.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="diagram_supervisar" name="Supervisión de V-01">
+    <bpmndi:BPMNPlane id="plane_supervisar" bpmnElement="coll_supervisar">
+      <bpmndi:BPMNShape id="di_participant_supervisar" bpmnElement="participant_supervisar">
+        <dc:Bounds x="20.0" y="108" width="720.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_supervisar0" bpmnElement="lane_supervisar0">
+        <dc:Bounds x="20.0" y="108" width="360.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_supervisar1" bpmnElement="lane_supervisar1">
+        <dc:Bounds x="380.0" y="108" width="360.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_a" bpmnElement="supervisar_a">
+        <dc:Bounds x="184.0" y="178.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_b" bpmnElement="supervisar_b">
+        <dc:Bounds x="102.0" y="256.5" width="196" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_c" bpmnElement="supervisar_c">
+        <dc:Bounds x="447.0" y="266.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_d" bpmnElement="supervisar_d">
+        <dc:Bounds x="544.0" y="380.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_e" bpmnElement="supervisar_e">
+        <dc:Bounds x="87.0" y="367.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_f" bpmnElement="supervisar_f">
+        <dc:Bounds x="87.0" y="468.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_g" bpmnElement="supervisar_g">
+        <dc:Bounds x="102.0" y="559.5" width="196" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_h" bpmnElement="supervisar_h">
+        <dc:Bounds x="184.0" y="683.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_i" bpmnElement="supervisar_i">
+        <dc:Bounds x="447.0" y="569.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_j" bpmnElement="supervisar_j">
+        <dc:Bounds x="462.0" y="660.5" width="196" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_k" bpmnElement="supervisar_k">
+        <dc:Bounds x="544.0" y="784.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_supervisar_l" bpmnElement="supervisar_l">
+        <dc:Bounds x="184.0" y="784.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_supervisar_flow0" bpmnElement="supervisar_flow0">
+        <di:waypoint x="200.0" y="210.0" />
+        <di:waypoint x="200.0" y="256.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow1" bpmnElement="supervisar_flow1">
+        <di:waypoint x="298.0" y="295" />
+        <di:waypoint x="447.0" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow2" bpmnElement="supervisar_flow2">
+        <di:waypoint x="560.0" y="324.0" />
+        <di:waypoint x="560.0" y="380.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow3" bpmnElement="supervisar_flow3">
+        <di:waypoint x="200.0" y="333.5" />
+        <di:waypoint x="200.0" y="367.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow4" bpmnElement="supervisar_flow4">
+        <di:waypoint x="200.0" y="425.0" />
+        <di:waypoint x="200.0" y="468.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow5" bpmnElement="supervisar_flow5">
+        <di:waypoint x="200.0" y="526.0" />
+        <di:waypoint x="200.0" y="559.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow6" bpmnElement="supervisar_flow6">
+        <di:waypoint x="200.0" y="636.5" />
+        <di:waypoint x="200.0" y="683.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow7" bpmnElement="supervisar_flow7">
+        <di:waypoint x="298.0" y="598" />
+        <di:waypoint x="447.0" y="598" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow8" bpmnElement="supervisar_flow8">
+        <di:waypoint x="560.0" y="627.0" />
+        <di:waypoint x="560.0" y="660.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow9" bpmnElement="supervisar_flow9">
+        <di:waypoint x="560.0" y="737.5" />
+        <di:waypoint x="560.0" y="784.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_supervisar_flow10" bpmnElement="supervisar_flow10">
+        <di:waypoint x="512.96" y="719.02" />
+        <di:waypoint x="512.96" y="749.5" />
+        <di:waypoint x="200.0" y="749.5" />
+        <di:waypoint x="200.0" y="784.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="diagram_recuperar" name="Hueco y recuperación">
+    <bpmndi:BPMNPlane id="plane_recuperar" bpmnElement="coll_recuperar">
+      <bpmndi:BPMNShape id="di_participant_recuperar" bpmnElement="participant_recuperar">
+        <dc:Bounds x="20.0" y="108" width="720.0" height="662" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_recuperar0" bpmnElement="lane_recuperar0">
+        <dc:Bounds x="20.0" y="108" width="360.0" height="662" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_recuperar1" bpmnElement="lane_recuperar1">
+        <dc:Bounds x="380.0" y="108" width="360.0" height="662" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_a" bpmnElement="recuperar_a">
+        <dc:Bounds x="184.0" y="178.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_b" bpmnElement="recuperar_b">
+        <dc:Bounds x="87.0" y="266.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_c" bpmnElement="recuperar_c">
+        <dc:Bounds x="87.0" y="367.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_d" bpmnElement="recuperar_d">
+        <dc:Bounds x="87.0" y="468.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_e" bpmnElement="recuperar_e">
+        <dc:Bounds x="462.0" y="458.5" width="196" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_f" bpmnElement="recuperar_f">
+        <dc:Bounds x="447.0" y="569.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_g" bpmnElement="recuperar_g">
+        <dc:Bounds x="87.0" y="569.0" width="226" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_h" bpmnElement="recuperar_h">
+        <dc:Bounds x="184.0" y="683.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_recuperar_i" bpmnElement="recuperar_i">
+        <dc:Bounds x="544.0" y="683.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_recuperar_flow0" bpmnElement="recuperar_flow0">
+        <di:waypoint x="200.0" y="210.0" />
+        <di:waypoint x="200.0" y="266.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_recuperar_flow1" bpmnElement="recuperar_flow1">
+        <di:waypoint x="200.0" y="324.0" />
+        <di:waypoint x="200.0" y="367.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_recuperar_flow2" bpmnElement="recuperar_flow2">
+        <di:waypoint x="200.0" y="425.0" />
+        <di:waypoint x="200.0" y="468.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_recuperar_flow3" bpmnElement="recuperar_flow3">
+        <di:waypoint x="313.0" y="497" />
+        <di:waypoint x="462.0" y="497" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_recuperar_flow4" bpmnElement="recuperar_flow4">
+        <di:waypoint x="560.0" y="535.5" />
+        <di:waypoint x="560.0" y="569.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_recuperar_flow5" bpmnElement="recuperar_flow5">
+        <di:waypoint x="512.96" y="517.02" />
+        <di:waypoint x="512.96" y="547.5" />
+        <di:waypoint x="200.0" y="547.5" />
+        <di:waypoint x="200.0" y="569.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_recuperar_flow6" bpmnElement="recuperar_flow6">
+        <di:waypoint x="200.0" y="627.0" />
+        <di:waypoint x="200.0" y="683.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_recuperar_flow7" bpmnElement="recuperar_flow7">
+        <di:waypoint x="560.0" y="627.0" />
+        <di:waypoint x="560.0" y="683.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="diagram_atender" name="Atención de alertas y fallas">
+    <bpmndi:BPMNPlane id="plane_atender" bpmnElement="coll_atender">
+      <bpmndi:BPMNShape id="di_participant_atender" bpmnElement="participant_atender">
+        <dc:Bounds x="20.0" y="108" width="720.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_atender0" bpmnElement="lane_atender0">
+        <dc:Bounds x="20.0" y="108" width="240.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_atender1" bpmnElement="lane_atender1">
+        <dc:Bounds x="260.0" y="108" width="240.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_lane_atender2" bpmnElement="lane_atender2">
+        <dc:Bounds x="500.0" y="108" width="240.0" height="763" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_a" bpmnElement="atender_a">
+        <dc:Bounds x="364.0" y="178.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_b" bpmnElement="atender_b">
+        <dc:Bounds x="282.5" y="256.5" width="195.0" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_c" bpmnElement="atender_c">
+        <dc:Bounds x="536.0" y="266.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_d" bpmnElement="atender_d">
+        <dc:Bounds x="536.0" y="367.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_e" bpmnElement="atender_e">
+        <dc:Bounds x="522.5" y="458.5" width="195.0" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_f" bpmnElement="atender_f">
+        <dc:Bounds x="536.0" y="569.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_g" bpmnElement="atender_g">
+        <dc:Bounds x="536.0" y="670.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_h" bpmnElement="atender_h">
+        <dc:Bounds x="604.0" y="784.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_i" bpmnElement="atender_i">
+        <dc:Bounds x="296.0" y="367.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_j" bpmnElement="atender_j">
+        <dc:Bounds x="282.5" y="458.5" width="195.0" height="77" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_k" bpmnElement="atender_k">
+        <dc:Bounds x="296.0" y="569.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_l" bpmnElement="atender_l">
+        <dc:Bounds x="296.0" y="670.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_m" bpmnElement="atender_m">
+        <dc:Bounds x="364.0" y="784.0" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_n" bpmnElement="atender_n">
+        <dc:Bounds x="56.0" y="468.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_atender_o" bpmnElement="atender_o">
+        <dc:Bounds x="56.0" y="367.0" width="168.0" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_atender_flow0" bpmnElement="atender_flow0">
+        <di:waypoint x="380.0" y="210.0" />
+        <di:waypoint x="380.0" y="256.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow1" bpmnElement="atender_flow1">
+        <di:waypoint x="477.5" y="295" />
+        <di:waypoint x="536.0" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow2" bpmnElement="atender_flow2">
+        <di:waypoint x="380.0" y="333.5" />
+        <di:waypoint x="380.0" y="367.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow3" bpmnElement="atender_flow3">
+        <di:waypoint x="620.0" y="324.0" />
+        <di:waypoint x="620.0" y="367.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow4" bpmnElement="atender_flow4">
+        <di:waypoint x="620.0" y="425.0" />
+        <di:waypoint x="620.0" y="458.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow5" bpmnElement="atender_flow5">
+        <di:waypoint x="717.5" y="497" />
+        <di:waypoint x="733.0" y="497" />
+        <di:waypoint x="733.0" y="396" />
+        <di:waypoint x="704.0" y="396" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow6" bpmnElement="atender_flow6">
+        <di:waypoint x="620.0" y="535.5" />
+        <di:waypoint x="620.0" y="569.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow7" bpmnElement="atender_flow7">
+        <di:waypoint x="620.0" y="627.0" />
+        <di:waypoint x="620.0" y="670.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow8" bpmnElement="atender_flow8">
+        <di:waypoint x="620.0" y="728.0" />
+        <di:waypoint x="620.0" y="784.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow9" bpmnElement="atender_flow9">
+        <di:waypoint x="380.0" y="425.0" />
+        <di:waypoint x="380.0" y="458.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow10" bpmnElement="atender_flow10">
+        <di:waypoint x="380.0" y="535.5" />
+        <di:waypoint x="380.0" y="569.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow11" bpmnElement="atender_flow11">
+        <di:waypoint x="326.375" y="514.325" />
+        <di:waypoint x="267.0" y="514.325" />
+        <di:waypoint x="267.0" y="699" />
+        <di:waypoint x="296.0" y="699" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow12" bpmnElement="atender_flow12">
+        <di:waypoint x="380.0" y="627.0" />
+        <di:waypoint x="380.0" y="670.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow13" bpmnElement="atender_flow13">
+        <di:waypoint x="380.0" y="728.0" />
+        <di:waypoint x="380.0" y="784.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow14" bpmnElement="atender_flow14">
+        <di:waypoint x="282.5" y="497" />
+        <di:waypoint x="224.0" y="497" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow15" bpmnElement="atender_flow15">
+        <di:waypoint x="140.0" y="468.0" />
+        <di:waypoint x="140.0" y="425.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_atender_flow16" bpmnElement="atender_flow16">
+        <di:waypoint x="224.0" y="396" />
+        <di:waypoint x="296.0" y="396" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

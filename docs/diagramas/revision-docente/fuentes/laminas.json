@@ -1,0 +1,1328 @@
+[
+  {
+    "id": "01a",
+    "section": "3.1.1",
+    "title": "Ingreso de una visita",
+    "subtitle": "Condominio de Chillán · solicitud hasta decisión de ingreso",
+    "lanes": [
+      "Visitante",
+      "Guardia",
+      "Autoridad del recinto"
+    ],
+    "nodes": [
+      [
+        "a",
+        0,
+        0,
+        "start",
+        "Solicitud"
+      ],
+      [
+        "b",
+        0,
+        1,
+        "task",
+        "Pedir ingreso para V-01"
+      ],
+      [
+        "c",
+        0,
+        2,
+        "end",
+        "Solicitud enviada"
+      ],
+      [
+        "d",
+        1,
+        1,
+        "messageStart",
+        "Solicitud recibida"
+      ],
+      [
+        "e",
+        2,
+        1,
+        "task",
+        "Conceder o denegar permiso para V-01"
+      ],
+      [
+        "f",
+        1,
+        2,
+        "call",
+        "Validar autorización",
+        "validar"
+      ],
+      [
+        "g",
+        1,
+        3,
+        "gate",
+        "¿Tiene autorización vigente?"
+      ],
+      [
+        "h",
+        2,
+        3,
+        "end",
+        "Ingreso rechazado"
+      ],
+      [
+        "i",
+        1,
+        4,
+        "gate",
+        "¿Hay plaza disponible?"
+      ],
+      [
+        "j",
+        2,
+        4,
+        "end",
+        "Sin plaza disponible"
+      ],
+      [
+        "k",
+        1,
+        5,
+        "call",
+        "Asignar y registrar ingreso",
+        "registrar"
+      ],
+      [
+        "l",
+        1,
+        6,
+        "end",
+        "Ingreso registrado"
+      ]
+    ],
+    "edges": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "b",
+        "d",
+        "solicitud",
+        "msg"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "e",
+        "f",
+        "decisión",
+        "",
+        "left-down"
+      ],
+      [
+        "f",
+        "g"
+      ],
+      [
+        "g",
+        "h",
+        "No"
+      ],
+      [
+        "g",
+        "i",
+        "Sí"
+      ],
+      [
+        "i",
+        "j",
+        "No"
+      ],
+      [
+        "i",
+        "k",
+        "Sí"
+      ],
+      [
+        "k",
+        "l"
+      ]
+    ],
+    "foot": "El guardia verifica el permiso y la disponibilidad antes de asignar V-01. La autoridad habilitada por el recinto decide el acceso.",
+    "ids": [
+      16
+    ],
+    "kind": "bpmn",
+    "proc": "ingreso",
+    "pools": [
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "01b",
+    "section": "3.1.1",
+    "title": "Validación y registro",
+    "subtitle": "Detalle de las dos actividades invocadas en la figura 1a",
+    "lanes": [
+      "Validar autorización · guardia",
+      "Registrar ingreso · guardia"
+    ],
+    "nodes": [
+      [
+        "a",
+        0,
+        0,
+        "start",
+        "Decisión recibida"
+      ],
+      [
+        "b",
+        0,
+        1,
+        "task",
+        "Verificar aprobador, destino y vigencia"
+      ],
+      [
+        "c",
+        0,
+        2,
+        "task",
+        "Contrastar solicitud con el registro del recinto"
+      ],
+      [
+        "d",
+        0,
+        3,
+        "end",
+        "Resultado al proceso principal"
+      ],
+      [
+        "e",
+        1,
+        0,
+        "start",
+        "Permiso y plaza disponibles"
+      ],
+      [
+        "f",
+        1,
+        1,
+        "task",
+        "Asignar V-01 y confirmar el ingreso"
+      ],
+      [
+        "g",
+        1,
+        2,
+        "task",
+        "Registrar autor, instante, origen y plazo de 2 h"
+      ],
+      [
+        "h",
+        1,
+        3,
+        "task",
+        "Vincular contacto declarado a esta estancia"
+      ],
+      [
+        "i",
+        1,
+        4,
+        "end",
+        "Registro disponible"
+      ]
+    ],
+    "edges": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "e",
+        "f"
+      ],
+      [
+        "f",
+        "g"
+      ],
+      [
+        "g",
+        "h"
+      ],
+      [
+        "h",
+        "i"
+      ]
+    ],
+    "foot": "El ingreso confirmado inicia el plazo administrativo. Completar el contacto después conserva ese instante.",
+    "ids": [
+      16
+    ],
+    "kind": "bpmn",
+    "proc": "detalle",
+    "pools": [
+      0,
+      1
+    ],
+    "externalProcs": [
+      "validar",
+      "registrar"
+    ]
+  },
+  {
+    "id": "02a",
+    "section": "3.1.2",
+    "title": "Supervisión de V-01",
+    "subtitle": "Ciclo operativo · observación, permiso y plazo administrativo",
+    "lanes": [
+      "ParkVision",
+      "Guardia"
+    ],
+    "nodes": [
+      [
+        "a",
+        0,
+        0,
+        "start",
+        "Nueva observación"
+      ],
+      [
+        "b",
+        0,
+        1,
+        "gate",
+        "¿Imagen válida?"
+      ],
+      [
+        "c",
+        1,
+        1,
+        "call",
+        "Revisar hueco y recuperación",
+        "recuperar"
+      ],
+      [
+        "d",
+        1,
+        2,
+        "end",
+        "Retomar observación con revisión registrada"
+      ],
+      [
+        "e",
+        0,
+        2,
+        "task",
+        "Actualizar plaza y tramo observado"
+      ],
+      [
+        "f",
+        0,
+        3,
+        "task",
+        "Contrastar zona con destino V-01"
+      ],
+      [
+        "g",
+        0,
+        4,
+        "gate",
+        "¿Salida, tránsito o vencimiento?"
+      ],
+      [
+        "h",
+        0,
+        5,
+        "end",
+        "Esperar otra muestra"
+      ],
+      [
+        "i",
+        1,
+        4,
+        "task",
+        "Revisar permiso, evidencia y plazo administrativo"
+      ],
+      [
+        "j",
+        1,
+        5,
+        "gate",
+        "¿Salida confirmada?"
+      ],
+      [
+        "k",
+        1,
+        6,
+        "end",
+        "Cerrar una estancia"
+      ],
+      [
+        "l",
+        0,
+        6,
+        "end",
+        "Derivar caso a 3.1.3"
+      ]
+    ],
+    "edges": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c",
+        "No"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "b",
+        "e",
+        "Sí"
+      ],
+      [
+        "e",
+        "f"
+      ],
+      [
+        "f",
+        "g"
+      ],
+      [
+        "g",
+        "h",
+        "No"
+      ],
+      [
+        "g",
+        "i",
+        "Sí"
+      ],
+      [
+        "i",
+        "j"
+      ],
+      [
+        "j",
+        "k",
+        "Sí"
+      ],
+      [
+        "j",
+        "l",
+        "No",
+        "",
+        "left-down"
+      ]
+    ],
+    "foot": "A los 7.200 s vence el permiso. El guardia examina por separado cuánto tiempo tiene observación válida y si puede relacionar el tránsito con la visita.",
+    "ids": [
+      16,
+      17
+    ],
+    "kind": "bpmn",
+    "proc": "supervisar"
+  },
+  {
+    "id": "02b",
+    "section": "3.1.2",
+    "title": "Hueco y recuperación",
+    "subtitle": "Subproceso compartido por supervisión y atención de fallas",
+    "lanes": [
+      "ParkVision",
+      "Guardia"
+    ],
+    "nodes": [
+      [
+        "a",
+        0,
+        0,
+        "start",
+        "Corte u oclusión"
+      ],
+      [
+        "b",
+        0,
+        1,
+        "task",
+        "Marcar desconocido y suspender tiempo observado"
+      ],
+      [
+        "c",
+        0,
+        2,
+        "task",
+        "Conservar inicio, hueco y vencimiento administrativo"
+      ],
+      [
+        "d",
+        0,
+        3,
+        "task",
+        "Esperar muestras válidas y abrir otro tramo"
+      ],
+      [
+        "e",
+        1,
+        3,
+        "gate",
+        "¿Continuidad verificable?"
+      ],
+      [
+        "f",
+        1,
+        4,
+        "task",
+        "Conciliar ambos tramos y excluir el hueco"
+      ],
+      [
+        "g",
+        0,
+        4,
+        "task",
+        "Marcar tramo indeterminado y revisar posible sustitución"
+      ],
+      [
+        "h",
+        0,
+        5,
+        "end",
+        "Asociación pendiente"
+      ],
+      [
+        "i",
+        1,
+        5,
+        "end",
+        "Continuidad revisada"
+      ]
+    ],
+    "edges": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "e",
+        "f",
+        "Sí"
+      ],
+      [
+        "e",
+        "g",
+        "No",
+        "",
+        "left-down"
+      ],
+      [
+        "g",
+        "h"
+      ],
+      [
+        "f",
+        "i"
+      ]
+    ],
+    "foot": "El hueco queda en el historial. Una nueva muestra abre un tramo y exige conciliar cualquier posible cambio de vehículo. Solo una salida confirmada cierra la estancia.",
+    "ids": [
+      17,
+      18
+    ],
+    "kind": "bpmn",
+    "proc": "recuperar"
+  },
+  {
+    "id": "03",
+    "section": "3.1.3",
+    "title": "Atención de alertas y fallas",
+    "subtitle": "Del aviso a la decisión documentada · proceso propuesto",
+    "lanes": [
+      "Administración",
+      "Guardia",
+      "Soporte del recinto"
+    ],
+    "nodes": [
+      [
+        "a",
+        1,
+        0,
+        "start",
+        "Aviso recibido"
+      ],
+      [
+        "b",
+        1,
+        1,
+        "gate",
+        "¿Falla técnica?"
+      ],
+      [
+        "c",
+        2,
+        1,
+        "task",
+        "Recibir escalamiento y aislar canal"
+      ],
+      [
+        "d",
+        2,
+        2,
+        "task",
+        "Reparar y comprobar muestras frescas"
+      ],
+      [
+        "e",
+        2,
+        3,
+        "gate",
+        "¿Canal recuperado?"
+      ],
+      [
+        "f",
+        2,
+        4,
+        "call",
+        "Aplicar política de hueco de la figura 2b",
+        "recuperar"
+      ],
+      [
+        "g",
+        2,
+        5,
+        "task",
+        "Registrar prueba de recuperación"
+      ],
+      [
+        "h",
+        2,
+        6,
+        "end",
+        "Falla cerrada"
+      ],
+      [
+        "i",
+        1,
+        2,
+        "task",
+        "Verificar transición, permiso y evidencia"
+      ],
+      [
+        "j",
+        1,
+        3,
+        "gate",
+        "¿Resultado de la verificación?"
+      ],
+      [
+        "k",
+        1,
+        4,
+        "task",
+        "Confirmar y coordinar actuación con administración"
+      ],
+      [
+        "l",
+        1,
+        5,
+        "task",
+        "Registrar decisión, motivo, hora y responsable"
+      ],
+      [
+        "m",
+        1,
+        6,
+        "end",
+        "Incidencia cerrada"
+      ],
+      [
+        "n",
+        0,
+        3,
+        "task",
+        "Pedir antecedentes y mantener caso abierto"
+      ],
+      [
+        "o",
+        0,
+        2,
+        "task",
+        "Aportar antecedentes para una nueva revisión"
+      ]
+    ],
+    "edges": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c",
+        "Sí"
+      ],
+      [
+        "b",
+        "i",
+        "No"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "e",
+        "d",
+        "No · reintentar",
+        "",
+        "outer-right"
+      ],
+      [
+        "e",
+        "f",
+        "Sí"
+      ],
+      [
+        "f",
+        "g"
+      ],
+      [
+        "g",
+        "h"
+      ],
+      [
+        "i",
+        "j"
+      ],
+      [
+        "j",
+        "k",
+        "Confirmar"
+      ],
+      [
+        "j",
+        "l",
+        "Descartar",
+        "",
+        "outer-left"
+      ],
+      [
+        "k",
+        "l"
+      ],
+      [
+        "l",
+        "m"
+      ],
+      [
+        "j",
+        "n",
+        "Incierto"
+      ],
+      [
+        "n",
+        "o"
+      ],
+      [
+        "o",
+        "i"
+      ]
+    ],
+    "foot": "El guardia resuelve el aviso operativo y soporte verifica la recuperación técnica. Una derivación conserva el caso abierto hasta registrar la comprobación.",
+    "ids": [
+      16,
+      17,
+      18,
+      47
+    ],
+    "kind": "bpmn",
+    "proc": "atender"
+  },
+  {
+    "id": "04a",
+    "section": "3.2",
+    "title": "Casos de uso actuales",
+    "subtitle": "UML · actores y operaciones del árbol de trabajo inspeccionado",
+    "kind": "use",
+    "rows": [
+      [
+        "Guardia",
+        "Consultar plazas y mapa de cuatro MP4",
+        "Mosaico simulado y estado desconocido"
+      ],
+      [
+        "Guardia",
+        "Registrar visita y confirmar su salida",
+        "Ingreso seleccionado en el reloj MP4"
+      ],
+      [
+        "Guardia",
+        "Atender alertas de fuentes habilitadas",
+        "Confirmar o descartar con motivo"
+      ],
+      [
+        "Administrador",
+        "Configurar fuentes, zonas y usuarios",
+        "Gestión por rol en el servidor"
+      ],
+      [
+        "Administrador",
+        "Consultar indicadores del recinto",
+        "Cobertura y ocupación por origen"
+      ],
+      [
+        "Cámara MJPEG",
+        "Entregar imágenes al monitor local",
+        "Una fuente en vivo · piloto pendiente"
+      ]
+    ],
+    "foot": "El mapa actual combina visores MP4. El worker en vivo acepta una cámara local y las acciones de administración comprueban el rol.",
+    "ids": [
+      20
+    ]
+  },
+  {
+    "id": "04b",
+    "section": "3.2",
+    "title": "Casos de uso de producción",
+    "subtitle": "UML · caso del condominio de Chillán",
+    "kind": "use",
+    "rows": [
+      [
+        "Guardia",
+        "Consultar mapa de cuatro cámaras",
+        "Ocupada, libre o desconocida"
+      ],
+      [
+        "Guardia",
+        "Registrar visita autorizada en V-01",
+        "Permiso vigente y dos horas fijas"
+      ],
+      [
+        "Guardia",
+        "Revisar tránsito a residentes",
+        "Asociación ambigua → revisión humana"
+      ],
+      [
+        "Administrador",
+        "Configurar permisos y zonas",
+        "La autoridad del recinto define delegaciones"
+      ],
+      [
+        "Cámara IP",
+        "Entregar video por canal",
+        "Cuatro sesiones independientes"
+      ],
+      [
+        "Técnico",
+        "Diagnosticar y recuperar canal",
+        "Acceso limitado a mantenimiento"
+      ],
+      [
+        "Administrador remoto",
+        "Consultar metadatos por VPN",
+        "Lectura de eventos y estados publicados"
+      ]
+    ],
+    "foot": "Los casos de uso de producción distinguen decisión operativa, reparación técnica y consulta remota. La política de dos horas se aplica a registros nuevos.",
+    "ids": [
+      20
+    ]
+  },
+  {
+    "id": "05a",
+    "section": "3.3",
+    "title": "Contratos entre componentes",
+    "subtitle": "UML · interfaces requeridas y provistas en el servidor de destino",
+    "kind": "link",
+    "rows": [
+      [
+        "Cámaras IP",
+        "RTSP / video",
+        "Adaptador",
+        "Red de cámaras · sesión por canal"
+      ],
+      [
+        "Captura por canal",
+        "Fotograma válido",
+        "Analítica YOLO",
+        "Local · canal, secuencia, captura, recepción y validez"
+      ],
+      [
+        "Analítica YOLO",
+        "Cajas y clase",
+        "Seguimiento",
+        "Local · geometría, confianza y versión del modelo"
+      ],
+      [
+        "Seguimiento",
+        "Track del canal",
+        "Reglas",
+        "Local · instante, zona y continuidad revisable"
+      ],
+      [
+        "Reglas",
+        "SQL transaccional",
+        "PostgreSQL",
+        "Local · estancia, hueco e incidencia con clave única"
+      ],
+      [
+        "PostgreSQL",
+        "Incidencia",
+        "Web y alertas",
+        "Django presenta el motivo al guardia autenticado"
+      ],
+      [
+        "Sincronizador",
+        "Evento y versión",
+        "Vista de lectura",
+        "Local · reintento idempotente y acuse por versión"
+      ],
+      [
+        "API de consulta",
+        "HTTPS / VPN",
+        "Cliente remoto",
+        "Red · GET de zona, categoría, instante y estado"
+      ]
+    ],
+    "foot": "Cada conexión indica su contrato. La proyección de lectura reside en el recinto y el sincronizador toma eventos persistidos de PostgreSQL.",
+    "ids": [
+      22,
+      47
+    ]
+  },
+  {
+    "id": "05b",
+    "section": "3.3",
+    "title": "Aislamiento de los cuatro canales",
+    "subtitle": "Producción propuesta · ejemplo de pérdida de señal en el canal 2",
+    "kind": "link",
+    "rows": [
+      [
+        "Cámara 1",
+        "Secuencia C1",
+        "Capturador 1",
+        "Continúa entregando muestras válidas"
+      ],
+      [
+        "Cámara 2",
+        "Corte de señal",
+        "Capturador 2",
+        "Heartbeat vencido → hueco → reconexión con espera acotada"
+      ],
+      [
+        "Cámara 3",
+        "Secuencia C3",
+        "Capturador 3",
+        "Su cola acotada conserva la muestra más reciente"
+      ],
+      [
+        "Cámara 4",
+        "Secuencia C4",
+        "Capturador 4",
+        "Continúa aunque C2 reintente"
+      ],
+      [
+        "Supervisor local",
+        "Heartbeat / edad",
+        "Guardia y soporte",
+        "systemd reinicia el worker caído y registra el hueco"
+      ],
+      [
+        "Worker recuperado",
+        "Clave única",
+        "Persistencia",
+        "Reanuda desde secuencia confirmada y deduplica el evento"
+      ],
+      [
+        "Reglas y BD",
+        "Estado persistido",
+        "Panel reabierto",
+        "Cerrar el navegador mantiene captura, análisis y registro"
+      ]
+    ],
+    "foot": "La meta debe ensayarse con cuatro inferencias simultáneas. Cortar C2 debe dejar a C1, C3 y C4 dentro de sus objetivos medidos.",
+    "ids": [
+      18,
+      36,
+      47
+    ]
+  },
+  {
+    "id": "06a",
+    "section": "3.4",
+    "title": "Datos del prototipo MP4",
+    "subtitle": "Entidad–relación · selección de relaciones físicas existentes",
+    "kind": "er",
+    "rows": [
+      [
+        "VideoSource",
+        "1 → 0..N",
+        "VideoAnalysis",
+        "PK id → FK source_id · cola por fuente"
+      ],
+      [
+        "VideoAnalysis",
+        "1 → 0..N",
+        "DetectionFrame",
+        "PK id → FK analysis_id · cajas en timestamp_ms"
+      ],
+      [
+        "ParkingZone",
+        "1 → 0..N",
+        "ZoneEvaluation",
+        "FK zone_id y analysis_id · snapshot por revisión"
+      ],
+      [
+        "ZoneEvaluation",
+        "1 → 0..N",
+        "EntryEvent",
+        "FK evaluation_id · track_id local al análisis"
+      ],
+      [
+        "SimulationSession",
+        "1 → 0..N",
+        "Visit",
+        "FK session_id y entry_id · duración y due_ms"
+      ],
+      [
+        "Visit",
+        "1 → 0..1",
+        "VisitAlert",
+        "FK visit_id única · salida opcional en Visit"
+      ],
+      [
+        "VideoSource",
+        "1 → 0..N",
+        "ParkingPlayback",
+        "FK source_id · analysis_id opcional · reloj propio"
+      ],
+      [
+        "ParkingPlayback",
+        "1 → 0..N",
+        "ParkingExpiry",
+        "FK playback_id · únicos playback, zona y estancia"
+      ]
+    ],
+    "foot": "Una visita de acceso pertenece a SimulationSession. La reproducción de plazas usa ParkingPlayback y mantiene su propio reloj.",
+    "ids": [
+      24
+    ]
+  },
+  {
+    "id": "06b",
+    "section": "3.4",
+    "title": "Datos de la cámara local",
+    "subtitle": "Entidad–relación · esquema vivo del árbol de trabajo",
+    "kind": "er",
+    "rows": [
+      [
+        "LiveCamera",
+        "1 → 0..N",
+        "LiveParkingZone",
+        "FK camera_id · polígono y revisión"
+      ],
+      [
+        "LiveCamera",
+        "1 → 0..N",
+        "LiveSession",
+        "FK camera_id · generación única por cámara"
+      ],
+      [
+        "LiveSession",
+        "1 → 0..N",
+        "LiveStay",
+        "FK session_id · fecha final opcional"
+      ],
+      [
+        "LiveParkingZone",
+        "1 → 0..N",
+        "LiveStay",
+        "FK zone_id · una abierta por sesión y zona"
+      ],
+      [
+        "LiveSession",
+        "1 → 0..N",
+        "LiveEvent",
+        "FK session_id · zone_key opcional es un valor"
+      ],
+      [
+        "LiveStay",
+        "1 → 0..1",
+        "LiveExpiry",
+        "FK stay_id única · motivo y reconocimiento"
+      ]
+    ],
+    "foot": "El esquema en vivo guarda estancias, huecos y vencimientos. La restricción del identificador de LiveCamera permite una sola cámara.",
+    "ids": [
+      24
+    ]
+  },
+  {
+    "id": "06c",
+    "section": "3.4",
+    "title": "Autorización y tránsito",
+    "subtitle": "Entidad–relación · extensión propuesta para datos de terreno",
+    "kind": "er",
+    "rows": [
+      [
+        "Canal",
+        "1 → 0..N",
+        "ZonaFisica",
+        "FK canal_id · código y revisión por canal"
+      ],
+      [
+        "ZonaFisica",
+        "1 → 0..N",
+        "Autorizacion",
+        "FK destino_id · aprobador_id → usuario autorizado"
+      ],
+      [
+        "Autorizacion",
+        "0..1 ← 0..N",
+        "Estancia",
+        "FK autorizacion_id opcional · zona_id obligatoria"
+      ],
+      [
+        "Estancia",
+        "1 → 0..1",
+        "VisitaIngreso",
+        "FK estancia_id única · ingreso y 7.200 s por visita nueva"
+      ],
+      [
+        "Canal y zona",
+        "1 c/u → 0..N",
+        "Observacion",
+        "FK canal_id y zona_id · seq, objeto, validez y track local"
+      ],
+      [
+        "Estancia",
+        "0..1 ← 0..N",
+        "Transicion",
+        "FK estancia_id opcional · origen_id y destino_id → zona"
+      ],
+      [
+        "Transicion",
+        "0..1 ← 0..N",
+        "Incidencia",
+        "FK transicion_id opcional · estancia_id también opcional"
+      ],
+      [
+        "Incidencia",
+        "1 → 0..N",
+        "EntregaMetadato",
+        "FK incidencia_id · única por incidencia y versión"
+      ]
+    ],
+    "foot": "Si la evidencia entre cámaras resulta insuficiente, la transición queda pendiente de asociación. El guardia documenta su decisión.",
+    "ids": [
+      24
+    ]
+  },
+  {
+    "id": "07",
+    "section": "3.5",
+    "title": "Topología de comunicaciones",
+    "subtitle": "Red de producción · iniciador, retorno y límites de confianza",
+    "kind": "link",
+    "rows": [
+      [
+        "Servidor local",
+        "RTSP SETUP / PLAY",
+        "4 cámaras IP",
+        "VLAN cámaras vía switch PoE · TCP 554 propuesto, ACL por origen"
+      ],
+      [
+        "4 cámaras IP",
+        "Video de retorno",
+        "Capturadores",
+        "RTSP intercalado TCP en la sesión solicitada · validar firmware"
+      ],
+      [
+        "Puesto de guardia",
+        "HTTPS 443",
+        "Web local",
+        "VLAN operadores → servicios · sesión, rol y CSRF en escritura"
+      ],
+      [
+        "Equipo remoto",
+        "VPN autenticada",
+        "Gateway VPN",
+        "Internet → perímetro · WireGuard UDP 51820 propuesto"
+      ],
+      [
+        "Cliente en VPN",
+        "GET HTTPS 443",
+        "API de lectura",
+        "ACL de administración → solo metadatos · registrar y revocar acceso"
+      ],
+      [
+        "Aplicación local",
+        "SQL TCP 5432",
+        "PostgreSQL",
+        "Segmento de servicios · puerto privado, acceso por rol"
+      ]
+    ],
+    "foot": "Sin Internet siguen funcionando cámaras, reglas, base local y conserjería. La consulta remota se recupera al restablecer el túnel.",
+    "ids": [
+      26,
+      27
+    ]
+  },
+  {
+    "id": "08",
+    "section": "3.6",
+    "title": "Equipos y capacidad prevista",
+    "subtitle": "Distribución física · provisiones en CLP de la hoja Supuestos",
+    "kind": "link",
+    "rows": [
+      [
+        "Exterior · 4 IP",
+        "Cableado PoE",
+        "Sala técnica",
+        "Hikvision DS-2CD1043G2-LIU · 4 × $45.990 de referencia histórica"
+      ],
+      [
+        "Switch 8 puertos",
+        "LAN gigabit",
+        "Servidor GPU",
+        "Switch $80.000 · cuatro tendidos $50.000 y fijaciones $80.000"
+      ],
+      [
+        "Servidor local",
+        "Ubuntu 24.04 LTS",
+        "Captura y reglas",
+        "$950.000 · CPU, GPU, VRAM, RAM y disco de sistema por dimensionar"
+      ],
+      [
+        "Disco separado",
+        "Evidencia local",
+        "Servidor",
+        "$100.000 · 4 TB propuestos para video continuo de referencia"
+      ],
+      [
+        "Medio separado",
+        "Copia verificable",
+        "Recuperación",
+        "$50.000 · BD, configuración y evidencia cubierta según capacidad"
+      ],
+      [
+        "UPS",
+        "Alimentación",
+        "Servidor y red",
+        "$130.000 · autonomía y potencia PoE según consumo medido"
+      ],
+      [
+        "Conserjería",
+        "PC reutilizado",
+        "Puesto local",
+        "Equipo y pantalla pendientes de prueba en el recinto"
+      ],
+      [
+        "Gateway VPN",
+        "Túnel",
+        "Portátil remoto",
+        "$100.000 · equipo remoto reutilizado sujeto a validación"
+      ]
+    ],
+    "foot": "El kit previsto suma CLP 1.723.960. El horizonte de 30 días y los cuatro canales dimensionan una hipótesis de almacenamiento y carga.",
+    "ids": [
+      29,
+      36
+    ]
+  },
+  {
+    "id": "09",
+    "section": "3.7",
+    "title": "Arquitectura de producción",
+    "subtitle": "Servicio para estacionamientos privados · condominio de Chillán",
+    "kind": "arch",
+    "rows": [
+      [
+        "Cámaras IP",
+        "video",
+        "Captura por canal",
+        "Exterior y red PoE → servidor local"
+      ],
+      [
+        "Captura por canal",
+        "muestra válida",
+        "Analítica local",
+        "OpenCV, YOLO y seguimiento con identificador local"
+      ],
+      [
+        "Analítica local",
+        "observación",
+        "Reglas de plaza",
+        "Contrastar V-01, permiso, hueco y destino observado"
+      ],
+      [
+        "Reglas de plaza",
+        "evento único",
+        "PostgreSQL",
+        "Servidor · incidencia, revisión y referencias a evidencia privada"
+      ],
+      [
+        "PostgreSQL",
+        "aviso",
+        "Guardia",
+        "Django en el servidor → puesto de conserjería · decisión humana"
+      ],
+      [
+        "PostgreSQL",
+        "evento y versión",
+        "Sincronizador",
+        "Servidor local · publicar proyección de metadatos"
+      ],
+      [
+        "Sincronizador",
+        "vista de lectura",
+        "API local",
+        "Servidor local · consulta autenticada sin teléfono ni imágenes"
+      ],
+      [
+        "API local",
+        "HTTPS por VPN",
+        "Admin. remoto",
+        "Perímetro VPN → equipo remoto · solo lectura"
+      ]
+    ],
+    "foot": "La ruta operativa lleva la observación al guardia. Una segunda ruta publica únicamente metadatos que el administrador remoto consulta por VPN.",
+    "ids": [
+      31,
+      47
+    ]
+  }
+]

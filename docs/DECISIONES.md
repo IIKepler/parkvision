@@ -1,5 +1,31 @@
 # Registro de decisiones de ParkVision IA
 
+## Presentación azul y gris · 15-11-2026
+
+Aplicar la elección cromática del usuario mediante modern.css después de identity.css. Mantener la cascada anterior y facilitar reversión retirando esa inclusión. La capa modifica presentación compartida y ancho del panel existente. Las nuevas decisiones revisables y categorías de plaza requieren tareas funcionales adicionales de 013.
+
+## D-024 · Ejecución autorizada y separación de vivo · 09-11-2026
+
+Origen: «Si» del usuario al alcance conjunto 012/011. Implementación en el proyecto existente, sin dependencias nuevas. Captura MJPEG e inferencia usan subprocessos separados con colas de una imagen; Django sirve estado y última imagen privada. PostgreSQL aporta sesiones/transacciones, exclusión de workers y bloqueo compartido de inferencia. Vivo espera el MP4 activo y tiene prioridad sobre el siguiente; no se finge fallo por un MP4 en espera justificada.
+
+Los estados de vivo se almacenan en LiveSession, no en otro modelo LiveSpaceState; rutas finales `/monitoreo/vivo/`. La geometría se valida con el módulo existente. Prueba de imagen firmada y caducable permite guardar polígonos sobre una imagen reciente aunque llegue otra entre el dibujo y el POST; no se exige que el stream deje de cambiar. Cámara detenida tras reinicio; caché privada separable con `PARKVISION_LIVE_CACHE_ROOT`. Lectura web jamás abre el stream ni importa YOLO para ejecutar inferencia.
+
+Respaldo/restauración y comparación por contenido antes de las migraciones aditivas 0013/0014: 27 tablas, 8.694 filas previas conservadas. No se actualizan versiones, modelo ni pesos. El usuario no dispone aún de app/endpoint identificado: prueba Android y aceptación siguen pendientes. Foco de detalle retenido, controles nativos de búsqueda disponibles al ampliar, mosaico compacto con Reproducir/Pausar. [Guía](MONITOREO_MOSAICO_VIVO.md), [evidencia](../specs/012-monitoreo-mosaico/validation.md).
+
+## D-023 · Métricas operativas y administrativas · 09-11-2026
+
+Origen: el usuario solicita dashboards y métricas por rol con dos imágenes de referencia, manteniendo un diseño propio de cámaras y rojo/verde para ocupación. Diseño propuesto antes de aprobación: guardia con libres/ocupados/sin observación y atención pendiente; administrador con indicadores compartidos más inventario, cobertura, ocupación observada por cámara, cola, usuarios y actividad real. Ampliación de 012, no nueva plataforma ni autorización de implementación.
+
+Fórmula propuesta explícita: ocupación sobre L+O, cobertura sobre T=L+O+D. Sin observaciones no hay porcentaje de ocupación. No sumar manual/MP4/vivo ni deducir capacidad física única desde zonas de distintas cámaras. Reutilizar polígonos y HUD reales, no los rectángulos o datos simulados de la referencia. Gráficos locales con texto equivalente; métricas de lectura sin observadores que escriban; filtrado por rol en servidor. La vigencia visual usa cursor para MP4 y recepción/inferencia fresca para vivo. No incluir disponibilidad, latencia ni sectores sin datos que los sustenten. [Contrato de métricas](../specs/012-monitoreo-mosaico/spec.md).
+
+## D-022 · Mosaico, reproducción y visitas separadas · 09-11-2026
+
+Origen: solicitud explícita de cuatro cámaras en pantalla y cámara del celular; aclaración «Conservar visitas aparte y activar al reproducir». Comportamiento solicitado confirmado; diseño técnico 012 + 011 propuesto, implementación pendiente de aprobación única. Sustituirá la fuente única de D-019/plan 007, el play libre por defecto/botón de inicio RF-007-10/11 y la ubicación RF-010-01/05; no borra esas decisiones ni su evidencia histórica.
+
+Propuesta: mosaico 2×2 con detalle ampliable, play inicia/reanuda sesión automática compatible mediante POST idempotente, revisión sin tiempos opcional y Visitas como sección lateral propia. Captura Android reutiliza 011 con reloj/datos separados y prueba real obligatoria. Alternativas descartadas del plan: solo reducir CSS (el backend hoy entrega una fuente), ocultar botones sin conservar sus funciones, convertir sesiones manuales o lanzar YOLO al reproducir desde web. [Alcance, compatibilidad y riesgos](../specs/012-monitoreo-mosaico/spec.md).
+
+La secuencia antigua vinculada al cuadro comparativo se propone sustituir por aprobación de este incremento. Compatibilidad sintética de captura permite trabajo independiente del dispositivo; el ensayo físico sigue pendiente y no se sustituye por fixtures. No se aprueban instalaciones, firewall, publicación ni entrenamiento por esta decisión documental.
+
 ## Cámara Android en vivo · propuesta 27-10-2026
 
 Origen: solicitud del usuario y continuidad del chat principal. Preparar 011 ahora; implementar solo después del cuadro comparativo y de presentar el alcance concreto. Una cámara fija, procesamiento local separado del web, sin MP4 previo ni compra obligatoria. MJPEG HTTP local es propuesta inicial compatible documentalmente con IP Webcam; app/endpoint y conectividad física no probados. No confundir respuesta sobre posibilidad de Wi-Fi con conexión verificada.
@@ -73,3 +99,18 @@ Origen: solicitud directa del usuario de seleccionar varias zonas y eliminarlas.
 
 Origen: referencia visual de login adjunta por el usuario y autorización «Dale» tras presentar la spec 009. Se aplica una capa CSS común local (`identity.css`) después de los módulos actuales para conservar sus disposiciones y cambios previos. Paleta petróleo/verde, campos subrayados en acceso, botones redondeados y temas claro/oscuro. Se conservan los colores semánticos de ocupación, advertencia y error. Sin nuevas dependencias ni cambios de datos. [Spec 009](../specs/009-estilo-petroleo-verde/spec.md).
 
+
+## Revisión de avisos · 15-11-2026
+Guardar decisiones y correcciones como AuditEvent alert_reviewed, con clave de aviso, decisión, motivo y referencia anterior. Permisos revalidados con bloqueo Installation y versión optimista. La primera revisión captura el estado anterior. Fallas conservan resolved_at y estancias conservan su salida. La revisión técnica describe decisión humana y no certifica reparación. Se conserva el esquema actual, sin migración. Historial visible desde el panel. Los PDF históricos mantienen sus formatos; la cronología de correcciones se consulta en el historial nuevo.
+
+## Retiro operativo MP4 · 15-11-2026
+El usuario prioriza borrar los videos y sus registros para ensayar con celular. Autorización explícita en conversación. Se ejecuta retiro selectivo usando el borrado existente, tras recuperación comprobada del respaldo. Se conservan auditoría, cuentas, configuración y copias privadas recuperables. Monitoreo vacío pasa a conexión MJPEG. No se eliminan todavía tablas ni migraciones históricas como parte de este retiro.
+
+## Relevo de imagen en vivo · 15-11-2026
+Guardar ventana acotada de ocho imágenes privadas para permitir terminar solicitudes simultáneas, manteniendo vigencia de tres segundos según instante de captura y autenticación por generación. Reintentar limpieza ante bloqueo transitorio de Windows. Decodificar antes de sustituir imagen visible. Un frame caducado se oculta y el estado desconocido se conserva. Tutorial retirado por solicitud explícita, términos de cámara normales y diagnóstico bajo opciones de administración.
+
+## Fluidez de vista previa · 15-11-2026
+Alinear consultas de la vista previa a los 100 ms del supervisor existente, evitando peticiones paralelas acumuladas y pausando en segundo plano. Distinguir frecuencia visual de frecuencia de inferencia. Validación de transporte/UI sintética, sin atribuir rendimiento fijo al hardware real.
+
+## Video independiente de inferencia · 15-11-2026
+La mejora previa solo resolvía la frecuencia de consulta. Ante la aclaración del usuario, publicar transporte separado del resultado del modelo mediante caché privada efímera y endpoint autenticado. Conservar las claves/semántica de evidencia analizada y vigencia de tres segundos. El video por sí mismo no actualiza reglas ni contadores. Reanudación de mantenimiento opt-in por CLI conserva las estancias y registra hueco, sin reiniciar sus tiempos.

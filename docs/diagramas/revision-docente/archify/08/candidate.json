@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 8 · Equipos y capacidad prevista",
+    "subtitle": "Distribución física · provisiones en CLP de la hoja Supuestos",
+    "output": "docs/diagramas/revision-docente/archify/08/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "El kit previsto suma CLP 1.723.960. El horizonte de 30 días y los cuatro canales dimensionan una hipótesis de almacenamiento y carga.",
+        "Hikvision DS-2CD1043G2-LIU · 4 × $45.990 de referencia histórica",
+        "Switch $80.000 · cuatro tendidos $50.000 y fijaciones $80.000",
+        "$950.000 · CPU, GPU, VRAM, RAM y disco de sistema por dimensionar",
+        "$100.000 · 4 TB propuestos para video continuo de referencia",
+        "$50.000 · BD, configuración y evidencia cubierta según capacidad",
+        "$130.000 · autonomía y potencia PoE según consumo medido",
+        "Equipo y pantalla pendientes de prueba en el recinto",
+        "$100.000 · equipo remoto reutilizado sujeto a validación"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 29, 36 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "l0",
+      "type": "external",
+      "label": "Exterior · 4 IP",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r0",
+      "type": "backend",
+      "label": "Sala técnica",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "external",
+      "label": "Switch 8 puertos",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "backend",
+      "label": "Servidor GPU",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "external",
+      "label": "Servidor local",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "backend",
+      "label": "Captura y reglas",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "external",
+      "label": "Disco separado",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "backend",
+      "label": "Servidor",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "external",
+      "label": "Medio separado",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "backend",
+      "label": "Recuperación",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l5",
+      "type": "external",
+      "label": "UPS",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "backend",
+      "label": "Servidor y red",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l6",
+      "type": "external",
+      "label": "Conserjería",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r6",
+      "type": "backend",
+      "label": "Puesto local",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l7",
+      "type": "external",
+      "label": "Gateway VPN",
+      "sublabel": "Origen",
+      "pos": [
+        45,
+        812
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r7",
+      "type": "backend",
+      "label": "Portátil remoto",
+      "sublabel": "Destino",
+      "pos": [
+        575,
+        812
+      ],
+      "size": [
+        175,
+        62
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "l0",
+      "to": "r0",
+      "label": "Cableado PoE"
+    },
+    {
+      "from": "l1",
+      "to": "r1",
+      "label": "LAN gigabit"
+    },
+    {
+      "from": "l2",
+      "to": "r2",
+      "label": "Ubuntu 24.04 LTS"
+    },
+    {
+      "from": "l3",
+      "to": "r3",
+      "label": "Evidencia local"
+    },
+    {
+      "from": "l4",
+      "to": "r4",
+      "label": "Copia verificable"
+    },
+    {
+      "from": "l5",
+      "to": "r5",
+      "label": "Alimentación"
+    },
+    {
+      "from": "l6",
+      "to": "r6",
+      "label": "PC reutilizado"
+    },
+    {
+      "from": "l7",
+      "to": "r7",
+      "label": "Túnel"
+    }
+  ]
+}

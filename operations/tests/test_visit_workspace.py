@@ -62,7 +62,7 @@ class VisitWorkspaceTests(TestCase):
 
     def monitor(self, session=None):
         return (
-            reverse("monitoring")
+            reverse("visit_list")
             + f"?source={self.source.pk}"
             + (f"&visits=1&session={session.pk}#visits" if session else "")
         )
@@ -147,7 +147,7 @@ class VisitWorkspaceTests(TestCase):
         other = VideoSource.objects.create(name="Otro", video="other.mp4", size=1, created_by=self.admin)
         self.assertEqual(
             self.client.get(
-                reverse("monitoring") + f"?source={other.pk}&visits=1&session={session.pk}"
+                reverse("visit_list") + f"?source={other.pk}&visits=1&session={session.pk}"
             ).status_code,
             404,
         )

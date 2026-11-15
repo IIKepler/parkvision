@@ -59,7 +59,32 @@ def control(request, pk):
                 return JsonResponse({"error": "Fuente no disponible."}, status=403)
             action = data.get("action")
             zones = snapshot(current_zones(source))
-            if action == "create":
+            if action == "ensure":
+                latest = (
+                    source.parking_playbacks.select_for_update(of=("self",))
+                    .select_related("analysis")
+                    .first()
+                )
+                analysis = source.analyses.filter(status="completed").first()
+                if latest:
+                    compatible = (
+                        latest.mode == "detection"
+                        and latest.zones == zones
+                        and analysis
+                        and latest.analysis_id == analysis.pk
+                        and latest.cursor_ms < analysis.duration_ms
+                    )
+                    if not compatible:
+                        return JsonResponse(
+                            {
+                                "error": "Registro manual, finalizado o configuración cambiada. Revisa el detalle para continuar o crear un registro nuevo.",
+                                "review_only": True,
+                            },
+                            status=409,
+                        )
+                    return JsonResponse({"run": visible_payload(latest, actor), "zones": zones})
+                data = {**data, "mode": "detection", "speed": 1}
+            if action in {"create", "ensure"}:
                 mode, speed = data.get("mode"), data.get("speed", 1)
                 if mode not in {"manual", "detection"} or type(speed) is not int or speed not in {1, 60}:
                     raise ValueError("Modo o escala inválidos.")

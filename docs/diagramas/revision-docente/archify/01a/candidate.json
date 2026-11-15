@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 1a · Ingreso de una visita",
+    "subtitle": "Condominio de Chillán · solicitud hasta decisión de ingreso",
+    "output": "docs/diagramas/revision-docente/archify/01a/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "El guardia verifica el permiso y la disponibilidad antes de asignar V-01. La autoridad habilitada por el recinto decide el acceso."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 16 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "a",
+      "type": "external",
+      "pos": [
+        110,
+        60
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Solicitud",
+      "sublabel": "Visitante"
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "pos": [
+        110,
+        218
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Pedir ingreso para V-01",
+      "sublabel": "Visitante"
+    },
+    {
+      "id": "c",
+      "type": "frontend",
+      "pos": [
+        110,
+        376
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Solicitud enviada",
+      "sublabel": "Visitante"
+    },
+    {
+      "id": "d",
+      "type": "external",
+      "pos": [
+        475,
+        218
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Solicitud recibida",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "e",
+      "type": "backend",
+      "pos": [
+        840,
+        218
+      ],
+      "size": [
+        246.4,
+        62
+      ],
+      "label": "Conceder o denegar permiso para V-01",
+      "sublabel": "Autoridad del recinto"
+    },
+    {
+      "id": "f",
+      "type": "messagebus",
+      "pos": [
+        475,
+        376
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Validar autorización",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "g",
+      "type": "security",
+      "pos": [
+        475,
+        534
+      ],
+      "size": [
+        197.20000000000002,
+        62
+      ],
+      "label": "¿Tiene autorización vigente?",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "h",
+      "type": "frontend",
+      "pos": [
+        840,
+        534
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Ingreso rechazado",
+      "sublabel": "Autoridad del recinto"
+    },
+    {
+      "id": "i",
+      "type": "security",
+      "pos": [
+        475,
+        692
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "¿Hay plaza disponible?",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "j",
+      "type": "frontend",
+      "pos": [
+        840,
+        692
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Sin plaza disponible",
+      "sublabel": "Autoridad del recinto"
+    },
+    {
+      "id": "k",
+      "type": "messagebus",
+      "pos": [
+        475,
+        850
+      ],
+      "size": [
+        191.05,
+        62
+      ],
+      "label": "Asignar y registrar ingreso",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "l",
+      "type": "frontend",
+      "pos": [
+        475,
+        1008
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Ingreso registrado",
+      "sublabel": "Guardia"
+    }
+  ],
+  "connections": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "c"
+    },
+    {
+      "from": "b",
+      "to": "d",
+      "label": "solicitud",
+      "variant": "dashed"
+    },
+    {
+      "from": "d",
+      "to": "e"
+    },
+    {
+      "from": "e",
+      "to": "f",
+      "label": "decisión",
+      "fromSide": "left",
+      "toSide": "right",
+      "via": [
+        [
+          752.5,
+          249
+        ],
+        [
+          752.5,
+          407
+        ]
+      ]
+    },
+    {
+      "from": "f",
+      "to": "g"
+    },
+    {
+      "from": "g",
+      "to": "h",
+      "label": "No"
+    },
+    {
+      "from": "g",
+      "to": "i",
+      "label": "Sí"
+    },
+    {
+      "from": "i",
+      "to": "j",
+      "label": "No"
+    },
+    {
+      "from": "i",
+      "to": "k",
+      "label": "Sí"
+    },
+    {
+      "from": "k",
+      "to": "l"
+    }
+  ]
+}

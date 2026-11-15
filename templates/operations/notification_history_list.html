@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h1>Revisiones de avisos</h1>
+<p>Consulta y corrige una decisión anterior desde su historial.</p>
+<section class="card">{% for record in records %}<article><a href="{% url 'notification_history' record.details.notification_key %}">{{ record.details.notification_key }} · {% if record.details.decision == 'confirmed' %}Confirmada{% else %}Descartada{% endif %}</a><p>{{ record.created_at|date:'d/m/Y H:i' }} · {{ record.actor.get_full_name }}</p></article>{% empty %}<p>No hay revisiones disponibles.</p>{% endfor %}</section>
+<nav aria-label="Páginas">{% if records.has_previous %}<a href="?page={{ records.previous_page_number }}">Anterior</a>{% endif %} {% if records.has_next %}<a href="?page={{ records.next_page_number }}">Siguiente</a>{% endif %}</nav>{% endblock %}

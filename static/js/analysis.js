@@ -106,7 +106,7 @@ document.querySelectorAll('[data-analysis-panel]').forEach((panel) => {
     label.textContent = job ? `${job.label}${job.status === 'running' ? ` · ${job.progress}%` : ''}` : 'Sin analizar';
     label.className = `badge ${job?.status === 'completed' ? 'success' : active ? 'warning' : 'neutral'}`;
     progress.hidden = !active; progress.value = job?.progress || 0;
-    meta.textContent = active && data.worker_online === false ? 'Procesador YOLO detenido o sin respuesta. Análisis en espera; no requiere Internet.' :
+    meta.textContent = job?.status === 'queued' && data.live_priority ? 'Cámara en vivo activa: este MP4 espera en la cola. Detén la cámara para analizar archivos.' : active && data.worker_online === false ? 'Procesador YOLO detenido o sin respuesta. Análisis en espera; no requiere Internet.' :
       job?.status === 'completed' ? `${job.samples} fotogramas analizados · ${job.model}` : '';
     error.hidden = !job?.error; error.textContent = job?.error || '';
     if (start) {

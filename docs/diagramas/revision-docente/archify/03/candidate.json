@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 3 · Atención de alertas y fallas",
+    "subtitle": "Del aviso a la decisión documentada · proceso propuesto",
+    "output": "docs/diagramas/revision-docente/archify/03/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "El guardia resuelve el aviso operativo y soporte verifica la recuperación técnica. Una derivación conserva el caso abierto hasta registrar la comprobación."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 16, 17, 18, 47 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "a",
+      "type": "external",
+      "pos": [
+        475,
+        60
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Aviso recibido",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "b",
+      "type": "security",
+      "pos": [
+        475,
+        218
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "¿Falla técnica?",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "c",
+      "type": "backend",
+      "pos": [
+        840,
+        218
+      ],
+      "size": [
+        240.25,
+        62
+      ],
+      "label": "Recibir escalamiento y aislar canal",
+      "sublabel": "Soporte del recinto"
+    },
+    {
+      "id": "d",
+      "type": "backend",
+      "pos": [
+        840,
+        376
+      ],
+      "size": [
+        246.4,
+        62
+      ],
+      "label": "Reparar y comprobar muestras frescas",
+      "sublabel": "Soporte del recinto"
+    },
+    {
+      "id": "e",
+      "type": "security",
+      "pos": [
+        840,
+        534
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "¿Canal recuperado?",
+      "sublabel": "Soporte del recinto"
+    },
+    {
+      "id": "f",
+      "type": "messagebus",
+      "pos": [
+        840,
+        692
+      ],
+      "size": [
+        277.15,
+        62
+      ],
+      "label": "Aplicar política de hueco de la figura 2b",
+      "sublabel": "Soporte del recinto"
+    },
+    {
+      "id": "g",
+      "type": "backend",
+      "pos": [
+        840,
+        850
+      ],
+      "size": [
+        221.8,
+        62
+      ],
+      "label": "Registrar prueba de recuperación",
+      "sublabel": "Soporte del recinto"
+    },
+    {
+      "id": "h",
+      "type": "frontend",
+      "pos": [
+        840,
+        1008
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Falla cerrada",
+      "sublabel": "Soporte del recinto"
+    },
+    {
+      "id": "i",
+      "type": "backend",
+      "pos": [
+        475,
+        376
+      ],
+      "size": [
+        277.15,
+        62
+      ],
+      "label": "Verificar transición, permiso y evidencia",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "j",
+      "type": "security",
+      "pos": [
+        475,
+        534
+      ],
+      "size": [
+        209.5,
+        62
+      ],
+      "label": "¿Resultado de la verificación?",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "k",
+      "type": "backend",
+      "pos": [
+        475,
+        692
+      ],
+      "size": [
+        332.5,
+        62
+      ],
+      "label": "Confirmar y coordinar actuación con administración",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "l",
+      "type": "backend",
+      "pos": [
+        475,
+        850
+      ],
+      "size": [
+        307.90000000000003,
+        62
+      ],
+      "label": "Registrar decisión, motivo, hora y responsable",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "m",
+      "type": "frontend",
+      "pos": [
+        475,
+        1008
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Incidencia cerrada",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "n",
+      "type": "backend",
+      "pos": [
+        110,
+        534
+      ],
+      "size": [
+        240,
+        62
+      ],
+      "label": "Mantener caso abierto",
+      "sublabel": "Administración · solicitar antecedentes"
+    },
+    {
+      "id": "o",
+      "type": "backend",
+      "pos": [
+        110,
+        376
+      ],
+      "size": [
+        295.6,
+        62
+      ],
+      "label": "Aportar antecedentes para una nueva revisión",
+      "sublabel": "Administración"
+    }
+  ],
+  "connections": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "label": "Sí"
+    },
+    {
+      "from": "b",
+      "to": "i",
+      "label": "No"
+    },
+    {
+      "from": "c",
+      "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "e"
+    },
+    {
+      "from": "e",
+      "to": "d",
+      "label": "No · reintentar",
+      "fromSide": "right",
+      "toSide": "right",
+      "via": [
+        [
+          1143.4,
+          565
+        ],
+        [
+          1143.4,
+          407
+        ]
+      ]
+    },
+    {
+      "from": "e",
+      "to": "f",
+      "label": "Sí"
+    },
+    {
+      "from": "f",
+      "to": "g"
+    },
+    {
+      "from": "g",
+      "to": "h"
+    },
+    {
+      "from": "i",
+      "to": "j"
+    },
+    {
+      "from": "j",
+      "to": "k",
+      "label": "Confirmar"
+    },
+    {
+      "from": "j",
+      "to": "l",
+      "label": "Descartar",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          400,
+          565
+        ],
+        [
+          400,
+          881
+        ]
+      ]
+    },
+    {
+      "from": "k",
+      "to": "l"
+    },
+    {
+      "from": "l",
+      "to": "m"
+    },
+    {
+      "from": "j",
+      "to": "n",
+      "label": "Incierto"
+    },
+    {
+      "from": "n",
+      "to": "o"
+    },
+    {
+      "from": "o",
+      "to": "i"
+    }
+  ]
+}

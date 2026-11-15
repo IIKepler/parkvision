@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 2a · Supervisión de V-01",
+    "subtitle": "Ciclo operativo · observación, permiso y plazo administrativo",
+    "output": "docs/diagramas/revision-docente/archify/02a/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "A los 7.200 s vence el permiso. El guardia examina por separado cuánto tiempo tiene observación válida y si puede relacionar el tránsito con la visita."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 16, 17 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "a",
+      "type": "external",
+      "pos": [
+        110,
+        60
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Nueva observación",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "b",
+      "type": "security",
+      "pos": [
+        110,
+        218
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "¿Imagen válida?",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "c",
+      "type": "messagebus",
+      "pos": [
+        475,
+        218
+      ],
+      "size": [
+        197.20000000000002,
+        62
+      ],
+      "label": "Revisar hueco y recuperación",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "d",
+      "type": "frontend",
+      "pos": [
+        475,
+        376
+      ],
+      "size": [
+        289.45,
+        62
+      ],
+      "label": "Retomar observación con revisión registrada",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "e",
+      "type": "backend",
+      "pos": [
+        110,
+        376
+      ],
+      "size": [
+        234.10000000000002,
+        62
+      ],
+      "label": "Actualizar plaza y tramo observado",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "f",
+      "type": "backend",
+      "pos": [
+        110,
+        534
+      ],
+      "size": [
+        221.8,
+        62
+      ],
+      "label": "Contrastar zona con destino V-01",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "g",
+      "type": "security",
+      "pos": [
+        110,
+        692
+      ],
+      "size": [
+        221.8,
+        62
+      ],
+      "label": "¿Salida, tránsito o vencimiento?",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "h",
+      "type": "frontend",
+      "pos": [
+        110,
+        850
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Esperar otra muestra",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "i",
+      "type": "backend",
+      "pos": [
+        475,
+        692
+      ],
+      "size": [
+        326.35,
+        62
+      ],
+      "label": "Revisar permiso, evidencia y plazo administrativo",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "j",
+      "type": "security",
+      "pos": [
+        475,
+        850
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "¿Salida confirmada?",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "k",
+      "type": "frontend",
+      "pos": [
+        475,
+        1008
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Cerrar una estancia",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "l",
+      "type": "frontend",
+      "pos": [
+        110,
+        1008
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Derivar caso a 3.1.3",
+      "sublabel": "ParkVision"
+    }
+  ],
+  "connections": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "label": "No"
+    },
+    {
+      "from": "c",
+      "to": "d"
+    },
+    {
+      "from": "b",
+      "to": "e",
+      "label": "Sí"
+    },
+    {
+      "from": "e",
+      "to": "f"
+    },
+    {
+      "from": "f",
+      "to": "g"
+    },
+    {
+      "from": "g",
+      "to": "h",
+      "label": "No"
+    },
+    {
+      "from": "g",
+      "to": "i",
+      "label": "Sí"
+    },
+    {
+      "from": "i",
+      "to": "j"
+    },
+    {
+      "from": "j",
+      "to": "k",
+      "label": "Sí"
+    },
+    {
+      "from": "j",
+      "to": "l",
+      "label": "No",
+      "fromSide": "left",
+      "toSide": "right",
+      "via": [
+        [
+          387.5,
+          881
+        ],
+        [
+          387.5,
+          1039
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 6c · Autorización y tránsito",
+    "subtitle": "Entidad–relación · extensión propuesta para datos de terreno",
+    "output": "docs/diagramas/revision-docente/archify/06c/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "Si la evidencia entre cámaras resulta insuficiente, la transición queda pendiente de asociación. El guardia documenta su decisión.",
+        "FK canal_id · código y revisión por canal",
+        "FK destino_id · aprobador_id → usuario autorizado",
+        "FK autorizacion_id opcional · zona_id obligatoria",
+        "FK estancia_id única · ingreso y 7.200 s por visita nueva",
+        "FK canal_id y zona_id · seq, objeto, validez y track local",
+        "FK estancia_id opcional · origen_id y destino_id → zona",
+        "FK transicion_id opcional · estancia_id también opcional",
+        "FK incidencia_id · única por incidencia y versión"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 24 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "l0",
+      "type": "database",
+      "label": "Canal",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r0",
+      "type": "database",
+      "label": "ZonaFisica",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "database",
+      "label": "ZonaFisica",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "database",
+      "label": "Autorizacion",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "database",
+      "label": "Autorizacion",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "Estancia",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "database",
+      "label": "Estancia",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "database",
+      "label": "VisitaIngreso",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "database",
+      "label": "Canal y zona",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "database",
+      "label": "Observacion",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l5",
+      "type": "database",
+      "label": "Estancia",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "database",
+      "label": "Transicion",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l6",
+      "type": "database",
+      "label": "Transicion",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r6",
+      "type": "database",
+      "label": "Incidencia",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l7",
+      "type": "database",
+      "label": "Incidencia",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        812
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r7",
+      "type": "database",
+      "label": "EntregaMetadato",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        812
+      ],
+      "size": [
+        175,
+        62
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "l0",
+      "to": "r0",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l1",
+      "to": "r1",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l2",
+      "to": "r2",
+      "label": "0..1 ← 0..N"
+    },
+    {
+      "from": "l3",
+      "to": "r3",
+      "label": "1 → 0..1"
+    },
+    {
+      "from": "l4",
+      "to": "r4",
+      "label": "1 c/u → 0..N"
+    },
+    {
+      "from": "l5",
+      "to": "r5",
+      "label": "0..1 ← 0..N"
+    },
+    {
+      "from": "l6",
+      "to": "r6",
+      "label": "0..1 ← 0..N"
+    },
+    {
+      "from": "l7",
+      "to": "r7",
+      "label": "1 → 0..N"
+    }
+  ]
+}

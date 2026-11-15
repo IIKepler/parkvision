@@ -13,8 +13,11 @@
   <link rel="stylesheet" href="{% static 'css/workspace.css' %}">
   <link rel="stylesheet" href="{% static 'css/parking.css' %}">
   <link rel="stylesheet" href="{% static 'css/identity.css' %}">
+  <link rel="stylesheet" href="{% static 'css/modern.css' %}">
   <script src="{% static 'js/app.js' %}" defer></script>
   <script src="{% static 'js/analysis.js' %}" defer></script>
+  {% block extra_css %}{% endblock %}
+  {% block extra_js %}{% endblock %}
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -27,8 +30,11 @@
     <nav class="nav-list">
       <a href="{% url 'dashboard' %}" {% if nav == 'dashboard' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='home' %} Inicio</a>
       <a href="{% url 'monitoring' %}" {% if nav == 'monitoring' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='video' %} Monitoreo</a>
-      <a href="{% url 'camera_list' %}" {% if nav == 'cameras' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='video' %} Cámaras</a>
+      <a href="{% url 'visit_list' %}" {% if nav == 'visits' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='user' %} Visitas</a>
+      {% if user.is_administrator %}
+      <a href="{% url 'live_monitor' %}" {% if nav == 'cameras' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='video' %} Cámaras</a>
       <a href="{% url 'zone_list' %}" {% if nav == 'zones' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='scan' %} Zonas</a>
+      {% endif %}
       <a href="{% url 'alert_list' %}" {% if nav == 'alerts' %}aria-current="page"{% endif %}><span class="notification-bell" aria-hidden="true"></span> Alertas</a>
       <a href="{% url 'report_list' %}" {% if nav == 'reports' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='report' %} Reportes</a>
       <a href="{% url 'audit_history' %}" {% if nav == 'history' %}aria-current="page"{% endif %}>{% include 'partials/icon.html' with name='history' %} Historial</a>

@@ -14,13 +14,13 @@ from django.db import DatabaseError, connection
 from operations.management.commands.analyze_videos import LOCK_ID
 
 
-def processor_running():
+def processor_running(lock_id=LOCK_ID):
     # El heartbeat puede seguir fresco después de cerrar el proceso.
     with connection.cursor() as cursor:
-        cursor.execute("SELECT pg_try_advisory_lock(%s)", [LOCK_ID])
+        cursor.execute("SELECT pg_try_advisory_lock(%s)", [lock_id])
         if not cursor.fetchone()[0]:
             return True
-        cursor.execute("SELECT pg_advisory_unlock(%s)", [LOCK_ID])
+        cursor.execute("SELECT pg_advisory_unlock(%s)", [lock_id])
         return False
 
 
@@ -88,6 +88,10 @@ class Command(BaseCommand):
                 launch("YOLO", ["manage.py", "analyze_videos"])
             else:
                 self.stdout.write("Se reutiliza el procesador YOLO que ya está activo.")
+            from operations.live_worker import LOCK_ID as LIVE_LOCK
+
+            if not processor_running(LIVE_LOCK):
+                launch("Cámara en vivo", ["manage.py", "monitor_live_camera"])
             launch(
                 "Web",
                 [

@@ -52,7 +52,7 @@ class AccessTests(TestCase):
                 )
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(
-                    response, "CENTRO DE ADMINISTRACIÓN" if user == self.admin else "CENTRO DE SUPERVISIÓN"
+                    response, "Panel de administración" if user == self.admin else "Resumen operativo"
                 )
                 self.assertTrue(AuditEvent.objects.filter(actor=user, action="login").exists())
                 self.client.post(reverse("logout"))
@@ -337,7 +337,7 @@ class AccessTests(TestCase):
         self.assertEqual(response.context["active_users"], 2)
         self.assertEqual(response.context["active_guards"], 1)
         self.assertContains(response, "Sin zonas configuradas")
-        self.assertContains(response, "No representa ocupación en vivo")
+        self.assertContains(response, "no representa ocupación en vivo")
         self.assertEqual(response.context["zone_count"], 0)
         self.assertEqual(response.context["pending_alerts"], 0)
         self.assertNotContains(response, "90 %")

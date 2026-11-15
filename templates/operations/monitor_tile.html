@@ -1,0 +1,15 @@
+<article class="video-source parking-monitor monitor-tile" data-video-source data-parking-monitor data-state-url="{% url 'parking_state' source.pk %}" data-control-url="{% url 'parking_control' source.pk %}" data-source-id="{{ source.pk }}">
+<header class="video-heading"><h2>{{ source.name }}</h2><span class="badge neutral" data-parking-origin>MP4 · Sin sesión</span></header>
+<div class="video-stage" data-video-stage><video class="video-screen" controls controlslist="nofullscreen" muted playsinline preload="metadata" aria-label="{{ source.name }}" src="{% url 'camera_stream' source.pk %}"></video><canvas class="detection-overlay" aria-hidden="true"></canvas><canvas class="parking-overlay" aria-hidden="true"></canvas></div>
+<div class="tile-controls"><button class="primary" type="button" data-parking-play>▶ Reproducir</button><button class="secondary" type="button" data-tile-expand aria-expanded="false">Ampliar / detalle</button><span data-video-status>En pausa</span></div>
+<p class="tile-summary" data-tile-summary>Sin observación</p>
+<p class="analysis-error" data-parking-error hidden role="alert"></p><div class="video-error" data-video-error hidden role="alert">El archivo no está disponible o no puede reproducirse.</div>
+<div class="tile-detail" hidden>
+<p data-parking-description></p><p data-parking-notice role="status"></p><p data-parking-observation></p>
+<label><input type="checkbox" data-parking-review-only> Revisar sin control de tiempos</label>
+<div class="parking-clock"><span>Tiempo monitoreado</span><strong data-parking-clock>00:00:00</strong><small data-parking-position></small></div><p data-parking-save role="status"></p>
+<div class="video-controls"><button class="secondary" type="button" data-video-retry>Recargar video</button><button class="secondary" type="button" data-video-fullscreen>Pantalla completa</button></div>
+<details class="analysis-disclosure"><summary>Herramientas de análisis local</summary>{% include 'partials/analysis_controls.html' with overlay=True parking=True %}</details>
+<details class="parking-options"><summary>Opciones de prueba y registro</summary><p>Los registros anteriores se conservan.</p><label for="parking-mode-{{ source.pk }}">Tipo de monitoreo</label><select id="parking-mode-{{ source.pk }}" data-parking-mode><option value="detection">Detección MP4</option><option value="manual">Prueba manual</option></select><div data-parking-manual-options hidden><label for="parking-scale-{{ source.pk }}">Escala</label><select id="parking-scale-{{ source.pk }}" data-parking-scale><option value="60">Prueba rápida ×60</option><option value="1">Tiempo del video</option></select></div><label><input type="checkbox" data-video-loop> Repetir prueba manual</label><button class="secondary" type="button" data-parking-create>Crear registro nuevo</button><button class="secondary" type="button" data-parking-manual-resume>Continuar prueba manual guardada</button></details>
+<section class="parking-spaces"><h3>Estado de los espacios</h3><div class="parking-space-grid" data-parking-spaces></div></section><div data-parking-alerts aria-live="polite"></div>
+</div>{% csrf_token %}</article>

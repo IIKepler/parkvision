@@ -1,5 +1,29 @@
 # Estado y punto de continuación
 
+## Estado vigente · 09-11-2026 · incremento 012 + 011
+
+Implementación autorizada con «Si»: mosaico de cuatro MP4, inicio idempotente al reproducir, Visitas aparte, dashboards por rol y cámara MJPEG local con zonas/plazos propios. Se conserva Django/PostgreSQL, la identidad visual, roles/CSRF/auditoría, MP4/manual, avisos/PDF anteriores y el tema. Base de trabajo: main, commit `21582c1856b061093cdb851de57e1780fd1e1be4`, inicialmente limpio; cambios actuales sin commit ni push.
+
+Línea base: 172 pruebas PostgreSQL. Regresión actual: 194 aprobadas; smoke de inferencia en proceso separado con pesos locales aprobado. Visitas en Edge: registro/plazo/revisión/salida, ambos roles/temas, 26 capturas sin errores JS. Mosaico/vivo: recorrido sintético final aprobado, 23 capturas a 320/390/768/1366/1440 px, ambos temas; sin errores JS ni desbordamiento. Evidencia exacta y pendientes en [validación 012](../specs/012-monitoreo-mosaico/validation.md).
+
+Migraciones 0013/0014 aplicadas después de respaldo privado restaurado y comparado en base separada: 27 tablas/8.694 filas previas conservadas. Sin borrado de históricos. Guía y reversión: [Monitoreo en mosaico y vivo](MONITOREO_MOSAICO_VIVO.md).
+
+Arranque local actualizado y comprobado: acceso HTTP 200 en `http://127.0.0.1:8000/acceso/`, workers MP4/vivo activos según sus bloqueos PostgreSQL. No hay migraciones de modelo sin generar. La cámara real no se inició ni se configuró con una dirección ficticia en la base operativa.
+
+El usuario indica que aún no sabe qué aplicación o dirección usar en Android. No hay endpoint ni teléfono probado: el siguiente ensayo físico debe ser guiado, sin atribuirle éxito a las pruebas sintéticas. No entrenamiento, descarga de modelos, dependencias nuevas, firewall, cloud ni publicación. Aceptación del usuario y cierre físico pendientes. Las propuestas siguientes son historia previa, no el estado técnico actual.
+
+## Propuesta Monitoreo en mosaico · 09-11-2026
+
+Ampliación posterior, todavía sin aprobación de implementación: el usuario añade dashboard, métricas de libres/ocupados/monitoreo, polígonos rojos/verdes y panel administrativo distinto del guardia. RF-012-08 a 11 y RNF-012-04; tareas T-012-11 a 14. Se propone franja operativa compacta en Monitoreo y Inicio diferenciado por rol con gráfico por cámara, cobertura, cola y actividad registrada. Separar manual/MP4/vivo y tiempos; desconocido no libre; sin disponibilidad/latencia ficticias ni capacidad física deducida de zonas duplicadas. Sin cambios de código/datos ni aceptación. La aprobación única pendiente se refiere ahora al alcance ampliado 012 + 011.
+
+Inspección local: rama main, commit `21582c1856b061093cdb851de57e1780fd1e1be4` («Mejora de HUD»), árbol limpio antes de esta revisión. Python 3.12.4 y paquetes instalados contrastados con requirements; pip check y manage.py check aprobados. Sin comprobación de conexión/versión PostgreSQL, suites funcionales nuevas, inferencia, streams ni cambios de servicios/datos. Los resultados de octubre y sus estados Git son históricos.
+
+Usuario solicita cuatro cámaras visibles, cuadros compactos, apartado de celular en vivo y retirar selector, Visitas e Iniciar monitoreo de Monitoreo. Aclara «Conservar visitas aparte y activar al reproducir». [Spec 012](../specs/012-monitoreo-mosaico/spec.md), plan y tareas preparados para aprobación única junto con el alcance de cámara 011. No implementado. La cámara sigue sin modelos/rutas/capturador; siguiente migración existente sigue siendo 0012. No se crea otra propuesta de captura independiente.
+
+La propuesta sustituirá la fuente única y la ubicación de Visitas, conservará contratos/historia y usará detecciones guardadas al reproducir. Nuevo trabajo de vivo con datos aditivos y worker separado; prueba Android real pendiente de dispositivo/endpoint/red, sin bloquear tareas sintéticas independientes tras aprobación. Antes de tocar operativa: respaldo privado, restauración en otra base y comparación de contenido. Siguiente paso: revisión del usuario del alcance 012 + 011; no repetir autorización de cada tarea una vez concedida, salvo bloqueo material nuevo.
+
+Diferencias detectadas: resumen antiguo de VALIDACION todavía dice «ocupación por visión pendiente» aunque hay estimación MP4; parking.js actual dibuja relleno/etiquetas en el HUD además del trazo, a diferencia de una nota antigua. Se conserva código actual. Estos hallazgos no son regresiones nuevas ni resultados de una suite ejecutada hoy. Aceptación pendiente.
+
 ## Propuesta cámara en vivo · 27-10-2026
 
 [Spec 011](../specs/011-camara-en-vivo/spec.md) preparada con plan, tareas, validación pendiente y guía preliminar del tour. Solicitud: una cámara Android fija real dentro de Monitoreo, separada de MP4, con plazas y permanencia. Secuencia del usuario: cuadro comparativo → cámara → ensayo conversado en chat principal. Ahora solo revisión/documentación; sin cambios funcionales, servicios, migraciones, instalación ni conexión de dispositivo. No se modifican documentos del cuadro ni diagramas .archify.
@@ -109,3 +133,19 @@ T-005-04: tema de vuelta junto al recinto; resto del menú igual. Tres pruebas b
 ## Propuesta del 20 de octubre de 2026 · 008
 
 Solicitud: imagen demostrativa cenital por alerta de zona, espacios vacíos y áreas sin techo. Spec, plan, tareas y validación preparados en [008](../specs/008-vista-cenital-alertas/spec.md). Implementación pendiente de autorización posterior a presentar el alcance, según método SDD. Sin cambios funcionales ni datos operativos modificados.
+
+## Actualización frontend · 15-11-2026
+Primera capa visual de 013 aplicada: azul/gris día/noche, navegación y controles. Django check y 192 comprobaciones Edge/PostgreSQL aprobadas. Cambios funcionales de 013 pendientes. Cambios previos conservados.
+
+Actualización de navegación 15-11-2026: T-013-10 implementada y verificada. Visitas cambia fuente en un clic, acceso desde Monitoreo y enlaces de configuración concentrados en administrador. Registro vivo/contacto sigue pendiente. Evidencia en validación 013.
+
+Actualización 15-11-2026, avisos: tarjeta muestra un aviso por vez con Confirmar/Descartar y contador. Historial conserva correcciones en AuditEvent con control de concurrencia. Revisión de falla no certifica reparación ni cierra estancia. 12 pruebas PostgreSQL y QA Edge aprobadas. Sin migración ni borrado operativo. Cámara real, SMS, multicámara y registro vivo siguen pendientes.
+
+## Prioridad del usuario · retiro MP4 · 15-11-2026
+Borrado operativo solicitado y completado tras respaldo privado restaurado/comparado: 5 archivos, 5 fuentes, 16 análisis, 8.235 detecciones y sesiones asociadas retirados. Auditoría conservada. Cero registros de dominio MP4 verificados. Monitoreo abre directamente cámara de celular cuando no hay fuentes. 36 pruebas aisladas aprobadas y acceso HTTP 200. Celular real pendiente de IP/ruta MJPEG. Evidencia en validación 013.
+
+Actualización cámara 15-11-2026: corregidos crash por archivo bloqueado en Windows y relevo de imágenes. Tutorial y denominaciones de celular retirados. 38 pruebas y QA Edge de 23 capturas aprobadas; continuidad sintética sin blancos. Web y worker recargados. Teléfono rechaza conexión HTTP en endpoint guardado; pendiente reiniciar servidor Android o dirección vigente. Evidencia en validación 013.
+
+Fluidez de cámara 15-11-2026: vista previa consulta cada 100 ms con límites de solicitudes y pausa en pestaña oculta. QA sintético: 55 imágenes/6 s, cero blancos y 23 capturas aprobadas. Actualización web aplicada. Inferencia conserva cadencia previa y FPS reales del teléfono pendientes de medir.
+
+Fluidez con análisis activo, 15-11-2026: captura/publicación visual desacopladas de inferencia. La publicación de video no genera ocupación ni alertas. 41 pruebas y QA de integración aprobados, 56 imágenes/6 s y cero blancos con resultados simulados lentos. Procesos actualizados y web 200. Cámara mantiene su modo detenido previo a la recarga, lista para activar análisis. Medición física pendiente.

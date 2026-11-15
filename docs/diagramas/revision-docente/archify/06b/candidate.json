@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 6b · Datos de la cámara local",
+    "subtitle": "Entidad–relación · esquema vivo del árbol de trabajo",
+    "output": "docs/diagramas/revision-docente/archify/06b/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Implementado · inspección local",
+      "items": [
+        "El esquema en vivo guarda estancias, huecos y vencimientos. La restricción del identificador de LiveCamera permite una sola cámara.",
+        "FK camera_id · polígono y revisión",
+        "FK camera_id · generación única por cámara",
+        "FK session_id · fecha final opcional",
+        "FK zone_id · una abierta por sesión y zona",
+        "FK session_id · zone_key opcional es un valor",
+        "FK stay_id única · motivo y reconocimiento"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 24 del docente.",
+        "El README identifica los cambios de la copia de trabajo."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "l0",
+      "type": "database",
+      "label": "LiveCamera",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r0",
+      "type": "database",
+      "label": "LiveParkingZone",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "database",
+      "label": "LiveCamera",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "database",
+      "label": "LiveSession",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "database",
+      "label": "LiveSession",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "LiveStay",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "database",
+      "label": "LiveParkingZone",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "database",
+      "label": "LiveStay",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "database",
+      "label": "LiveSession",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "database",
+      "label": "LiveEvent",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "l5",
+      "type": "database",
+      "label": "LiveStay",
+      "sublabel": "Entidad",
+      "pos": [
+        45,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "database",
+      "label": "LiveExpiry",
+      "sublabel": "Entidad relacionada",
+      "pos": [
+        575,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "l0",
+      "to": "r0",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l1",
+      "to": "r1",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l2",
+      "to": "r2",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l3",
+      "to": "r3",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l4",
+      "to": "r4",
+      "label": "1 → 0..N"
+    },
+    {
+      "from": "l5",
+      "to": "r5",
+      "label": "1 → 0..1"
+    }
+  ]
+}

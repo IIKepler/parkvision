@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST
 from accounts.permissions import administrator_required
 from accounts.services import locked_administrator
 
-from .models import AuditEvent, VideoAnalysis, VideoSource, VisionWorker
+from .models import AuditEvent, LiveCamera, VideoAnalysis, VideoSource, VisionWorker
 
 ACTIVE = (VideoAnalysis.Status.QUEUED, VideoAnalysis.Status.RUNNING)
 
@@ -114,7 +114,11 @@ def analysis_cancel(request, pk):
 def analysis_status(request, pk):
     source = visible_source(request, pk)
     return JsonResponse(
-        {"analysis": serialize_job(source.analyses.first()), "worker_online": worker_online()}
+        {
+            "analysis": serialize_job(source.analyses.first()),
+            "worker_online": worker_online(),
+            "live_priority": LiveCamera.objects.filter(is_enabled=True, desired="running").exists(),
+        }
     )
 
 

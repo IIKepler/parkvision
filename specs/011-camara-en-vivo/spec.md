@@ -1,5 +1,13 @@
 # 011 · Cámara en vivo local
 
+## Estado vigente · 09-11-2026
+
+Alcance aprobado con 012 mediante «Si». Implementación local disponible: cámara, plazas, sesiones/estancias, eventos y avisos propios; worker con captura/inferencia separadas, permisos, frescura, prioridad GPU y caché privada. [Validación actual](../012-monitoreo-mosaico/validation.md). Ensayo físico pendiente: el usuario aún no conoce aplicación/endpoint Android. No se declara aceptación ni precisión. Las secciones siguientes describen el origen y la propuesta previa, conservados como historia.
+
+## Coordinación propuesta · 09-11-2026
+
+Nueva solicitud: mejorar Monitoreo y añadir conexión de celular en vivo. [012](../012-monitoreo-mosaico/spec.md) presenta una aprobación conjunta para mosaico/visitas/cámara y reutiliza todos los RF/RNF de esta spec. Aún no hay código de vivo ni aceptación. La secuencia antigua del cuadro comparativo se sustituirá por esa aprobación; no se requiere aprobar por separado cada tarea. Se permite planificar desarrollo con fixtures mientras falta el teléfono; la prueba física continúa obligatoria antes de declarar conexión real. El origen y los límites del 27-10-2026 se conservan abajo como antecedentes. [Secuencia actual propuesta](../012-monitoreo-mosaico/tasks.md).
+
 Fecha: 27-10-2026. Estado: propuesta documentada, sin implementación ni aceptación funcional.
 
 ## Origen y autorización

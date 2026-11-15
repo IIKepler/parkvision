@@ -1,9 +1,12 @@
+from urllib.parse import urlencode
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import connection, transaction
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
@@ -45,30 +48,30 @@ def dashboard(request):
                 "audit_count": AuditEvent.objects.count(),
             }
         )
-    return render(request, "operations/dashboard.html", context)
+    return render(request, "operations/dashboard_metrics.html", context)
 
 
 @login_required
 def monitoring(request):
-    from .visit_views import monitor_context
-
-    sources = VideoSource.objects.filter(is_enabled=True)
-    selected = (
-        sources.filter(pk=request.GET.get("source")).first()
-        if request.GET.get("source", "").isdigit()
-        else sources.filter(zones__is_parking=True, zones__is_enabled=True).distinct().first()
-        or sources.first()
-    )
+    if request.GET.get("visits") == "1":
+        values = {k: request.GET[k] for k in ("source", "session") if request.GET.get(k, "").isdigit()}
+        return redirect(reverse("visit_list") + "?" + urlencode(values))
+    sources = VideoSource.objects.filter(is_enabled=True).order_by("pk")
+    if not sources.exists():
+        return redirect("live_monitor")
+    page = request.GET.get("page", 1)
+    focus = request.GET.get("source", "")
+    if focus.isdigit() and sources.filter(pk=focus).exists() and "page" not in request.GET:
+        page = sources.filter(pk__lt=int(focus)).count() // 4 + 1
     return render(
         request,
-        "operations/monitoring.html",
+        "operations/monitor_grid.html",
         {
             "title": "Monitoreo",
             "nav": "monitoring",
             "sources": sources,
-            "selected_source": selected,
-            "page_obj": [selected] if selected else [],
-            **monitor_context(request, selected),
+            "page_obj": Paginator(sources, 4).get_page(page),
+            "focus_source": focus,
         },
     )
 

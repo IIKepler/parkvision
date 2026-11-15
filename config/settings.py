@@ -105,6 +105,7 @@ STORAGES = {
 }
 # No existe ruta pública /media/. Las evidencias tendrán un endpoint autorizado.
 MEDIA_ROOT = Path(os.getenv("PARKVISION_MEDIA_ROOT", BASE_DIR / "runtime" / "evidence"))
+LIVE_CACHE_ROOT = Path(os.getenv("PARKVISION_LIVE_CACHE_ROOT", BASE_DIR / "runtime" / "live-cache"))
 VIDEO_MAX_UPLOAD_BYTES = 1024 * 1024 * 1024
 VISION_MODEL_PATH = Path(os.getenv("PARKVISION_MODEL_PATH", BASE_DIR / "runtime" / "models" / "yolo26s.pt"))
 VISION_DEVICE = os.getenv("PARKVISION_VISION_DEVICE", "auto")

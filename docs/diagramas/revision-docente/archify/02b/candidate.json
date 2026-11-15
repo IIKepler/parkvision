@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 2b · Hueco y recuperación",
+    "subtitle": "Subproceso compartido por supervisión y atención de fallas",
+    "output": "docs/diagramas/revision-docente/archify/02b/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "El hueco queda en el historial. Una nueva muestra abre un tramo y exige conciliar cualquier posible cambio de vehículo. Solo una salida confirmada cierra la estancia."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 17, 18 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "a",
+      "type": "external",
+      "pos": [
+        110,
+        60
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Corte u oclusión",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "pos": [
+        110,
+        218
+      ],
+      "size": [
+        314.05,
+        62
+      ],
+      "label": "Marcar desconocido y suspender tiempo observado",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "c",
+      "type": "backend",
+      "pos": [
+        110,
+        376
+      ],
+      "size": [
+        344.8,
+        62
+      ],
+      "label": "Conservar inicio, hueco y vencimiento administrativo",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "d",
+      "type": "backend",
+      "pos": [
+        110,
+        534
+      ],
+      "size": [
+        289.45,
+        62
+      ],
+      "label": "Esperar muestras válidas y abrir otro tramo",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "e",
+      "type": "security",
+      "pos": [
+        475,
+        534
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "¿Continuidad verificable?",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "f",
+      "type": "backend",
+      "pos": [
+        475,
+        692
+      ],
+      "size": [
+        277.15,
+        62
+      ],
+      "label": "Conciliar ambos tramos y excluir el hueco",
+      "sublabel": "Guardia"
+    },
+    {
+      "id": "g",
+      "type": "backend",
+      "pos": [
+        110,
+        692
+      ],
+      "size": [
+        240,
+        62
+      ],
+      "label": "Tramo indeterminado",
+      "sublabel": "Guardia · revisar posible sustitución"
+    },
+    {
+      "id": "h",
+      "type": "frontend",
+      "pos": [
+        110,
+        850
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Asociación pendiente",
+      "sublabel": "ParkVision"
+    },
+    {
+      "id": "i",
+      "type": "frontend",
+      "pos": [
+        475,
+        850
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "label": "Continuidad revisada",
+      "sublabel": "Guardia"
+    }
+  ],
+  "connections": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "e"
+    },
+    {
+      "from": "e",
+      "to": "f",
+      "label": "Sí"
+    },
+    {
+      "from": "e",
+      "to": "g",
+      "label": "No",
+      "fromSide": "left",
+      "toSide": "right",
+      "via": [
+        [
+          411,
+          565
+        ],
+        [
+          411,
+          723
+        ]
+      ]
+    },
+    {
+      "from": "g",
+      "to": "h"
+    },
+    {
+      "from": "f",
+      "to": "i"
+    }
+  ]
+}

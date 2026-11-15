@@ -1,16 +1,44 @@
 from django.urls import path
 
 from accounts import views as accounts
-from operations import analysis, notifications, parking_views, video, views, visit_views, zone_views
+from operations import (
+    analysis,
+    live_views,
+    monitor_metrics,
+    notification_reviews,
+    notifications,
+    parking_views,
+    video,
+    views,
+    visit_views,
+    zone_views,
+)
 
 urlpatterns = [
+    path("alertas/revisiones/", notification_reviews.history_list, name="notification_history_list"),
+    path("alertas/revisiones/<str:key>/", notification_reviews.history, name="notification_history"),
+    path("alertas/revisiones/<str:key>/guardar/", notification_reviews.review, name="notification_review"),
+    path("monitoreo/vivo/", live_views.monitor, name="live_monitor"),
+    path("monitoreo/vivo/estado/", live_views.state, name="live_state"),
+    path("monitoreo/vivo/control/", live_views.control, name="live_control"),
+    path("monitoreo/vivo/imagen/<int:generation>/<int:sequence>/", live_views.frame, name="live_frame"),
+    path(
+        "monitoreo/vivo/vista/<int:generation>/<int:sequence>/",
+        live_views.preview_frame,
+        name="live_preview_frame",
+    ),
+    path("monitoreo/vivo/historial/", live_views.history, name="live_history"),
+    path("monitoreo/vivo/alerta/<int:pk>/reconocer/", live_views.acknowledge, name="live_acknowledge"),
+    path("monitoreo/metricas/", monitor_metrics.metrics, name="monitor_metrics"),
     path("zonas/eliminar-seleccion/", zone_views.zone_bulk_delete, name="zone_bulk_delete"),
     path("zonas/<int:pk>/limite-visitas/", zone_views.visitor_limit, name="zone_visitor_limit"),
     path("alertas/estacionamientos/<int:pk>/evidencia/", parking_views.evidence, name="parking_evidence"),
     path("monitoreo/<int:pk>/estado/", parking_views.state, name="parking_state"),
     path("monitoreo/<int:pk>/control/", parking_views.control, name="parking_control"),
     path("alertas/estacionamientos/", parking_views.alerts, name="parking_alerts"),
-    path("alertas/estacionamientos/<int:pk>/reconocer/", parking_views.acknowledge, name="parking_acknowledge"),
+    path(
+        "alertas/estacionamientos/<int:pk>/reconocer/", parking_views.acknowledge, name="parking_acknowledge"
+    ),
     path("alertas/novedades/", notifications.notification_feed, name="notification_feed"),
     path("alertas/procesamiento/", notifications.processing_alert_list, name="processing_alert_list"),
     path(

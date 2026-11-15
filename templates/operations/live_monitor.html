@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/monitor_grid.css' %}">{% endblock %}
+{% block content %}
+<nav class="workspace-shortcuts" aria-label="Acciones de monitoreo"><a class="secondary" href="{% url 'visit_list' %}">Registrar / consultar visitas</a><a class="secondary" href="{% url 'report_list' %}">Informes</a></nav>
+<header class="page-heading"><h1>Cámara en vivo</h1></header>
+<nav class="button-row" aria-label="Historial de monitoreo"><a class="secondary" href="{% url 'live_history' %}">Historial en vivo</a></nav>
+<section data-live-monitor data-state-url="{% url 'live_state' %}" data-control-url="{% url 'live_control' %}" data-image-url="{% url 'live_frame' 0 0 %}" data-preview-url="{% url 'live_preview_frame' 0 0 %}">
+{% csrf_token %}
+<p data-live-status role="status">Consultando estado…</p><p data-live-error role="alert"></p>
+<div class="live-stage"><img data-live-image alt="Imagen reciente de la cámara local" hidden><canvas data-live-overlay aria-hidden="true"></canvas><p data-live-empty>Sin imagen reciente</p></div>
+<p data-live-time></p><p data-live-counts>Sin observación</p>
+<div class="button-row">{% if user.is_administrator %}<button type="button" class="primary" data-live-action="probe">Conectar cámara</button>{% endif %}<button type="button" class="secondary" data-live-action="start">Activar análisis</button><button type="button" class="secondary" data-live-action="stop">Desconectar</button></div>
+{% if user.is_administrator %}
+<details class="panel" {% if not camera %}open{% endif %}><summary>Configuración de cámara</summary>
+<form data-live-config class="form-stack"><label>Nombre <input name="name" maxlength="120" value="{{ camera.name|default:'Cámara 1' }}" required></label><label>Dirección de la cámara <input name="endpoint" type="url" maxlength="400" value="{{ camera.endpoint }}" placeholder="http://192.168.1.20:8080/video" required></label><label><input name="enabled" type="checkbox" {% if not camera or camera.is_enabled %}checked{% endif %}> Cámara habilitada</label><button class="primary" type="submit">Guardar conexión</button></form>
+<details><summary>Diagnóstico</summary><p data-live-diagnostic></p></details>
+<h2>Plazas</h2>
+<form data-live-zone class="form-stack"><label>Plaza <select name="zone"><option value="">Nueva plaza</option>{% for zone in live_zones %}<option value="{{ zone.pk }}" data-vertices="{{ zone.vertices|safe }}" data-name="{{ zone.name }}" data-visitor="{{ zone.is_visitor|yesno:'true,false' }}" data-enabled="{{ zone.is_enabled|yesno:'true,false' }}" data-limit="{{ zone.visitor_limit_seconds }}">{{ zone.name }}</option>{% endfor %}</select></label>
+<label>Nombre de plaza <input name="name" maxlength="100" required></label><details><summary>Ajuste preciso del contorno</summary><label>Coordenadas <textarea name="vertices" rows="3" required></textarea></label></details><div class="button-row"><button type="button" class="secondary" data-live-undo>Deshacer punto</button><button type="button" class="secondary" data-live-clear>Limpiar dibujo</button></div><label><input type="checkbox" name="visitor"> Plaza de visita</label><label>Límite en minutos <input type="number" name="limit" value="120" min="1" max="10080" required></label><label><input type="checkbox" name="enabled" checked> Plaza habilitada</label><button type="submit" class="primary">Guardar plaza</button></form>
+</details>{% endif %}
+{% if live_zones %}<details class="panel"><summary>Límites de plazas de visita</summary><p>Detén la detección antes de cambiar un límite. El historial anterior conserva su plazo.</p>{% for zone in live_zones %}{% if zone.is_visitor and zone.is_enabled %}<form data-live-limit data-zone="{{ zone.pk }}"><label>{{ zone.name }} · nuevo límite en minutos <input name="limit" type="number" min="1" max="10080" required></label><button class="secondary" type="submit">Guardar límite</button></form>{% endif %}{% endfor %}</details>{% endif %}
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/live_monitor.js' %}" defer></script>{% endblock %}

@@ -51,6 +51,7 @@ class AuditEvent(models.Model):
         SIMULATION_CHANGED = "simulation_changed", "Simulación actualizada"
         VISIT_REGISTERED = "visit_registered", "Visita registrada"
         VISIT_CLOSED = "visit_closed", "Salida de visita confirmada"
+        LIVE_CHANGED = "live_changed", "Cámara en vivo actualizada"
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     actor = models.ForeignKey(
@@ -423,7 +424,9 @@ class ParkingPlayback(models.Model):
     analysis = models.ForeignKey(VideoAnalysis, null=True, on_delete=models.SET_NULL)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
-    mode = models.CharField(max_length=12, choices=[("detection", "Detección MP4"), ("manual", "Prueba manual")])
+    mode = models.CharField(
+        max_length=12, choices=[("detection", "Detección MP4"), ("manual", "Prueba manual")]
+    )
     speed = models.PositiveSmallIntegerField(default=1)
     cursor_ms = models.PositiveBigIntegerField(default=0)
     clock_ms = models.PositiveBigIntegerField(default=0)
@@ -448,4 +451,100 @@ class ParkingExpiry(models.Model):
     acknowledged_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
 
     class Meta:
-        constraints = [models.UniqueConstraint(fields=["playback", "zone_key", "stay"], name="parking_expiry_stay")]
+        constraints = [
+            models.UniqueConstraint(fields=["playback", "zone_key", "stay"], name="parking_expiry_stay")
+        ]
+
+
+class LiveCamera(models.Model):
+    """One private LAN source per installation; endpoint never exposed to guards."""
+
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    name = models.CharField(max_length=120, default="Cámara del celular")
+    endpoint = models.CharField(max_length=400)
+    is_enabled = models.BooleanField(default=True)
+    desired = models.CharField(
+        max_length=12,
+        default="stopped",
+        choices=[("stopped", "Detenida"), ("probe", "Probar conexión"), ("running", "Monitorear")],
+    )
+    generation = models.PositiveIntegerField(default=0)
+    revision = models.PositiveIntegerField(default=1)
+    status = models.CharField(max_length=30, default="Detenida")
+    reason = models.CharField(max_length=250, blank=True)
+    received_at = models.DateTimeField(null=True)
+    result_at = models.DateTimeField(null=True)
+    heartbeat_at = models.DateTimeField(null=True)
+    image_seq = models.PositiveBigIntegerField(default=0)
+    requested_at = models.DateTimeField(null=True)
+    result_seq = models.PositiveBigIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=models.Q(id=1), name="single_live_camera")]
+
+
+class LiveParkingZone(models.Model):
+    camera = models.ForeignKey(LiveCamera, on_delete=models.PROTECT, related_name="zones")
+    name = models.CharField(max_length=100)
+    vertices = models.JSONField(default=list)
+    is_enabled = models.BooleanField(default=True)
+    is_visitor = models.BooleanField(default=False)
+    visitor_limit_seconds = models.PositiveIntegerField(default=7200)
+    revision = models.PositiveIntegerField(default=1)
+
+
+class LiveSession(models.Model):
+    camera = models.ForeignKey(LiveCamera, on_delete=models.PROTECT, related_name="sessions")
+    generation = models.PositiveIntegerField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    started_at = models.DateTimeField(default=timezone_now)
+    ended_at = models.DateTimeField(null=True)
+    zones = models.JSONField(default=list)
+    states = models.JSONField(default=dict)
+    last_observed_at = models.DateTimeField(null=True)
+    gap_open = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["camera", "generation"], name="live_generation_unique")
+        ]
+
+
+class LiveStay(models.Model):
+    session = models.ForeignKey(LiveSession, on_delete=models.PROTECT, related_name="stays")
+    zone = models.ForeignKey(LiveParkingZone, on_delete=models.PROTECT)
+    zone_name = models.CharField(max_length=100)
+    started_at = models.DateTimeField()
+    last_observed_at = models.DateTimeField()
+    ended_at = models.DateTimeField(null=True)
+    uncertain = models.BooleanField(default=False)
+    limit_seconds = models.PositiveIntegerField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["session", "zone"],
+                condition=models.Q(ended_at__isnull=True),
+                name="one_open_live_stay",
+            )
+        ]
+
+
+class LiveEvent(models.Model):
+    session = models.ForeignKey(LiveSession, on_delete=models.PROTECT, related_name="events")
+    created_at = models.DateTimeField(default=timezone_now)
+    zone_key = models.PositiveBigIntegerField(null=True)
+    kind = models.CharField(max_length=30)
+    reason = models.CharField(max_length=250)
+
+    class Meta:
+        ordering = ["-created_at", "-pk"]
+
+
+class LiveExpiry(models.Model):
+    stay = models.OneToOneField(LiveStay, on_delete=models.PROTECT, related_name="expiry")
+    created_at = models.DateTimeField(default=timezone_now)
+    reason = models.CharField(max_length=250)
+    acknowledged_at = models.DateTimeField(null=True)
+    acknowledged_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)

@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 4b · Casos de uso de producción",
+    "subtitle": "UML · caso del condominio de Chillán",
+    "output": "docs/diagramas/revision-docente/archify/04b/figura.html",
+    "quality_profile": "showcase",
+    "visual_preset": "blueprint"
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Propuesto · producción",
+      "items": [
+        "Los casos de uso de producción distinguen decisión operativa, reparación técnica y consulta remota. La política de dos horas se aplica a registros nuevos.",
+        "Ocupada, libre o desconocida",
+        "Permiso vigente y dos horas fijas",
+        "Asociación ambigua → revisión humana",
+        "La autoridad del recinto define delegaciones",
+        "Cuatro sesiones independientes",
+        "Acceso limitado a mantenimiento",
+        "Lectura de eventos y estados publicados"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidencia y alcance",
+      "items": [
+        "Respuesta a las observaciones 20 del docente.",
+        "Requiere validación del equipo y prueba en terreno."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "l0",
+      "type": "external",
+      "label": "Guardia",
+      "sublabel": "Actor",
+      "pos": [
+        45,
+        70
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r0",
+      "type": "backend",
+      "label": "Consultar mapa de cuatro cámaras",
+      "sublabel": "Caso de uso",
+      "pos": [
+        575,
+        70
+      ],
+      "size": [
+        239.2,
+        62
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "external",
+      "label": "Guardia",
+      "sublabel": "Actor",
+      "pos": [
+        45,
+        176
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r1",
+      "type": "backend",
+      "label": "Registrar visita autorizada en V-01",
+      "sublabel": "Caso de uso",
+      "pos": [
+        575,
+        176
+      ],
+      "size": [
+        259,
+        62
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "external",
+      "label": "Guardia",
+      "sublabel": "Actor",
+      "pos": [
+        45,
+        282
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "backend",
+      "label": "Revisar tránsito a residentes",
+      "sublabel": "Caso de uso",
+      "pos": [
+        575,
+        282
+      ],
+      "size": [
+        219.39999999999998,
+        62
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "external",
+      "label": "Administrador",
+      "sublabel": "Actor",
+      "pos": [
+        45,
+        388
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "backend",
+      "label": "Configurar permisos y zonas",
+      "sublabel": "Caso de uso",
+      "pos": [
+        575,
+        388
+      ],
+      "size": [
+        206.2,
+        62
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "external",
+      "label": "Cámara IP",
+      "sublabel": "Actor",
+      "pos": [
+        45,
+        494
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "backend",
+      "label": "Entregar video por canal",
+      "sublabel": "Caso de uso",
+      "pos": [
+        575,
+        494
+      ],
+      "size": [
+        186.39999999999998,
+        62
+      ]
+    },
+    {
+      "id": "l5",
+      "type": "external",
+      "label": "Técnico",
+      "sublabel": "Actor",
+      "pos": [
+        45,
+        600
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "backend",
+      "label": "Diagnosticar y recuperar canal",
+      "sublabel": "Caso de uso",
+      "pos": [
+        575,
+        600
+      ],
+      "size": [
+        226,
+        62
+      ]
+    },
+    {
+      "id": "l6",
+      "type": "external",
+      "label": "Administrador remoto",
+      "sublabel": "Actor",
+      "pos": [
+        45,
+        706
+      ],
+      "size": [
+        175,
+        62
+      ]
+    },
+    {
+      "id": "r6",
+      "type": "backend",
+      "label": "Consultar metadatos por VPN",
+      "sublabel": "Caso de uso",
+      "pos": [
+        575,
+        706
+      ],
+      "size": [
+        206.2,
+        62
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "l0",
+      "to": "r0",
+      "label": "participa"
+    },
+    {
+      "from": "l1",
+      "to": "r1",
+      "label": "participa"
+    },
+    {
+      "from": "l2",
+      "to": "r2",
+      "label": "participa"
+    },
+    {
+      "from": "l3",
+      "to": "r3",
+      "label": "participa"
+    },
+    {
+      "from": "l4",
+      "to": "r4",
+      "label": "participa"
+    },
+    {
+      "from": "l5",
+      "to": "r5",
+      "label": "participa"
+    },
+    {
+      "from": "l6",
+      "to": "r6",
+      "label": "participa"
+    }
+  ]
+}

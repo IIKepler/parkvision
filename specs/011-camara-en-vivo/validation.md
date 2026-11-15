@@ -1,5 +1,13 @@
 # Validación 011
 
+## Ejecución coordinada vigente · 09-11-2026
+
+Implementación aprobada con 012 y verificada con fixtures en PostgreSQL/Edge e inferencia local de humo. Migraciones aditivas 0013/0014 aplicadas tras respaldo/restauración y comparación de 27 tablas/8.694 filas previas. [Resultados, comandos, incidencias y límites actuales](../012-monitoreo-mosaico/validation.md). No hubo cámara Android, corte/reconexión Wi-Fi, precisión de maqueta ni aceptación del usuario; falta app/endpoint del teléfono. Las notas inferiores son históricas y no sustituyen esta evidencia.
+
+## 09-11-2026 · inspección de continuidad
+
+Código actual main `21582c1`: sin módulos live, rutas MJPEG, modelos de vivo ni migración posterior a 0012. [012](../012-monitoreo-mosaico/spec.md) propone integrar esta capacidad dentro del rediseño de Monitoreo. No se probó dispositivo, red, captura ni inferencia; los RF/RNF y la matriz pendiente se mantienen. La aprobación única está pendiente y el ensayo físico se coordina con T-012-09. La revisión inicial aprobó pip check y manage.py check, que no validan vivo.
+
 ## 27-10-2026 · revisión documental
 
 Inspección estática: AGENTS, README, método SDD, estado, alcance, trazabilidad, validación histórica, índice y spec/plan 007; modelos VideoSource/ParkingZone/ParkingPlayback, motor y vistas de plazas, detector local, comando analyze_videos, runlocal, rutas y plantilla Monitoreo. Se consultaron fuentes enlazadas en spec/plan para propuesta de conexión. Red local: supuesto pendiente de comprobar. La continuidad aclara «Sí, es posible que sí»; la selección afirmativa recibida en este chat tampoco prueba conectividad real.

@@ -1,5 +1,9 @@
 # Validación y pruebas
 
+## Vigente · mosaico, métricas y cámara local · 09-11-2026
+
+194 pruebas PostgreSQL aprobadas frente a línea base de 172; recorridos Edge de mosaico/vivo sintético y Visitas, ambos roles/temas; inferencia local de humo aprobada con pesos existentes. Migraciones 0013/0014 con respaldo restaurado y 27 tablas/8.694 filas previas idénticas. [Evidencia detallada y pruebas pendientes](../specs/012-monitoreo-mosaico/validation.md). Sin Android real, precisión, piloto o aceptación del usuario. Las notas inferiores describen etapas anteriores; «ocupación por visión pendiente» se refiere a campo, no a la estimación MP4 ya implementada.
+
 ## Monitoreo de estacionamientos (17 de octubre de 2026)
 
 146 pruebas backend completas aprobadas y 21 focalizadas finales; PostgreSQL aislado. Edge 155 verifica modo manual/detección, vencimiento acelerado, pausa, búsqueda, recarga y reconocimiento; claro/oscuro a 1440/390/320, cero errores JS. 41 polígonos operativos, ninguno clasificado de visitas sin confirmación. Migración 0012 y respaldo custom restaurado en otra base; filas anteriores de 13 tablas conservadas. Web/worker locales iniciados. [Evidencia, incidencias corregidas y límites](../specs/007-monitoreo-estacionamientos/validation.md). Precisión y aceptación del usuario pendientes.

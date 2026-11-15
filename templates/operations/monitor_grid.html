@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'css/monitor_grid.css' %}">
+<div class="monitor-heading"><div><span class="eyebrow">SUPERVISIÓN</span><h1>Monitoreo</h1></div><nav aria-label="Acciones y origen"><a class="primary" aria-current="page" href="{% url 'monitoring' %}">Grabaciones</a><a class="secondary" href="{% url 'live_monitor' %}">Cámara en vivo</a><a class="secondary" href="{% url 'visit_list' %}">Visitas</a><a class="secondary" href="{% url 'report_list' %}">Informes</a></nav></div>
+<p class="monitor-caption">MP4 · tiempos independientes por cámara. <span class="status-free">Verde: libre estimado</span> · <span class="status-occupied">Rojo: ocupado</span> · Sin observación: sin contorno.</p>
+<div class="monitor-totals" data-grid-totals aria-live="polite">Cargando estados de las cámaras…</div>
+<div class="monitor-grid">{% for source in page_obj %}{% include 'operations/monitor_tile.html' %}{% empty %}<section class="video-empty"><h2>No hay videos visibles</h2>{% if user.is_administrator %}<a href="{% url 'camera_create' %}">Agregar video MP4</a>{% endif %}</section>{% endfor %}</div>
+{% if page_obj.has_other_pages %}<nav class="monitor-pagination" aria-label="Páginas de cámaras">{% if page_obj.has_previous %}<a class="secondary" href="?page={{ page_obj.previous_page_number }}" data-grid-page>Anterior</a>{% endif %}<span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a class="secondary" href="?page={{ page_obj.next_page_number }}" data-grid-page>Siguiente</a>{% endif %}</nav>{% endif %}
+<script src="{% static 'js/parking.js' %}" defer></script><script src="{% static 'js/monitor_grid.js' %}" defer></script>
+{% endblock %}

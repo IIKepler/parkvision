@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'css/monitor_grid.css' %}">
+<div class="page-heading"><div><span class="eyebrow">{% if user.is_administrator %}ADMINISTRACIÓN{% else %}SUPERVISIÓN{% endif %}</span><h1>{% if user.is_administrator %}Panel de administración{% else %}Resumen operativo{% endif %}</h1><p>Estados observados, pendientes y actividad del recinto.</p></div><a class="primary" href="{% url 'monitoring' %}">Abrir monitoreo</a></div>
+<p>Zona horaria del recinto: {{ installation.time_zone }}. Los registros MP4 usan su propio tiempo; no representa ocupación en vivo.</p>
+{% if not zone_count %}<p>Sin zonas configuradas en grabaciones.</p>{% endif %}
+<section data-monitor-metrics data-metrics-url="{% url 'monitor_metrics' %}"><p data-metrics-status role="status">Consultando registros…</p><div data-metrics-content></div></section>
+<script src="{% static 'js/monitor_metrics.js' %}" defer></script>{% endblock %}

@@ -1,5 +1,15 @@
 # Tareas 011
 
+## Seguimiento vigente · 09-11-2026
+
+Autorización conjunta 012 + 011 recibida con «Si». T-011-01 documentación aprobada; T-011-02 contrato MJPEG y prueba sintética completados, subpaso Android pendiente; T-011-03 modelos/migraciones con recuperación completados; T-011-04 worker/estados/exclusión implementados y probados; T-011-05 interfaz/zonas/roles comprobados con fixture; T-011-06 avisos/estancias/huecos probados; T-011-07 pruebas automáticas coordinadas con 012, prueba física/rendimiento/usabilidad pendientes; T-011-08 documentación y uso disponibles, aceptación y cierre físico pendientes. [Evidencia](../012-monitoreo-mosaico/validation.md). Las propuestas inferiores conservan su fecha y no anulan la aprobación vigente.
+
+## Secuencia propuesta actual · 09-11-2026
+
+Coordinación con [tareas 012](../012-monitoreo-mosaico/tasks.md), pendiente de una aprobación del alcance conjunto. Las dependencias del cuadro del 27-10 que sigue se conservan como historia y quedarán sustituidas así tras aprobación: T-011-02 se divide en compatibilidad de captura con MJPEG sintético (habilita T-011-03) y ensayo de Android real (T-012-09, obligatorio para cierre). T-011-03 a 06 mantienen su orden técnico; T-011-07/08 se coordinan con T-012-07 a 10. El dispositivo no bloquea el mosaico, Visitas ni pruebas deterministas. Ninguna tarea de implementación fue ejecutada en esta revisión.
+
+## Secuencia histórica · 27-10-2026
+
 Estado común de T-011-02 a 08: **propuestas; ejecución pendiente de presentar alcance y recibir continuar después del cuadro comparativo**. No ejecutar migraciones, servicios, instalación ni pruebas de dispositivo ahora.
 
 | ID | Requisito | Dependencia | Archivos previstos | Terminado cuando |

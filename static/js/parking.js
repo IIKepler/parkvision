@@ -6,8 +6,9 @@ document.querySelectorAll('[data-parking-monitor]').forEach(root => {
   const labels = {unknown:'◇ Sin observación', occupied:'■ Ocupado', free:'● Libre estimado'};
   let run = null, zones = [], busy = false, actionBusy = false, inspection = true, internalSeek = false, disposed = false;
   let lastDrawing = '', alertSignature = '', pending = Promise.resolve();
-  const setText = (element, value) => { if (element.textContent !== value) element.textContent = value; };
-  const setFlag = (element, property, value) => { if (element[property] !== value) element[property] = value; };
+  let starting = false, allowPlay = false, reviewFallback = false;
+  const setText = (element, value) => { if (element && element.textContent !== value) element.textContent = value; };
+  const setFlag = (element, property, value) => { if (element && element[property] !== value) element[property] = value; };
   const time = ms => {
     const s = Math.max(0, Math.floor(ms / 1000));
     return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(v => String(v).padStart(2, '0')).join(':');
@@ -36,7 +37,8 @@ document.querySelectorAll('[data-parking-monitor]').forEach(root => {
       ctx.beginPath(); points.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath();
       ctx.fillStyle = {free:'#37ef9b2b', occupied:'#ff666936'}[state]; ctx.fill();
       ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.stroke();
-      const text = `${zone.name} · ${inspection ? 'Revisión' : labels[state]}`;
+      const compact = root.classList.contains('monitor-tile') && !root.classList.contains('is-expanded');
+      const text = compact ? `${zone.name.length>12?zone.name.slice(0,11)+'…':zone.name} ${state==='free'?'●':'■'}` : `${zone.name} · ${inspection ? 'Revisión' : labels[state]}`;
       ctx.font = 'bold 13px Segoe UI';
       const tw = Math.min(w, ctx.measureText(text).width + 12);
       const tx = Math.min(w - tw, Math.max(0, points[0][0])), ty = Math.max(0, points[0][1] - 24);
@@ -48,7 +50,7 @@ document.querySelectorAll('[data-parking-monitor]').forEach(root => {
     setText(find('clock'), time(run?.clock_ms || 0));
     setText(find('position'), `Video en ${time(video.currentTime * 1000)}`);
     setText(find('description'), run ? (run.mode === 'manual' ? `Prueba manual · velocidad ×${run.speed}.` : 'Monitoreo automático: usa el análisis guardado del video.') : 'Actívalo para revisar espacios y controlar tiempos de visita.');
-    setText(find('play'), video.paused ? '▶ Reproducir video' : 'Ⅱ Pausar video');
+    setText(find('play'), video.paused ? '▶ Reproducir' : 'Ⅱ Pausar');
     setFlag(find('play'), 'disabled', actionBusy);
     setText(find('resume'), !run ? 'Iniciar monitoreo' : inspection ? 'Continuar monitoreo guardado' : video.paused ? 'Continuar monitoreo' : 'Monitoreo en curso');
     setFlag(find('resume'), 'disabled', actionBusy);
@@ -94,6 +96,11 @@ document.querySelectorAll('[data-parking-monitor]').forEach(root => {
       const link = node('a', 'Revisar y reconocer alerta'); link.href = `/alertas/estacionamientos/${a.id}/evidencia/`; box.append(link); alerts.append(box);
       });
     }
+    const count = {free:0, occupied:0, unknown:0, origin:run?.mode === 'manual' ? 'manual' : 'mp4'};
+    zones.forEach(z => { const state = inspection ? 'unknown' : run?.states[String(z.id)]?.state || 'unknown'; count[state]++; });
+    root.monitorSnapshot = count;
+    setText(root.querySelector('[data-tile-summary]'), `${count.free} libres · ${count.occupied} ocupados · ${count.unknown} sin observación`);
+    root.dispatchEvent(new Event('parking-snapshot', {bubbles:true}));
     draw();
   }
   async function refresh() {
@@ -110,7 +117,7 @@ document.querySelectorAll('[data-parking-monitor]').forEach(root => {
     try {
       const response = await fetch(root.dataset.controlUrl, {method:'POST', headers:{'Content-Type':'application/json', 'X-CSRFToken':token}, body:JSON.stringify({id:run?.id, version:run?.version, ...data})});
       const result = response.headers.get('content-type')?.includes('application/json') ? await response.json() : {};
-      if (!response.ok) { video.pause(); inspection = true; await refresh(); throw Error(result.error || 'La sesión no se pudo guardar.'); }
+      if (!response.ok) { reviewFallback = data.action === 'ensure' && (response.status === 400 || result.review_only === true); video.pause(); inspection = true; await refresh(); throw Error(result.error || 'La sesión no se pudo guardar.'); }
       run = result.run; zones = run.zones;
       success = true;
     } catch (error) { video.pause(); inspection = true; find('error').textContent = error.message; find('error').hidden = false; }
@@ -127,22 +134,40 @@ document.querySelectorAll('[data-parking-monitor]').forEach(root => {
   }
   find('create').addEventListener('click', async () => {
     video.pause();
-    const success = await command({action:'create', mode:root.querySelector('#parking-mode').value, speed:Number(root.querySelector('#parking-scale').value)});
+    const success = await command({action:'create', mode:root.querySelector('[data-parking-mode], #parking-mode').value, speed:Number(root.querySelector('[data-parking-scale], #parking-scale').value)});
     if (!success) return;
     positionSaved(); root.querySelector('[data-video-loop]').checked = run.mode === 'manual'; video.loop = run.mode === 'manual'; render();
   });
   async function playVideo() {
-    try { await video.play(); }
+    try { allowPlay = true; await video.play(); }
     catch (_) { find('error').textContent = 'No se pudo reproducir el video. Pulsa Recargar video e inténtalo de nuevo.'; find('error').hidden = false; }
+    finally { allowPlay = false; }
     render();
   }
-  find('play').addEventListener('click', () => { if (video.paused) playVideo(); else video.pause(); });
-  find('resume').addEventListener('click', async () => {
+  async function activate() {
+    if (starting) return;
+    starting = true; video.pause();
+    try {
+      await ready;
+      if (find('review-only')?.checked) { inspection = true; await playVideo(); return; }
+      reviewFallback = false;
+      if (!await command({action:'ensure'})) { if (reviewFallback) { inspection = true; await playVideo(); } return; }
+      positionSaved(); await playVideo();
+    } catch (error) { find('error').textContent=error.message;find('error').hidden=false; }
+    finally { starting = false; }
+  }
+  find('play').addEventListener('click', () => { if (video.paused) activate(); else video.pause(); });
+  find('manual-resume')?.addEventListener('click', async () => {
+    if (run?.mode !== 'manual') { find('error').hidden=false;find('error').textContent='No hay una prueba manual guardada.';return; }
+    positionSaved(); await playVideo();
+  });
+  find('review-only')?.addEventListener('change', () => { video.pause();inspection=true;render(); });
+  find('resume')?.addEventListener('click', async () => {
     video.pause();
     if (!run && !await command({action:'create', mode:'detection', speed:1})) return;
     positionSaved(); await playVideo();
   });
-  const mode = root.querySelector('#parking-mode');
+  const mode = root.querySelector('[data-parking-mode], #parking-mode');
   const updateOptions = () => { find('manual-options').hidden = mode.value !== 'manual'; };
   mode.addEventListener('change', updateOptions); updateOptions();
   video.addEventListener('seeking', () => {
@@ -151,7 +176,7 @@ document.querySelectorAll('[data-parking-monitor]').forEach(root => {
     if (!internalSeek && !naturalLoop) { inspection = true; video.pause(); render(); }
   });
   video.addEventListener('seeked', () => { internalSeek = false; render(); });
-  video.addEventListener('play', render);
+  video.addEventListener('play', () => { if (!allowPlay && inspection && !starting) activate(); else render(); });
   video.addEventListener('pause', render);
   video.addEventListener('loadeddata', render);
   new ResizeObserver(draw).observe(video);
@@ -164,5 +189,11 @@ document.querySelectorAll('[data-parking-monitor]').forEach(root => {
     render();
   }, 500);
   window.addEventListener('pagehide', () => { disposed = true; clearInterval(timer); });
-  refresh().catch(error => { find('error').textContent = error.message; find('error').hidden = false; });
+  root.flushMonitoring = async () => {
+    video.pause(); await pending;
+    if (inspection || !run || video.seeking || video.readyState < 2) return true;
+    return command({action:'tick', cursor_ms:Math.min(Math.round(video.currentTime*1000),Math.round(video.duration*1000))});
+  };
+  const ready = refresh().catch(error => { find('error').textContent = error.message; find('error').hidden = false; throw error; });
+  ready.catch(() => {});
 });

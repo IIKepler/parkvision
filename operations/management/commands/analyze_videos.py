@@ -5,7 +5,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import connection
 from django.utils import timezone
 
-from operations.models import AuditEvent, VideoAnalysis, VideoSource, VisionWorker, ZoneEvaluation
+from operations.live_worker import GPU_LOCK_ID, advisory
+from operations.models import AuditEvent, LiveCamera, VideoAnalysis, VideoSource, VisionWorker, ZoneEvaluation
 from operations.vision import LocalDetector, claim_job, heartbeat, process_job
 from operations.zones_engine import claim_evaluation, enqueue_analysis, evaluate
 
@@ -64,23 +65,19 @@ class Command(BaseCommand):
                     if options["once"]:
                         break
                     continue
-                job = claim_job(target_id)
-                if job:
-                    if detector is None:
-                        try:
-                            detector = LocalDetector()
-                        except Exception as error:
-                            VideoAnalysis.objects.filter(pk=job.pk, status="running").update(
-                                status="failed",
-                                error="No se pudo cargar YOLO. Revisa el modelo y las dependencias locales.",
-                                finished_at=timezone.now(),
-                            )
-                            raise CommandError(str(error)) from error
-                    self.stdout.write(f"Analizando video {job.source_id}, trabajo {job.pk}.")
-                    process_job(job, detector)
-                    job = VideoAnalysis.objects.filter(pk=job.pk).first()
-                    if job is not None and job.status == "completed":
-                        enqueue_analysis(job)
+                if LiveCamera.objects.filter(is_enabled=True, desired="running").exists() or not advisory(
+                    GPU_LOCK_ID
+                ):
+                    if options["once"] or target_id is not None:
+                        self.stdout.write("Cámara en vivo activa: el análisis MP4 queda en cola.")
+                        break
+                    time.sleep(1)
+                    continue
+                try:
+                    self.process_next(target_id, detector)
+                    detector, job = self.detector, self.job
+                finally:
+                    advisory(GPU_LOCK_ID, release=True)
                 if options["once"] or target_id is not None:
                     break
                 if not job:
@@ -100,3 +97,23 @@ class Command(BaseCommand):
             and VideoAnalysis.objects.filter(pk=target_id, status="failed").exists()
         ):
             raise CommandError("El análisis falló. Consulta su estado y el registro local.")
+
+    def process_next(self, target_id, detector):
+        job = claim_job(target_id)
+        if job:
+            if detector is None:
+                try:
+                    detector = LocalDetector()
+                except Exception as error:
+                    VideoAnalysis.objects.filter(pk=job.pk, status="running").update(
+                        status="failed",
+                        error="No se pudo cargar YOLO. Revisa el modelo y las dependencias locales.",
+                        finished_at=timezone.now(),
+                    )
+                    raise CommandError(str(error)) from error
+            self.stdout.write(f"Analizando video {job.source_id}, trabajo {job.pk}.")
+            process_job(job, detector)
+            job = VideoAnalysis.objects.filter(pk=job.pk).first()
+            if job is not None and job.status == "completed":
+                enqueue_analysis(job)
+        self.detector, self.job = detector, job

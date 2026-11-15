@@ -1,5 +1,11 @@
 # Plan 011 · propuesto
 
+## Resolución del plan · 09-11-2026
+
+Aprobado con 012. Archivos finales: `operations/live_transport.py`, `live_worker.py`, `live_state.py`, `live_views.py`, `monitor_live_camera`, integración `analyze_videos`/`runlocal`, modelos y migraciones 0013/0014, plantilla y JS/CSS locales. Rutas finales `/monitoreo/vivo/`; estado por plaza en JSON de LiveSession (sin tabla LiveSpaceState adicional). No cambió alcance de negocios. [Guía](../../docs/MONITOREO_MOSAICO_VIVO.md), [verificación](../012-monitoreo-mosaico/validation.md). Se conserva abajo el plan inicial; los nombres propuestos de archivos no son evidencia de archivos existentes.
+
+Actualización de coordinación 09-11-2026: alcance técnico conservado y ejecución propuesta dentro de [012](../012-monitoreo-mosaico/plan.md), pendiente de aprobación conjunta. El árbol actual era limpio en `21582c1`; la referencia a cambios extensos en la inspección antigua es histórica. Separar prueba de lector con MJPEG sintético de ensayo Android: la primera permite modelos/worker/UI; el segundo sigue siendo requisito para cierre físico. No exigir teléfono para avanzar tareas independientes ni declarar vivo validado por pruebas simuladas.
+
 ## Evidencia de integración inspeccionada
 
 - `VideoSource.video/size` son obligatorios; `ParkingZone.source` y `ParkingPlayback.source` dependen de VideoSource. No crear MP4 ficticio ni usar cursor_ms como reloj real.

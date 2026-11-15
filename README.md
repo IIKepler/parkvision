@@ -1,5 +1,7 @@
 # ParkVision IA
 
+Actualización 09-11-2026: mosaico de cuatro MP4, inicio al reproducir, Visitas aparte y métricas diferenciadas por rol. Cámara Android MJPEG local implementada con worker y zonas/permanencia independientes; teléfono real y precisión todavía pendientes de ensayo. [Guía de uso, límites y recuperación](docs/MONITOREO_MOSAICO_VIVO.md) · [Verificación del incremento](specs/012-monitoreo-mosaico/validation.md).
+
 ParkVision IA es un prototipo para ayudar a organizar y controlar el uso de estacionamientos privados. La idea es facilitar la administración, la seguridad y la trazabilidad sin depender de herramientas externas.
 
 Esta versión incluye usuarios, permisos, historial, cámaras simuladas con MP4, detección YOLO, zonas rectangulares/poligonales, alertas de presencia prolongada con revisión humana y reportes PDF. No hay sitio piloto: la ocupación real y las cámaras en vivo no están validadas.

@@ -10,7 +10,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from .models import AuditEvent, ParkingZone, SimulationSession, VideoAnalysis, Visit, VisitAlert
+from .models import AuditEvent, ParkingZone, SimulationSession, VideoAnalysis, VideoSource, Visit, VisitAlert
 from .reports import timecode
 from .visits import (
     VisitForm,
@@ -24,7 +24,7 @@ from .visits import (
 
 
 def monitor_url(source_id, session_id=None):
-    url = f"{reverse('monitoring')}?source={source_id}"
+    url = f"{reverse('visit_list')}?source={source_id}"
     return f"{url}&visits=1&session={session_id}#visits" if session_id else url + "#visits"
 
 
@@ -40,7 +40,7 @@ def monitor_context(request, source):
         return {}
     sessions = visible_sessions(request.user).filter(analysis__source=source).order_by("-pk")
     session = sessions.filter(archived=False).first()
-    reviewing = request.GET.get("visits") == "1"
+    reviewing = request.path == reverse("visit_list") or request.GET.get("visits") == "1"
     if reviewing and request.GET.get("session", "").isdigit():
         session = get_object_or_404(sessions, pk=request.GET["session"])
     analysis = source.analyses.filter(status="completed").order_by("-pk").first()
@@ -76,12 +76,23 @@ def monitor_context(request, source):
 @login_required
 @require_GET
 def visit_list(request):
+    sources = VideoSource.objects.filter(is_enabled=True)
+    selected = (
+        sources.filter(pk=request.GET.get("source")).first()
+        if request.GET.get("source", "").isdigit()
+        else sources.first()
+    )
+    if request.GET.get("source", "").isdigit():
+        selected = get_object_or_404(sources, pk=request.GET["source"])
     return render(
         request,
-        "operations/visits.html",
+        "operations/visit_center.html",
         {
-            "title": "Historial de visitas",
-            "nav": "monitoring",
+            "title": "Visitas",
+            "nav": "visits",
+            "sources": sources,
+            "selected_source": selected,
+            **monitor_context(request, selected),
             "sessions": Paginator(visible_sessions(request.user), 15).get_page(
                 request.GET.get("sessions_page")
             ),
