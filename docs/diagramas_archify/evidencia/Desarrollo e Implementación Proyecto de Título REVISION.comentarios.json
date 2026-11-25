@@ -1,0 +1,134 @@
+[
+  {
+    "id": "3",
+    "text": "Problema fundamentación: no explican por qué asignan esos pesos ni qué dato convierte cada alternativa en un 2, 3, 4 o 5. Una valoración declarada del equipo requiere reglas y evidencia. Comparen por capa las alternativas pertinentes, con fuentes, versiones, costos equivalentes, ventajas y límites. La tabla actual compara tres enfoques generales; no resuelve la selección de frontend, backend, BD, OS, infraestructura y modelo."
+  },
+  {
+    "id": "4",
+    "text": "Factibilidad profesional, la continuidad local es una razón pertinente, pero no acredita por sí sola viabilidad técnica ni económica. Investiguen soluciones comparables concretas y documenten qué cubren, límites y fuentes; 'VMS comercia (Software de Gestión de Video )' sin producto ni cotización no permite comparar.   Falta costo total de desarrollo, instalación, recursos, licencias, energía, soporte y operación remota, unido a EDT, Gantt y flujo. No es necesario contratar nube ni comprar equipos para presentar un escenario especificado y costeado. Justifiquen financiamiento y retorno."
+  },
+  {
+    "id": "6",
+    "text": "Consolidado tecnológico, la tabla identifica herramientas y funciones útiles, pero mezcla el consolidado con comparaciones que corresponden a 2.1. Indiquen selección, familia de versión, función, motivo y estado actual/proyectado. Completen OS de desarrollo y producción, PostgreSQL, dependencias de visión, despliegue, Git/repositorio y automatización, y herramientas concretas de seguridad. Delimiten navegadores, versiones y OS soportados con matriz de compatibilidad y estado de prueba."
+  },
+  {
+    "id": "7",
+    "text": "Versiones y mantenimiento, contantemente van saliendo versiones nuevas solo coloquen la familia 5.2.X"
+  },
+  {
+    "id": "8",
+    "text": "Analicen por que les conviene la versiones 5.2 de Django, frente  a las 6.1 la cual ya no necesita Redis.  "
+  },
+  {
+    "id": "9",
+    "text": "Falta respaldar selección, configuración y compatibilidad con PyTorch/OpenCV y equipo objetivo."
+  },
+  {
+    "id": "10",
+    "text": "Falta entregar el ensayo anunciado: muestra autorizada y anotada, mismo conjunto para candidatos, configuración, entorno, resultados y errores. Separen calibración y prueba; documenten día/noche, reflejos, lluvia, oclusiones y vehículos simultáneos. Midan detección y seguimiento con métricas pertinentes, latencia y recursos. Un notebook o script temprano reproducible puede respaldar la decisión sin esperar al sistema completo.  Pueden hacer prueba con videos de calles o autopistas. O pedir permiso en Inacap y con alguna cámara hacer pruebas en el estacionamiento."
+  },
+  {
+    "id": "11",
+    "text": "Reutilización o reemplazo de cámaras, evitar una compra antes de inspeccionar puede ser razonable, pero aquí aún no hay inspección ni criterio de aceptación que fundamente esa recomendación. Definan mínimos verificables según distancia, altura, ángulo, cobertura y tamaño del vehículo en imagen: resolución/FPS efectivos, óptica, exposición, noche/contraluz, protocolo, estabilidad y condiciones de intemperie/temperatura. El subflujo 720p del anexo es un supuesto, no un mínimo ya validado. Si la instalación existente no cumple, deben poder ofrecer un kit completo dimensionado, instalado y costeado, además de la alternativa de reutilización."
+  },
+  {
+    "id": "12",
+    "text": "Pueden solicitar cámaras de seguridad del pañol de Informática y del FAB para pruebas. Coordinen disponibilidad y autorización; registren modelo, firmware, fuente de alimentación, configuración y condiciones realmente ensayadas. Esto permite iniciar compatibilidad y multicámara antes del piloto."
+  },
+  {
+    "id": "13",
+    "text": "Opciones y cotizaciones, hay modelos, algunas características y valores; faltan enlaces específicos o capturas legibles que respalden cada precio, fecha, variante/óptica, proveedor, IVA y despacho.  Añadan fichas oficiales y cotizaciones comerciales; no son intercambiables. Incluyan cantidades y accesorios del kit: alimentación/PoE según modelo, switch, cableado, fijaciones/protección, servidor, almacenamiento, UPS, instalación y configuración. Una webcam interior solo respalda la maqueta interior declarada."
+  },
+  {
+    "id": "16",
+    "text": "La primera figura permite seguir una carga MP4, pero representa sobre todo procesamiento interno. Las otras dos son flujos técnicos, sin los eventos, decisiones y subprocesos BPMN.  No se acreditan tres procesos principales del negocio con sus respectivos subprocesos. Modelen operación del estacionamiento: registro/autorización de visita, supervisión de zonas/permanencia y atención/resolución de alertas o fallas, según el alcance acordado. Representen responsables, decisiones, excepciones y subprocesos; describirlos en párrafos no sustituye dibujarlos."
+  },
+  {
+    "id": "17",
+    "text": "Entre el diagrama BPMN 2 y 3, definan una sola política de suspensión, recuperación, salida y eventual revisión humana, y pruébenla con cortes, oclusiones, cambio de vehículo. La advertencia 'interpretar con cautela' no resuelve una regla central ni demuestra que el falso aviso se prevenga."
+  },
+  {
+    "id": "18",
+    "text": "Dibujen el proceso de cámara y el tratamiento por canal que se quiere implementar; mantengan el diagnóstico del procesador como proceso técnico separado si lo necesitan. No usen la figura MP4 como evidencia de monitoreo de cámaras."
+  },
+  {
+    "id": "20",
+    "text": "Se reconocen actores, límite del sistema y funciones del prototipo. Sin embargo, la descripción menciona cámara y mantenedor que no aparecen, y la vista no representa ingesta en vivo, mapa multicámara ni alerta por tránsito no autorizado entre zonas. Ajusten la vista al alcance de la solución solicitada y distingan lo existente de lo diseñado. Revisen además qué rol puede ajustar plazos y con qué autorización. Las funciones de negocio deben mantener correspondencia con procesos, datos y pruebas."
+  },
+  {
+    "id": "22",
+    "text": "No aparecen adaptador multicámara, sincronizador ni API remota descritos. Completen interfaces provistas/requeridas o contratos equivalentes. Realicen un Diagrama no tan general indicando que las une realmente."
+  },
+  {
+    "id": "24",
+    "text": "Solo lista PK/FK y omite campos de dominio, tipos, obligatoriedad y restricciones necesarias. La tabla de funciones/reglas no es un diccionario de datos. Entreguen campos, tipos PostgreSQL, significado, tamaños, nulos, claves, unicidad y reglas. Completen la persistencia de visitas/autorizaciones, asignación a vehículos/seguimientos, zonas y transiciones/alertas según el alcance; no basta con representar resultados MP4."
+  },
+  {
+    "id": "26",
+    "text": "Esta figura solo muestra navegador, web y BD en el mismo equipo. Sirve como vista del entorno local de desarrollo; no satisface la topología de la solución a poner en producción. Incorporen cámaras/grabador si aplica, red y enlaces, procesamiento local, puestos de conserjería y el acceso remoto contemplado, con sentido de flujos, protocolos, puertos, límites de confianza y controles. Mantengan una variante de producción coherente con infraestructura y costos. No es obligatorio contratar nube ni desplegarla realmente; sí diseñar el escenario de destino."
+  },
+  {
+    "id": "27",
+    "text": "Indicar que el diagrama vigente no incorpora Internet ni panel cloud describe la omisión, pero no la corrige. La introducción y otras secciones sí contemplan consulta remota y metadatos en nube. Incorporen esa extensión en una vista de producción claramente rotulada, con proveedor/configuración y costo si la seleccionan.  No se exige Vercel, iCloud ni un proveedor particular. Producción es el entorno de operación previsto; puede combinar recursos locales y remotos."
+  },
+  {
+    "id": "29",
+    "text": "La figura ubica procesos locales, pero no es el despliegue físico dimensionado. No presenta capacidades de servidor, cámaras, red, UPS, disco separado ni nodo remoto. El texto menciona esos recursos y 'capacidades indicadas', aunque no se especifican aquí ni en el anexo. Definan CPU/GPU si se requiere, RAM, almacenamiento/retención, OS, runtimes, canales y ubicación de servicios/datos, con fichas y costos. Conecten diseño, cotización y entorno de ensayo"
+  },
+  {
+    "id": "31",
+    "text": "La figura explica razonablemente el recorrido.  No cubre la arquitectura de producción solicitada. Usen los ejemplos de la plataforma como orientación, con componentes propios."
+  },
+  {
+    "id": "34",
+    "text": "Las fórmulas y el reconocimiento explícito de resultados pendientes son avances.  Aun así, la entrega exige mediciones reales de los componentes disponibles: no basta fijar semanas futuras. Para cada KPI entreguen fundamento de la meta, muestra/carga y condiciones, fecha, versión, hardware, instrumento/script, datos, resultado, errores, conclusión y responsable RACI. Pueden iniciar con ensayos controlados y declarar sus límites."
+  },
+  {
+    "id": "35",
+    "text": "Permite hasta 15 % de omisiones entre los eventos positivos. Justifiquen si ese riesgo es aceptable para cada alerta y condición, usando conteos y consecuencias. La precisión ≥90 % tampoco demuestra por sí sola idoneidad. Definan correspondencia evento–alerta antes de medir."
+  },
+  {
+    "id": "36",
+    "text": "Multicámara y ventana de disponibilidad, el perfil exige 4 flujos simultáneos, no cuatro archivos puestos en cola. Midan FPS efectivos y latencia de extremo a extremo por canal, CPU/GPU, memoria, red, colas y pérdidas durante un ensayo sostenido; corten un canal y comprueben que los demás siguen.  Una prueba breve no acredita disponibilidad mensual ni una suma de resultados individuales acredita concurrencia."
+  },
+  {
+    "id": "38",
+    "text": "SLA incompleto, hay alcance local, pero quedan por completar responsable/canal, prioridades, primera respuesta, restauración/resolución, RPO/RTO (Objetivo de Punto de Recuperación) y periodo de evaluación. Sin ellos no se puede exigir ni comprobar el servicio. Definan compromisos profesionales, supervisión, escalamiento y cobertura ante incidentes fuera de horario, con RACI y costos. Justifiquen las metas y prueben carga, fallos y restauración en el entorno seleccionado. No se pide un contrato firmado para formular el SLA. Pueden levantar un Docker y hacer pruebas y carga en un entorno pre producción."
+  },
+  {
+    "id": "41",
+    "text": "Identifican riesgos pertinentes y distinguen pendientes; eso tiene valor como catálogo inicial. No constituyen todavía un plan ejecutable: faltan catálogo completo RF/RNF y matriz de cobertura, precondiciones/datos, pasos o scripts, entorno/versiones/capacidades, aceptación concreta por caso, R/A, fechas y evidencia prevista. Entreguen la matriz anexa y cubran también mapa/transiciones visita–residentes, aislamiento por rol, carga multicámara, reconexión, duplicados, purgas y restauración. Lo futuro puede quedar pendiente; el cero de este criterio responde a detalle y cobertura insuficientes, no a exigir todas las pruebas ya ejecutadas."
+  },
+  {
+    "id": "43",
+    "text": "Normas y estándares.  Falta convertir intenciones en controles y artefactos verificables: versión/IDs ASVS, alcance adoptado, pruebas, responsables y herramientas/configuración. Analicen ISO de calidad del producto y gestión/controles de seguridad, con ediciones y adopción parcial o exclusiones justificadas."
+  },
+  {
+    "id": "44",
+    "text": "Inventariar dependencias y pesos es pertinente, pero la compatibilidad de la licencia debe resolverse antes de declarar viable una oferta. Documenten la modalidad elegida y sus obligaciones o costo, con fuente y presupuesto; no presupongan que una licencia abierta equivale a uso propietario gratuito."
+  },
+  {
+    "id": "47",
+    "text": "Un trabajador y la dependencia de peticiones del navegador limitan la propuesta. Definan cómo se monitorean captura, análisis y alertas si se cierra el navegador o muere el proceso, quién recibe el aviso y cómo se recuperan trabajos/estados sin duplicarlos. Seleccionen supervisión/reinicio y prueben cierre de panel, caída de worker y reinicio de servidor. No basta recomendar al operador reiniciar para sostener operación continua; reflejen la solución en arquitectura, SLA, pruebas y costos."
+  },
+  {
+    "id": "49",
+    "text": "Acuerden pérdida máxima y plazo admisibles, con procedimiento, responsable, recursos y frecuencia de verificación. Restauren BD, archivos y configuración; midan tiempos, antigüedad y consistencia y verifiquen purgas/colas antes de volver a operar. No conviertan la frecuencia diaria en garantía de recuperación ni registren como logrado un ensayo aún pendiente."
+  },
+  {
+    "id": "51",
+    "text": "Mantención como proyecto real. la referencia a responsabilidades académicas no resuelve quién instala, mantiene, atiende, aprueba o financia el servicio propuesto. Presenten RACI nominal o por cargos identificables para desarrollo, seguridad, pruebas, KPI/SLA, despliegue, respaldo/restauración, incidentes y mantención, con un A inequívoco y al menos un R por actividad. Pueden simular contratación de perfiles si dos personas no cubren el trabajo: definan dedicación, periodo y tarifa respaldada, y reflejen las horas y pagos en Gantt, presupuesto y flujo. No se les exige contratar realmente."
+  },
+  {
+    "id": "54",
+    "text": "Carta Gantt: Una tabla de siete sprints no es la carta Gantt solicitada. Entreguen archivo editable y capturas legibles con actividades/ID EDT, fechas de inicio/fin, duración y calendario, dependencias, hitos, responsables, esfuerzo y recursos. Reserven preparación, pruebas, correcciones, repetición e instalación dentro de 14 semanas y comprueben capacidad del equipo. Las fechas de inicio y término siguen por completar. Añadan Excel calculable de EDT/presupuesto/flujo con horas por perfil, tarifa/fuente, compras y operación por periodo."
+  },
+  {
+    "id": "55",
+    "text": "Enfoque de esta entrega, la explicación de Scrum y los cargos Scrum Master/Product Owner corresponde al análisis metodológico del primer informe.  Aquí deben presentar la programación real del trabajo y su costo. Pueden conservar la referencia metodológica donde corresponda, pero no sustituir con ella la carta Gantt, las responsabilidades operativas ni la comprobación de horas disponibles."
+  },
+  {
+    "id": "57",
+    "text": "El artículo YOLOv3 es un antecedente histórico, no fuente de YOLO26s. Faltan fuentes específicas para tecnologías elegidas, releases/soporte, modelos comparados, hardware, precios y salarios/costos. Relacionen cada afirmación y cifra con su fuente, versión y fecha de consulta; separen documentación del fabricante de ensayo propio."
+  }
+]

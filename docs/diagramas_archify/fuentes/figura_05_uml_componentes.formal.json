@@ -1,0 +1,487 @@
+{
+  "figure": 5,
+  "title": "UML · Componentes e interfaces",
+  "height": 1590,
+  "subtitle": "Componentes UML, puertos y conectores de ensamblaje · ejecución local separada de la web",
+  "objects": [
+    {
+      "id": "source",
+      "kind": "box",
+      "x": 65,
+      "y": 190,
+      "w": 285,
+      "h": 115,
+      "label": "Android (externo)",
+      "sublabel": "HTTP MJPEG / LAN",
+      "proposed": false
+    },
+    {
+      "id": "capture",
+      "kind": "component",
+      "x": 545,
+      "y": 190,
+      "w": 330,
+      "h": 115,
+      "label": "Captura",
+      "sublabel": "operations/live_transport.py",
+      "proposed": false
+    },
+    {
+      "id": "infer",
+      "kind": "component",
+      "x": 545,
+      "y": 420,
+      "w": 330,
+      "h": 115,
+      "label": "Inferencia",
+      "sublabel": "live_transport.infer()",
+      "proposed": false
+    },
+    {
+      "id": "yolo",
+      "kind": "component",
+      "x": 1010,
+      "y": 420,
+      "w": 325,
+      "h": 115,
+      "label": "Detector YOLO",
+      "sublabel": "vision.LocalDetector",
+      "proposed": false
+    },
+    {
+      "id": "supervisor",
+      "kind": "component",
+      "x": 65,
+      "y": 420,
+      "w": 305,
+      "h": 115,
+      "label": "Supervisor",
+      "sublabel": "operations/live_worker.py",
+      "proposed": false
+    },
+    {
+      "id": "rules",
+      "kind": "component",
+      "x": 65,
+      "y": 650,
+      "w": 305,
+      "h": 115,
+      "label": "Reglas de plaza",
+      "sublabel": "live_state.py / zones_engine",
+      "proposed": false
+    },
+    {
+      "id": "cache",
+      "kind": "box",
+      "x": 545,
+      "y": 650,
+      "w": 330,
+      "h": 115,
+      "label": "Caché local efímera",
+      "sublabel": "JPEG + JSON; generación/seq",
+      "proposed": false
+    },
+    {
+      "id": "adapter",
+      "kind": "component",
+      "x": 1010,
+      "y": 190,
+      "w": 325,
+      "h": 115,
+      "label": "Adaptador RTSP/ONVIF",
+      "sublabel": "Propuesto; multicámara",
+      "proposed": true
+    },
+    {
+      "id": "web",
+      "kind": "component",
+      "x": 65,
+      "y": 950,
+      "w": 305,
+      "h": 125,
+      "label": "Vistas y API interna",
+      "sublabel": "live_views.py / config.urls",
+      "proposed": false
+    },
+    {
+      "id": "auth",
+      "kind": "component",
+      "x": 535,
+      "y": 950,
+      "w": 305,
+      "h": 125,
+      "label": "Autenticación y permisos",
+      "sublabel": "accounts / decorators",
+      "proposed": false
+    },
+    {
+      "id": "ui",
+      "kind": "component",
+      "x": 65,
+      "y": 1160,
+      "w": 305,
+      "h": 115,
+      "label": "Interfaz web",
+      "sublabel": "templates / static/js",
+      "proposed": false
+    },
+    {
+      "id": "review",
+      "kind": "component",
+      "x": 535,
+      "y": 1160,
+      "w": 305,
+      "h": 115,
+      "label": "Avisos y revisión",
+      "sublabel": "notifications.py\nnotification_reviews.py",
+      "proposed": false
+    },
+    {
+      "id": "pg",
+      "kind": "box",
+      "x": 1010,
+      "y": 950,
+      "w": 325,
+      "h": 125,
+      "label": "PostgreSQL local",
+      "sublabel": "operations/models.py",
+      "proposed": false
+    },
+    {
+      "id": "user",
+      "kind": "box",
+      "x": 1010,
+      "y": 1160,
+      "w": 325,
+      "h": 115,
+      "label": "Navegador del guardia",
+      "sublabel": "HTTP local / HTTPS previsto",
+      "proposed": false
+    }
+  ],
+  "relations": [
+    {
+      "source": "source",
+      "target": "capture",
+      "label": "MJPEG",
+      "points": [
+        [
+          350,
+          247.5
+        ],
+        [
+          545,
+          247.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "capture",
+      "target": "supervisor",
+      "label": "frames",
+      "points": [
+        [
+          710,
+          305
+        ],
+        [
+          710,
+          360
+        ],
+        [
+          220,
+          360
+        ],
+        [
+          220,
+          420
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "infer",
+      "target": "yolo",
+      "label": "detect",
+      "points": [
+        [
+          875,
+          477.5
+        ],
+        [
+          1010,
+          477.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "supervisor",
+      "target": "infer",
+      "label": "seq + JPEG",
+      "points": [
+        [
+          370,
+          477.5
+        ],
+        [
+          545,
+          477.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "supervisor",
+      "target": "rules",
+      "label": "observe / gap",
+      "points": [
+        [
+          217.5,
+          535
+        ],
+        [
+          217.5,
+          650
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "supervisor",
+      "target": "cache",
+      "label": "publicar JPEG/JSON",
+      "points": [
+        [
+          370,
+          510
+        ],
+        [
+          430,
+          510
+        ],
+        [
+          430,
+          707.5
+        ],
+        [
+          545,
+          707.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "rules",
+      "target": "pg",
+      "label": "ORM: eventos / estancias",
+      "points": [
+        [
+          220,
+          765
+        ],
+        [
+          220,
+          844
+        ],
+        [
+          1172,
+          844
+        ],
+        [
+          1172,
+          950
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "web",
+      "target": "auth",
+      "label": "rol y sesión",
+      "points": [
+        [
+          370,
+          1012.5
+        ],
+        [
+          535,
+          1012.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "web",
+      "target": "cache",
+      "label": "lectura vigente",
+      "points": [
+        [
+          370,
+          1012
+        ],
+        [
+          470,
+          1012
+        ],
+        [
+          470,
+          790
+        ],
+        [
+          710,
+          790
+        ],
+        [
+          710,
+          765
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "auth",
+      "target": "pg",
+      "label": "ORM",
+      "points": [
+        [
+          840,
+          1012.5
+        ],
+        [
+          1010,
+          1012.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "web",
+      "target": "ui",
+      "label": "render",
+      "points": [
+        [
+          217.5,
+          1075
+        ],
+        [
+          217.5,
+          1160
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "web",
+      "target": "pg",
+      "label": "ORM vivo",
+      "points": [
+        [
+          220,
+          950
+        ],
+        [
+          220,
+          920
+        ],
+        [
+          1172,
+          920
+        ],
+        [
+          1172,
+          950
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "review",
+      "target": "pg",
+      "label": "AuditEvent",
+      "points": [
+        [
+          840,
+          1217
+        ],
+        [
+          920,
+          1217
+        ],
+        [
+          920,
+          1115
+        ],
+        [
+          1172,
+          1115
+        ],
+        [
+          1172,
+          1075
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "user",
+      "target": "ui",
+      "label": "JSON / HTML privados",
+      "points": [
+        [
+          1010,
+          1252
+        ],
+        [
+          920,
+          1252
+        ],
+        [
+          920,
+          1360
+        ],
+        [
+          220,
+          1360
+        ],
+        [
+          220,
+          1275
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "adapter",
+      "target": "capture",
+      "label": "Pendiente",
+      "points": [
+        [
+          1010,
+          247
+        ],
+        [
+          875,
+          247
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    }
+  ]
+}

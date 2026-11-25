@@ -1,20 +1,164 @@
 (() => {
-  const root=document.querySelector('[data-monitor-metrics]');if(!root)return;
-  const content=root.querySelector('[data-metrics-content]'),status=root.querySelector('[data-metrics-status]');let stopped=false,busy=false;
-  const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
-  const clock=ms=>ms===null?'Sin sesión':new Date(ms).toISOString().slice(11,19);
-  function cards(values){const row=node('div',undefined,'metric-cards');values.forEach(([label,value])=>{const box=node('article',undefined,'metric-card');box.append(node('span',label),node('strong',String(value)));row.append(box);});return row;}
-  function camera(c){const box=node('article',undefined,'metric-camera');box.append(node('h3',c.name));box.append(node('p',`${c.free} libres estimados · ${c.occupied} ocupados · ${c.unknown} sin observación`));
-    box.append(node('p',c.origin==='live'?`En vivo · ${c.status}`:`${c.origin==='manual'?'Prueba manual':'MP4'} · último estado guardado ${clock(c.cursor_ms)}`,'metric-caption'));
-    const bar=node('div',undefined,'metric-bar');bar.setAttribute('aria-hidden','true');['occupied','free','unknown'].forEach(key=>{const segment=node('span',undefined,key);segment.style.width=`${c.total?100*c[key]/c.total:0}%`;bar.append(segment);});box.append(bar);
-    box.append(node('p',`Ocupación observada: ${c.occupancy===null?'Sin datos':c.occupancy+' %'} de ${c.free+c.occupied} observadas · Cobertura: ${c.coverage===null?'Sin zonas':c.coverage+' %'} de ${c.total} zonas`));return box;}
-  function render(data){const fragment=document.createDocumentFragment();fragment.append(cards([['Alertas pendientes',data.pending_total],['Visitas sin salida',data.visits_open],['Avisos de plazo de visitas',data.pending.visits],['Plazos de plazas pendientes',data.pending.parking+data.pending.live]]));
-    [['mp4','Grabaciones · tiempos independientes'],['manual','Pruebas manuales']].forEach(([origin,title])=>{const cams=data.cameras.filter(c=>c.origin===origin);if(!cams.length)return;fragment.append(node('h2',title));const sum={free:0,occupied:0,unknown:0,total:0};cams.forEach(c=>Object.keys(sum).forEach(k=>sum[k]+=c[k]));fragment.append(cards([['Libres estimados',sum.free],['Ocupados',sum.occupied],['Sin observación',sum.unknown],['Zonas configuradas',sum.total]]));const group=node('div',undefined,'metric-camera-grid');cams.forEach(c=>group.append(camera(c)));fragment.append(group);});
-    if(data.live.camera){fragment.append(node('h2','Cámara en vivo'));fragment.append(camera(data.live.camera));}
-    fragment.append(node('p',`Pendientes: presencia ${data.pending.presence}, procesamiento ${data.pending.processing}, visitas ${data.pending.visits}, plazas MP4 ${data.pending.parking}, vivo ${data.pending.live}. Son registros, no vehículos únicos.`,'metric-caption'));
-    if(data.administration){const a=data.administration;fragment.append(node('h2','Gestión del sistema'));fragment.append(cards([['Usuarios activos',a.users],['Guardias activos',a.guards],['Análisis en cola',a.queued],['Análisis en ejecución',a.running]]));fragment.append(node('p',a.worker_recent?'Procesador MP4: actividad reciente registrada':'Procesador MP4: sin actividad reciente; no indica salud de una cámara'));fragment.append(node('h2','Actividad registrada'));const list=node('ul');a.activity.forEach(e=>list.append(node('li',`${new Date(e.at).toLocaleString()} · ${e.action}`)));fragment.append(list);}
+  const root = document.querySelector('[data-monitor-metrics]');
+  if (!root) return;
+  const content = root.querySelector('[data-metrics-content]');
+  const status = root.querySelector('[data-metrics-status]');
+  let busy = false, stopped = false, signature = '';
+  const node = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const value = number => number === null || number === undefined ? '—' : String(number);
+  function cards(entries) {
+    const row = node('div', undefined, 'dashboard-kpis');
+    entries.forEach(([label, count, kind]) => {
+      const card = node('article', undefined, 'dashboard-kpi ' + (kind || ''));
+      card.append(node('span', label), node('strong', value(count)));
+      row.append(card);
+    });
+    return row;
+  }
+  function panel(title) {
+    const box = node('section', undefined, 'dashboard-panel');
+    box.append(node('h2', title));
+    return box;
+  }
+  function distribution(camera) {
+    const box = panel('Ocupación');
+    const total = camera?.total || 0;
+    const circle = node('div', undefined, 'occupancy-ring');
+    const occupied = total ? 100 * camera.occupied / total : 0;
+    const free = total ? 100 * camera.free / total : 0;
+    circle.style.background = total
+      ? `conic-gradient(var(--chart-occupied) 0 ${occupied}%,var(--chart-free) ${occupied}% ${occupied + free}%,var(--chart-unknown) ${occupied + free}% 100%)`
+      : 'var(--surface)';
+    circle.setAttribute('role', 'img');
+    circle.setAttribute('aria-label', total
+      ? `${camera.occupied} ocupadas, ${camera.free} libres, ${camera.unknown} sin observación`
+      : 'Sin plazas configuradas');
+    const center = node('div', undefined, 'occupancy-center');
+    center.append(node('strong', camera?.occupancy === null || !total ? '—' : value(camera.occupancy) + '%'));
+    center.append(node('span', 'de observadas'));
+    circle.append(center);
+    const legend = node('div', undefined, 'occupancy-legend');
+    [['Libres', camera?.free, 'free'], ['Ocupadas', camera?.occupied, 'occupied'], ['Sin observación', camera?.unknown, 'unknown']].forEach(([label, count, kind]) => {
+      const entry = node('div', undefined, 'legend-row');
+      const dot = node('span', '', 'legend-dot ' + kind);
+      dot.setAttribute('aria-hidden', 'true');
+      entry.append(dot, node('span', label), node('strong', total ? value(count) : '—'));
+      legend.append(entry);
+    });
+    const chart = node('div', undefined, 'occupancy-layout');
+    chart.append(circle, legend);
+    box.append(chart);
+    const footer = node('div', undefined, 'occupancy-footer');
+    footer.append(node('span', `Plazas ${total}`), node('span', `Cobertura ${camera?.coverage === null || !total ? '—' : camera.coverage + '%'}`));
+    box.append(footer);
+    return box;
+  }
+  function cameraCard(camera) {
+    const box = node('article', undefined, 'dashboard-camera');
+    const heading = node('div', undefined, 'camera-metric-heading');
+    heading.append(node('h3', camera.name), node('span', camera.status || (camera.origin === 'manual' ? 'Ensayo' : 'Grabación'), 'camera-status'));
+    box.append(heading);
+    const bar = node('div', undefined, 'camera-distribution');
+    bar.setAttribute('aria-hidden', 'true');
+    ['occupied', 'free', 'unknown'].forEach(kind => {
+      const segment = node('span', undefined, kind);
+      segment.style.width = `${camera.total ? 100 * camera[kind] / camera.total : 0}%`;
+      bar.append(segment);
+    });
+    box.append(bar);
+    const row = node('div', undefined, 'camera-metric-values');
+    [['Libres', camera.free], ['Ocupadas', camera.occupied], ['Sin observación', camera.unknown]].forEach(([label, count]) => {
+      const item = node('span');
+      item.append(node('strong', value(count)), node('small', label));
+      row.append(item);
+    });
+    box.append(row);
+    return box;
+  }
+  function render(data) {
+    const next = JSON.stringify([data.live, data.pending, data.visits_open, data.cameras, data.administration]);
+    if (next === signature) return;
+    signature = next;
+    const fragment = document.createDocumentFragment();
+    const live = data.live.camera;
+    const hasZones = live && live.total > 0;
+    fragment.append(cards([
+      ['Libres', hasZones ? live.free : null, 'free'],
+      ['Ocupadas', hasZones ? live.occupied : null, 'occupied'],
+      ['Sin observación', hasZones ? live.unknown : null, 'unknown'],
+      ['Alertas pendientes', data.pending_total, 'alerts'],
+      ['Visitas en curso', data.visits_open, 'visits']
+    ]));
+    const grid = node('div', undefined, 'dashboard-overview');
+    grid.append(distribution(live));
+    const cameras = panel('Cámaras');
+    if (live) cameras.append(cameraCard(live));
+    else cameras.append(node('p', 'Sin cámaras configuradas', 'dashboard-empty'));
+    grid.append(cameras);
+    fragment.append(grid);
+    const alertPanel = panel('Avisos');
+    const items = node('div', undefined, 'dashboard-alert-types');
+    [
+      ['Zonas', data.pending.presence],
+      ['Permanencia', data.pending.visits + data.pending.parking + data.pending.live],
+      ['Fallos', data.pending.processing]
+    ].forEach(([label, count]) => {
+      const row = node('div', undefined, 'dashboard-count-row');
+      row.append(node('span', label), node('strong', value(count)));
+      items.append(row);
+    });
+    alertPanel.append(items);
+    fragment.append(alertPanel);
+    // Legacy sources remain visibly labelled and independent of live metrics.
+    [['mp4', 'Grabaciones'], ['manual', 'Ensayos']].forEach(([origin, title]) => {
+      const sources = data.cameras.filter(camera => camera.origin === origin);
+      if (!sources.length) return;
+      const group = panel(title);
+      sources.forEach(camera => group.append(cameraCard(camera)));
+      fragment.append(group);
+    });
+    if (data.administration) {
+      const admin = data.administration;
+      const section = panel('Administración');
+      section.append(cards([['Usuarios activos', admin.users], ['Guardias', admin.guards]]));
+      const list = node('ul', undefined, 'dashboard-activity');
+      admin.activity.slice(0, 4).forEach(event => {
+        const item = node('li');
+        const time = node('time', new Date(event.at).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit'}));
+        time.dateTime = event.at;
+        time.title = new Date(event.at).toLocaleString('es-CL');
+        item.append(node('span', event.action), time);
+        list.append(item);
+      });
+      section.append(list);
+      fragment.append(section);
+    }
     content.replaceChildren(fragment);
   }
-  async function refresh(){if(stopped||busy||document.hidden)return;busy=true;try{const response=await fetch(root.dataset.metricsUrl,{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();render(data);status.textContent=`Consulta: ${new Date(data.queried_at).toLocaleTimeString()}. Los tiempos de captura se indican por fuente.`;status.className='metric-caption';}catch(_){status.textContent='No se pudo actualizar. Los valores anteriores, si aparecen, no están actualizados.';status.className='metric-error';}finally{busy=false;}}
-  refresh();const timer=setInterval(refresh,5000);addEventListener('pagehide',()=>{stopped=true;clearInterval(timer);});
+  async function refresh() {
+    if (stopped || busy || document.hidden) return;
+    busy = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch(root.dataset.metricsUrl, {cache:'no-store', signal:controller.signal});
+      if (!response.ok || response.redirected) throw Error();
+      const data = await response.json();
+      render(data);
+      root.dataset.stale = 'false';
+      status.textContent = 'Actualizado ' + new Date(data.queried_at).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit'});
+    } catch (_) {
+      root.dataset.stale = 'true';
+      status.textContent = 'Sin conexión · valores sin actualizar';
+    } finally { clearTimeout(timeout); busy = false; }
+  }
+  refresh();
+  const timer = setInterval(refresh, 2000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  addEventListener('pagehide', () => { stopped = true; clearInterval(timer); });
 })();

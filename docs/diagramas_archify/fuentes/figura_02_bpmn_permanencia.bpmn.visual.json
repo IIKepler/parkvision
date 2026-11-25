@@ -1,0 +1,641 @@
+{
+  "figure": 2,
+  "title": "Proceso BPMN de control de permanencia y revisión humana",
+  "lanes": [
+    [
+      "01 / Detección y estancias (servidor local)",
+      170,
+      620,
+      false
+    ],
+    [
+      "02 / Guardia y revisión",
+      830,
+      200,
+      false
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": 0,
+      "x": 98.0,
+      "y": 288.0,
+      "w": 44,
+      "h": 44,
+      "label": "Sesión activa",
+      "kind": "startEvent",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "observations",
+      "lane": 0,
+      "x": 220.0,
+      "y": 265.0,
+      "w": 180,
+      "h": 90,
+      "label": "Obtener observaciones",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "fresh",
+      "lane": 0,
+      "x": 492.0,
+      "y": 282.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Observación reciente?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "confirm",
+      "lane": 0,
+      "x": 670.0,
+      "y": 265.0,
+      "w": 180,
+      "h": 90,
+      "label": "Confirmar ocupación",
+      "kind": "subProcess",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "occupied",
+      "lane": 0,
+      "x": 972.0,
+      "y": 282.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Ocupación confirmada?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "stay",
+      "lane": 0,
+      "x": 1150.0,
+      "y": 265.0,
+      "w": 180,
+      "h": 90,
+      "label": "Abrir o actualizar estancia",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "gap",
+      "lane": 0,
+      "x": 430.0,
+      "y": 555.0,
+      "w": 180,
+      "h": 90,
+      "label": "Marcar hueco y Sin observación",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "release",
+      "lane": 0,
+      "x": 910.0,
+      "y": 555.0,
+      "w": 180,
+      "h": 90,
+      "label": "Esperar o estimar liberación",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": "Sin ocupación confirmada se espera; solo muestras válidas de ausencia durante 3 s permiten estimar libre y cerrar la estancia. Una discontinuidad no confirma liberación."
+    },
+    {
+      "id": "time",
+      "lane": 0,
+      "x": 1150.0,
+      "y": 555.0,
+      "w": 180,
+      "h": 90,
+      "label": "Evaluar tiempo de estancia",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "limit",
+      "lane": 0,
+      "x": 1432.0,
+      "y": 572.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Venció el límite?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "expiry",
+      "lane": 0,
+      "x": 1580.0,
+      "y": 555.0,
+      "w": 180,
+      "h": 90,
+      "label": "Crear aviso si falta",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "pending",
+      "lane": 0,
+      "x": 1642.0,
+      "y": 722.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Aviso pendiente?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": "",
+      "labelPos": [
+        1540,
+        715
+      ]
+    },
+    {
+      "id": "continue",
+      "lane": 0,
+      "x": 118.0,
+      "y": 578.0,
+      "w": 44,
+      "h": 44,
+      "label": "Seguir observando",
+      "kind": "endEvent",
+      "proposed": false,
+      "documentation": "",
+      "labelPos": [
+        265,
+        600
+      ]
+    },
+    {
+      "id": "present",
+      "lane": 1,
+      "x": 1580.0,
+      "y": 880.0,
+      "w": 180,
+      "h": 90,
+      "label": "Presentar aviso",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "review",
+      "lane": 1,
+      "x": 1300.0,
+      "y": 880.0,
+      "w": 180,
+      "h": 90,
+      "label": "Revisar vencimiento",
+      "kind": "subProcess",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "audit",
+      "lane": 1,
+      "x": 1010.0,
+      "y": 880.0,
+      "w": 180,
+      "h": 90,
+      "label": "Registrar reconocimiento",
+      "kind": "userTask",
+      "proposed": false,
+      "documentation": "El guardia envía el reconocimiento; Django conserva acknowledged_at y registra la decisión en AuditEvent. No cierra LiveStay."
+    },
+    {
+      "id": "end",
+      "lane": 1,
+      "x": 838.0,
+      "y": 903.0,
+      "w": 44,
+      "h": 44,
+      "label": "Seguir monitoreo",
+      "kind": "endEvent",
+      "proposed": false,
+      "documentation": "",
+      "labelPos": [
+        735,
+        925
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow_1",
+      "source": "start",
+      "target": "observations",
+      "label": "",
+      "points": [
+        [
+          142.0,
+          310.0
+        ],
+        [
+          220.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_2",
+      "source": "observations",
+      "target": "fresh",
+      "label": "",
+      "points": [
+        [
+          400.0,
+          310.0
+        ],
+        [
+          492.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_3",
+      "source": "fresh",
+      "target": "confirm",
+      "label": "Sí",
+      "points": [
+        [
+          548.0,
+          310.0
+        ],
+        [
+          670.0,
+          310.0
+        ]
+      ],
+      "at": [
+        640,
+        290
+      ]
+    },
+    {
+      "id": "flow_4",
+      "source": "fresh",
+      "target": "gap",
+      "label": "No",
+      "points": [
+        [
+          520.0,
+          338.0
+        ],
+        [
+          520.0,
+          555.0
+        ]
+      ],
+      "at": [
+        560,
+        455
+      ]
+    },
+    {
+      "id": "flow_5",
+      "source": "confirm",
+      "target": "occupied",
+      "label": "",
+      "points": [
+        [
+          850.0,
+          310.0
+        ],
+        [
+          972.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_6",
+      "source": "occupied",
+      "target": "stay",
+      "label": "Sí",
+      "points": [
+        [
+          1028.0,
+          310.0
+        ],
+        [
+          1150.0,
+          310.0
+        ]
+      ],
+      "at": [
+        1110,
+        290
+      ]
+    },
+    {
+      "id": "flow_7",
+      "source": "occupied",
+      "target": "release",
+      "label": "No",
+      "points": [
+        [
+          1000.0,
+          338.0
+        ],
+        [
+          1000.0,
+          555.0
+        ]
+      ],
+      "at": [
+        1040,
+        460
+      ]
+    },
+    {
+      "id": "flow_8",
+      "source": "stay",
+      "target": "time",
+      "label": "",
+      "points": [
+        [
+          1240.0,
+          355.0
+        ],
+        [
+          1240.0,
+          555.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_9",
+      "source": "gap",
+      "target": "time",
+      "label": "",
+      "points": [
+        [
+          520.0,
+          645.0
+        ],
+        [
+          520,
+          740
+        ],
+        [
+          1240,
+          740
+        ],
+        [
+          1240.0,
+          645.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_10",
+      "source": "release",
+      "target": "time",
+      "label": "",
+      "points": [
+        [
+          1000.0,
+          645.0
+        ],
+        [
+          1000,
+          700
+        ],
+        [
+          1240,
+          700
+        ],
+        [
+          1240.0,
+          645.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_11",
+      "source": "time",
+      "target": "limit",
+      "label": "",
+      "points": [
+        [
+          1330.0,
+          600.0
+        ],
+        [
+          1432.0,
+          600.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_12",
+      "source": "limit",
+      "target": "expiry",
+      "label": "Sí",
+      "points": [
+        [
+          1488.0,
+          600.0
+        ],
+        [
+          1580.0,
+          600.0
+        ]
+      ],
+      "at": [
+        1534,
+        580
+      ]
+    },
+    {
+      "id": "flow_13",
+      "source": "limit",
+      "target": "continue",
+      "label": "No",
+      "points": [
+        [
+          1460.0,
+          628.0
+        ],
+        [
+          1460,
+          770
+        ],
+        [
+          140,
+          770
+        ],
+        [
+          140.0,
+          622.0
+        ]
+      ],
+      "at": [
+        1420,
+        720
+      ]
+    },
+    {
+      "id": "flow_14",
+      "source": "expiry",
+      "target": "pending",
+      "label": "",
+      "points": [
+        [
+          1670.0,
+          645.0
+        ],
+        [
+          1670.0,
+          722.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_15",
+      "source": "pending",
+      "target": "present",
+      "label": "Sí",
+      "points": [
+        [
+          1670.0,
+          778.0
+        ],
+        [
+          1670.0,
+          880.0
+        ]
+      ],
+      "at": [
+        1710,
+        830
+      ]
+    },
+    {
+      "id": "flow_16",
+      "source": "pending",
+      "target": "end",
+      "label": "No",
+      "points": [
+        [
+          1698.0,
+          750.0
+        ],
+        [
+          1775,
+          750
+        ],
+        [
+          1775,
+          1010
+        ],
+        [
+          860,
+          1010
+        ],
+        [
+          860.0,
+          947.0
+        ]
+      ],
+      "at": [
+        1750,
+        785
+      ]
+    },
+    {
+      "id": "flow_17",
+      "source": "present",
+      "target": "review",
+      "label": "",
+      "points": [
+        [
+          1580.0,
+          925.0
+        ],
+        [
+          1480.0,
+          925.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_18",
+      "source": "review",
+      "target": "audit",
+      "label": "",
+      "points": [
+        [
+          1300.0,
+          925.0
+        ],
+        [
+          1190.0,
+          925.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_19",
+      "source": "audit",
+      "target": "end",
+      "label": "",
+      "points": [
+        [
+          1010.0,
+          925.0
+        ],
+        [
+          882.0,
+          925.0
+        ]
+      ],
+      "at": null
+    }
+  ],
+  "subprocesses": {
+    "confirm": {
+      "title": "Confirmar ocupación y estimar liberación",
+      "steps": [
+        "Evaluar detecciones por zona",
+        "Aplicar 2 s ocupado / 3 s libre",
+        "Devolver estado confirmado"
+      ],
+      "proposed": false
+    },
+    "review": {
+      "title": "Revisar y reconocer vencimiento",
+      "steps": [
+        "Consultar evidencia e historial",
+        "Verificar continuidad e incertidumbre",
+        "Confirmar o descartar con motivo"
+      ],
+      "proposed": false
+    }
+  }
+}

@@ -1,0 +1,569 @@
+{
+  "figure": 3,
+  "title": "BPMN · Atención de fallas y alertas",
+  "height": 1500,
+  "subtitle": "Recuperación del prototipo y procedimiento de soporte propuesto, con alcance explícito",
+  "objects": [
+    {
+      "id": "start",
+      "kind": "startEvent",
+      "lane": 0,
+      "x": 119,
+      "y": 194,
+      "w": 42,
+      "h": 42,
+      "label": "Imagen o resultado obsoleto"
+    },
+    {
+      "id": "gap",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 250.0,
+      "y": 162.0,
+      "w": 220,
+      "h": 106,
+      "label": "Registrar gap y estado desconocido",
+      "proposed": false
+    },
+    {
+      "id": "diagnose",
+      "kind": "subProcess",
+      "lane": 0,
+      "x": 525.0,
+      "y": 162.0,
+      "w": 250,
+      "h": 106,
+      "label": "Diagnosticar origen de falla",
+      "proposed": false
+    },
+    {
+      "id": "transport",
+      "kind": "exclusiveGateway",
+      "lane": 0,
+      "x": 887,
+      "y": 176,
+      "w": 86,
+      "h": 78,
+      "label": "¿Falla de captura?"
+    },
+    {
+      "id": "retry",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 1080.0,
+      "y": 162.0,
+      "w": 220,
+      "h": 106,
+      "label": "Reintentar conexión MJPEG",
+      "proposed": false
+    },
+    {
+      "id": "stop",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 790.0,
+      "y": 382.5,
+      "w": 280,
+      "h": 125,
+      "label": "Inferencia fatal: Error y detener; reinicio explícito",
+      "proposed": false
+    },
+    {
+      "id": "fatal",
+      "kind": "exclusiveGateway",
+      "lane": 0,
+      "x": 607,
+      "y": 406,
+      "w": 86,
+      "h": 78,
+      "label": "¿Falla fatal?"
+    },
+    {
+      "id": "wait",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 235.0,
+      "y": 382.5,
+      "w": 250,
+      "h": 125,
+      "label": "Esperar resultado; conservar incertidumbre",
+      "proposed": false
+    },
+    {
+      "id": "recovered",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 1087.5,
+      "y": 382.5,
+      "w": 225,
+      "h": 125,
+      "label": "Registrar recovered; reiniciar confirmaciones",
+      "proposed": false
+    },
+    {
+      "id": "recover",
+      "kind": "exclusiveGateway",
+      "lane": 1,
+      "x": 1147,
+      "y": 596,
+      "w": 86,
+      "h": 78,
+      "label": "¿Recuperada?"
+    },
+    {
+      "id": "notify",
+      "kind": "serviceTask",
+      "lane": 1,
+      "x": 525.0,
+      "y": 582.0,
+      "w": 250,
+      "h": 106,
+      "label": "Presentar estado y motivo en panel",
+      "proposed": false
+    },
+    {
+      "id": "review",
+      "kind": "userTask",
+      "lane": 2,
+      "x": 515.0,
+      "y": 762.0,
+      "w": 270,
+      "h": 106,
+      "label": "Revisar incidencia; volver a iniciar si procede",
+      "proposed": false
+    },
+    {
+      "id": "need",
+      "kind": "exclusiveGateway",
+      "lane": 2,
+      "x": 887,
+      "y": 776,
+      "w": 86,
+      "h": 78,
+      "label": "¿Requiere soporte?"
+    },
+    {
+      "id": "escalate",
+      "kind": "subProcess",
+      "lane": 2,
+      "x": 1075.0,
+      "y": 762.0,
+      "w": 250,
+      "h": 106,
+      "label": "Escalar y comprobar recuperación",
+      "proposed": true
+    },
+    {
+      "id": "end",
+      "kind": "endEvent",
+      "lane": 2,
+      "x": 329,
+      "y": 794,
+      "w": 42,
+      "h": 42,
+      "label": "Revisión completada"
+    }
+  ],
+  "relations": [
+    {
+      "source": "start",
+      "target": "gap",
+      "label": "",
+      "points": [
+        [
+          161,
+          215.0
+        ],
+        [
+          250.0,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "gap",
+      "target": "diagnose",
+      "label": "",
+      "points": [
+        [
+          470.0,
+          215.0
+        ],
+        [
+          525.0,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "diagnose",
+      "target": "transport",
+      "label": "",
+      "points": [
+        [
+          775.0,
+          215.0
+        ],
+        [
+          887,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "transport",
+      "target": "retry",
+      "label": "Sí",
+      "points": [
+        [
+          973,
+          215.0
+        ],
+        [
+          1080.0,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "transport",
+      "target": "fatal",
+      "label": "No",
+      "points": [
+        [
+          930,
+          254
+        ],
+        [
+          930,
+          320
+        ],
+        [
+          650,
+          320
+        ],
+        [
+          650,
+          406
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "fatal",
+      "target": "stop",
+      "label": "Sí",
+      "points": [
+        [
+          693,
+          445.0
+        ],
+        [
+          790.0,
+          445.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "fatal",
+      "target": "wait",
+      "label": "No",
+      "points": [
+        [
+          607,
+          445.0
+        ],
+        [
+          485.0,
+          445.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "wait",
+      "target": "notify",
+      "label": "",
+      "points": [
+        [
+          360,
+          507.5
+        ],
+        [
+          360,
+          635
+        ],
+        [
+          525,
+          635
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "retry",
+      "target": "recover",
+      "label": "",
+      "points": [
+        [
+          1300,
+          215
+        ],
+        [
+          1343,
+          215
+        ],
+        [
+          1343,
+          635
+        ],
+        [
+          1233,
+          635
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "stop",
+      "target": "notify",
+      "label": "",
+      "points": [
+        [
+          930,
+          507.5
+        ],
+        [
+          930,
+          580
+        ],
+        [
+          650,
+          580
+        ],
+        [
+          650,
+          582.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "recover",
+      "target": "notify",
+      "label": "No",
+      "points": [
+        [
+          1147,
+          635
+        ],
+        [
+          775,
+          635
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "recover",
+      "target": "recovered",
+      "label": "Sí",
+      "points": [
+        [
+          1147,
+          635
+        ],
+        [
+          1100,
+          635
+        ],
+        [
+          1100,
+          535
+        ],
+        [
+          1200,
+          535
+        ],
+        [
+          1200,
+          507.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "recovered",
+      "target": "notify",
+      "label": "",
+      "points": [
+        [
+          1200,
+          507.5
+        ],
+        [
+          1200,
+          520
+        ],
+        [
+          650,
+          520
+        ],
+        [
+          650,
+          582.5
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "notify",
+      "target": "review",
+      "label": "",
+      "points": [
+        [
+          650.0,
+          688.0
+        ],
+        [
+          650.0,
+          762.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "review",
+      "target": "need",
+      "label": "",
+      "points": [
+        [
+          785.0,
+          815.0
+        ],
+        [
+          887,
+          815.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "need",
+      "target": "escalate",
+      "label": "Sí",
+      "points": [
+        [
+          973,
+          815.0
+        ],
+        [
+          1075.0,
+          815.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "need",
+      "target": "end",
+      "label": "No",
+      "points": [
+        [
+          930,
+          854
+        ],
+        [
+          930,
+          904
+        ],
+        [
+          240,
+          904
+        ],
+        [
+          240,
+          815
+        ],
+        [
+          329,
+          815
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "escalate",
+      "target": "end",
+      "label": "",
+      "points": [
+        [
+          1200,
+          868
+        ],
+        [
+          1200,
+          917
+        ],
+        [
+          210,
+          917
+        ],
+        [
+          210,
+          815
+        ],
+        [
+          329,
+          815
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    }
+  ],
+  "subprocess_details": [
+    {
+      "id": "diagnose",
+      "title": "Subproceso [+] · diagnóstico y recuperación existentes",
+      "steps": [
+        "Comprobar captura y edad <3 s",
+        "Transporte: timeout 3 s y espera 1 s; reconectar",
+        "Inferencia: error o timeout 30/90 s detiene el monitoreo"
+      ],
+      "proposed": false
+    },
+    {
+      "id": "escalate",
+      "title": "Subproceso [+] · soporte propuesto, sin módulo de tickets implementado",
+      "steps": [
+        "Registrar caso y derivar al responsable",
+        "Diagnosticar red, alimentación o proceso; recuperar",
+        "Verificar imagen + inferencia; registrar evidencia y cerrar"
+      ],
+      "proposed": true
+    }
+  ]
+}

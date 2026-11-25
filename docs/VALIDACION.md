@@ -200,3 +200,31 @@ Esto ayuda a mantener una evaluación honesta, útil y clara para todos.
 
 
 Corrección visual T-007-05 (17-10-2026): 15 pruebas de monitoreo aprobadas y Edge ampliado aprobado. Cero navegaciones documentales, redimensionamientos del lienzo o deshabilitaciones periódicas de controles en el ensayo de sincronización; foco/nodos conservados, contornos solo verde/rojo, desconocido sin borde y gestión solo lateral. Capturas claro/oscuro a tres anchos actualizadas y revisadas. Web 8000 sirve estáticos nuevos, worker conservado. Detalle y límites en validación 007.
+
+## 16-11-2026 · Visitas operativas
+
+71 pruebas PostgreSQL aprobadas: nuevas visitas, visitas históricas, workspace, notificaciones, revisión y monitoreo. Incluyen 7.199/7.200/7.201 s, permisos de contacto, validación, CSRF, salida/revisión independientes. La primera combinación encontró fixture Installation ausente tras flush de otra prueba; se preparó explícitamente en la prueba concurrente y la combinación final pasó. Edge: evidencia y límites en specs/013-operacion-vivo/validation.md. Migración 0015 aplicada con restauración y comparación previas; 33 tablas/536 filas originales conservadas. Sin pruebas SMS, nueva precisión YOLO ni piloto.
+
+## 16-11-2026 · Indicador de visitas en Inicio
+
+T-013-18: 48 pruebas PostgreSQL y QA Edge de 16 capturas aprobados. Cuenta visitas sin salida, incluidas vencidas; métricas sin datos personales. Encabezado sin atajos duplicados. Sin migración/cambio de API. Evidencia en validación de spec 013.
+
+## 16-11-2026 · Mapa espacial vivo
+
+T-013-19: combinaciones de 55 y 65 pruebas PostgreSQL aprobadas, con repetición de 7 pruebas del mapa. Edge 16 capturas, guardado, roles, ampliación y desconexión aprobados con medios/estados sintéticos. Migración 0016 aplicada después de restauración/comparación: 35 tablas/551 filas anteriores intactas. MAPA_ESTACIONAMIENTO.md y spec 013 detallan archivos, límites y recuperación. Sin ensayo de precisión o cámara real.
+
+## 18-11-2026 · Editor espacial de Plazas
+
+RF-013-16/T-013-22: 40 pruebas PostgreSQL y Edge con persistencia aislada/12 capturas aprobados. Crear, editar, arrastrar, girar al borde, cancelar y recargar sin conexión de cámara; roles/CSRF/revisión y caducidad desconocida comprobados. Migración 0017 aplicada tras respaldo restaurado/comparado, 36 tablas/591 filas previas preservadas. Evidencia y límites en validación 013; sin precisión de YOLO ni ensayo físico.
+
+## 18-11-2026 · Cuatro vértices del mapa
+
+RF-013-17/T-013-23: 42 pruebas PostgreSQL y recorrido Edge con 12 capturas aprobados. Cuatro puntos independientes, teclado, plaza girada, guardado/recarga y etiquetas sin %; validación de cuadriláteros inválidos y conservación de geometría de cámara. 0018 aplicada tras respaldo restaurado/comparado, 36 tablas/595 filas previas preservadas. Web/estático actualizado HTTP 200, sin iniciar cámara/análisis. Detalle en validación 013.
+
+## 18-11-2026 · Video y detecciones automáticas
+
+RF-013-19/T-013-25: 44 pruebas PostgreSQL aprobadas; scheduler con captura/inferencia controladas, bundle privado y regresiones de conexión/arranque. Edge final: 47 fotogramas analizados distintos en 6,009 s de fuente sintética, sin blancos ni retrocesos, cajas por fotograma, cero/caducidad/recuperación y 12 capturas aprobados. No son FPS físicos de YOLO. Web/worker recargados y estado de cámara detenida conservado; sin migraciones. Evidencia y límites en validación 013.
+
+25-11-2026 · Monitoreo de tres cámaras. 37 pruebas PostgreSQL y un recorrido Edge con tres emisores MJPEG sintéticos aprobados. Detalles en [T-013-26](../specs/013-operacion-vivo/validation.md).
+
+25-11-2026. Alta progresiva de una a cuatro cámaras: 51 pruebas PostgreSQL/Edge aprobadas con señales sintéticas. Migración 0020 aplicada tras comparar copia restaurada y datos previos. [Evidencia de T-013-27](../specs/013-operacion-vivo/validation.md).

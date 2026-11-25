@@ -25,3 +25,7 @@ SVG local determinista, sin modelos generativos ni servicios externos. Plazas de
 Sin migraciones: se reutilizan snapshots de evaluación/sesión y detecciones privadas. En modo manual no existe historial fiable de cambios manuales ni correspondencia del reloj acelerado con fotogramas: se muestra no verificable y enlace al monitor. No se inventa una reconstrucción histórica. Las cubiertas se omiten en todos los símbolos; no existe configuración de techos ni inferencia de interiores. El estado libre sigue siendo una estimación del algoritmo existente, no una certificación de cobertura física.
 
 Las zonas sin evaluación/snapshot no se reconstruyen. Deshabilitar una zona retira su evidencia al guardia. La imagen se produce al consultar la revisión y puede descargarse como SVG autenticado; no se guarda otro archivo de evidencia por visita ni se modifica la decisión humana. Aceptación del usuario sobre la interfaz y contraste con videos operativos pendientes.
+
+## Extensión operativa posterior · 16-11-2026
+
+RF-013-13/T-013-19 incorpora mapa vivo ajustable en Monitoreo mediante tabla propia. No reemplaza ni reconstruye retrospectivamente los esquemas de evidencia definidos aquí; las reglas históricas de 008 permanecen. Ver docs/MAPA_ESTACIONAMIENTO.md.

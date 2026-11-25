@@ -1,0 +1,5 @@
+{
+  "renderer": "PDFium, 144 dpi",
+  "pages": 9,
+  "reason": "Comprobación independiente: Poppler muestra una banda truncada en algunos rótulos de la página 9; la imagen embebida y PDFium conservan el texto completo."
+}

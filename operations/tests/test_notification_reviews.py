@@ -25,7 +25,7 @@ class NotificationReviewTests(TestCase):
         self.source.save()
         self.assertRedirects(self.client.get(reverse("monitoring")), reverse("live_monitor"))
         response = self.client.get(reverse("live_monitor"))
-        self.assertContains(response, "Sin imagen reciente")
+        self.assertContains(response, "Aún no hay cámaras configuradas.")
 
     def test_technical_review_does_not_resolve_fault(self):
         from operations.models import ProcessingAlert

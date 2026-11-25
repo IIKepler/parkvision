@@ -1,0 +1,32 @@
+ParkVision — rediseño visual según la referencia del usuario
+
+Abrir indice.html para las nueve figuras compactas.
+La vista inicial utiliza fondo punteado, carriles claros, cajas verdes,
+tipografía monoespaciada y lectura horizontal.
+
+SVG y PNG principales: nuevos diagramas compactos.
+HTML principal: vista compacta y acceso al detalle de cada figura.
+detalle_tecnico/: diagramas completos y las láminas formales previas.
+Los tres .bpmn conservan eventos, compuertas, tareas y subprocesos.
+Las vistas operativas compactas no sustituyen la notación BPMN completa.
+JSON Archify y archify/01–09: fuentes y visores complementarios verificados.
+fuentes/rediseno_referencia.py: generador de la familia visual actual.
+fuentes/*.visual.json: inventario editable de los objetos visuales.
+fuentes/generar.py: generador técnico de la versión inicial.
+
+laminas_carta.docx y laminas_carta.pdf: nueve páginas carta horizontal,
+figuras de 25,4 cm y pies de figura. Modelo completo previo en
+detalle_tecnico/laminas_formales.docx y .pdf.
+
+entrega_revision.html: matriz, fuentes, límites y textos de reemplazo.
+diccionario_datos.md / .csv: 30 tablas y 264 campos, sin cambios funcionales.
+evidencia/validacion_entrega.json: controles y huellas de los archivos actuales.
+originales/: referencias del informe y captura aportada por el usuario.
+version_anterior/: copia local de la entrega previa, sin eliminar originales.
+
+El rediseño no añade implementación ni pruebas de campo. Una cámara Android
+MJPEG sigue siendo la capacidad viva documentada. Cuatro cámaras IP,
+RTSP/ONVIF, servidor Ubuntu dedicado y consulta remota son propuestas.
+La pérdida de imagen o inferencia no convierte la plaza en libre.
+El vencimiento durante un hueco conserva incertidumbre sobre continuidad.
+La matrícula de una visita se declara manualmente, sin reconocimiento óptico.

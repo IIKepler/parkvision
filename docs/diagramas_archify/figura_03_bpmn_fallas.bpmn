@@ -1,0 +1,478 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_3" targetNamespace="urn:parkvision:correccion:20261120" exporter="Archify workflow companion / formal BPMN renderer" exporterVersion="2">
+  <bpmn:process id="Process_3" name="Proceso BPMN de atención de fallas y recuperación" isExecutable="false">
+    <bpmn:documentation>Proceso operativo analítico no ejecutable. Una piscina organizativa; los carriles separan responsabilidades, por lo que sus conexiones son flujos de secuencia. Los subprocesos son actividades BPMN, no los contenedores de carriles.</bpmn:documentation>
+    <bpmn:laneSet id="Lanes_3">
+      <bpmn:lane id="Lane_3_0" name="01 / Detección y recuperación local">
+        <bpmn:flowNodeRef>f3_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_detect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_gap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_diagnose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_capture</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_retry</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_fatal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_stop</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_recovered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_update</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_ok</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3_1" name="02 / Operación y verificación">
+        <bpmn:flowNodeRef>f3_notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_support</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_action</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_pending</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3_2" name="03 / Escalamiento de soporte — propuesto">
+        <bpmn:documentation>Procedimiento propuesto; sin módulo de tickets, SLA ni notificación externa implementados.</bpmn:documentation>
+        <bpmn:flowNodeRef>f3_escalate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_close</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f3_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="f3_start" name="Pérdida o falla">
+      <bpmn:outgoing>f3_flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="f3_detect" name="Detectar pérdida o error">
+      <bpmn:incoming>f3_flow_1</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="f3_gap" name="Registrar hueco y Sin observación">
+      <bpmn:incoming>f3_flow_2</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:subProcess id="f3_diagnose" name="Diagnosticar falla">
+      <bpmn:incoming>f3_flow_3</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_4</bpmn:outgoing>
+      <bpmn:startEvent id="f3_diagnose_inner_0" name="Inicio">
+        <bpmn:outgoing>f3_diagnose_inner_flow_0</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="f3_diagnose_inner_1" name="Comprobar imagen y vigencia">
+        <bpmn:incoming>f3_diagnose_inner_flow_0</bpmn:incoming>
+        <bpmn:outgoing>f3_diagnose_inner_flow_1</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:serviceTask id="f3_diagnose_inner_2" name="Distinguir captura de procesamiento">
+        <bpmn:incoming>f3_diagnose_inner_flow_1</bpmn:incoming>
+        <bpmn:outgoing>f3_diagnose_inner_flow_2</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:serviceTask id="f3_diagnose_inner_3" name="Distinguir espera de error fatal">
+        <bpmn:incoming>f3_diagnose_inner_flow_2</bpmn:incoming>
+        <bpmn:outgoing>f3_diagnose_inner_flow_3</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:endEvent id="f3_diagnose_inner_4" name="Fin">
+        <bpmn:incoming>f3_diagnose_inner_flow_3</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="f3_diagnose_inner_flow_0" sourceRef="f3_diagnose_inner_0" targetRef="f3_diagnose_inner_1" />
+      <bpmn:sequenceFlow id="f3_diagnose_inner_flow_1" sourceRef="f3_diagnose_inner_1" targetRef="f3_diagnose_inner_2" />
+      <bpmn:sequenceFlow id="f3_diagnose_inner_flow_2" sourceRef="f3_diagnose_inner_2" targetRef="f3_diagnose_inner_3" />
+      <bpmn:sequenceFlow id="f3_diagnose_inner_flow_3" sourceRef="f3_diagnose_inner_3" targetRef="f3_diagnose_inner_4" />
+    </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="f3_capture" name="¿Captura recuperable?">
+      <bpmn:documentation>Sí: fallo de transporte HTTP/MJPEG con proceso de captura vivo. No: procesamiento o capturador muerto; este último también detiene y requiere reinicio explícito.</bpmn:documentation>
+      <bpmn:incoming>f3_flow_4</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_5</bpmn:outgoing>
+      <bpmn:outgoing>f3_flow_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="f3_retry" name="Reconectar MJPEG">
+      <bpmn:incoming>f3_flow_5</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="f3_fatal" name="¿Fallo fatal?">
+      <bpmn:documentation>Fatal: error de inferencia, proceso de captura o inferencia muerto, preparación mayor de 90 s o solicitud pendiente mayor de 30 s. Esperar GPU, preparar o tener una solicitud pendiente dentro del umbral no es fatal por sí solo.</bpmn:documentation>
+      <bpmn:incoming>f3_flow_6</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_7</bpmn:outgoing>
+      <bpmn:outgoing>f3_flow_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="f3_wait" name="Esperar resultado vigente">
+      <bpmn:incoming>f3_flow_8</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="f3_stop" name="Detener; pedir reinicio">
+      <bpmn:incoming>f3_flow_7</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="f3_recovered" name="¿Imagen e inferencia válidas?">
+      <bpmn:incoming>f3_flow_9</bpmn:incoming>
+      <bpmn:incoming>f3_flow_10</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_11</bpmn:outgoing>
+      <bpmn:outgoing>f3_flow_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="f3_update" name="Actualizar estado">
+      <bpmn:incoming>f3_flow_11</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="f3_ok" name="Retomar monitoreo">
+      <bpmn:incoming>f3_flow_12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="f3_notify" name="Informar condición en panel">
+      <bpmn:incoming>f3_flow_13</bpmn:incoming>
+      <bpmn:incoming>f3_flow_14</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="f3_review" name="Revisar incidencia">
+      <bpmn:incoming>f3_flow_15</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="f3_support" name="¿Requiere soporte?">
+      <bpmn:incoming>f3_flow_16</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_17</bpmn:outgoing>
+      <bpmn:outgoing>f3_flow_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="f3_action" name="Revisar o reiniciar">
+      <bpmn:incoming>f3_flow_17</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="f3_pending" name="Verificación pendiente">
+      <bpmn:incoming>f3_flow_18</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:subProcess id="f3_escalate" name="Escalar al responsable">
+      <bpmn:documentation> Procedimiento propuesto, no implementado.</bpmn:documentation>
+      <bpmn:incoming>f3_flow_19</bpmn:incoming>
+      <bpmn:incoming>f3_flow_24</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_20</bpmn:outgoing>
+      <bpmn:startEvent id="f3_escalate_inner_0" name="Inicio">
+        <bpmn:outgoing>f3_escalate_inner_flow_0</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:manualTask id="f3_escalate_inner_1" name="Comunicar condición y evidencia">
+        <bpmn:incoming>f3_escalate_inner_flow_0</bpmn:incoming>
+        <bpmn:outgoing>f3_escalate_inner_flow_1</bpmn:outgoing>
+      </bpmn:manualTask>
+      <bpmn:manualTask id="f3_escalate_inner_2" name="Asignar responsable de revisión">
+        <bpmn:incoming>f3_escalate_inner_flow_1</bpmn:incoming>
+        <bpmn:outgoing>f3_escalate_inner_flow_2</bpmn:outgoing>
+      </bpmn:manualTask>
+      <bpmn:manualTask id="f3_escalate_inner_3" name="Diagnosticar y ejecutar corrección">
+        <bpmn:incoming>f3_escalate_inner_flow_2</bpmn:incoming>
+        <bpmn:outgoing>f3_escalate_inner_flow_3</bpmn:outgoing>
+      </bpmn:manualTask>
+      <bpmn:endEvent id="f3_escalate_inner_4" name="Fin">
+        <bpmn:incoming>f3_escalate_inner_flow_3</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="f3_escalate_inner_flow_0" sourceRef="f3_escalate_inner_0" targetRef="f3_escalate_inner_1" />
+      <bpmn:sequenceFlow id="f3_escalate_inner_flow_1" sourceRef="f3_escalate_inner_1" targetRef="f3_escalate_inner_2" />
+      <bpmn:sequenceFlow id="f3_escalate_inner_flow_2" sourceRef="f3_escalate_inner_2" targetRef="f3_escalate_inner_3" />
+      <bpmn:sequenceFlow id="f3_escalate_inner_flow_3" sourceRef="f3_escalate_inner_3" targetRef="f3_escalate_inner_4" />
+    </bpmn:subProcess>
+    <bpmn:manualTask id="f3_verify" name="Verificar recuperación">
+      <bpmn:documentation> Procedimiento propuesto, no implementado.</bpmn:documentation>
+      <bpmn:incoming>f3_flow_20</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_21</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="f3_valid" name="¿Recuperación efectiva?">
+      <bpmn:documentation> Procedimiento propuesto, no implementado.</bpmn:documentation>
+      <bpmn:incoming>f3_flow_21</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_22</bpmn:outgoing>
+      <bpmn:outgoing>f3_flow_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="f3_close" name="Registrar y cerrar">
+      <bpmn:documentation> Procedimiento propuesto, no implementado.</bpmn:documentation>
+      <bpmn:incoming>f3_flow_22</bpmn:incoming>
+      <bpmn:outgoing>f3_flow_23</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="f3_end" name="Fin de incidencia">
+      <bpmn:documentation> Procedimiento propuesto, no implementado.</bpmn:documentation>
+      <bpmn:incoming>f3_flow_23</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f3_flow_1" sourceRef="f3_start" targetRef="f3_detect" />
+    <bpmn:sequenceFlow id="f3_flow_2" sourceRef="f3_detect" targetRef="f3_gap" />
+    <bpmn:sequenceFlow id="f3_flow_3" sourceRef="f3_gap" targetRef="f3_diagnose" />
+    <bpmn:sequenceFlow id="f3_flow_4" sourceRef="f3_diagnose" targetRef="f3_capture" />
+    <bpmn:sequenceFlow id="f3_flow_5" sourceRef="f3_capture" targetRef="f3_retry" name="Sí">
+      <bpmn:conditionExpression>Sí</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_6" sourceRef="f3_capture" targetRef="f3_fatal" name="No">
+      <bpmn:conditionExpression>No</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_7" sourceRef="f3_fatal" targetRef="f3_stop" name="Sí">
+      <bpmn:conditionExpression>Sí</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_8" sourceRef="f3_fatal" targetRef="f3_wait" name="No">
+      <bpmn:conditionExpression>No</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_9" sourceRef="f3_retry" targetRef="f3_recovered" />
+    <bpmn:sequenceFlow id="f3_flow_10" sourceRef="f3_wait" targetRef="f3_recovered" />
+    <bpmn:sequenceFlow id="f3_flow_11" sourceRef="f3_recovered" targetRef="f3_update" name="Sí">
+      <bpmn:conditionExpression>Sí</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_12" sourceRef="f3_update" targetRef="f3_ok" />
+    <bpmn:sequenceFlow id="f3_flow_13" sourceRef="f3_recovered" targetRef="f3_notify" name="No">
+      <bpmn:conditionExpression>No</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_14" sourceRef="f3_stop" targetRef="f3_notify" />
+    <bpmn:sequenceFlow id="f3_flow_15" sourceRef="f3_notify" targetRef="f3_review" />
+    <bpmn:sequenceFlow id="f3_flow_16" sourceRef="f3_review" targetRef="f3_support" />
+    <bpmn:sequenceFlow id="f3_flow_17" sourceRef="f3_support" targetRef="f3_action" name="No">
+      <bpmn:conditionExpression>No</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_18" sourceRef="f3_action" targetRef="f3_pending" />
+    <bpmn:sequenceFlow id="f3_flow_19" sourceRef="f3_support" targetRef="f3_escalate" name="Sí">
+      <bpmn:conditionExpression>Sí</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_20" sourceRef="f3_escalate" targetRef="f3_verify" />
+    <bpmn:sequenceFlow id="f3_flow_21" sourceRef="f3_verify" targetRef="f3_valid" />
+    <bpmn:sequenceFlow id="f3_flow_22" sourceRef="f3_valid" targetRef="f3_close" name="Sí">
+      <bpmn:conditionExpression>Sí</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f3_flow_23" sourceRef="f3_close" targetRef="f3_end" />
+    <bpmn:sequenceFlow id="f3_flow_24" sourceRef="f3_valid" targetRef="f3_escalate" name="No">
+      <bpmn:conditionExpression>No</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_3">
+    <bpmndi:BPMNPlane id="Plane_3" bpmnElement="Process_3">
+      <bpmndi:BPMNShape id="di_Lane_3_0" bpmnElement="Lane_3_0">
+        <dc:Bounds x="55" y="170" width="1720" height="500" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_Lane_3_1" bpmnElement="Lane_3_1">
+        <dc:Bounds x="55" y="710" width="1720" height="220" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_Lane_3_2" bpmnElement="Lane_3_2">
+        <dc:Bounds x="55" y="960" width="1720" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_start" bpmnElement="f3_start">
+        <dc:Bounds x="98.0" y="288.0" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_detect" bpmnElement="f3_detect">
+        <dc:Bounds x="220.0" y="265.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_gap" bpmnElement="f3_gap">
+        <dc:Bounds x="460.0" y="265.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_diagnose" bpmnElement="f3_diagnose" isExpanded="false">
+        <dc:Bounds x="710.0" y="265.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_capture" bpmnElement="f3_capture">
+        <dc:Bounds x="1012.0" y="282.0" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_retry" bpmnElement="f3_retry">
+        <dc:Bounds x="1210.0" y="265.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_fatal" bpmnElement="f3_fatal">
+        <dc:Bounds x="1012.0" y="532.0" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_wait" bpmnElement="f3_wait">
+        <dc:Bounds x="1210" y="515.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_stop" bpmnElement="f3_stop">
+        <dc:Bounds x="710" y="515.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_recovered" bpmnElement="f3_recovered">
+        <dc:Bounds x="1552.0" y="282.0" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_update" bpmnElement="f3_update">
+        <dc:Bounds x="1490.0" y="515.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_ok" bpmnElement="f3_ok">
+        <dc:Bounds x="1558.0" y="623.0" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_notify" bpmnElement="f3_notify">
+        <dc:Bounds x="1490.0" y="795.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_review" bpmnElement="f3_review">
+        <dc:Bounds x="1180.0" y="795.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_support" bpmnElement="f3_support">
+        <dc:Bounds x="972.0" y="812.0" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_action" bpmnElement="f3_action">
+        <dc:Bounds x="660.0" y="795.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_pending" bpmnElement="f3_pending">
+        <dc:Bounds x="458.0" y="818.0" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_escalate" bpmnElement="f3_escalate" isExpanded="false">
+        <dc:Bounds x="910.0" y="1035.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_verify" bpmnElement="f3_verify">
+        <dc:Bounds x="1160.0" y="1035.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_valid" bpmnElement="f3_valid">
+        <dc:Bounds x="1452.0" y="1052.0" width="56" height="56" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_close" bpmnElement="f3_close">
+        <dc:Bounds x="1590.0" y="1035.0" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_end" bpmnElement="f3_end">
+        <dc:Bounds x="1658.0" y="1168.0" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_f3_flow_1" bpmnElement="f3_flow_1">
+        <di:waypoint x="142.0" y="310.0" />
+        <di:waypoint x="220.0" y="310.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_2" bpmnElement="f3_flow_2">
+        <di:waypoint x="400.0" y="310.0" />
+        <di:waypoint x="460.0" y="310.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_3" bpmnElement="f3_flow_3">
+        <di:waypoint x="640.0" y="310.0" />
+        <di:waypoint x="710.0" y="310.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_4" bpmnElement="f3_flow_4">
+        <di:waypoint x="890.0" y="310.0" />
+        <di:waypoint x="1012.0" y="310.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_5" bpmnElement="f3_flow_5">
+        <di:waypoint x="1068.0" y="310.0" />
+        <di:waypoint x="1210.0" y="310.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_6" bpmnElement="f3_flow_6">
+        <di:waypoint x="1040.0" y="338.0" />
+        <di:waypoint x="1040.0" y="532.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_7" bpmnElement="f3_flow_7">
+        <di:waypoint x="1012.0" y="560.0" />
+        <di:waypoint x="890" y="560.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_8" bpmnElement="f3_flow_8">
+        <di:waypoint x="1068.0" y="560.0" />
+        <di:waypoint x="1210" y="560.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_9" bpmnElement="f3_flow_9">
+        <di:waypoint x="1390.0" y="310.0" />
+        <di:waypoint x="1552.0" y="310.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_10" bpmnElement="f3_flow_10">
+        <di:waypoint x="1300.0" y="515.0" />
+        <di:waypoint x="1300" y="450" />
+        <di:waypoint x="1460" y="450" />
+        <di:waypoint x="1460" y="310" />
+        <di:waypoint x="1552.0" y="310.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_11" bpmnElement="f3_flow_11">
+        <di:waypoint x="1580.0" y="338.0" />
+        <di:waypoint x="1580.0" y="515.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_12" bpmnElement="f3_flow_12">
+        <di:waypoint x="1580.0" y="605.0" />
+        <di:waypoint x="1580.0" y="623.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_13" bpmnElement="f3_flow_13">
+        <di:waypoint x="1608.0" y="310.0" />
+        <di:waypoint x="1770" y="310" />
+        <di:waypoint x="1770" y="840" />
+        <di:waypoint x="1670.0" y="840.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_14" bpmnElement="f3_flow_14">
+        <di:waypoint x="800.0" y="605.0" />
+        <di:waypoint x="800" y="690" />
+        <di:waypoint x="1580" y="690" />
+        <di:waypoint x="1580.0" y="795.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_15" bpmnElement="f3_flow_15">
+        <di:waypoint x="1490.0" y="840.0" />
+        <di:waypoint x="1360.0" y="840.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_16" bpmnElement="f3_flow_16">
+        <di:waypoint x="1180.0" y="840.0" />
+        <di:waypoint x="1028.0" y="840.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_17" bpmnElement="f3_flow_17">
+        <di:waypoint x="972.0" y="840.0" />
+        <di:waypoint x="840.0" y="840.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_18" bpmnElement="f3_flow_18">
+        <di:waypoint x="660.0" y="840.0" />
+        <di:waypoint x="502.0" y="840.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_19" bpmnElement="f3_flow_19">
+        <di:waypoint x="1000.0" y="868.0" />
+        <di:waypoint x="1000.0" y="1035.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_20" bpmnElement="f3_flow_20">
+        <di:waypoint x="1090.0" y="1080.0" />
+        <di:waypoint x="1160.0" y="1080.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_21" bpmnElement="f3_flow_21">
+        <di:waypoint x="1340.0" y="1080.0" />
+        <di:waypoint x="1452.0" y="1080.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_22" bpmnElement="f3_flow_22">
+        <di:waypoint x="1508.0" y="1080.0" />
+        <di:waypoint x="1590.0" y="1080.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_23" bpmnElement="f3_flow_23">
+        <di:waypoint x="1680.0" y="1125.0" />
+        <di:waypoint x="1680.0" y="1168.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_flow_24" bpmnElement="f3_flow_24">
+        <di:waypoint x="1480.0" y="1108.0" />
+        <di:waypoint x="1480" y="1180" />
+        <di:waypoint x="1000" y="1180" />
+        <di:waypoint x="1000.0" y="1125.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Detail_3_diagnose">
+    <bpmndi:BPMNPlane id="DetailPlane_3_diagnose" bpmnElement="f3_diagnose">
+      <bpmndi:BPMNShape id="di_f3_diagnose_inner_0" bpmnElement="f3_diagnose_inner_0">
+        <dc:Bounds x="78.0" y="123.0" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_diagnose_inner_1" bpmnElement="f3_diagnose_inner_1">
+        <dc:Bounds x="295.0" y="100.0" width="230" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_diagnose_inner_2" bpmnElement="f3_diagnose_inner_2">
+        <dc:Bounds x="605.0" y="100.0" width="230" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_diagnose_inner_3" bpmnElement="f3_diagnose_inner_3">
+        <dc:Bounds x="915.0" y="100.0" width="230" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_diagnose_inner_4" bpmnElement="f3_diagnose_inner_4">
+        <dc:Bounds x="1318.0" y="123.0" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_f3_diagnose_inner_flow_0" bpmnElement="f3_diagnose_inner_flow_0">
+        <di:waypoint x="122" y="145" />
+        <di:waypoint x="295" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_diagnose_inner_flow_1" bpmnElement="f3_diagnose_inner_flow_1">
+        <di:waypoint x="525" y="145" />
+        <di:waypoint x="605" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_diagnose_inner_flow_2" bpmnElement="f3_diagnose_inner_flow_2">
+        <di:waypoint x="835" y="145" />
+        <di:waypoint x="915" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_diagnose_inner_flow_3" bpmnElement="f3_diagnose_inner_flow_3">
+        <di:waypoint x="1145" y="145" />
+        <di:waypoint x="1318" y="145" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Detail_3_escalate">
+    <bpmndi:BPMNPlane id="DetailPlane_3_escalate" bpmnElement="f3_escalate">
+      <bpmndi:BPMNShape id="di_f3_escalate_inner_0" bpmnElement="f3_escalate_inner_0">
+        <dc:Bounds x="78.0" y="123.0" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_escalate_inner_1" bpmnElement="f3_escalate_inner_1">
+        <dc:Bounds x="295.0" y="100.0" width="230" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_escalate_inner_2" bpmnElement="f3_escalate_inner_2">
+        <dc:Bounds x="605.0" y="100.0" width="230" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_escalate_inner_3" bpmnElement="f3_escalate_inner_3">
+        <dc:Bounds x="915.0" y="100.0" width="230" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_f3_escalate_inner_4" bpmnElement="f3_escalate_inner_4">
+        <dc:Bounds x="1318.0" y="123.0" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_f3_escalate_inner_flow_0" bpmnElement="f3_escalate_inner_flow_0">
+        <di:waypoint x="122" y="145" />
+        <di:waypoint x="295" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_escalate_inner_flow_1" bpmnElement="f3_escalate_inner_flow_1">
+        <di:waypoint x="525" y="145" />
+        <di:waypoint x="605" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_escalate_inner_flow_2" bpmnElement="f3_escalate_inner_flow_2">
+        <di:waypoint x="835" y="145" />
+        <di:waypoint x="915" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3_escalate_inner_flow_3" bpmnElement="f3_escalate_inner_flow_3">
+        <di:waypoint x="1145" y="145" />
+        <di:waypoint x="1318" y="145" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

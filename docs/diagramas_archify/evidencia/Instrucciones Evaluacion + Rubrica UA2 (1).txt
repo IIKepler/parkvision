@@ -1,0 +1,151 @@
+0000 Gestión Estratégica en Proyectos TI
+0001 Unidad 2: Programas y Portafolios de Proyectos
+0003 INSTRUCCIONES DE EVALUACIÓN Y RÚBRICA
+0005 Docente: Juan Carlos Rivas Saldaña
+0007 INSTRUCCIONES DE EVALUACIÓN
+0008 1. Componentes de la Evaluación
+0009 La evaluación de esta unidad se compone de dos componentes:
+0010 Componente
+0011 Ponderación
+0012 Presentación oral en grupo (análisis de caso de estudio)
+0013 70%
+0014 Informe escrito del caso de estudio
+0015 30%
+0016 2. Modalidad de Trabajo
+0017 Los estudiantes trabajarán en grupos de 2 a 5 integrantes. Cada grupo recibirá uno de los seis casos de estudio descritos en la siguiente sección. Los grupos tienen libertad para distribuir roles y responsabilidades internamente, pero cada integrante debe contribuir en forma verificable en los componentes (presentación e informe).
+0018 3. Presentación Oral
+0019 Duración: Máximo 10 minutos por grupo. Formato: los grupos presentarán un análisis integrado del caso que incluya: 
+0020 descripción del contexto empresarial
+0021 identificación de los proyectos y programas dentro del portafolio
+0022 análisis de dependencias entre iniciativas
+0023 modelos de administración de portafolio aplicables
+0024 función y estructura de una PMO recomendada
+0025 consideraciones éticas o de sostenibilidad relevantes
+0026 respuestas a preguntas clave del caso. 
+0027 Los grupos pueden usar diapositivas, videos cortos, o demostraciones si lo consideran pertinente.
+0028 4. Informe Escrito
+0029 Extensión: 8-12 páginas. 
+0030 Formato: .docx, Arial 11, márgenes de 2.54 cm, espaciado 1.5. 
+0031 Estructura: 
+0032 introducción con contexto del caso
+0033 desarrollo de 4-5 secciones que aborden los puntos 2-7 listados arriba en la Presentación Oral
+0034 síntesis de conclusiones
+0035 referencias APA 7. 
+0036 El informe debe ser sustantivo: explicar no solo qué se observa en el caso, sino por qué importa, qué lecciones de la unidad aplican, y qué alternativas podrían haberse considerado.
+0037 5. Asistencia y Evaluación Grupal
+0038 La asistencia a la clase de presentaciones es obligatoria para todos los integrantes del grupo. La evaluación considera tanto desempeño grupal (contenido, análisis) como contribución individual. Los grupos pueden asignar puntuaciones diferenciadas entre integrantes si lo acuerdan con el docente, siempre que se justifique con evidencia de contribución diferenciada.
+0039 6. Criterios de Aprobación
+0040 La calificación final de esta evaluación es el promedio ponderado de los siete criterios descritos en la Rúbrica
+0042 RÚBRICA DE EVALUACIÓN
+0043 La rúbrica incluye 10 criterios ponderados: 7 criterios (70 puntos totales) para la Presentación Oral y 3 criterios (30 puntos totales) para el Informe Escrito. Cada criterio se evalúa en una escala de cinco niveles de logro:
+0044 Nivel de Logro
+0045 Puntos
+0046 Destacado
+0047 5 puntos
+0048 Logrado
+0049 4 puntos
+0050 Por Desarrollar
+0051 2 puntos
+0052 Insuficiente
+0053 0 puntos
+0055 PRESENTACIÓN ORAL (70 puntos, 7 criterios de 10 puntos cada uno)
+0056 Criterio 1: Claridad y Estructura de la Presentación (10 puntos)
+0057 Destacado (9-10 puntos): La presentación tiene una estructura lógica clara, con introducción que contextualiza el caso, desarrollo organizado en secciones diferenciadas, y conclusión que sintetiza aprendizajes. El lenguaje es técnico pero accesible; los conceptos de proyecto, programa y portafolio se usan correctamente. El grupo mantiene el tiempo propuesto (máximo 10 minutos) sin excesiva prisa ni dilaciones.
+0058 Logrado (7-8 puntos): La presentación tiene estructura ordenada con secciones identificables. El lenguaje es generalmente claro, aunque ocasionalmente hay uso inexacto de terminología. El grupo respeta aproximadamente el tiempo límite (puede variar +-1 minuto).
+0059 Por Desarrollar (4-6 puntos): La presentación tiene estructura débil o no diferenciada claramente. El lenguaje es coloquial o impreciso; se confunden términos clave. El grupo excede significativamente el tiempo límite o termina prematuramente.
+0060 Insuficiente (0-3 puntos): La presentación carece de estructura lógica. El lenguaje es confuso o muy coloquial. Los tiempos se manejan muy inadecuadamente (presenta menos de 4 minutos o más de 14 minutos).
+0061 Criterio 2: Distinción entre Proyectos, Programas y Portafolios (10 puntos)
+0062 Destacado (9-10 puntos): El grupo identifica claramente y con ejemplos específicos del caso: qué es proyecto (con características de temporalidad, unicidad de resultado), qué es programa (agrupamiento de proyectos interdependientes hacia beneficio integrado) y qué es portafolio (integración de todos los esfuerzos organizacionales). Explica por qué el caso requiere esta distinción operacionalmente.
+0063 Logrado (7-8 puntos): El grupo identifica proyectos, programas y portafolios en el caso. Las definiciones son generalmente correctas, aunque la explicación del 'por qué importa la distinción' es superficial.
+0064 Por Desarrollar (4-6 puntos): El grupo menciona proyectos y programas pero las definiciones son imprecisas. No identifica claramente la existencia o estructura del portafolio. Las características que diferencian niveles son vagas.
+0065 Insuficiente (0-3 puntos): El grupo confunde proyecto con programa o no diferencia claramente estos conceptos. Las definiciones contienen errores conceptuales básicos.
+0066 Criterio 3: Identificación de Modelos de Administración de Portafolio (10 puntos)
+0067 Destacado (9-10 puntos): El grupo identifica explícitamente qué modelo o combinación de modelos (demanda, capacidad, Balanced Scorecard, económico) sería apropiado para administrar el portafolio del caso. Justifica la elección argumentando cómo ese modelo resolvería los desafíos de priorización identificados en el caso.
+0068 Logrado (7-8 puntos): El grupo identifica un modelo de administración de portafolio aplicable. La justificación es adecuada, aunque no profunda.
+0069 Por Desarrollar (4-6 puntos): El grupo menciona vagamente un modelo de portafolio o hace propuestas vagas sobre cómo priorizar. La justificación es débil o desconectada del caso.
+0070 Insuficiente (0-3 puntos): El grupo no identifica ni propone un modelo de administración de portafolio, o confunde estos modelos con procesos de gestión de proyectos.
+0071 Criterio 4: Función y Estructura de PMO (10 puntos)
+0072 Destacado (9-10 puntos): El grupo describe con claridad qué funciones específicas (gobernanza de portafolio, estandarización, capacitación, soporte a proyectos, reportes) deberá ejecutar una PMO en el contexto del caso. Propone una estructura de roles (Director, Gestores de Portafolio, Analistas, etc.) que sea apropiada a la escala del caso.
+0073 Logrado (7-8 puntos): El grupo describe funciones básicas de PMO y propone una estructura general de roles. La propuesta es coherente, aunque no profundamente detallada.
+0074 Por Desarrollar (4-6 puntos): El grupo menciona PMO y algunos roles, pero la descripción de funciones es vaga. La estructura propuesta es incompleta o genérica.
+0075 Insuficiente (0-3 puntos): El grupo no describe claramente qué es una PMO o confunde su función con la ejecución de proyectos. Los roles propuestos son inexistentes o completamente inapropiados.
+0076 Criterio 5: Análisis de Beneficios y Ventajas de PMO (10 puntos)
+0077 Destacado (9-10 puntos): El grupo enumera al menos 4 de las 5 ventajas clásicas de PMO (estandarización, visibilidad, gestión de recursos, gestión integrada de riesgos, retención de conocimiento) con ejemplos específicos del caso que demuestran cómo cada ventaja se aplicaría.
+0078 Logrado (7-8 puntos): El grupo identifica 3 ventajas de PMO con ejemplos del caso.
+0079 Por Desarrollar (4-6 puntos): El grupo menciona 1-2 ventajas de PMO. Los ejemplos del caso son vagos o genéricos.
+0080 Insuficiente (0-3 puntos): El grupo no identifica ventajas de PMO o propone beneficios que no corresponden a funciones PMO.
+0081 Criterio 6: Consideración Ética (10 puntos)
+0082 Destacado (9-10 puntos): El grupo identifica explícitamente una o más consideraciones éticas o de sostenibilidad relevantes al caso (por ejemplo, impacto laboral de automatización, inclusión de poblaciones vulnerables, uso responsable de datos, cumplimiento normativo). Analiza cómo la administración de portafolio debe integrar estas consideraciones más allá de ROI financiero.
+0083 Logrado (7-8 puntos): El grupo menciona una consideración ética del caso. El análisis es adecuado, aunque no muy profundo.
+0084 Por Desarrollar (4-6 puntos): El grupo menciona vagamente un aspecto ético. El análisis es superficial.
+0085 Insuficiente (0-3 puntos): El grupo no identifica dimensiones éticas o propone reflexiones que no conectan con el caso.
+0086 Criterio 7: Respuestas a Preguntas Clave y Manejo de Preguntas del Docente (10 puntos)
+0087 Destacado (9-10 puntos): El grupo responde clara y acertadamente a las preguntas clave propuestas en el caso (si aplica). Durante la sesión de preguntas post-presentación, los integrantes responden con precisión, admiten cuando no saben, pero intentan razonar desde conceptos de la unidad, y no se defensivos si el docente o compañeros cuestionan sus análisis.
+0088 Logrado (7-8 puntos): El grupo responde las preguntas del caso adecuadamente. En la sesión de preguntas, las respuestas son generalmente correctas con algún titubeo.
+0089 Por Desarrollar (4-6 puntos): El grupo responde parcialmente las preguntas del caso. En la sesión de preguntas, hay respuestas vagas o desconectadas del concepto.
+0090 Insuficiente (0-3 puntos): El grupo no responde las preguntas del caso. En la sesión de preguntas, no hay respuestas significativas o se evidencia falta de comprensión.
+0091 INFORME ESCRITO (30 puntos, 3 criterios de 10 puntos cada uno)
+0092 Criterio 8: Contenido Técnico y Cobertura de Temas (10 puntos)
+0093 Destacado (9-10 puntos): El informe cubre comprehensivamente todos los aspectos del caso: contexto empresarial, identificación de proyectos/programas/portafolio, análisis de dependencias, modelos de administración de portafolio aplicables, estructura y función de PMO, consideraciones éticas. Usa terminología técnica correcta. Las secciones están interconectadas de manera coherente.
+0094 Logrado (7-8 puntos): El informe cubre la mayoría de los temas esperados. La terminología es generalmente correcta. Las secciones están ordenadas.
+0095 Por Desarrollar (4-6 puntos): El informe cubre solo algunos temas. Hay errores ocasionales en terminología. Las secciones son inconexas
+0096 Insuficiente (0-3 puntos): El informe cubre solo superficialmente el caso. Hay errores conceptuales significativos. Falta cobertura de temas centrales.
+0097 Criterio 9: Análisis, Justificación y Pensamiento Crítico (10 puntos)
+0098 Destacado (9-10 puntos): El informe no solo describe qué hay en el caso, sino por qué importa, qué lecciones de la unidad aplican, qué alternativas podrían haberse considerado, y cuáles son las implicaciones de diferentes decisiones. El grupo propone soluciones fundamentadas y reconoce trade-offs (por ejemplo, entre automatización y empleo, entre centralización y autonomía de proyectos).
+0099 Logrado (7-8 puntos): El informe incluye análisis: explica no solo qué sino por qué en la mayoría de las secciones. Las propuestas son justificadas.
+0100 Por Desarrollar (4-6 puntos): El informe es principalmente descriptivo. El análisis es limitado. Las propuestas tienen débil justificación.
+0101 Insuficiente (0-3 puntos): El informe es puro resumen o copia del caso. No hay análisis ni justificación de propuestas.
+0102 Criterio 10: Formato, Claridad y Cierre Académico (10 puntos)
+0103 Destacado (9-10 puntos): El informe sigue formato especificado (.docx, Arial 11, márgenes 2.54 cm, espaciado 1.5). La extensión está en rango (8-12 páginas). Hay una introducción clara que contextualiza el caso y una síntesis final que sintetiza aprendizajes. Las referencias son citadas en formato APA 7 con al menos 5-6 fuentes. La redacción es clara, sin errores de ortografía o gramática significativos.
+0104 Logrado (7-8 puntos): El informe sigue mayormente el formato especificado. La extensión es adecuada. Hay introducción y síntesis. Las referencias están presentes con formato APA, aunque hay algún error. La redacción es clara.
+0105 Por Desarrollar (4-6 puntos): El informe tiene problemas de formato (márgenes, espaciado, tipografía). La extensión está fuera de rango (menos de 8 o más de 12 páginas). Falta introducción o síntesis clara. Las referencias son pocas o mal formateadas. Hay errores de redacción.
+0106 Insuficiente (0-3 puntos): El informe no sigue el formato especificado. La extensión es muy inadecuada (menos de 6 páginas). No hay referencias académicas. Hay errores ortográficos o gramaticales significativos que afectan comprensión.
+0108 CASOS DE ESTUDIO
+0109 Caso 1: HealthTech Innovaciones (Sector Salud)
+0110 HealthTech Innovaciones es una startup de soluciones de telesalud con sede en Providencia, Santiago, con 45 empleados e ingresos anuales proyectados de USD 3 millones. La empresa atiende a 12 clínicas y hospitales medianos en la región Metropolitana, proporcionando plataforma de videoconsulta, gestión de registros médicos electrónicos (RME), y análisis de datos clínicos básicos. La empresa ha asegurado USD 5 millones en inversión serie A y decide expandir geográficamente a tres ciudades regionales (Valparaíso, Concepción, Valdivia) durante el próximo año.
+0111 Contexto y Desafío
+0112 La expansión requiere adaptar la plataforma a regulaciones locales de cada región, traducir interfaces a contextos clínicos diversos, entrenar personal local, y establecer soporte operacional. Esto es demasiado para un único proyecto: requiere coordinación de múltiples iniciativas como un programa.
+0113 Preguntas Clave para tu Análisis
+0114 ¿Cuáles son los proyectos dentro de este programa de expansión? ¿Cuáles son sus dependencias?
+0115 ¿Cómo debería HealthTech administrar su portafolio en el contexto de estar simultáneamente consolidando el mercado Santiago y expandiendo?
+0116 ¿Cómo una PMO ayudaría a HealthTech a escalar sin perder calidad en servicio?
+0117 Caso 2: BancoSur (Banca)
+0118 BancoSur es un banco tradicional con 2.500 empleados, con operaciones en Chile, Perú y Argentina. El banco ha identificado que su rentabilidad disminuye por competencia de fintech y neobancas. Decide ejecutar un Programa de Transformación Digital y Experiencia del Cliente que incluya: (1) migración de sistemas legacy a arquitectura cloud nativa, (2) desarrollo de neobank digital para clientes mayores de 18 años sin requisitos de sucursal física, (3) implementación de inteligencia artificial para detección de fraude, (4) rediseño de procesos de operaciones back-office para automatización. Presupuesto total: USD 40 millones. Duración: 3 años.
+0119 Contexto y Desafío
+0120 Esta es una transformación existencial para el banco: no es mejora incremental sino reinvención del modelo de negocio. Requiere coordinación entre múltiples líneas de negocio, regulación financiera compleja, y gestión de riesgos integrada.
+0121 Preguntas Clave para tu Análisis
+0122 ¿Cómo estructuraría BancoSur el programa versus los proyectos individuales?
+0123 ¿Qué modelo de administración de portafolio debería usar BancoSur? ¿orientado a demanda, capacidad, económico, o híbrido?
+0124 ¿Cuáles son los riesgos programáticos que trascienden los riesgos de proyectos individuales?
+0125 Caso 3: ManufacturingCorp (Sector Manufactura)
+0126 ManufacturingCorp es una empresa manufacturera con 600 empleados, especializada en componentes de automoción para mercados de América Latina. Los márgenes se están comprimiendo por presión de precios globales. La empresa decide ejecutar un Programa de Industria 4.0 que incluya: (1) implementación de IoT en líneas de producción para monitoreo en tiempo real, (2) sistemas de predictive maintenance usando machine learning, (3) integración ERP con sistemas de manufactura, (4) capacitación de 300 técnicos en nuevas tecnologías. Presupuesto: USD 8 millones. Duración: 2,5 años.
+0127 Contexto y Desafío
+0128 El desafío es que las líneas de producción no pueden detenerse: la empresa debe continuar operando y generando ingresos mientras ejecuta transformación. Esto requiere planificación de dependencias exquisita y gestión de cambio operacional simultánea.
+0129 Preguntas Clave para tu Análisis
+0130 ¿Cómo secuenciarías los cuatro proyectos de manera que la producción no se interrumpa críticamente?
+0131 ¿Qué mecanismos de PMO son críticos para evitar que las iniciativas entren en conflicto con operaciones?
+0132 ¿Cómo administrarías el riesgo de que el personal pueda rechazar nuevas tecnologías?
+0133 Caso 4: RetailPlus (Comercio)
+0134 RetailPlus es una cadena de 80 tiendas de retail con presencia nacional. Enfrenta competencia de comercio electrónico y decide ejecutar un Programa de Omnicanalidad que integre tiendas físicas, e-commerce, redes sociales y atención móvil. Presupuesto: USD 6 millones. Duración: 18 meses.
+0135 Contexto y Desafío
+0136 El desafío es que cada canal debe funcionar independientemente (tienda puede vender sin e-commerce) pero estar integrado en inventario y experiencia de cliente. Requiere coordinación entre TI, operaciones retail, logística y marketing.
+0137 Preguntas Clave para tu Análisis
+0138 ¿Cuál es el portafolio de RetailPlus? ¿Cómo priorizaría iniciativas de omnicanalidad versus iniciativas de core retail?
+0139 ¿Cómo un modelo de administración de portafolio orientado a capacidad versus económico impactaría la ejecución?
+0140 ¿Qué consideraciones éticas existen respecto a privacidad de datos de clientes en ambiente omnicanal?
+0141 Caso 5: TelecomChile Plus (Telecomunicaciones)
+0142 TelecomChile Plus es una empresa de telecomunicaciones con 3.000 empleados. Enfrenta competencia de nuevos operadores móviles y decide ejecutar un Programa de Convergencia de Servicios: integración de telefonía fija, móvil, internet de banda ancha, y servicios de TV en una única plataforma de cobro y atención. Presupuesto: USD 25 millones. Duración: 2 años.
+0143 Contexto y Desafío
+0144 La convergencia requiere integración de sistemas legacy muy distintos, cambio de estructura organizacional (eliminación de silos por servicio), y riesgos regulatorios. Es un programa que impacta la organización entera.
+0145 Preguntas Clave para tu Análisis
+0146 ¿Cómo estructuraría TelecomChile este programa considerando que tiene unidades de negocio separadas por tipo de servicio?
+0147 ¿Qué considera una PMO para evitar conflictos entre los intereses de unidades legacy y los objetivos del programa de convergencia?
+0148 ¿Cuáles son los riesgos programáticos (no solo de proyecto) en un programa de esta escala?
+0149 Caso 6: EduTech Academy (Educación)
+0150 EduTech Academy es una plataforma de educación online con 250 empleados, que ofrece cursos de programación y data science a estudiantes en toda América Latina. La plataforma está creciendo 40% anual. Decide ejecutar un Programa de Escalabilidad y Personalización que incluya: (1) rediseño de infraestructura cloud para soportar 10x crecimiento de usuarios, (2) implementación de sistema de recomendación de cursos usando AI/ML, (3) creación de programa de mentoría 1-a-1 escalable, (4) desarrollo de certificación empresarial reconocida por industria. Presupuesto: USD 3 millones. Duración: 18 meses.
+0151 Contexto y Desafío
+0152 El desafío de escalabilidad es que cada iniciativa requiere capacidades técnicas y talento humano limitado. El programa requiere priorización explícita y gestión integrada de dependencias.
+0153 Preguntas Clave para tu Análisis
+0154 ¿Cómo priorizarías los cuatro proyectos considerando que todos contribuyen a crecimiento, pero con diferente impacto en ingresos/marca?
+0155 ¿Qué modelo de administración de portafolio sería más efectivo para una startup de alto crecimiento como EduTech?
+0156 ¿Cómo una PMO evitaría que iniciativas estratégicas (como certificación empresarial) se diluyan por presiones operacionales de crecimiento?

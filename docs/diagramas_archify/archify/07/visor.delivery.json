@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "855d83d9-b392-4985-8aff-96ce4adf746b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\docs\\diagramas_archify\\figura_07_topologia_comunicaciones.json",
+  "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\07\\visor.html",
+  "specification": {
+    "sha256": "742b2b565fceb33f8c370dcbf7b10a2440ac8024959a3a0aa9a1c6482099a539",
+    "bytes": 3882
+  },
+  "artifact": {
+    "sha256": "437c8ec4ee1c0470dcd05a067bcc492ea934cda590874f7bed83d96344939c13",
+    "bytes": 751482
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "outside": [],
+    "overlaps": [],
+    "boxOverflow": [],
+    "viewBox": [
+      1800,
+      1240
+    ],
+    "file": "figura_01_bpmn_supervision.svg"
+  },
+  {
+    "outside": [],
+    "overlaps": [],
+    "boxOverflow": [],
+    "viewBox": [
+      1800,
+      600
+    ],
+    "file": "figura_01_bpmn_supervision_subprocesos.svg"
+  },
+  {
+    "outside": [],
+    "overlaps": [],
+    "boxOverflow": [],
+    "viewBox": [
+      1800,
+      1160
+    ],
+    "file": "figura_02_bpmn_permanencia.svg"
+  },
+  {
+    "outside": [],
+    "overlaps": [],
+    "boxOverflow": [],
+    "viewBox": [
+      1800,
+      600
+    ],
+    "file": "figura_02_bpmn_permanencia_subprocesos.svg"
+  },
+  {
+    "outside": [],
+    "overlaps": [],
+    "boxOverflow": [],
+    "viewBox": [
+      1800,
+      1360
+    ],
+    "file": "figura_03_bpmn_fallas.svg"
+  },
+  {
+    "outside": [],
+    "overlaps": [],
+    "boxOverflow": [],
+    "viewBox": [
+      1800,
+      600
+    ],
+    "file": "figura_03_bpmn_fallas_subprocesos.svg"
+  }
+]

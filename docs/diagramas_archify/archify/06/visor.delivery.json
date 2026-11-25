@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "301ca307-be7f-4324-8bcf-0ffb13f3b002",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\docs\\diagramas_archify\\figura_06_modelo_datos.json",
+  "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\06\\visor.html",
+  "specification": {
+    "sha256": "32bccf20ac106f7a3b7fc7ca94863467ca77202b83f42cec3a3a80553f4a1c88",
+    "bytes": 3866
+  },
+  "artifact": {
+    "sha256": "e66d4593c3f501105239d406e15777783901281ba5921bdfa358d397f3a280cd",
+    "bytes": 750822
+  }
+}

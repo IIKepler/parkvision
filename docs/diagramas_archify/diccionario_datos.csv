@@ -1,0 +1,265 @@
+﻿model,table,scope,column,name,type,null,size,pk,unique,default_orm,foreign_key,choices,meaning,blank_form,db_index
+LoginThrottle,accounts_loginthrottle,autenticación,key,key,varchar(64),False,64,True,True,Sin default ORM,,[],Clave de control de intentos de acceso.,False,False
+LoginThrottle,accounts_loginthrottle,autenticación,failures,failures,integer,False,,False,False,0,,[],Intentos fallidos de acceso.,False,False
+LoginThrottle,accounts_loginthrottle,autenticación,blocked_until,blocked_until,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fin del bloqueo temporal de acceso.,True,False
+LoginThrottle,accounts_loginthrottle,autenticación,updated_at,updated_at,timestamp with time zone,False,,False,False,ORM: fecha de guardado,,[],Fecha de última actualización.,True,False
+User,accounts_user,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+User,accounts_user,vivo y soporte,password,password,varchar(128),False,128,False,False,Sin default ORM,,[],Hash de contraseña administrado por Django.,False,False
+User,accounts_user,vivo y soporte,last_login,last_login,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha del último acceso de la cuenta.,True,False
+User,accounts_user,vivo y soporte,is_superuser,is_superuser,boolean,False,,False,False,False,,[],Marca de superusuario de Django.,False,False
+User,accounts_user,vivo y soporte,username,username,varchar(150),False,150,False,True,Sin default ORM,,[],Identificador de inicio de sesión.,False,False
+User,accounts_user,vivo y soporte,first_name,first_name,varchar(150),False,150,False,False,Sin default ORM,,[],Nombre de la cuenta.,True,False
+User,accounts_user,vivo y soporte,last_name,last_name,varchar(150),False,150,False,False,Sin default ORM,,[],Apellido de la cuenta.,True,False
+User,accounts_user,vivo y soporte,email,email,varchar(254),False,254,False,False,Sin default ORM,,[],Correo de la cuenta.,True,False
+User,accounts_user,vivo y soporte,is_staff,is_staff,boolean,False,,False,False,False,,[],Acceso administrativo de Django.,False,False
+User,accounts_user,vivo y soporte,is_active,is_active,boolean,False,,False,False,True,,[],Habilitación de la cuenta.,False,False
+User,accounts_user,vivo y soporte,date_joined,date_joined,timestamp with time zone,False,,False,False,now,,[],Fecha de alta de la cuenta.,False,False
+User,accounts_user,vivo y soporte,role,role,varchar(10),False,10,False,False,'guard',,"[[""admin"", ""Administrador""], [""guard"", ""Guardia""]]",Rol operativo de la cuenta.,False,False
+User_groups,accounts_user_groups,autenticación,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+User_groups,accounts_user_groups,autenticación,user_id,user,bigint,False,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Cuenta de usuario asociada.,False,True
+User_groups,accounts_user_groups,autenticación,group_id,group,integer,False,,False,False,Sin default ORM,"{""table"": ""auth_group"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Grupo de permisos de Django.,False,True
+User_user_permissions,accounts_user_user_permissions,autenticación,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+User_user_permissions,accounts_user_user_permissions,autenticación,user_id,user,bigint,False,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Cuenta de usuario asociada.,False,True
+User_user_permissions,accounts_user_user_permissions,autenticación,permission_id,permission,integer,False,,False,False,Sin default ORM,"{""table"": ""auth_permission"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Permiso Django asociado.,False,True
+AuditEvent,operations_auditevent,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+AuditEvent,operations_auditevent,vivo y soporte,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,True
+AuditEvent,operations_auditevent,vivo y soporte,action,action,varchar(30),False,30,False,False,Sin default ORM,,"[[""login"", ""Inicio de sesión""], [""logout"", ""Cierre de sesión""], [""login_failed"", ""Acceso rechazado""], [""user_created"", ""Usuario creado""], [""user_updated"", ""Usuario actualizado""], [""password_changed"", ""Contraseña cambiada""], [""settings_updated"", ""Configuración actualizada""], [""video_created"", ""Video agregado""], [""video_updated"", ""Video actualizado""], [""video_deleted"", ""Video retirado""], [""analysis_queued"", ""Análisis solicitado""], [""analysis_cancelled"", ""Análisis cancelado""], [""zone_saved"", ""Zona guardada""], [""zone_evaluated"", ""Evaluación de zona solicitada""], [""zone_deleted"", ""Zona eliminada""], [""alert_reviewed"", ""Alerta revisada""], [""report_exported"", ""Reporte PDF exportado""], [""simulation_changed"", ""Simulación actualizada""], [""visit_registered"", ""Visita registrada""], [""visit_closed"", ""Salida de visita confirmada""], [""live_changed"", ""Cámara en vivo actualizada""]]",Tipo de acción auditada.,False,False
+AuditEvent,operations_auditevent,vivo y soporte,details,details,jsonb,False,,False,False,dict,,[],Detalles admitidos de la acción de auditoría.,False,False
+AuditEvent,operations_auditevent,vivo y soporte,actor_id,actor,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Autor de la acción.,True,True
+AuditEvent,operations_auditevent,vivo y soporte,subject_id,subject,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Usuario afectado por la acción.,True,True
+DetectionFrame,operations_detectionframe,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+DetectionFrame,operations_detectionframe,histórico MP4,timestamp_ms,timestamp_ms,bigint,False,,False,False,Sin default ORM,,[],Instante del MP4 en milisegundos.,False,False
+DetectionFrame,operations_detectionframe,histórico MP4,boxes,boxes,jsonb,False,,False,False,list,,[],Cajas normalizadas con clase y confianza.,False,False
+DetectionFrame,operations_detectionframe,histórico MP4,analysis_id,analysis,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_videoanalysis"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Análisis MP4 de referencia.,False,True
+EntryEvent,operations_entryevent,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+EntryEvent,operations_entryevent,histórico MP4,track_id,track_id,integer,False,,False,False,Sin default ORM,,[],Identificador local del seguimiento en un análisis.,False,False
+EntryEvent,operations_entryevent,histórico MP4,kind,kind,varchar(12),False,12,False,False,Sin default ORM,,"[[""person"", ""Persona""], [""vehicle"", ""Vehículo""]]","Categoría del objeto, evento o aviso.",False,False
+EntryEvent,operations_entryevent,histórico MP4,timestamp_ms,timestamp_ms,bigint,False,,False,False,Sin default ORM,,[],Instante del MP4 en milisegundos.,False,False
+EntryEvent,operations_entryevent,histórico MP4,initial_observation,initial_observation,boolean,False,,False,False,False,,[],El objeto ya estaba dentro al comenzar.,False,False
+EntryEvent,operations_entryevent,histórico MP4,box,box,jsonb,False,,False,False,Sin default ORM,,[],Caja observada en el evento.,False,False
+EntryEvent,operations_entryevent,histórico MP4,evaluation_id,evaluation,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_zoneevaluation"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Revisión evaluada que originó la evidencia.,False,True
+Installation,operations_installation,vivo y soporte,id,id,smallint,False,,True,True,1,,[],Identificador de la fila.,False,False
+Installation,operations_installation,vivo y soporte,name,name,varchar(120),False,120,False,False,'Mi organización',,[],Nombre asignado a la entidad.,False,False
+Installation,operations_installation,vivo y soporte,parking_name,parking_name,varchar(120),False,120,False,False,'Estacionamiento principal',,[],Nombre del estacionamiento.,False,False
+Installation,operations_installation,vivo y soporte,time_zone,time_zone,varchar(50),False,50,False,False,'America/Santiago',,[],Zona horaria configurada.,False,False
+Installation,operations_installation,vivo y soporte,updated_at,updated_at,timestamp with time zone,False,,False,False,ORM: fecha de guardado,,[],Fecha de última actualización.,True,False
+LiveCamera,operations_livecamera,vivo y soporte,id,id,smallint,False,,True,True,1,,[],Identificador de la fila.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,name,name,varchar(120),False,120,False,False,'Cámara del celular',,[],Nombre asignado a la entidad.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,endpoint,endpoint,varchar(400),False,400,False,False,Sin default ORM,,[],Dirección configurada del emisor local.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,is_enabled,is_enabled,boolean,False,,False,False,True,,[],Habilitación operativa de la fuente o zona.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,desired,desired,varchar(12),False,12,False,False,'stopped',,"[[""stopped"", ""Detenida""], [""probe"", ""Probar conexión""], [""running"", ""Monitorear""]]",Orden de operación solicitada al worker.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,generation,generation,integer,False,,False,False,0,,[],Generación de la cámara para descartar datos obsoletos.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,revision,revision,integer,False,,False,False,1,,[],Número de revisión de configuración o zona.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,status,status,varchar(30),False,30,False,False,'Detenida',,[],Estado de trabajo o salud registrado.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,reason,reason,varchar(250),False,250,False,False,Sin default ORM,,[],"Motivo del evento, estado o aviso.",True,False
+LiveCamera,operations_livecamera,vivo y soporte,received_at,received_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de recepción de la última imagen.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,result_at,result_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha del último resultado.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,heartbeat_at,heartbeat_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Última señal del proceso.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,image_seq,image_seq,bigint,False,,False,False,0,,[],Secuencia de la imagen recibida.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,result_seq,result_seq,bigint,False,,False,False,0,,[],Secuencia de la imagen evaluada.,False,False
+LiveCamera,operations_livecamera,vivo y soporte,requested_at,requested_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de la solicitud de captura.,False,False
+LiveEvent,operations_liveevent,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+LiveEvent,operations_liveevent,vivo y soporte,created_at,created_at,timestamp with time zone,False,,False,False,now,,[],Fecha de creación del registro.,False,False
+LiveEvent,operations_liveevent,vivo y soporte,zone_key,zone_key,bigint,True,,False,False,Sin default ORM,,[],Identificador histórico de zona sin FK.,False,False
+LiveEvent,operations_liveevent,vivo y soporte,kind,kind,varchar(30),False,30,False,False,Sin default ORM,,[],"Categoría del objeto, evento o aviso.",False,False
+LiveEvent,operations_liveevent,vivo y soporte,reason,reason,varchar(250),False,250,False,False,Sin default ORM,,[],"Motivo del evento, estado o aviso.",False,False
+LiveEvent,operations_liveevent,vivo y soporte,session_id,session,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_livesession"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Sesión a la que pertenece el registro.,False,True
+LiveExpiry,operations_liveexpiry,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+LiveExpiry,operations_liveexpiry,vivo y soporte,created_at,created_at,timestamp with time zone,False,,False,False,now,,[],Fecha de creación del registro.,False,False
+LiveExpiry,operations_liveexpiry,vivo y soporte,reason,reason,varchar(250),False,250,False,False,Sin default ORM,,[],"Motivo del evento, estado o aviso.",False,False
+LiveExpiry,operations_liveexpiry,vivo y soporte,acknowledged_at,acknowledged_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de reconocimiento del aviso.,False,False
+LiveExpiry,operations_liveexpiry,vivo y soporte,acknowledged_by_id,acknowledged_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que reconoció el aviso.,False,True
+LiveExpiry,operations_liveexpiry,vivo y soporte,stay_id,stay,bigint,False,,False,True,Sin default ORM,"{""table"": ""operations_livestay"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Estancia observada que origina como máximo un vencimiento.,False,True
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,x,x,double precision,False,,False,False,Sin default ORM,,[],Geometría esquemática del plano; no se usa como polígono de inferencia.,False,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,y,y,double precision,False,,False,False,Sin default ORM,,[],Geometría esquemática del plano; no se usa como polígono de inferencia.,False,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,width,width,double precision,False,,False,False,Sin default ORM,,[],Geometría esquemática del plano; no se usa como polígono de inferencia.,False,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,height,height,double precision,False,,False,False,Sin default ORM,,[],Geometría esquemática del plano; no se usa como polígono de inferencia.,False,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,angle,angle,double precision,False,,False,False,0,,[],Atributo del modelo LiveMapPlacement.,False,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,accessible,accessible,boolean,False,,False,False,False,,[],"Clasificación accesible del plano, distinta de ocupación.",False,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,revision,revision,integer,False,,False,False,1,,[],Número de revisión de configuración o zona.,False,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,zone_id,zone,bigint,True,,False,True,Sin default ORM,"{""table"": ""operations_liveparkingzone"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Zona de la estancia o evaluación.,True,True
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,is_visitor,is_visitor,boolean,False,,False,False,False,,[],Clasificación como plaza para visitas.,False,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,name,name,varchar(100),False,100,False,False,'',,[],Nombre asignado a la entidad.,True,False
+LiveMapPlacement,operations_livemapplacement,vivo y soporte,vertices,vertices,jsonb,False,,False,False,list,,[],Geometría esquemática del plano; no se usa como polígono de inferencia.,True,False
+LiveParkingZone,operations_liveparkingzone,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+LiveParkingZone,operations_liveparkingzone,vivo y soporte,name,name,varchar(100),False,100,False,False,Sin default ORM,,[],Nombre asignado a la entidad.,False,False
+LiveParkingZone,operations_liveparkingzone,vivo y soporte,vertices,vertices,jsonb,False,,False,False,list,,[],Vértices normalizados del contorno.,False,False
+LiveParkingZone,operations_liveparkingzone,vivo y soporte,is_enabled,is_enabled,boolean,False,,False,False,True,,[],Habilitación operativa de la fuente o zona.,False,False
+LiveParkingZone,operations_liveparkingzone,vivo y soporte,is_visitor,is_visitor,boolean,False,,False,False,False,,[],Clasificación como plaza para visitas.,False,False
+LiveParkingZone,operations_liveparkingzone,vivo y soporte,visitor_limit_seconds,visitor_limit_seconds,integer,False,,False,False,7200,,[],Plazo configurado en segundos en la versión inspeccionada.,False,False
+LiveParkingZone,operations_liveparkingzone,vivo y soporte,revision,revision,integer,False,,False,False,1,,[],Número de revisión de configuración o zona.,False,False
+LiveParkingZone,operations_liveparkingzone,vivo y soporte,camera_id,camera,smallint,False,,False,False,Sin default ORM,"{""table"": ""operations_livecamera"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Cámara de la configuración o sesión.,False,True
+LiveSession,operations_livesession,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+LiveSession,operations_livesession,vivo y soporte,generation,generation,integer,False,,False,False,Sin default ORM,,[],Generación de la cámara para descartar datos obsoletos.,False,False
+LiveSession,operations_livesession,vivo y soporte,started_at,started_at,timestamp with time zone,False,,False,False,now,,[],Fecha de inicio.,False,False
+LiveSession,operations_livesession,vivo y soporte,ended_at,ended_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fin registrado de la sesión o estancia.,False,False
+LiveSession,operations_livesession,vivo y soporte,zones,zones,jsonb,False,,False,False,list,,[],Fotografía de configuración de zonas usada por la sesión.,False,False
+LiveSession,operations_livesession,vivo y soporte,states,states,jsonb,False,,False,False,dict,,[],Estados de plazas por clave en la sesión.,False,False
+LiveSession,operations_livesession,vivo y soporte,last_observed_at,last_observed_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de última observación válida.,False,False
+LiveSession,operations_livesession,vivo y soporte,gap_open,gap_open,boolean,False,,False,False,False,,[],Indica un hueco de observación abierto.,False,False
+LiveSession,operations_livesession,vivo y soporte,camera_id,camera,smallint,False,,False,False,Sin default ORM,"{""table"": ""operations_livecamera"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Cámara de la configuración o sesión.,False,True
+LiveSession,operations_livesession,vivo y soporte,created_by_id,created_by,bigint,False,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Usuario que creó el registro.,False,True
+LiveStay,operations_livestay,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+LiveStay,operations_livestay,vivo y soporte,zone_name,zone_name,varchar(100),False,100,False,False,Sin default ORM,,[],Nombre de zona conservado en el snapshot.,False,False
+LiveStay,operations_livestay,vivo y soporte,started_at,started_at,timestamp with time zone,False,,False,False,Sin default ORM,,[],Fecha de inicio.,False,False
+LiveStay,operations_livestay,vivo y soporte,last_observed_at,last_observed_at,timestamp with time zone,False,,False,False,Sin default ORM,,[],Fecha de última observación válida.,False,False
+LiveStay,operations_livestay,vivo y soporte,ended_at,ended_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fin registrado de la sesión o estancia.,False,False
+LiveStay,operations_livestay,vivo y soporte,uncertain,uncertain,boolean,False,,False,False,False,,[],Marca de continuidad pendiente de comprobación.,False,False
+LiveStay,operations_livestay,vivo y soporte,limit_seconds,limit_seconds,integer,True,,False,False,Sin default ORM,,[],Plazo capturado al iniciar esta estancia.,False,False
+LiveStay,operations_livestay,vivo y soporte,session_id,session,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_livesession"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Sesión a la que pertenece el registro.,False,True
+LiveStay,operations_livestay,vivo y soporte,zone_id,zone,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_liveparkingzone"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Zona de la estancia o evaluación.,False,True
+OperationalVisit,operations_operationalvisit,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+OperationalVisit,operations_operationalvisit,vivo y soporte,declared_name,declared_name,varchar(120),False,120,False,False,Sin default ORM,,[],Nombre declarado por el operador.,False,False
+OperationalVisit,operations_operationalvisit,vivo y soporte,phone,phone,varchar(32),False,32,False,False,Sin default ORM,,[],Teléfono declarado con acceso restringido.,False,False
+OperationalVisit,operations_operationalvisit,vivo y soporte,plate,plate,varchar(20),False,20,False,False,Sin default ORM,,[],Matrícula declarada manualmente; no proviene de reconocimiento de imagen.,False,False
+OperationalVisit,operations_operationalvisit,vivo y soporte,duration_seconds,duration_seconds,integer,False,,False,False,Sin default ORM,,[],Plazo administrativo guardado en segundos.,False,False
+OperationalVisit,operations_operationalvisit,vivo y soporte,started_at,started_at,timestamp with time zone,False,,False,False,now,,[],Fecha de inicio.,False,False
+OperationalVisit,operations_operationalvisit,vivo y soporte,due_at,due_at,timestamp with time zone,False,,False,False,Sin default ORM,,[],Vencimiento administrativo calculado al registrar.,False,True
+OperationalVisit,operations_operationalvisit,vivo y soporte,closed_at,closed_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha real de confirmación de salida.,False,False
+OperationalVisit,operations_operationalvisit,vivo y soporte,closed_by_id,closed_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que confirmó la salida.,False,True
+OperationalVisit,operations_operationalvisit,vivo y soporte,registered_by_id,registered_by,bigint,False,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que registró el ingreso.,False,True
+OperationalVisitExpiry,operations_operationalvisitexpiry,vivo y soporte,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+OperationalVisitExpiry,operations_operationalvisitexpiry,vivo y soporte,created_at,created_at,timestamp with time zone,False,,False,False,now,,[],Fecha de creación del registro.,False,False
+OperationalVisitExpiry,operations_operationalvisitexpiry,vivo y soporte,acknowledged_at,acknowledged_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de reconocimiento del aviso.,False,False
+OperationalVisitExpiry,operations_operationalvisitexpiry,vivo y soporte,acknowledged_by_id,acknowledged_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que reconoció el aviso.,False,True
+OperationalVisitExpiry,operations_operationalvisitexpiry,vivo y soporte,visit_id,visit,bigint,False,,False,True,Sin default ORM,"{""table"": ""operations_operationalvisit"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Visita que originó el aviso.,False,True
+ParkingExpiry,operations_parkingexpiry,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+ParkingExpiry,operations_parkingexpiry,histórico MP4,zone_key,zone_key,bigint,False,,False,False,Sin default ORM,,[],Identificador histórico de zona sin FK.,False,False
+ParkingExpiry,operations_parkingexpiry,histórico MP4,stay,stay,integer,False,,False,False,Sin default ORM,,[],Número de estancia dentro de plaza y reproducción.,False,False
+ParkingExpiry,operations_parkingexpiry,histórico MP4,zone_name,zone_name,varchar(100),False,100,False,False,Sin default ORM,,[],Nombre de zona conservado en el snapshot.,False,False
+ParkingExpiry,operations_parkingexpiry,histórico MP4,started_ms,started_ms,bigint,False,,False,False,Sin default ORM,,[],Inicio de la estancia en el reloj MP4.,False,False
+ParkingExpiry,operations_parkingexpiry,histórico MP4,due_ms,due_ms,bigint,False,,False,False,Sin default ORM,,[],Instante de vencimiento en el reloj del origen.,False,False
+ParkingExpiry,operations_parkingexpiry,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+ParkingExpiry,operations_parkingexpiry,histórico MP4,acknowledged_at,acknowledged_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de reconocimiento del aviso.,False,False
+ParkingExpiry,operations_parkingexpiry,histórico MP4,acknowledged_by_id,acknowledged_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que reconoció el aviso.,False,True
+ParkingExpiry,operations_parkingexpiry,histórico MP4,playback_id,playback,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_parkingplayback"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Sesión del reproductor de plazas.,False,True
+ParkingPlayback,operations_parkingplayback,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,mode,mode,varchar(12),False,12,False,False,Sin default ORM,,"[[""detection"", ""Detección MP4""], [""manual"", ""Prueba manual""]]",Origen de la sesión de reproducción.,False,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,speed,speed,smallint,False,,False,False,1,,[],Factor del reloj de ensayo.,False,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,cursor_ms,cursor_ms,bigint,False,,False,False,0,,[],Posición del reproductor en milisegundos.,False,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,clock_ms,clock_ms,bigint,False,,False,False,0,,[],Tiempo lógico acumulado en milisegundos.,False,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,version,version,integer,False,,False,False,0,,[],Versión para coordinar escrituras concurrentes.,False,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,zones,zones,jsonb,False,,False,False,list,,[],Fotografía de configuración de zonas usada por la sesión.,False,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,timeline,timeline,jsonb,False,,False,False,list,,[],Cronología de cambios por muestra.,False,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,states,states,jsonb,False,,False,False,dict,,[],Estados de plazas por clave en la sesión.,False,False
+ParkingPlayback,operations_parkingplayback,histórico MP4,analysis_id,analysis,bigint,True,,False,False,Sin default ORM,"{""table"": ""operations_videoanalysis"", ""column"": ""id"", ""on_delete"": ""SET_NULL""}",[],Análisis MP4 de referencia.,False,True
+ParkingPlayback,operations_parkingplayback,histórico MP4,created_by_id,created_by,bigint,False,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Usuario que creó el registro.,False,True
+ParkingPlayback,operations_parkingplayback,histórico MP4,source_id,source,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_videosource"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Fuente MP4 relacionada.,False,True
+ParkingZone,operations_parkingzone,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+ParkingZone,operations_parkingzone,histórico MP4,name,name,varchar(100),False,100,False,False,Sin default ORM,,[],Nombre asignado a la entidad.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,x,x,double precision,False,,False,False,10,,[],Desplazamiento horizontal en porcentaje.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,y,y,double precision,False,,False,False,10,,[],Desplazamiento vertical en porcentaje.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,width,width,double precision,False,,False,False,30,,[],Ancho del fotograma en píxeles.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,height,height,double precision,False,,False,False,30,,[],Altura del fotograma en píxeles.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,threshold_seconds,threshold_seconds,integer,False,,False,False,10,,[],Umbral de presencia en segundos.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,is_enabled,is_enabled,boolean,False,,False,False,True,,[],Habilitación operativa de la fuente o zona.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,revision,revision,integer,False,,False,False,1,,[],Número de revisión de configuración o zona.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,updated_at,updated_at,timestamp with time zone,False,,False,False,ORM: fecha de guardado,,[],Fecha de última actualización.,True,False
+ParkingZone,operations_parkingzone,histórico MP4,source_id,source,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_videosource"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Fuente MP4 relacionada.,False,True
+ParkingZone,operations_parkingzone,histórico MP4,restriction_active,restriction_active,boolean,False,,False,False,False,,[],Restricción de uso habilitada para la zona.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,rule,rule,varchar(24),False,24,False,False,'presence',,"[[""presence"", ""Presencia prolongada de vehículos""], [""restricted_vehicle"", ""Vehículo en zona restringida (30 s)""], [""restricted_person"", ""Persona en zona restringida (5 s)""]]",Regla de evaluación de presencia o restricción.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,vertices,vertices,jsonb,True,,False,False,None,,[],Vértices normalizados del contorno.,True,False
+ParkingZone,operations_parkingzone,histórico MP4,is_entry,is_entry,boolean,False,,False,False,False,,[],Clasificación como zona de entrada.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,is_parking,is_parking,boolean,False,,False,False,False,,[],Clasificación como plaza de estacionamiento.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,is_visitor,is_visitor,boolean,False,,False,False,False,,[],Clasificación como plaza para visitas.,False,False
+ParkingZone,operations_parkingzone,histórico MP4,visitor_limit_seconds,visitor_limit_seconds,integer,False,,False,False,7200,,[],Plazo configurado en segundos en la versión inspeccionada.,False,False
+PresenceAlert,operations_presencealert,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+PresenceAlert,operations_presencealert,histórico MP4,start_ms,start_ms,bigint,False,,False,False,Sin default ORM,,[],Inicio del intervalo observado en el MP4.,False,False
+PresenceAlert,operations_presencealert,histórico MP4,end_ms,end_ms,bigint,False,,False,False,Sin default ORM,,[],Fin del intervalo observado en el MP4.,False,False
+PresenceAlert,operations_presencealert,histórico MP4,state,state,varchar(12),False,12,False,False,'pending',,"[[""pending"", ""Pendiente""], [""confirmed"", ""Confirmada""], [""dismissed"", ""Descartada""]]",Estado operativo o de revisión.,False,False
+PresenceAlert,operations_presencealert,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+PresenceAlert,operations_presencealert,histórico MP4,reviewed_at,reviewed_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de revisión humana.,False,False
+PresenceAlert,operations_presencealert,histórico MP4,note,note,varchar(500),False,500,False,False,Sin default ORM,,[],Motivo aportado en la revisión humana.,True,False
+PresenceAlert,operations_presencealert,histórico MP4,reviewed_by_id,reviewed_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Usuario que decidió en la revisión.,False,True
+PresenceAlert,operations_presencealert,histórico MP4,evaluation_id,evaluation,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_zoneevaluation"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Revisión evaluada que originó la evidencia.,False,True
+ProcessingAlert,operations_processingalert,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+ProcessingAlert,operations_processingalert,histórico MP4,kind,kind,varchar(12),False,12,False,False,Sin default ORM,,"[[""stalled"", ""Procesamiento sin resultados""], [""failed"", ""Error al analizar video""]]","Categoría del objeto, evento o aviso.",False,False
+ProcessingAlert,operations_processingalert,histórico MP4,reason,reason,varchar(300),False,300,False,False,Sin default ORM,,[],"Motivo del evento, estado o aviso.",False,False
+ProcessingAlert,operations_processingalert,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+ProcessingAlert,operations_processingalert,histórico MP4,resolved_at,resolved_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de resolución registrada.,False,False
+ProcessingAlert,operations_processingalert,histórico MP4,acknowledged_at,acknowledged_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de reconocimiento del aviso.,False,False
+ProcessingAlert,operations_processingalert,histórico MP4,acknowledged_by_id,acknowledged_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que reconoció el aviso.,False,True
+ProcessingAlert,operations_processingalert,histórico MP4,analysis_id,analysis,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_videoanalysis"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Análisis MP4 de referencia.,False,True
+SimulationSession,operations_simulationsession,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+SimulationSession,operations_simulationsession,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+SimulationSession,operations_simulationsession,histórico MP4,position_ms,position_ms,bigint,False,,False,False,0,,[],Posición persistida del reloj de visitas.,False,False
+SimulationSession,operations_simulationsession,histórico MP4,anchor_at,anchor_at,timestamp with time zone,False,,False,False,now,,[],Ancla de tiempo real del reloj de simulación.,False,False
+SimulationSession,operations_simulationsession,histórico MP4,running,running,boolean,False,,False,False,False,,[],Reloj de simulación en marcha.,False,False
+SimulationSession,operations_simulationsession,histórico MP4,archived,archived,boolean,False,,False,False,False,,[],Indica si la sesión fue archivada.,False,False
+SimulationSession,operations_simulationsession,histórico MP4,version,version,integer,False,,False,False,1,,[],Versión para coordinar escrituras concurrentes.,False,False
+SimulationSession,operations_simulationsession,histórico MP4,analysis_id,analysis,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_videoanalysis"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Análisis MP4 de referencia.,False,True
+SimulationSession,operations_simulationsession,histórico MP4,created_by_id,created_by,bigint,False,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Usuario que creó el registro.,False,True
+SimulationSession_evaluations,operations_simulationsession_evaluations,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+SimulationSession_evaluations,operations_simulationsession_evaluations,histórico MP4,simulationsession_id,simulationsession,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_simulationsession"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Sesión de entrada fijada en la tabla intermedia.,False,True
+SimulationSession_evaluations,operations_simulationsession_evaluations,histórico MP4,zoneevaluation_id,zoneevaluation,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_zoneevaluation"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Evaluación fijada en la tabla intermedia.,False,True
+VideoAnalysis,operations_videoanalysis,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,status,status,varchar(12),False,12,False,False,'queued',,"[[""queued"", ""En cola""], [""running"", ""Analizando""], [""completed"", ""Completado""], [""failed"", ""Error de análisis""], [""cancelled"", ""Cancelado""]]",Estado de trabajo o salud registrado.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,started_at,started_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de inicio.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,finished_at,finished_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de término de la ejecución.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,progress,progress,smallint,False,,False,False,0,,[],Porcentaje de avance.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,samples,samples,integer,False,,False,False,0,,[],Cantidad de muestras procesadas.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,processed_ms,processed_ms,bigint,False,,False,False,0,,[],Posición hasta la que se procesó el MP4.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,duration_ms,duration_ms,bigint,False,,False,False,0,,[],Duración del archivo en milisegundos.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,width,width,integer,False,,False,False,0,,[],Ancho del fotograma en píxeles.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,height,height,integer,False,,False,False,0,,[],Altura del fotograma en píxeles.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,model_name,model_name,varchar(100),False,100,False,False,'yolo26s.pt',,[],Nombre de los pesos utilizados.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,model_sha256,model_sha256,varchar(64),False,64,False,False,Sin default ORM,,[],Huella de los pesos.,True,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,engine_version,engine_version,varchar(40),False,40,False,False,Sin default ORM,,[],Versión del motor de análisis.,True,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,device,device,varchar(120),False,120,False,False,Sin default ORM,,[],Dispositivo utilizado para inferencia.,True,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,confidence,confidence,double precision,False,,False,False,0.35,,[],Umbral de confianza configurado.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,sample_fps,sample_fps,smallint,False,,False,False,5,,[],Frecuencia de muestreo configurada por segundo.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,error,error,varchar(300),False,300,False,False,Sin default ORM,,[],Motivo de fallo disponible.,True,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,requested_by_id,requested_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Usuario que solicitó el análisis.,False,True
+VideoAnalysis,operations_videoanalysis,histórico MP4,source_id,source,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_videosource"", ""column"": ""id"", ""on_delete"": ""CASCADE""}",[],Fuente MP4 relacionada.,False,True
+VideoAnalysis,operations_videoanalysis,histórico MP4,image_size,image_size,smallint,False,,False,False,1280,,[],Tamaño de entrada de inferencia.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,detected_classes,detected_classes,jsonb,False,,False,False,list,,[],Clases que evaluó el modelo.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,result_at,result_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha del último resultado.,False,False
+VideoAnalysis,operations_videoanalysis,histórico MP4,tracking_enabled,tracking_enabled,boolean,False,,False,False,False,,[],Seguimiento utilizado en el análisis.,False,False
+VideoSource,operations_videosource,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+VideoSource,operations_videosource,histórico MP4,name,name,varchar(120),False,120,False,False,Sin default ORM,,[],Nombre asignado a la entidad.,False,False
+VideoSource,operations_videosource,histórico MP4,location,location,varchar(160),False,160,False,False,Sin default ORM,,[],Ubicación declarada de la fuente.,True,False
+VideoSource,operations_videosource,histórico MP4,video,video,varchar(100),False,100,False,False,Sin default ORM,,[],Ruta privada del MP4.,False,False
+VideoSource,operations_videosource,histórico MP4,size,size,bigint,False,,False,False,Sin default ORM,,[],Tamaño del archivo en bytes.,False,False
+VideoSource,operations_videosource,histórico MP4,is_enabled,is_enabled,boolean,False,,False,False,True,,[],Habilitación operativa de la fuente o zona.,False,False
+VideoSource,operations_videosource,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+VideoSource,operations_videosource,histórico MP4,created_by_id,created_by,bigint,False,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Usuario que creó el registro.,False,True
+VisionWorker,operations_visionworker,histórico MP4,name,name,varchar(30),False,30,True,True,'local',,[],Nombre asignado a la entidad.,False,False
+VisionWorker,operations_visionworker,histórico MP4,heartbeat_at,heartbeat_at,timestamp with time zone,False,,False,False,Sin default ORM,,[],Última señal del proceso.,False,False
+VisionWorker,operations_visionworker,histórico MP4,is_running,is_running,boolean,False,,False,False,False,,[],Indicador de procesador activo.,False,False
+Visit,operations_visit,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+Visit,operations_visit,histórico MP4,duration_seconds,duration_seconds,integer,False,,False,False,Sin default ORM,,[],Plazo administrativo guardado en segundos.,False,False
+Visit,operations_visit,histórico MP4,due_ms,due_ms,bigint,False,,False,False,Sin default ORM,,[],Instante de vencimiento en el reloj del origen.,False,False
+Visit,operations_visit,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+Visit,operations_visit,histórico MP4,closed_ms,closed_ms,bigint,True,,False,False,Sin default ORM,,[],Posición del MP4 de la salida confirmada.,False,False
+Visit,operations_visit,histórico MP4,closed_at,closed_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha real de confirmación de salida.,False,False
+Visit,operations_visit,histórico MP4,closed_by_id,closed_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que confirmó la salida.,False,True
+Visit,operations_visit,histórico MP4,entry_id,entry,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_entryevent"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Evento de ingreso seleccionado.,False,True
+Visit,operations_visit,histórico MP4,registered_by_id,registered_by,bigint,False,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que registró el ingreso.,False,True
+Visit,operations_visit,histórico MP4,session_id,session,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_simulationsession"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Sesión a la que pertenece el registro.,False,True
+VisitAlert,operations_visitalert,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+VisitAlert,operations_visitalert,histórico MP4,observed_ms,observed_ms,bigint,False,,False,False,Sin default ORM,,[],Posición MP4 cuando se registró el aviso.,False,False
+VisitAlert,operations_visitalert,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+VisitAlert,operations_visitalert,histórico MP4,acknowledged_at,acknowledged_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de reconocimiento del aviso.,False,False
+VisitAlert,operations_visitalert,histórico MP4,acknowledged_by_id,acknowledged_by,bigint,True,,False,False,Sin default ORM,"{""table"": ""accounts_user"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Operador que reconoció el aviso.,False,True
+VisitAlert,operations_visitalert,histórico MP4,visit_id,visit,bigint,False,,False,True,Sin default ORM,"{""table"": ""operations_visit"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Visita que originó el aviso.,False,True
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,id,id,bigint,False,,True,True,IDENTITY PostgreSQL,,[],Identificador de la fila.,True,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,revision,revision,integer,False,,False,False,Sin default ORM,,[],Número de revisión de configuración o zona.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,zone_name,zone_name,varchar(100),False,100,False,False,Sin default ORM,,[],Nombre de zona conservado en el snapshot.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,bounds,bounds,jsonb,False,,False,False,Sin default ORM,,[],Envolvente normalizada de la geometría evaluada.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,threshold_seconds,threshold_seconds,integer,False,,False,False,Sin default ORM,,[],Umbral de presencia en segundos.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,status,status,varchar(12),False,12,False,False,'queued',,"[[""queued"", ""En cola""], [""running"", ""Analizando""], [""completed"", ""Completado""], [""failed"", ""Error de análisis""], [""cancelled"", ""Cancelado""]]",Estado de trabajo o salud registrado.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,created_at,created_at,timestamp with time zone,False,,False,False,ORM: fecha de creación,,[],Fecha de creación del registro.,True,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,finished_at,finished_at,timestamp with time zone,True,,False,False,Sin default ORM,,[],Fecha de término de la ejecución.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,samples,samples,integer,False,,False,False,0,,[],Cantidad de muestras procesadas.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,positive_samples,positive_samples,integer,False,,False,False,0,,[],Muestras con presencia en la zona.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,longest_ms,longest_ms,bigint,False,,False,False,0,,[],Mayor intervalo de presencia observado.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,error,error,varchar(300),False,300,False,False,Sin default ORM,,[],Motivo de fallo disponible.,True,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,analysis_id,analysis,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_videoanalysis"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Análisis MP4 de referencia.,False,True
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,zone_id,zone,bigint,False,,False,False,Sin default ORM,"{""table"": ""operations_parkingzone"", ""column"": ""id"", ""on_delete"": ""PROTECT""}",[],Zona de la estancia o evaluación.,False,True
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,rule,rule,varchar(24),False,24,False,False,'presence',,"[[""presence"", ""Presencia prolongada de vehículos""], [""restricted_vehicle"", ""Vehículo en zona restringida (30 s)""], [""restricted_person"", ""Persona en zona restringida (5 s)""]]",Regla de evaluación de presencia o restricción.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,vertices,vertices,jsonb,True,,False,False,None,,[],Vértices normalizados del contorno.,True,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,alerts_enabled,alerts_enabled,boolean,False,,False,False,True,,[],Habilitación de avisos en esta revisión.,False,False
+ZoneEvaluation,operations_zoneevaluation,histórico MP4,is_entry,is_entry,boolean,False,,False,False,False,,[],Clasificación como zona de entrada.,False,False

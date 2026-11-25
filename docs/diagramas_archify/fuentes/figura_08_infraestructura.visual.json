@@ -1,0 +1,320 @@
+{
+  "figure": 8,
+  "title": "Infraestructura TI · producción propuesta",
+  "width": 1440,
+  "height": 820,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [
+    {
+      "id": "cams",
+      "x": 90,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "Cámaras IP",
+      "subtitle": "Hasta cuatro compatibles",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "lan",
+      "x": 345,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "Switch y LAN",
+      "subtitle": "PoE / cableado por definir",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "server",
+      "x": 600,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "Servidor dedicado",
+      "subtitle": "CPU / RAM / GPU por medir",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "disk",
+      "x": 855,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "Almacenamiento",
+      "subtitle": "Capacidad y retención pendientes",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "ups",
+      "x": 1110,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "UPS",
+      "subtitle": "Autonomía por dimensionar",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "os",
+      "x": 90,
+      "y": 399,
+      "w": 220,
+      "h": 86,
+      "title": "Ubuntu Server",
+      "subtitle": "Instalación pendiente",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "infer",
+      "x": 345,
+      "y": 399,
+      "w": 220,
+      "h": 86,
+      "title": "Captura y YOLO",
+      "subtitle": "Proceso local separado",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "web",
+      "x": 600,
+      "y": 399,
+      "w": 220,
+      "h": 86,
+      "title": "Aplicación Django",
+      "subtitle": "Permisos, reglas y panel",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "pg",
+      "x": 855,
+      "y": 399,
+      "w": 220,
+      "h": 86,
+      "title": "PostgreSQL",
+      "subtitle": "Persistencia local",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "guard",
+      "x": 1110,
+      "y": 399,
+      "w": 220,
+      "h": 86,
+      "title": "PC del guardia",
+      "subtitle": "Solo navegador; sin YOLO",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "backup",
+      "x": 600,
+      "y": 570,
+      "w": 430,
+      "h": 68,
+      "title": "Medio de respaldo separado",
+      "subtitle": "BD, configuración y archivos autorizados",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    }
+  ],
+  "relations": [
+    {
+      "source": "cams",
+      "target": "lan",
+      "label": "",
+      "points": [
+        [
+          310,
+          266.0
+        ],
+        [
+          345,
+          266.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "lan",
+      "target": "server",
+      "label": "",
+      "points": [
+        [
+          565,
+          266.0
+        ],
+        [
+          600,
+          266.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "server",
+      "target": "disk",
+      "label": "",
+      "points": [
+        [
+          820,
+          266.0
+        ],
+        [
+          855,
+          266.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "ups",
+      "target": "server",
+      "label": "",
+      "points": [
+        [
+          1220,
+          223
+        ],
+        [
+          1220,
+          213
+        ],
+        [
+          710,
+          213
+        ],
+        [
+          710,
+          223
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "os",
+      "target": "infer",
+      "label": "",
+      "points": [
+        [
+          310,
+          442.0
+        ],
+        [
+          345,
+          442.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "infer",
+      "target": "web",
+      "label": "",
+      "points": [
+        [
+          565,
+          442.0
+        ],
+        [
+          600,
+          442.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "web",
+      "target": "pg",
+      "label": "",
+      "points": [
+        [
+          820,
+          442.0
+        ],
+        [
+          855,
+          442.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "web",
+      "target": "guard",
+      "label": "",
+      "points": [
+        [
+          710,
+          485
+        ],
+        [
+          710,
+          515
+        ],
+        [
+          1220,
+          515
+        ],
+        [
+          1220,
+          485
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "pg",
+      "target": "backup",
+      "label": "",
+      "points": [
+        [
+          965,
+          485
+        ],
+        [
+          965,
+          528
+        ],
+        [
+          815,
+          528
+        ],
+        [
+          815,
+          570
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    }
+  ]
+}

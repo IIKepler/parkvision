@@ -280,3 +280,25 @@ T-013-12 → corrección de cámara 011/013: live_worker.clear_cache/publish, li
 T-013-13 → fluidez solicitada: static/js/live_monitor.js (100 ms, pausa en segundo plano), scripts/check_monitor_grid_ui.py (mínimo 24 imágenes en prueba de seis segundos). Resultado 55 imágenes, 362 muestras y cero blancos. Validación 013.
 
 T-013-14 → fluidez de análisis activo: live_worker.publish_preview/run, live_state.preview_payload, live_views.preview_frame, live_transport.capture con secuencia inicial y live_monitor.js/html. Recarga conservadora monitor_live_camera --resume. test_monitor_increment ampliado: 41 pruebas combinadas aprobadas. check_monitor_grid_ui: 23 capturas, analyzed_video_continuity 56 imágenes/6 s y cero blancos. Validación 013.
+
+RF-013-10 → T-013-16: dashboard_metrics.html, dashboard.css, monitor_metrics.js; API monitor_metrics.summary reutilizada. 36 pruebas PostgreSQL y check_dashboard_ui con 16 capturas, roles, temas, tamaños, foco, desconocidos y errores. Evidencia en validación 013.
+
+| RF-013-11 | T-013-17 | OperationalVisit/Expiry; operational_visits y vistas; plantilla/CSS/JS de visitas; notifications/reviews/metrics/live_worker; migración 0015 | test_operational_visits (11), regresión combinada (71), Edge 12 capturas/privacidad offline; respaldo restaurado 33 tablas/536 filas | Implementado/verificado; aceptación visual del usuario pendiente |
+
+| RF-013-12 | T-013-18 | dashboard_metrics.html, monitor_metrics.js, dashboard.css; API visits_open conservada | test_operational_visits: conteo/privacidad; check_dashboard_ui.py: roles/temas/responsivo | Implementado/verificado: 48 pruebas + 16 capturas; aceptación del usuario pendiente |
+
+| RF-013-13 | T-013-19 | LiveMapPlacement/0016, live_map, plantilla/SVG/JS, live_monitor, navegación/zone_views | 7 pruebas nuevas; combinaciones 55 y 65 aprobadas; Edge 16 capturas; respaldo restaurado 35 tablas/551 filas | Implementado/verificado; aceptación visual pendiente |
+
+| RF-013-15 | T-013-21 | templates/partials/notifications.html, static/js/notifications.js, templates/base.html | 25 pruebas existentes PostgreSQL aprobadas; Edge sintético de textos, fecha, controles y navegación; evidencia privada runtime/ui/alert-copy/ | Implementado/verificado; aceptación visual pendiente |
+
+| RF-013-16 | T-013-22 | LiveMapPlacement/0017, live_map, vista/plantilla Plazas, editor JS/CSS, configuración en Monitoreo; verificador de migración con columnas previas | 40 pruebas PostgreSQL; check_spatial_editor_ui.py con persistencia y 12 capturas; respaldo restaurado/comparado 36 tablas/591 filas | Implementado/verificado; aceptación visual pendiente |
+
+| RF-013-17 | T-013-23 | LiveMapPlacement.vertices/0018; live_map.validate_vertices/estado/guardado; live_map.js/CSS y plantilla del plano | 42 pruebas PostgreSQL; Edge con cuatro tiradores independientes/teclado/recarga, 12 capturas; respaldo restaurado/comparado 36 tablas/595 filas | Implementado/verificado; web recargada, aceptación visual pendiente |
+
+| RF-013-18 | T-013-24 | templates/operations/live_map.html: geometría en campos internos ocultos; QA adaptado a fixture girado | check_spatial_editor_ui.py: panel oculto y recorrido de edición/guardado real, 12 capturas; HTTP 200 local | Implementado/verificado; aceptación visual pendiente |
+
+| RF-013-19 | T-013-25 | live_worker.run, live_views.state bundle opcional; live_monitor.js/html sin conmutador | 44 pruebas PostgreSQL; scheduler controlado, bundle privado, check_live_fluency_ui.py con 47 fotogramas/6,009 s sintéticos y 12 capturas; web/worker recargados | Implementado/verificado sintéticamente; FPS físicos y aceptación pendientes |
+
+| RF-013-20 | T-013-26 | MonitorCamera, migración 0019, monitor_channels, MonitorCaptures y live_monitor.html | test_monitor_channels.py y scripts/check_three_camera_ui.py, tres MJPEG sintéticos en PostgreSQL/Edge | Verificado en escritorio y móvil simulado. Prueba física pendiente |
+
+| RF-013-21 | T-013-27 | live_views.monitor, plantilla live_monitor, MonitorCamera y migración 0020 | test_monitor_channels y check_three_camera_ui | Alta individual, límite de cuatro, recarga y disposición adaptable |

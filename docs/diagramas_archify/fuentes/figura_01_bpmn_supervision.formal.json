@@ -1,0 +1,681 @@
+{
+  "figure": 1,
+  "title": "Proceso BPMN de supervisión de ocupación",
+  "lanes": [
+    [
+      "Administrador",
+      130,
+      180,
+      false
+    ],
+    [
+      "Aplicación ParkVision",
+      330,
+      255,
+      false
+    ],
+    [
+      "Procesador local",
+      605,
+      300,
+      false
+    ],
+    [
+      "Guardia o conserje",
+      925,
+      180,
+      false
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": 0,
+      "x": 153.0,
+      "y": 208.0,
+      "w": 44,
+      "h": 44,
+      "label": "Solicitud de monitoreo",
+      "kind": "startEvent",
+      "proposed": false,
+      "documentation": "",
+      "labelPos": [
+        205,
+        278
+      ]
+    },
+    {
+      "id": "configure",
+      "lane": 0,
+      "x": 270.0,
+      "y": 185.0,
+      "w": 180,
+      "h": 90,
+      "label": "Configurar cámara y zonas",
+      "kind": "userTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "correct",
+      "lane": 0,
+      "x": 500.0,
+      "y": 185.0,
+      "w": 180,
+      "h": 90,
+      "label": "Corregir conexión o ajustes",
+      "kind": "userTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "validate",
+      "lane": 1,
+      "x": 270.0,
+      "y": 380.0,
+      "w": 180,
+      "h": 90,
+      "label": "Validar ajustes y permisos",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "probe",
+      "lane": 1,
+      "x": 500.0,
+      "y": 380.0,
+      "w": 180,
+      "h": 90,
+      "label": "Probar fuente MJPEG",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "available",
+      "lane": 1,
+      "x": 792.0,
+      "y": 397.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Fuente disponible?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "session",
+      "lane": 1,
+      "x": 990.0,
+      "y": 380.0,
+      "w": 180,
+      "h": 90,
+      "label": "Iniciar sesión",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "problem",
+      "lane": 1,
+      "x": 730.0,
+      "y": 490.0,
+      "w": 180,
+      "h": 90,
+      "label": "Informar conexión",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "panel",
+      "lane": 1,
+      "x": 1480.0,
+      "y": 380.0,
+      "w": 180,
+      "h": 90,
+      "label": "Mostrar estados y avisos",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "capture",
+      "lane": 2,
+      "x": 210.0,
+      "y": 665.0,
+      "w": 180,
+      "h": 90,
+      "label": "Capturar fotogramas MJPEG",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "yolo",
+      "lane": 2,
+      "x": 460.0,
+      "y": 665.0,
+      "w": 180,
+      "h": 90,
+      "label": "Ejecutar YOLO26s",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "fresh",
+      "lane": 2,
+      "x": 772.0,
+      "y": 682.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Inferencia válida y reciente?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "zones",
+      "lane": 2,
+      "x": 980.0,
+      "y": 665.0,
+      "w": 180,
+      "h": 90,
+      "label": "Evaluar ocupación",
+      "kind": "subProcess",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "persist",
+      "lane": 2,
+      "x": 1260.0,
+      "y": 665.0,
+      "w": 180,
+      "h": 90,
+      "label": "Actualizar estados y eventos",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "gap",
+      "lane": 2,
+      "x": 710.0,
+      "y": 795.0,
+      "w": 180,
+      "h": 90,
+      "label": "Registrar Sin observación",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "alerts",
+      "lane": 3,
+      "x": 1542.0,
+      "y": 987.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Hay avisos?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": "",
+      "labelPos": [
+        1490,
+        950
+      ]
+    },
+    {
+      "id": "review",
+      "lane": 3,
+      "x": 1210.0,
+      "y": 970.0,
+      "w": 180,
+      "h": 90,
+      "label": "Revisar alertas",
+      "kind": "subProcess",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "end",
+      "lane": 3,
+      "x": 1058.0,
+      "y": 993.0,
+      "w": 44,
+      "h": 44,
+      "label": "Fin de iteración",
+      "kind": "endEvent",
+      "proposed": false,
+      "documentation": "",
+      "labelPos": [
+        960,
+        1015
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow_1",
+      "source": "start",
+      "target": "configure",
+      "label": "",
+      "points": [
+        [
+          197.0,
+          230.0
+        ],
+        [
+          270.0,
+          230.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_2",
+      "source": "configure",
+      "target": "validate",
+      "label": "",
+      "points": [
+        [
+          360.0,
+          275.0
+        ],
+        [
+          360.0,
+          380.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_3",
+      "source": "validate",
+      "target": "probe",
+      "label": "",
+      "points": [
+        [
+          450.0,
+          425.0
+        ],
+        [
+          500.0,
+          425.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_4",
+      "source": "probe",
+      "target": "available",
+      "label": "",
+      "points": [
+        [
+          680.0,
+          425.0
+        ],
+        [
+          792.0,
+          425.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_5",
+      "source": "available",
+      "target": "session",
+      "label": "Sí",
+      "points": [
+        [
+          848.0,
+          425.0
+        ],
+        [
+          990.0,
+          425.0
+        ]
+      ],
+      "at": [
+        950,
+        405
+      ]
+    },
+    {
+      "id": "flow_6",
+      "source": "available",
+      "target": "problem",
+      "label": "No",
+      "points": [
+        [
+          820.0,
+          453.0
+        ],
+        [
+          820.0,
+          490.0
+        ]
+      ],
+      "at": [
+        860,
+        495
+      ]
+    },
+    {
+      "id": "flow_7",
+      "source": "problem",
+      "target": "correct",
+      "label": "",
+      "points": [
+        [
+          730.0,
+          535.0
+        ],
+        [
+          140,
+          535
+        ],
+        [
+          140,
+          160
+        ],
+        [
+          590,
+          160
+        ],
+        [
+          590.0,
+          185.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_8",
+      "source": "correct",
+      "target": "probe",
+      "label": "",
+      "points": [
+        [
+          590.0,
+          275.0
+        ],
+        [
+          590.0,
+          380.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_9",
+      "source": "session",
+      "target": "capture",
+      "label": "",
+      "points": [
+        [
+          1080.0,
+          470.0
+        ],
+        [
+          1080,
+          580
+        ],
+        [
+          180,
+          580
+        ],
+        [
+          180,
+          710
+        ],
+        [
+          210.0,
+          710.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_10",
+      "source": "capture",
+      "target": "yolo",
+      "label": "",
+      "points": [
+        [
+          390.0,
+          710.0
+        ],
+        [
+          460.0,
+          710.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_11",
+      "source": "yolo",
+      "target": "fresh",
+      "label": "",
+      "points": [
+        [
+          640.0,
+          710.0
+        ],
+        [
+          772.0,
+          710.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_12",
+      "source": "fresh",
+      "target": "zones",
+      "label": "Sí",
+      "points": [
+        [
+          828.0,
+          710.0
+        ],
+        [
+          980.0,
+          710.0
+        ]
+      ],
+      "at": [
+        930,
+        690
+      ]
+    },
+    {
+      "id": "flow_13",
+      "source": "fresh",
+      "target": "gap",
+      "label": "No",
+      "points": [
+        [
+          800.0,
+          738.0
+        ],
+        [
+          800.0,
+          795.0
+        ]
+      ],
+      "at": [
+        840,
+        790
+      ]
+    },
+    {
+      "id": "flow_14",
+      "source": "zones",
+      "target": "persist",
+      "label": "",
+      "points": [
+        [
+          1160.0,
+          710.0
+        ],
+        [
+          1260.0,
+          710.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_15",
+      "source": "gap",
+      "target": "persist",
+      "label": "",
+      "points": [
+        [
+          890.0,
+          840.0
+        ],
+        [
+          1350,
+          840
+        ],
+        [
+          1350.0,
+          755.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_16",
+      "source": "persist",
+      "target": "panel",
+      "label": "",
+      "points": [
+        [
+          1440.0,
+          710.0
+        ],
+        [
+          1570,
+          710
+        ],
+        [
+          1570.0,
+          470.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_17",
+      "source": "panel",
+      "target": "alerts",
+      "label": "",
+      "points": [
+        [
+          1570.0,
+          470.0
+        ],
+        [
+          1570.0,
+          987.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_18",
+      "source": "alerts",
+      "target": "review",
+      "label": "Sí",
+      "points": [
+        [
+          1542.0,
+          1015.0
+        ],
+        [
+          1390.0,
+          1015.0
+        ]
+      ],
+      "at": [
+        1430,
+        995
+      ]
+    },
+    {
+      "id": "flow_19",
+      "source": "review",
+      "target": "end",
+      "label": "",
+      "points": [
+        [
+          1210.0,
+          1015.0
+        ],
+        [
+          1102.0,
+          1015.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_20",
+      "source": "alerts",
+      "target": "end",
+      "label": "No",
+      "points": [
+        [
+          1570.0,
+          1043.0
+        ],
+        [
+          1570,
+          1080
+        ],
+        [
+          1080,
+          1080
+        ],
+        [
+          1080.0,
+          1037.0
+        ]
+      ],
+      "at": [
+        1460,
+        1070
+      ]
+    }
+  ],
+  "subprocesses": {
+    "zones": {
+      "title": "Evaluar ocupación de las zonas configuradas",
+      "steps": [
+        "Leer geometría de zonas",
+        "Evaluar detecciones en cada zona",
+        "Aplicar confirmación 2 s / 3 s",
+        "Preparar estados y eventos"
+      ],
+      "proposed": false
+    },
+    "review": {
+      "title": "Revisión humana de alertas",
+      "steps": [
+        "Consultar evidencia e historial",
+        "Confirmar o descartar con motivo",
+        "Guardar decisión en AuditEvent"
+      ],
+      "proposed": false
+    }
+  }
+}

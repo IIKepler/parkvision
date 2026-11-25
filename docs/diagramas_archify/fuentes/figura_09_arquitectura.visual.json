@@ -1,0 +1,320 @@
+{
+  "figure": 9,
+  "title": "Arquitectura lógica · operación local",
+  "width": 1440,
+  "height": 710,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [
+    {
+      "id": "source",
+      "x": 85,
+      "y": 235,
+      "w": 165,
+      "h": 100,
+      "title": "Video",
+      "subtitle": "Android MJPEG",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "capture",
+      "x": 270,
+      "y": 235,
+      "w": 165,
+      "h": 100,
+      "title": "Captura",
+      "subtitle": "Fotogramas / secuencia",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "vision",
+      "x": 455,
+      "y": 235,
+      "w": 165,
+      "h": 100,
+      "title": "Visión local",
+      "subtitle": "YOLO / worker",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "rules",
+      "x": 640,
+      "y": 235,
+      "w": 165,
+      "h": 100,
+      "title": "Reglas",
+      "subtitle": "Zona / estancia / plazo",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "pg",
+      "x": 825,
+      "y": 235,
+      "w": 165,
+      "h": 100,
+      "title": "Persistencia",
+      "subtitle": "PostgreSQL / eventos",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "django",
+      "x": 1010,
+      "y": 235,
+      "w": 165,
+      "h": 100,
+      "title": "Aplicación web",
+      "subtitle": "Django / permisos",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "human",
+      "x": 1195,
+      "y": 235,
+      "w": 165,
+      "h": 100,
+      "title": "Usuarios",
+      "subtitle": "Guardia / administrador",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "future",
+      "x": 85,
+      "y": 446,
+      "w": 280,
+      "h": 82,
+      "title": "Hasta cuatro IP",
+      "subtitle": "RTSP/ONVIF: propuesto",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "cache",
+      "x": 455,
+      "y": 446,
+      "w": 280,
+      "h": 82,
+      "title": "Caché JPEG/JSON",
+      "subtitle": "Vista previa ≠ observación",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "visits",
+      "x": 825,
+      "y": 446,
+      "w": 280,
+      "h": 82,
+      "title": "Visitas declaradas",
+      "subtitle": "Registro manual separado",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "remote",
+      "x": 1195,
+      "y": 446,
+      "w": 165,
+      "h": 82,
+      "title": "Acceso remoto",
+      "subtitle": "Opcional; propuesta",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    }
+  ],
+  "relations": [
+    {
+      "source": "source",
+      "target": "capture",
+      "label": "",
+      "points": [
+        [
+          250,
+          285.0
+        ],
+        [
+          270,
+          285.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "capture",
+      "target": "vision",
+      "label": "",
+      "points": [
+        [
+          435,
+          285.0
+        ],
+        [
+          455,
+          285.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "vision",
+      "target": "rules",
+      "label": "",
+      "points": [
+        [
+          620,
+          285.0
+        ],
+        [
+          640,
+          285.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "rules",
+      "target": "pg",
+      "label": "",
+      "points": [
+        [
+          805,
+          285.0
+        ],
+        [
+          825,
+          285.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "pg",
+      "target": "django",
+      "label": "",
+      "points": [
+        [
+          990,
+          285.0
+        ],
+        [
+          1010,
+          285.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "django",
+      "target": "human",
+      "label": "",
+      "points": [
+        [
+          1175,
+          285.0
+        ],
+        [
+          1195,
+          285.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "future",
+      "target": "capture",
+      "label": "",
+      "points": [
+        [
+          225,
+          446
+        ],
+        [
+          225,
+          390
+        ],
+        [
+          352.5,
+          390
+        ],
+        [
+          352.5,
+          335
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "django",
+      "target": "remote",
+      "label": "",
+      "points": [
+        [
+          1092.5,
+          335
+        ],
+        [
+          1092.5,
+          385
+        ],
+        [
+          1277.5,
+          385
+        ],
+        [
+          1277.5,
+          446
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "visits",
+      "target": "pg",
+      "label": "",
+      "points": [
+        [
+          965,
+          446
+        ],
+        [
+          965,
+          385
+        ],
+        [
+          907.5,
+          385
+        ],
+        [
+          907.5,
+          335
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    }
+  ]
+}

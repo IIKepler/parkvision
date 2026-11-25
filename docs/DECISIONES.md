@@ -114,3 +114,44 @@ Alinear consultas de la vista previa a los 100 ms del supervisor existente, evit
 
 ## Video independiente de inferencia · 15-11-2026
 La mejora previa solo resolvía la frecuencia de consulta. Ante la aclaración del usuario, publicar transporte separado del resultado del modelo mediante caché privada efímera y endpoint autenticado. Conservar las claves/semántica de evidencia analizada y vigencia de tres segundos. El video por sí mismo no actualiza reglas ni contadores. Reanudación de mantenimiento opt-in por CLI conserva las estancias y registra hueco, sin reiniciar sus tiempos.
+
+## Inicio visual y texto mínimo · 16-11-2026
+El usuario aprueba iniciar por Inicio. Usar cifras y gráficos derivados de datos existentes, con etiquetas breves, estados sin observación explícitos y controles principales accesibles. Mantener agrupación de fuentes y separación por rol. No crear series históricas o valores de rendimiento sin evidencia. La pauta de texto mínimo se extenderá a otros apartados al revisarlos.
+
+## 16-11-2026 · Visitas manuales y contacto temporal (RF-013-11)
+
+Usuario autoriza «Bueno, empezamos por aplicarla». Nuevas visitas operativas con reloj del servidor y duración elegida por operador sustituyen el plazo fijo de RF-013-03; se conserva la historia y límites de sesiones anteriores. Matrícula es texto manual solicitado, excepción acotada a la exclusión previa de patentes; no se reconoce automáticamente. Guardia consulta datos solo durante visita abierta vigente; vencidos/cerrados son exclusivos de administración. Se conserva contacto en tablas propias y auditoría con referencia sin PII, sin borrado por vencimiento. Se evita mezclar el reloj MP4 con vivo. Política definitiva de retención pendiente. Implementación y recuperación: VISITAS_OPERATIVAS.md.
+
+## 16-11-2026 · Inicio sin atajos duplicados
+
+RF-013-12/T-013-18, solicitud directa: promover visitas sin salida a tarjeta principal «Visitas en curso» y retirar del encabezado Monitoreo/Visitas/Informes. Se conserva menú lateral, API visits_open y ambos roles. Vencimiento no decrementa el contador; salida confirmada sí. Sin datos personales ni migraciones.
+
+## 16-11-2026 · Plano espacial (RF-013-13/T-013-19)
+
+Aprobado con «Dale, ahí la implementamos». Se elige esquema SVG local ajustable por zona viva, inspirado en la referencia, conservando contornos y snapshots. Alternativa descartada en este incremento: reconstrucción métrica automática desde una sola imagen sin calibración. Tabla aditiva independiente permite editar plano sin detener/reiniciar estancias; editar geometría mantiene bloqueo anterior. Tipo y estado se representan por separado; gris al caducar observación. Se retiran accesos Cámaras/Zonas del menú, sin borrar rutas/evidencias. Detalles, recuperación y limitaciones en MAPA_ESTACIONAMIENTO.md.
+
+## 18-11-2026 · Textos y acceso superior de alertas (RF-013-15/T-013-21)
+
+El usuario solicita sobre dos capturas: título «Alertas», omitir tres textos secundarios de visitas manuales y retirar el enlace lateral duplicado. Se aplica en presentación para conservar el contrato del feed e historial y los detalles de otros tipos. Fecha, evidencia y revisión siguen disponibles desde la ventana superior. Sin cambio de reglas de salida/vencimiento ni datos operativos.
+
+## 18-11-2026 · Editor de plazas independiente (RF-013-16/T-013-22)
+
+Usuario solicita mapa sin cámara/análisis en Plazas y elige explícitamente «Crear y editar plazas en el mapa». Se amplía LiveMapPlacement con vínculo opcional para guardar plazas sin cámara. Crear/mover/editar no genera contornos de inferencia ni observación física: convertir automáticamente coordenadas del esquema a píxeles de video atribuiría ocupación sin calibración. Las zonas existentes conservan asociación e historia; posiciones y tipos nuevos solo organizan el plano. Monitoreo conserva configuración, conexión y análisis. Las revisiones en servidor y bloqueo de edición durante guardado/recarga impiden sobrescrituras con versiones anteriores. Migración 0017 aditiva/compatible con comparación explícita de todas las columnas anteriores antes/después.
+
+## 18-11-2026 · Cada vértice del mapa (RF-013-17/T-013-23)
+
+El usuario pide ajustar cada vértice y quitar símbolos % de los campos. Se guarda un cuadrilátero local respecto del marco de posición/tamaño/giro; [] conserva rectángulos existentes. Esto permite perspectiva y mantiene la edición numérica/movimiento del conjunto. Mover un punto reajusta el marco y renormaliza la figura, conservando las otras esquinas. Servidor valida cuatro puntos finitos y convexos, sin cruces ni degeneración. La forma es exclusiva del plano y no modifica la geometría de YOLO. Se retiran los símbolos de las etiquetas conservando la escala existente. Migración aditiva 0018 con copia restaurada/comparada antes de aplicación.
+
+## 18-11-2026 · Ocultar geometría numérica (RF-013-18/T-013-24)
+
+El usuario pide que el panel mostrado en su captura no aparezca. Los cinco campos geométricos pasan a type=hidden para conservar el contrato y la edición visual sin controles numéricos visibles ni foco de teclado. Nombre/tipo y acciones permanecen. La validación de servidor y persistencia existentes se conservan. Sin migraciones ni cambios de datos operativos.
+
+## 18-11-2026 · Fluidez con recuadros automáticos (RF-013-19/T-013-25)
+
+Usuario solicita video más fluido con análisis activo y eliminar Ver recuadros. Se elimina espera fija de medio segundo y se usa último fotograma con una sola inferencia pendiente; máximo de despacho 20/s sin cambiar modelo/tamaño. Se muestran automáticamente las cajas del mismo fotograma analizado, usando transporte sin cajas mientras no existe análisis vigente. La entrega conjunta opcional de estado/JPEG reduce el número de peticiones autenticadas, conserva endpoints antiguos y vigencia/permisos. El navegador descuenta tiempo de respuesta y evita retrocesos. Se prefiere conservar correspondencia exacta entre imagen y detección; no se inventan posiciones entre inferencias. La mejora sintética no se presenta como FPS reales, pues la cámara estaba detenida durante la medición inicial.
+
+## 25-11-2026 · Vista simultánea de tres cámaras
+
+Por solicitud del usuario, Monitoreo incorpora tres vistas en el panel existente. El worker comparte el transporte MJPEG validado, con dos capturas independientes de visualización. La inferencia y la geometría de detección siguen asociadas al primer canal. El navegador obtiene fotogramas de ParkVision mediante una sesión autenticada.
+
+25-11-2026. Por solicitud del usuario, el mosaico se construye con las cámaras guardadas. Administración puede registrar hasta cuatro de forma progresiva. La cámara principal mantiene el análisis; las tres adicionales ofrecen video.

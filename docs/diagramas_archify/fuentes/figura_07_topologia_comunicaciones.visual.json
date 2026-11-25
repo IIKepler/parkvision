@@ -1,0 +1,312 @@
+{
+  "figure": 7,
+  "title": "Topología de comunicaciones",
+  "width": 1440,
+  "height": 790,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [
+    {
+      "id": "android",
+      "x": 90,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "Cámara Android",
+      "subtitle": "HTTP MJPEG / IPv4 privada",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "lan",
+      "x": 345,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "Wi-Fi / LAN",
+      "subtitle": "Red privada",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "windows",
+      "x": 600,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "Equipo Windows",
+      "subtitle": "Captura + YOLO + Django",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "pg",
+      "x": 855,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "PostgreSQL local",
+      "subtitle": "127.0.0.1:5432 por defecto",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "local",
+      "x": 1110,
+      "y": 223,
+      "w": 220,
+      "h": 86,
+      "title": "Navegador local",
+      "subtitle": "127.0.0.1:8000 / runlocal",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "cams",
+      "x": 90,
+      "y": 405,
+      "w": 220,
+      "h": 86,
+      "title": "Hasta cuatro IP",
+      "subtitle": "RTSP/ONVIF por integrar",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "switch",
+      "x": 345,
+      "y": 405,
+      "w": 220,
+      "h": 86,
+      "title": "Switch / LAN",
+      "subtitle": "Compatibilidad por verificar",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "server",
+      "x": 600,
+      "y": 405,
+      "w": 220,
+      "h": 86,
+      "title": "Servidor dedicado",
+      "subtitle": "YOLO + Django + PostgreSQL",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "guard",
+      "x": 855,
+      "y": 405,
+      "w": 220,
+      "h": 86,
+      "title": "PC de conserjería",
+      "subtitle": "HTTPS en LAN previsto",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "remote",
+      "x": 1110,
+      "y": 405,
+      "w": 220,
+      "h": 86,
+      "title": "Consulta remota",
+      "subtitle": "Opcional; acceso por diseñar",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "backup",
+      "x": 600,
+      "y": 525,
+      "w": 220,
+      "h": 70,
+      "title": "Respaldo separado",
+      "subtitle": "Medio y acceso por definir",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    }
+  ],
+  "relations": [
+    {
+      "source": "android",
+      "target": "lan",
+      "label": "",
+      "points": [
+        [
+          310,
+          266.0
+        ],
+        [
+          345,
+          266.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "lan",
+      "target": "windows",
+      "label": "",
+      "points": [
+        [
+          565,
+          266.0
+        ],
+        [
+          600,
+          266.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "windows",
+      "target": "pg",
+      "label": "",
+      "points": [
+        [
+          820,
+          266.0
+        ],
+        [
+          855,
+          266.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "local",
+      "target": "windows",
+      "label": "",
+      "points": [
+        [
+          1220,
+          223
+        ],
+        [
+          1220,
+          213
+        ],
+        [
+          710,
+          213
+        ],
+        [
+          710,
+          223
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "cams",
+      "target": "switch",
+      "label": "",
+      "points": [
+        [
+          310,
+          448.0
+        ],
+        [
+          345,
+          448.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "switch",
+      "target": "server",
+      "label": "",
+      "points": [
+        [
+          565,
+          448.0
+        ],
+        [
+          600,
+          448.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "server",
+      "target": "guard",
+      "label": "",
+      "points": [
+        [
+          820,
+          448.0
+        ],
+        [
+          855,
+          448.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "server",
+      "target": "remote",
+      "label": "",
+      "points": [
+        [
+          710,
+          491
+        ],
+        [
+          710,
+          515
+        ],
+        [
+          1220,
+          515
+        ],
+        [
+          1220,
+          491
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "server",
+      "target": "backup",
+      "label": "",
+      "points": [
+        [
+          710.0,
+          491
+        ],
+        [
+          710.0,
+          525
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    }
+  ]
+}

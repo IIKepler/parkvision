@@ -1,0 +1,92 @@
+import tempfile
+import time
+from pathlib import Path
+
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from accounts.models import User
+from operations.models import LiveCamera, MonitorCamera
+from operations.monitor_channels import publish_frame
+
+
+@override_settings(
+    SECURE_SSL_REDIRECT=False,
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    },
+)
+class MonitorChannelTests(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_user("monitor.admin", role="admin")
+        self.guard = User.objects.create_user("monitor.guard", role="guard")
+        self.client.force_login(self.admin)
+
+    def control(self, slot, revision=0, action="start", **fields):
+        return self.client.post(
+            reverse("monitor_channel_control", args=[slot]), dict(action=action, revision=revision, **fields)
+        )
+
+    def frame(self, slot):
+        return self.client.get(reverse("monitor_channel_frame", args=[slot]))
+
+    def test_configure_three_and_stop_one(self):
+        primary = LiveCamera.objects.create(endpoint="http://10.0.0.1:8080/video", desired="running")
+        for slot in (2, 3):
+            self.assertEqual(self.control(slot, endpoint=f"10.0.0.{slot}").status_code, 200)
+        with tempfile.TemporaryDirectory() as tmp, override_settings(LIVE_CACHE_ROOT=Path(tmp)):
+            for camera in MonitorCamera.objects.all():
+                self.assertEqual(camera.endpoint, f"http://10.0.0.{camera.slot}:8080/video")
+                publish_frame(camera, (1, time.time(), bytes([camera.slot])))
+            self.assertEqual(self.frame(2).content, bytes([2]))
+            self.assertEqual(self.frame(3).content, bytes([3]))
+            self.assertEqual(self.control(2, 1, "stop").status_code, 200)
+            self.assertEqual(self.frame(2).status_code, 204)
+            self.assertEqual(self.frame(3).content, bytes([3]))
+            self.assertEqual(self.control(2, 2).status_code, 200)
+            self.assertEqual(self.frame(2).status_code, 204)  # Old revision.
+            camera = MonitorCamera.objects.get(pk=2)
+            publish_frame(camera, (2, time.time() - 5, b"expired"))
+            self.assertEqual(self.frame(2).status_code, 204)
+            primary.refresh_from_db()
+            self.assertEqual(primary.desired, "running")
+
+    def test_validation_permissions_and_conflicts(self):
+        self.assertEqual(self.control(2, endpoint="https://example.org/video").status_code, 400)
+        self.assertEqual(self.control(5, endpoint="10.0.0.5").status_code, 404)
+        self.assertEqual(self.control(2, endpoint="10.0.0.2:8081").status_code, 200)
+        self.assertEqual(self.control(2, 0, "stop").status_code, 409)
+        self.assertContains(self.client.get(reverse("live_monitor")), 'class="live-camera-card"', count=1)
+        self.client.force_login(self.guard)
+        self.assertNotContains(self.client.get(reverse("live_monitor")), "10.0.0.2")
+        self.assertEqual(self.control(2, 1, endpoint="10.0.0.4").status_code, 403)
+        self.assertEqual(self.control(2, 1, "stop").status_code, 200)
+        self.client.logout()
+        self.assertEqual(self.frame(2).status_code, 302)
+
+    def test_add_only_requested_cards_and_preserve_existing_connections(self):
+        url = reverse("live_monitor")
+        self.assertNotContains(self.client.get(url), 'class="live-camera-card"')
+        for slot in range(1, 5):
+            data = {"slot": slot, "endpoint": f"10.0.0.{slot}"}
+            self.assertRedirects(self.client.post(url, data), url)
+            self.assertEqual(self.client.post(url, data).status_code, 409)
+            page = self.client.get(url)
+            self.assertContains(page, 'class="live-camera-card"', count=slot)
+            self.assertContains(page, "Añadir cámara", count=int(slot < 4))
+            if slot == 1:
+                LiveCamera.objects.update(desired="running")
+                self.assertContains(
+                    self.client.post(url, {"slot": 2, "endpoint": "10.0.0.1"}),
+                    "ya está configurada",
+                    status_code=400,
+                )
+            if slot == 2:
+                MonitorCamera.objects.filter(pk=2).update(active=True)
+        self.assertTrue(MonitorCamera.objects.get(pk=2).active)
+        self.assertEqual(LiveCamera.objects.get().desired, "running")
+        self.assertEqual(self.client.post(url, {"slot": 5, "endpoint": "10.0.0.5"}).status_code, 409)
+        self.client.force_login(self.guard)
+        self.assertNotContains(self.client.get(url), "Añadir cámara")
+        self.assertEqual(self.client.post(url, {"slot": 4, "endpoint": "10.0.0.6"}).status_code, 403)

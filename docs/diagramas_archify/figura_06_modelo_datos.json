@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 6 · Vista Archify complementaria",
+    "subtitle": "Modelo lógico de datos y relaciones · fuente formal e impresión en carpeta principal",
+    "output": "docs/diagramas_archify/archify/06/visor.html",
+    "quality_profile": "showcase",
+    "locale": "es",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "6a12563f2614ab9253e3e36ee679f1b995d53308",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "LiveCamera",
+      "sublabel": "CHECK id = 1",
+      "pos": [
+        50,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 459,
+          "end_line": 551
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "LiveParkingZone",
+      "sublabel": "FK camera_id",
+      "pos": [
+        430,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 459,
+          "end_line": 551
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "LiveSession",
+      "sublabel": "UQ camera + generation",
+      "pos": [
+        810,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 459,
+          "end_line": 551
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "LiveStay",
+      "sublabel": "Una estancia abierta",
+      "pos": [
+        810,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 459,
+          "end_line": 551
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "LiveExpiry",
+      "sublabel": "Una alerta por estancia",
+      "pos": [
+        430,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 459,
+          "end_line": 551
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "external",
+      "label": "LiveEvent y soporte",
+      "sublabel": "Eventos, mapa y usuarios",
+      "pos": [
+        50,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/models.py",
+          "line": 588,
+          "end_line": 626
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "n0",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Alcance de evidencia",
+      "items": [
+        "Copia de trabajo inspeccionada el 20-11-2026; snapshot documental distinto del HEAD original.",
+        "Inspección estática, sin ensayos de cámara, carga, recuperación o despliegue."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Notación y lectura",
+      "items": [
+        "La lámina SVG/PNG principal conserva la notación formal solicitada.",
+        "Este visor Archify complementa las responsabilidades y no valida BPMN/UML."
+      ]
+    }
+  ]
+}

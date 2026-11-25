@@ -1,0 +1,345 @@
+{
+  "figure": 5,
+  "title": "Componentes · procesamiento local",
+  "width": 1440,
+  "height": 790,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [
+    {
+      "id": "source",
+      "x": 90,
+      "y": 225,
+      "w": 190,
+      "h": 84,
+      "title": "Fuente Android",
+      "subtitle": "HTTP MJPEG",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "capture",
+      "x": 300,
+      "y": 225,
+      "w": 190,
+      "h": 84,
+      "title": "Captura",
+      "subtitle": "live_transport.py",
+      "proposed": false,
+      "component": true,
+      "subprocess": false
+    },
+    {
+      "id": "worker",
+      "x": 510,
+      "y": 225,
+      "w": 190,
+      "h": 84,
+      "title": "Supervisor",
+      "subtitle": "live_worker.py",
+      "proposed": false,
+      "component": true,
+      "subprocess": false
+    },
+    {
+      "id": "yolo",
+      "x": 720,
+      "y": 225,
+      "w": 190,
+      "h": 84,
+      "title": "Inferencia YOLO",
+      "subtitle": "vision.LocalDetector",
+      "proposed": false,
+      "component": true,
+      "subprocess": false
+    },
+    {
+      "id": "rules",
+      "x": 930,
+      "y": 225,
+      "w": 190,
+      "h": 84,
+      "title": "Reglas de plaza",
+      "subtitle": "live_state.py",
+      "proposed": false,
+      "component": true,
+      "subprocess": false
+    },
+    {
+      "id": "pg",
+      "x": 1140,
+      "y": 225,
+      "w": 190,
+      "h": 84,
+      "title": "PostgreSQL",
+      "subtitle": "models.py",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "auth",
+      "x": 90,
+      "y": 404,
+      "w": 250,
+      "h": 84,
+      "title": "Autenticación",
+      "subtitle": "accounts / permisos",
+      "proposed": false,
+      "component": true,
+      "subprocess": false
+    },
+    {
+      "id": "web",
+      "x": 420,
+      "y": 404,
+      "w": 250,
+      "h": 84,
+      "title": "Django y vistas",
+      "subtitle": "live_views.py",
+      "proposed": false,
+      "component": true,
+      "subprocess": false
+    },
+    {
+      "id": "ui",
+      "x": 750,
+      "y": 404,
+      "w": 250,
+      "h": 84,
+      "title": "Interfaz y avisos",
+      "subtitle": "templates / notifications",
+      "proposed": false,
+      "component": true,
+      "subprocess": false
+    },
+    {
+      "id": "browser",
+      "x": 1080,
+      "y": 404,
+      "w": 250,
+      "h": 84,
+      "title": "Navegador",
+      "subtitle": "Guardia / administrador",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "adapter",
+      "x": 420,
+      "y": 565,
+      "w": 330,
+      "h": 70,
+      "title": "Adaptador RTSP/ONVIF",
+      "subtitle": "Hasta cuatro cámaras; pendiente",
+      "proposed": true,
+      "component": true,
+      "subprocess": false
+    },
+    {
+      "id": "cache",
+      "x": 855,
+      "y": 565,
+      "w": 330,
+      "h": 70,
+      "title": "Caché JPEG/JSON",
+      "subtitle": "Vista previa ≠ inferencia",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    }
+  ],
+  "relations": [
+    {
+      "source": "source",
+      "target": "capture",
+      "label": "",
+      "points": [
+        [
+          280,
+          267.0
+        ],
+        [
+          300,
+          267.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "capture",
+      "target": "worker",
+      "label": "",
+      "points": [
+        [
+          490,
+          267.0
+        ],
+        [
+          510,
+          267.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "worker",
+      "target": "yolo",
+      "label": "",
+      "points": [
+        [
+          700,
+          267.0
+        ],
+        [
+          720,
+          267.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "yolo",
+      "target": "rules",
+      "label": "",
+      "points": [
+        [
+          910,
+          267.0
+        ],
+        [
+          930,
+          267.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "rules",
+      "target": "pg",
+      "label": "",
+      "points": [
+        [
+          1120,
+          267.0
+        ],
+        [
+          1140,
+          267.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "auth",
+      "target": "web",
+      "label": "",
+      "points": [
+        [
+          340,
+          446.0
+        ],
+        [
+          420,
+          446.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "web",
+      "target": "ui",
+      "label": "",
+      "points": [
+        [
+          670,
+          446.0
+        ],
+        [
+          750,
+          446.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "ui",
+      "target": "browser",
+      "label": "",
+      "points": [
+        [
+          1000,
+          446.0
+        ],
+        [
+          1080,
+          446.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "web",
+      "target": "pg",
+      "label": "ORM local",
+      "points": [
+        [
+          545,
+          404
+        ],
+        [
+          545,
+          350
+        ],
+        [
+          1235,
+          350
+        ],
+        [
+          1235,
+          309
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "worker",
+      "target": "cache",
+      "label": "",
+      "points": [
+        [
+          605,
+          309
+        ],
+        [
+          605,
+          344
+        ],
+        [
+          1375,
+          344
+        ],
+        [
+          1375,
+          600
+        ],
+        [
+          1185,
+          600
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    }
+  ]
+}

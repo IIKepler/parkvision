@@ -61,3 +61,7 @@ La eliminación de cámaras simuladas está disponible para administradores con 
 Se comprobó administración, MP4, temas, YOLO, zonas, reglas con detecciones conocidas, revisión de alertas y PDF. No existe sitio piloto. Falta medir precisión con anotaciones, ocupación real, RTSP y desempeño en terreno. Detalle en VALIDACION.md y ZONAS.md.
 
 Esto significa que el proyecto todavía tiene una parte importante por completar antes de hablar de resultados operativos reales.
+
+## Aclaración autorizada · 16-11-2026
+
+RF-013-11 incorpora nombre declarado, teléfono y matrícula escritos manualmente para visitas con duración acordada. Sustituye el plazo fijo para nuevos registros manuales; no cambia históricos ni permite reconocimiento automático de matrícula/identidad. Guardia accede al contacto durante visita abierta vigente; después, solo administración. Ver VISITAS_OPERATIVAS.md.

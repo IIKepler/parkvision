@@ -483,6 +483,19 @@ class LiveCamera(models.Model):
         constraints = [models.CheckConstraint(condition=models.Q(id=1), name="single_live_camera")]
 
 
+class MonitorCamera(models.Model):
+    """Additional viewing channels in the live monitor."""
+
+    SLOTS = (2, 3, 4)
+    slot = models.PositiveSmallIntegerField(primary_key=True)
+    endpoint = models.CharField(max_length=400)
+    active = models.BooleanField(default=False)
+    revision = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=models.Q(slot__in=(2, 3, 4)), name="monitor_camera_slots")]
+
+
 class LiveParkingZone(models.Model):
     camera = models.ForeignKey(LiveCamera, on_delete=models.PROTECT, related_name="zones")
     name = models.CharField(max_length=100)
@@ -548,3 +561,79 @@ class LiveExpiry(models.Model):
     reason = models.CharField(max_length=250)
     acknowledged_at = models.DateTimeField(null=True)
     acknowledged_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
+
+
+class OperationalVisit(models.Model):
+    """Manual server-clock entry. Private contact never belongs to a zone or track."""
+
+    declared_name = models.CharField(max_length=120)
+    phone = models.CharField(max_length=32)
+    plate = models.CharField(max_length=20)
+    duration_seconds = models.PositiveIntegerField()
+    started_at = models.DateTimeField(default=timezone_now, editable=False)
+    due_at = models.DateTimeField(editable=False, db_index=True)
+    registered_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    closed_at = models.DateTimeField(null=True, editable=False)
+    closed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT, related_name="operational_exits"
+    )
+
+    class Meta:
+        ordering = ["-pk"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(duration_seconds__gte=60, duration_seconds__lte=604800),
+                name="operational_visit_duration",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(due_at__gt=models.F("started_at")), name="operational_visit_due"
+            ),
+        ]
+
+
+class OperationalVisitExpiry(models.Model):
+    visit = models.OneToOneField(OperationalVisit, on_delete=models.PROTECT, related_name="expiry")
+    created_at = models.DateTimeField(default=timezone_now)
+    acknowledged_at = models.DateTimeField(null=True)
+    acknowledged_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT)
+
+
+class LiveMapPlacement(models.Model):
+    """Schematic placement only; never used for inference or historical evidence."""
+
+    zone = models.OneToOneField(
+        LiveParkingZone, on_delete=models.PROTECT, related_name="map_placement", null=True, blank=True
+    )
+    name = models.CharField(max_length=100, blank=True, default="")
+    is_visitor = models.BooleanField(default=False)
+    vertices = models.JSONField(default=list, blank=True)
+    x = models.FloatField()
+    y = models.FloatField()
+    width = models.FloatField()
+    height = models.FloatField()
+    angle = models.FloatField(default=0)
+    accessible = models.BooleanField(default=False)
+    revision = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(
+                    x__gte=0,
+                    x__lte=100,
+                    y__gte=0,
+                    y__lte=100,
+                    width__gte=2,
+                    width__lte=30,
+                    height__gte=2,
+                    height__lte=40,
+                    angle__gte=-180,
+                    angle__lte=180,
+                ),
+                name="live_map_normalized",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(accessible=False) | models.Q(is_visitor=False),
+                name="live_map_exclusive_kind",
+            ),
+        ]

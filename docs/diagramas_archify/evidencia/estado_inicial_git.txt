@@ -1,0 +1,61 @@
+ M README.md
+ M config/urls.py
+ M docs/ALCANCE.md
+ M docs/DECISIONES.md
+ M docs/ESTADO_PROYECTO.md
+ M docs/MONITOREO_MOSAICO_VIVO.md
+ M docs/TRAZABILIDAD.md
+ M docs/VALIDACION.md
+ M operations/live_state.py
+ M operations/live_views.py
+ M operations/live_worker.py
+ M operations/models.py
+ M operations/monitor_metrics.py
+ M operations/notification_reviews.py
+ M operations/notifications.py
+ M operations/tests/test_monitor_increment.py
+ M operations/zone_views.py
+ M scripts/verify_monitor_migration.py
+ M specs/008-vista-cenital-alertas/spec.md
+ M specs/013-operacion-vivo/plan.md
+ M specs/013-operacion-vivo/spec.md
+ M specs/013-operacion-vivo/tasks.md
+ M specs/013-operacion-vivo/validation.md
+ M specs/README.md
+ M static/js/live_monitor.js
+ M static/js/monitor_metrics.js
+ M static/js/notifications.js
+ M templates/base.html
+ M templates/operations/dashboard_metrics.html
+ M templates/operations/live_monitor.html
+ M templates/partials/notifications.html
+?? docs/MAPA_ESTACIONAMIENTO.md
+?? docs/VISITAS_OPERATIVAS.md
+?? docs/diagramas_archify/
+?? operations/live_map.py
+?? operations/live_zone_delete.py
+?? operations/management/commands/reset_live_zones.py
+?? operations/migrations/0015_operational_visits.py
+?? operations/migrations/0016_live_map_placement.py
+?? operations/migrations/0017_independent_map_spaces.py
+?? operations/migrations/0018_map_corner_vertices.py
+?? operations/operational_visit_views.py
+?? operations/operational_visits.py
+?? operations/tests/test_live_map.py
+?? operations/tests/test_live_schedule.py
+?? operations/tests/test_live_update.py
+?? operations/tests/test_live_workflow.py
+?? operations/tests/test_operational_visits.py
+?? scripts/check_dashboard_ui.py
+?? scripts/check_live_fluency_ui.py
+?? scripts/check_live_map_ui.py
+?? scripts/check_operational_visits_ui.py
+?? scripts/check_spatial_editor_ui.py
+?? static/css/dashboard.css
+?? static/css/live_map.css
+?? static/css/operational_visits.css
+?? static/js/live_map.js
+?? static/js/operational_visits.js
+?? templates/operations/live_map.html
+?? templates/operations/live_plazas.html
+?? templates/operations/operational_visits.html

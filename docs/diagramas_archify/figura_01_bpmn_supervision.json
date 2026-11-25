@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Figura 1 · proceso operativo (vista Archify complementaria)",
+    "output": "docs/diagramas_archify/revision_bpmn_20261120/archify_01/visor.html",
+    "quality_profile": "showcase",
+    "locale": "es",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "6a12563f2614ab9253e3e36ee679f1b995d53308",
+      "link_mode": "local-only"
+    }
+  },
+  "lanes": [
+    {
+      "id": "operation",
+      "label": "Secuencia operativa resumida"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "admin",
+      "lane": "operation",
+      "col": 0,
+      "type": "backend",
+      "label": "Configurar fuente",
+      "sublabel": "Cámara Android y zonas",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_views.py",
+          "line": 154,
+          "end_line": 190
+        }
+      ]
+    },
+    {
+      "id": "validate",
+      "lane": "operation",
+      "col": 1,
+      "type": "backend",
+      "label": "Validar permisos",
+      "sublabel": "Rol, endpoint y geometría",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_views.py",
+          "line": 154,
+          "end_line": 207
+        }
+      ]
+    },
+    {
+      "id": "capture",
+      "lane": "operation",
+      "col": 2,
+      "type": "backend",
+      "label": "Capturar MJPEG",
+      "sublabel": "HTTP privado autorizado",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_transport.py",
+          "line": 86,
+          "end_line": 139
+        }
+      ]
+    },
+    {
+      "id": "infer",
+      "lane": "operation",
+      "col": 3,
+      "type": "backend",
+      "label": "Inferir y evaluar",
+      "sublabel": "YOLO independiente; vigencia",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_worker.py",
+          "line": 309,
+          "end_line": 390
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "lane": "operation",
+      "col": 4,
+      "type": "backend",
+      "label": "Actualizar estados",
+      "sublabel": "Ocupación o hueco incierto",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_state.py",
+          "line": 165,
+          "end_line": 231
+        }
+      ]
+    },
+    {
+      "id": "human",
+      "lane": "operation",
+      "col": 5,
+      "type": "backend",
+      "label": "Revisar alertas",
+      "sublabel": "Decisión guardada en auditoría",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/notification_reviews.py",
+          "line": 58,
+          "end_line": 108
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge1",
+      "from": "admin",
+      "to": "validate"
+    },
+    {
+      "id": "edge2",
+      "from": "validate",
+      "to": "capture"
+    },
+    {
+      "id": "edge3",
+      "from": "capture",
+      "to": "infer"
+    },
+    {
+      "id": "edge4",
+      "from": "infer",
+      "to": "state"
+    },
+    {
+      "id": "edge5",
+      "from": "state",
+      "to": "human"
+    }
+  ],
+  "mainPath": [
+    "admin",
+    "validate",
+    "capture",
+    "infer",
+    "state",
+    "human"
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Fuente formal",
+      "items": [
+        "El SVG principal y el archivo .bpmn contienen eventos, compuertas y subprocesos.",
+        "Este renderer workflow de Archify no valida ni dibuja semántica BPMN 2.0.2."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Límite de evidencia",
+      "items": [
+        "Inspección estática de la copia local; sin pruebas de cámara, base de datos o rendimiento.",
+        "El soporte técnico futuro no se presenta como implementación."
+      ]
+    }
+  ]
+}

@@ -8,7 +8,16 @@ from django.views.decorators.http import require_GET
 
 from accounts.models import User
 
-from .models import AuditEvent, ParkingPlayback, ParkingZone, VideoAnalysis, VideoSource, VisitAlert
+from .models import (
+    AuditEvent,
+    OperationalVisit,
+    OperationalVisitExpiry,
+    ParkingPlayback,
+    ParkingZone,
+    VideoAnalysis,
+    VideoSource,
+    VisitAlert,
+)
 from .parking import snapshot
 from .parking_views import visible_expiries
 from .visits import visible_visits
@@ -78,14 +87,16 @@ def summary(user):
     pending = dict(
         presence=visible_alerts(user).filter(state="pending").count(),
         processing=processing_alerts(user).filter(acknowledged_at=None, resolved_at=None).count(),
-        visits=VisitAlert.objects.filter(visit__in=visible_visits(user), acknowledged_at=None).count(),
+        visits=VisitAlert.objects.filter(visit__in=visible_visits(user), acknowledged_at=None).count()
+        + OperationalVisitExpiry.objects.filter(acknowledged_at=None).count(),
         parking=visible_expiries(user).filter(acknowledged_at=None).count(),
     )
     data = dict(
         queried_at=timezone.now().isoformat(),
         cameras=cameras,
         pending=pending,
-        visits_open=visible_visits(user).filter(closed_ms=None).count(),
+        visits_open=visible_visits(user).filter(closed_ms=None).count()
+        + OperationalVisit.objects.filter(closed_at=None).count(),
     )
     # Live tables are added by the additive migration; no stream is opened here.
     from .live_state import overview

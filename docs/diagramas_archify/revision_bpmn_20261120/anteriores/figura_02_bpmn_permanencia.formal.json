@@ -1,0 +1,343 @@
+{
+  "figure": 2,
+  "title": "BPMN · Control de permanencia",
+  "height": 1490,
+  "subtitle": "Plazo desde started_at · un hueco mantiene incertidumbre y no identifica al vehículo",
+  "objects": [
+    {
+      "id": "start",
+      "kind": "startEvent",
+      "lane": 0,
+      "x": 114,
+      "y": 194,
+      "w": 42,
+      "h": 42,
+      "label": "Nueva evaluación"
+    },
+    {
+      "id": "state",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 240.0,
+      "y": 162.0,
+      "w": 180,
+      "h": 106,
+      "label": "Obtener estado de plaza",
+      "proposed": false
+    },
+    {
+      "id": "fresh",
+      "kind": "exclusiveGateway",
+      "lane": 0,
+      "x": 522,
+      "y": 176,
+      "w": 86,
+      "h": 78,
+      "label": "¿Muestra vigente?"
+    },
+    {
+      "id": "confirm",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 715.0,
+      "y": 162.0,
+      "w": 230,
+      "h": 106,
+      "label": "Confirmar ocupado ≥2 s; libre ≥3 s",
+      "proposed": false
+    },
+    {
+      "id": "stay",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 1015.0,
+      "y": 162.0,
+      "w": 270,
+      "h": 106,
+      "label": "Abrir o actualizar estancia; cerrar si libre",
+      "proposed": false
+    },
+    {
+      "id": "gap",
+      "kind": "serviceTask",
+      "lane": 0,
+      "x": 437.5,
+      "y": 385.0,
+      "w": 255,
+      "h": 120,
+      "label": "Sin observación; conservar estancia incierta",
+      "proposed": false
+    },
+    {
+      "id": "evaluate",
+      "kind": "subProcess",
+      "lane": 0,
+      "x": 1025.0,
+      "y": 392.0,
+      "w": 250,
+      "h": 106,
+      "label": "Evaluar permanencia",
+      "proposed": false
+    },
+    {
+      "id": "alert",
+      "kind": "exclusiveGateway",
+      "lane": 1,
+      "x": 1107,
+      "y": 596,
+      "w": 86,
+      "h": 78,
+      "label": "¿Aviso registrado?"
+    },
+    {
+      "id": "noalert",
+      "kind": "endEvent",
+      "lane": 1,
+      "x": 829,
+      "y": 614,
+      "w": 42,
+      "h": 42,
+      "label": "Sin nuevo aviso"
+    },
+    {
+      "id": "review2",
+      "kind": "subProcess",
+      "lane": 2,
+      "x": 1025.0,
+      "y": 757.0,
+      "w": 250,
+      "h": 106,
+      "label": "Revisar alerta y continuidad",
+      "proposed": false
+    },
+    {
+      "id": "end",
+      "kind": "endEvent",
+      "lane": 2,
+      "x": 809,
+      "y": 789,
+      "w": 42,
+      "h": 42,
+      "label": "Decisión registrada"
+    }
+  ],
+  "relations": [
+    {
+      "source": "start",
+      "target": "state",
+      "label": "",
+      "points": [
+        [
+          156,
+          215.0
+        ],
+        [
+          240.0,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "state",
+      "target": "fresh",
+      "label": "",
+      "points": [
+        [
+          420.0,
+          215.0
+        ],
+        [
+          522,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "fresh",
+      "target": "confirm",
+      "label": "Sí",
+      "points": [
+        [
+          608,
+          215.0
+        ],
+        [
+          715.0,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "confirm",
+      "target": "stay",
+      "label": "",
+      "points": [
+        [
+          945.0,
+          215.0
+        ],
+        [
+          1015.0,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "stay",
+      "target": "evaluate",
+      "label": "",
+      "points": [
+        [
+          1150.0,
+          268.0
+        ],
+        [
+          1150.0,
+          392.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "fresh",
+      "target": "gap",
+      "label": "No",
+      "points": [
+        [
+          565.0,
+          254
+        ],
+        [
+          565.0,
+          385.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "gap",
+      "target": "evaluate",
+      "label": "Evaluar también el plazo",
+      "points": [
+        [
+          692.5,
+          445.0
+        ],
+        [
+          1025.0,
+          445.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "evaluate",
+      "target": "alert",
+      "label": "",
+      "points": [
+        [
+          1275,
+          445
+        ],
+        [
+          1340,
+          445
+        ],
+        [
+          1340,
+          635
+        ],
+        [
+          1193,
+          635
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "alert",
+      "target": "noalert",
+      "label": "No",
+      "points": [
+        [
+          1107,
+          635.0
+        ],
+        [
+          871,
+          635.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "alert",
+      "target": "review2",
+      "label": "Sí",
+      "points": [
+        [
+          1150.0,
+          674
+        ],
+        [
+          1150.0,
+          757.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "review2",
+      "target": "end",
+      "label": "",
+      "points": [
+        [
+          1025.0,
+          810.0
+        ],
+        [
+          851,
+          810.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    }
+  ],
+  "subprocess_details": [
+    {
+      "id": "evaluate",
+      "title": "Subproceso [+] · evaluación automática de permanencia",
+      "steps": [
+        "Recorrer estancias abiertas con límite",
+        "Comparar ahora ≥ inicio + límite",
+        "Vencido: crear LiveExpiry único; motivo según incertidumbre"
+      ],
+      "proposed": false
+    },
+    {
+      "id": "review2",
+      "title": "Subproceso [+] · decisión humana implementada",
+      "steps": [
+        "Consultar historial; comprobar posibles cambios de vehículo",
+        "Confirmar o descartar con motivo",
+        "Guardar decisión; reconocer aviso sin cerrar estancia"
+      ],
+      "proposed": false
+    }
+  ]
+}

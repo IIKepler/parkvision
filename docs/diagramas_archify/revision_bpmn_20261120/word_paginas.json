@@ -1,0 +1,20 @@
+[
+  {
+    "page": 1,
+    "width": 792.0,
+    "height": 612.0,
+    "caption": " \nFigura 1. Proceso BPMN de supervisión de ocupación. Fuente: elaboración propia a partir del código de ParkVision y BPMN 2.0.2. Los subprocesos [+] se detallan en el modelo y \nel visor. \n \n"
+  },
+  {
+    "page": 2,
+    "width": 792.0,
+    "height": 612.0,
+    "caption": " \nFigura 2. Proceso BPMN de control de permanencia y revisión humana. Fuente: elaboración propia a partir del código de ParkVision y BPMN 2.0.2. Los subprocesos [+] se detallan \nen el modelo y el visor. \n \n"
+  },
+  {
+    "page": 3,
+    "width": 792.0,
+    "height": 612.0,
+    "caption": " \nFigura 3. Proceso BPMN de atención de fallas y recuperación. Fuente: elaboración propia a partir del código de ParkVision y BPMN 2.0.2. El soporte del tercer carril es propuesto. \n"
+  }
+]

@@ -70,6 +70,11 @@ def notification_feed(request):
     # POST + CSRF: checking also records newly observed processing incidents.
     observe_processing(request.user)
     observe_visits(request.user)
+    from .models import OperationalVisitExpiry
+    from .operational_visits import observe
+
+    observe()
+    operational = OperationalVisitExpiry.objects.filter(acknowledged_at=None)
     presence = visible_alerts(request.user).filter(state="pending")
     technical = processing_alerts(request.user).filter(acknowledged_at=None, resolved_at=None)
     visits = VisitAlert.objects.filter(visit__in=visible_visits(request.user), acknowledged_at=None)
@@ -150,6 +155,20 @@ def notification_feed(request):
         )
         for a in live.order_by("-pk")[:20]
     )
+    items.extend(
+        dict(
+            id=f"operational-{a.pk}",
+            title="Plazo de visita alcanzado",
+            reason="Sin salida confirmada. Requiere revisión del guardia.",
+            source="Registro manual",
+            zone="",
+            created_at=a.created_at.isoformat(),
+            detail=f"Visita #{a.visit_id} · hora del servidor",
+            sound=False,
+            url=reverse("visit_list"),
+        )
+        for a in operational.order_by("-pk")[:20]
+    )
     items.sort(key=lambda item: item["created_at"], reverse=True)
     from .notification_reviews import decorate
 
@@ -157,7 +176,12 @@ def notification_feed(request):
     return JsonResponse(
         {
             "items": items,
-            "total": presence.count() + technical.count() + visits.count() + parking.count() + live.count(),
+            "total": presence.count()
+            + technical.count()
+            + visits.count()
+            + parking.count()
+            + live.count()
+            + operational.count(),
         }
     )
 

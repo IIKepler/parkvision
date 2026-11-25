@@ -1,22 +1,32 @@
+import base64
 import json
 from datetime import datetime
 from datetime import timezone as utc
 
 from django.contrib.auth.decorators import login_required
 from django.core import signing
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.http import Http404, HttpResponse, JsonResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from accounts.models import User
+from accounts.permissions import administrator_required
 
 from .live_state import fresh, gap, image_path, payload, preview_path, preview_payload, zone_snapshot
-from .live_transport import validate_endpoint
-from .models import AuditEvent, Installation, LiveCamera, LiveExpiry, LiveParkingZone, LiveSession
+from .live_transport import MAX_JPEG, camera_input, validate_endpoint
+from .models import (
+    AuditEvent,
+    Installation,
+    LiveCamera,
+    LiveExpiry,
+    LiveParkingZone,
+    LiveSession,
+    MonitorCamera,
+)
 from .zone_geometry import polygon_from_vertices
 
 
@@ -34,10 +44,46 @@ def camera_for(user):
     return query if user.is_administrator else query.filter(is_enabled=True)
 
 
+def monitor_inventory(user):
+    camera = camera_for(user).first()
+    channels = list(MonitorCamera.objects.order_by("slot"))
+    occupied = {channel.slot for channel in channels}
+    available = next((slot for slot in MonitorCamera.SLOTS if slot not in occupied), None)
+    return camera, channels, 1 if camera is None else available
+
+
 @login_required
-@require_GET
+@require_http_methods(["GET", "POST"])
 def monitor(request):
-    camera = camera_for(request.user).first()
+    error = ""
+    status = 200
+    if request.method == "POST":
+        with transaction.atomic():
+            Installation.objects.select_for_update().get(pk=1)
+            actor = get_object_or_404(User, pk=request.user.pk, is_active=True)
+            if not actor.is_administrator:
+                raise PermissionDenied
+            camera, channels, slot = monitor_inventory(actor)
+            if slot is None or str(slot) != request.POST.get("slot"):
+                error = "La lista de cámaras ha cambiado. Revisa el mosaico antes de añadir otra."
+                status = 409
+            else:
+                try:
+                    endpoint = camera_input(request.POST.get("endpoint"))
+                    if (camera and camera.endpoint == endpoint) or any(c.endpoint == endpoint for c in channels):
+                        raise ValueError("Esta dirección ya está configurada en otra cámara.")
+                except ValueError as exc:
+                    error, status = str(exc), 400
+                else:
+                    if slot == 1:
+                        LiveCamera.objects.create(id=1, name="Cámara 1", endpoint=endpoint)
+                    else:
+                        MonitorCamera.objects.create(slot=slot, endpoint=endpoint)
+                    AuditEvent.objects.create(actor=actor, action=AuditEvent.Action.LIVE_CHANGED,
+                                              details={"action": "add", "monitor_slot": slot})
+                    return redirect("live_monitor")
+    else:
+        camera, channels, slot = monitor_inventory(request.user)
     return render(
         request,
         "operations/live_monitor.html",
@@ -45,8 +91,26 @@ def monitor(request):
             title="Cámara en vivo",
             nav="monitoring",
             camera=camera,
+            monitor_slots=channels,
+            next_slot=slot,
+            add_error=error,
+            entered_endpoint=request.POST.get("endpoint", ""),
             live_zones=camera.zones.order_by("pk") if camera else [],
             live_alerts=visible_alerts(request.user).filter(acknowledged_at=None)[:20],
+        ),
+        status=status,
+    )
+
+
+@administrator_required
+@require_GET
+def plazas(request):
+    return render(
+        request,
+        "operations/live_plazas.html",
+        dict(
+            title="Plazas",
+            nav="plazas",
         ),
     )
 
@@ -55,7 +119,32 @@ def monitor(request):
 @require_GET
 def state(request):
     camera = camera_for(request.user).first()
-    return JsonResponse({"camera": payload(camera) if camera else None})
+    data = payload(camera) if camera else None
+    response = {"camera": data}
+    if request.GET.get("with_frame") == "1":
+        response["frame"] = None
+        if data:
+            snapshot = (
+                data if data["desired"] == "running" and data["observed"] else data.get("preview") or data
+            )
+            kind = "preview" if snapshot.get("is_preview") else "analysis"
+            key = f"{kind}:{snapshot['generation']}/{snapshot['image_seq']}"
+            if snapshot["image_fresh"] and request.GET.get("after") != key:
+                path = (preview_path if kind == "preview" else image_path)(
+                    snapshot["generation"], snapshot["image_seq"]
+                )
+                try:
+                    info = path.stat()
+                    if 0 < info.st_size <= MAX_JPEG and fresh(
+                        datetime.fromtimestamp(info.st_mtime, utc.utc), timezone.now()
+                    ):
+                        with path.open("rb") as stream:
+                            jpeg = stream.read(MAX_JPEG + 1)
+                        if 0 < len(jpeg) <= MAX_JPEG:
+                            response["frame"] = {"key": key, "jpeg": base64.b64encode(jpeg).decode("ascii")}
+                except OSError:
+                    pass
+    return JsonResponse(response)
 
 
 @login_required
@@ -120,7 +209,7 @@ def control(request):
             Installation.objects.select_for_update().get(pk=1)
             actor = get_object_or_404(User, pk=request.user.pk, is_active=True)
             action = data.get("action")
-            if action in {"configure", "probe", "zone"} and not actor.is_administrator:
+            if action in {"configure", "probe", "zone", "delete_zone"} and not actor.is_administrator:
                 return JsonResponse(
                     {"error": "Solo administración puede configurar la cámara y sus zonas."}, status=403
                 )
@@ -141,7 +230,7 @@ def control(request):
                 name = str(data.get("name", "")).strip()
                 if not name or len(name) > 120 or type(data.get("enabled")) is not bool:
                     raise ValueError("Nombre o habilitación inválidos.")
-                camera.endpoint = validate_endpoint(data.get("endpoint"))
+                camera.endpoint = camera_input(data.get("endpoint"))
                 camera.name, camera.is_enabled = name, data["enabled"]
                 camera.revision += 1
                 camera.generation += 1
@@ -161,8 +250,6 @@ def control(request):
                     camera.requested_at = now
                     if action == "start":
                         zones = zone_snapshot(camera)
-                        if not zones:
-                            raise ValueError("Configura al menos una plaza para iniciar la detección.")
                         LiveSession.objects.create(
                             camera=camera, generation=camera.generation, created_by=actor, zones=zones
                         )
@@ -170,6 +257,16 @@ def control(request):
                     finish(camera, now)
                     camera.desired, camera.status, camera.reason = "stopped", "Detenida", ""
                     camera.generation += 1
+                elif action == "delete_zone":
+                    if camera.desired == "running":
+                        raise ValueError("Detén el análisis antes de eliminar una plaza.")
+                    if data.get("confirmed") is not True:
+                        raise ValueError("Confirma el borrado de la plaza y su historial.")
+                    from .live_zone_delete import delete_zone
+
+                    zone = get_object_or_404(LiveParkingZone, pk=data.get("zone"), camera=camera)
+                    delete_zone(zone, actor)
+                    camera.revision += 1
                 elif action in {"zone", "limit"}:
                     if camera.desired == "running":
                         raise ValueError("Detén el monitoreo antes de cambiar la configuración de una plaza.")
@@ -211,6 +308,19 @@ def control(request):
                         zone.is_enabled, zone.is_visitor = data["enabled"], data["visitor"]
                     zone.revision += 1
                     zone.save()
+                    if action == "zone" and "accessible" in data:
+                        from .models import LiveMapPlacement
+
+                        if type(data["accessible"]) is not bool or (data["accessible"] and zone.is_visitor):
+                            raise ValueError("Elige visita o accesible, sin marcar ambos tipos.")
+                        placement = LiveMapPlacement.objects.filter(zone=zone).first()
+                        if placement:
+                            placement.accessible = data["accessible"]
+                            placement.save(update_fields=["accessible"])
+                        elif data["accessible"]:
+                            LiveMapPlacement.objects.create(
+                                zone=zone, x=10, y=10, width=10, height=20, accessible=True
+                            )
                     camera.revision += 1
                 else:
                     raise ValueError("Acción no disponible.")

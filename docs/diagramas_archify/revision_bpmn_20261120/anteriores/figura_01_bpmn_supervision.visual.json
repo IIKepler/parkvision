@@ -1,0 +1,234 @@
+{
+  "figure": 1,
+  "title": "Supervisión de ocupación · cámara en vivo",
+  "width": 1440,
+  "height": 790,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [
+    {
+      "id": "config",
+      "x": 90,
+      "y": 218,
+      "w": 220,
+      "h": 76,
+      "title": "Configurar cámara",
+      "subtitle": "Android MJPEG y zonas",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "valid",
+      "x": 345,
+      "y": 218,
+      "w": 220,
+      "h": 76,
+      "title": "Validar ajustes",
+      "subtitle": "Rol, URL y zonas",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "capture",
+      "x": 345,
+      "y": 373,
+      "w": 220,
+      "h": 76,
+      "title": "Capturar fotogramas",
+      "subtitle": "HTTP MJPEG / LAN",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "yolo",
+      "x": 600,
+      "y": 373,
+      "w": 220,
+      "h": 76,
+      "title": "Ejecutar YOLO",
+      "subtitle": "Proceso fuera de Django",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "zones",
+      "x": 855,
+      "y": 373,
+      "w": 220,
+      "h": 76,
+      "title": "Evaluar zonas",
+      "subtitle": "Muestras y confirmación",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "fresh",
+      "x": 1110,
+      "y": 373,
+      "w": 220,
+      "h": 76,
+      "title": "Comprobar vigencia",
+      "subtitle": "Imagen e inferencia <3 s",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "state",
+      "x": 1110,
+      "y": 534,
+      "w": 220,
+      "h": 76,
+      "title": "Publicar estado",
+      "subtitle": "Válido o Sin observación",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "review",
+      "x": 855,
+      "y": 534,
+      "w": 220,
+      "h": 82,
+      "title": "Revisar avisos",
+      "subtitle": "Decisión humana; auditoría",
+      "proposed": false,
+      "component": false,
+      "subprocess": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "config",
+      "target": "valid",
+      "label": "",
+      "points": [
+        [
+          310,
+          256.0
+        ],
+        [
+          345,
+          256.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "valid",
+      "target": "capture",
+      "label": "",
+      "points": [
+        [
+          455.0,
+          294
+        ],
+        [
+          455.0,
+          373
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "capture",
+      "target": "yolo",
+      "label": "",
+      "points": [
+        [
+          565,
+          411.0
+        ],
+        [
+          600,
+          411.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "yolo",
+      "target": "zones",
+      "label": "",
+      "points": [
+        [
+          820,
+          411.0
+        ],
+        [
+          855,
+          411.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "zones",
+      "target": "fresh",
+      "label": "",
+      "points": [
+        [
+          1075,
+          411.0
+        ],
+        [
+          1110,
+          411.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "fresh",
+      "target": "state",
+      "label": "",
+      "points": [
+        [
+          1220.0,
+          449
+        ],
+        [
+          1220.0,
+          534
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "state",
+      "target": "review",
+      "label": "",
+      "points": [
+        [
+          1220.0,
+          610
+        ],
+        [
+          1220.0,
+          572.0
+        ],
+        [
+          965.0,
+          572.0
+        ],
+        [
+          965.0,
+          534
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    }
+  ]
+}

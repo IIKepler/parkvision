@@ -1,0 +1,64 @@
+ParkVision — diagramas técnicos del capítulo III
+Entrega documental del 20 de noviembre de 2026
+
+Abrir indice.html para recorrer las nueve figuras.
+Abrir entrega_revision.html para la matriz de cambios, evidencia, limitaciones,
+pies de figura y párrafos de reemplazo de las secciones 3.1 a 3.7.
+
+Cada figura conserva:
+  .svg       Lámina vectorial editable para Word e impresión.
+  .png       Exportación de 4.200 píxeles de ancho.
+  .html      Lector independiente de la lámina formal.
+  .json      Fuente tipada del visor Archify complementario.
+  .bpmn      Modelo BPMN 2.0 con DI, en las figuras 1, 2 y 3.
+
+Archify no tiene renderizadores nativos de BPMN, casos de uso UML ni ER.
+Sus JSON/HTML complementarios conservan las responsabilidades verificadas.
+Las láminas principales añaden la notación técnica solicitada. El código de
+edición está en fuentes/generar.py; fuentes/*.formal.json es el inventario
+de objetos producido por ese código. No es una entrada del CLI de Archify.
+Editar SVG o BPMN es posible sin ejecutar la aplicación ParkVision.
+
+laminas_carta.docx es una copia nueva: nueve páginas carta, imágenes a 17 cm
+de ancho y pies de figura. Su exportación PDF se realizó con Word nativo.
+No se modificó el informe original. originales/ conserva las figuras previas
+y las copias documentales utilizadas para comparación.
+
+diccionario_datos.md y diccionario_datos.csv contienen 30 tablas y 264 campos,
+incluidas las intermedias de accounts y operations. El origen es el estado de
+migraciones hasta operations 0018; no se consultó el catálogo SQL operativo.
+
+evidencia/validacion_entrega.json registra los controles y huellas de entrega.
+archify/01–09 conserva las entregas verificadas, recibos showcase 9/9 y
+comprobaciones de navegador. La revisión perceptual de las láminas formales
+y de las nueve páginas carta es independiente del control del visor Archify.
+Los BPMN pasan los cinco esquemas XSD oficiales conservados en evidencia/xsd.
+
+La copia de trabajo tenía cambios locales antes de comenzar. HEAD original:
+2c8abc0736dfec05418179d5536e6b8edb298101
+Snapshot documental de los archivos inspeccionados:
+6a12563f2614ab9253e3e36ee679f1b995d53308
+El segundo identificador no es un commit publicado del proyecto.
+evidencia/snapshot_codigo.bundle conserva ese snapshot Git reproducible;
+puede clonarse en una carpeta nueva con git clone. fuentes_manifest.json
+registra rutas y hashes de la copia de trabajo y de los documentos originales.
+Para volver a ejecutar Archify, utilizar --repo-root con ese snapshot y los
+comandos finalize completos conservados en cada recibo, ajustando solo las
+rutas de ubicación. No presentar los cambios locales como bytes del HEAD
+original. No se hicieron commits ni cambios funcionales en ParkVision.
+
+Alcance de la verificación: documentación y análisis estático, no pruebas
+funcionales, cámara física, medición de precisión/carga ni despliegue.
+Una cámara Android MJPEG está implementada; cuatro cámaras IP, RTSP/ONVIF,
+servidor dedicado Ubuntu 24.04 LTS, soporte con tickets y consulta remota
+segura permanecen como propuestas o pendientes de validación.
+
+El plazo de LiveStay puede vencer durante un hueco. La incertidumbre queda
+registrada y no se garantiza que el vehículo sea el mismo tras el corte.
+OperationalVisit es un registro manual independiente; su matrícula declarada
+no proviene de reconocimiento de imágenes ni crea una autorización automática.
+
+Se usaron los comentarios del docente y el criterio de tres procesos con
+subprocesos transcrito por el usuario. No se localizó la rúbrica específica
+del capítulo; no se declara aceptación docente ni cumplimiento integral de
+una rúbrica no disponible.

@@ -1,0 +1,110 @@
+[
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 790
+    },
+    "texts": 28,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 11,
+    "figure": "figura_01_bpmn_supervision"
+  },
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 660
+    },
+    "texts": 22,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 11,
+    "figure": "figura_02_bpmn_permanencia"
+  },
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 820
+    },
+    "texts": 36,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 11,
+    "figure": "figura_03_bpmn_fallas"
+  },
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 930
+    },
+    "texts": 19,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 14,
+    "figure": "figura_04_uml_casos_uso"
+  },
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 790
+    },
+    "texts": 31,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 15.5,
+    "figure": "figura_05_uml_componentes"
+  },
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 930
+    },
+    "texts": 43,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 15.5,
+    "figure": "figura_06_modelo_datos"
+  },
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 790
+    },
+    "texts": 36,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 15.5,
+    "figure": "figura_07_topologia_comunicaciones"
+  },
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 820
+    },
+    "texts": 35,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 15.5,
+    "figure": "figura_08_infraestructura"
+  },
+  {
+    "viewBox": {
+      "width": 1440,
+      "height": 710
+    },
+    "texts": 33,
+    "outside": [],
+    "overlaps": [],
+    "outsideBoxes": [],
+    "minFont": 15.5,
+    "figure": "figura_09_arquitectura"
+  }
+]

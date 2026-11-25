@@ -1,0 +1,519 @@
+{
+  "figure": 1,
+  "title": "BPMN · Supervisión de ocupación",
+  "height": 1180,
+  "subtitle": "Una cámara Android MJPEG local · tareas humanas y automáticas separadas",
+  "objects": [
+    {
+      "id": "start",
+      "kind": "startEvent",
+      "lane": 0,
+      "x": 119,
+      "y": 174,
+      "w": 42,
+      "h": 42,
+      "label": "Inicio"
+    },
+    {
+      "id": "configure",
+      "kind": "userTask",
+      "lane": 0,
+      "x": 250.0,
+      "y": 142.0,
+      "w": 190,
+      "h": 106,
+      "label": "Configurar cámara y zonas",
+      "proposed": false
+    },
+    {
+      "id": "validate",
+      "kind": "serviceTask",
+      "lane": 1,
+      "x": 250.0,
+      "y": 322.0,
+      "w": 190,
+      "h": 106,
+      "label": "Validar rol, endpoint y geometría",
+      "proposed": false
+    },
+    {
+      "id": "valid",
+      "kind": "exclusiveGateway",
+      "lane": 1,
+      "x": 547,
+      "y": 336,
+      "w": 86,
+      "h": 78,
+      "label": "¿Válida?"
+    },
+    {
+      "id": "correct",
+      "kind": "userTask",
+      "lane": 0,
+      "x": 502.5,
+      "y": 142.0,
+      "w": 175,
+      "h": 106,
+      "label": "Corregir datos",
+      "proposed": false
+    },
+    {
+      "id": "capture",
+      "kind": "serviceTask",
+      "lane": 2,
+      "x": 500.0,
+      "y": 592.0,
+      "w": 180,
+      "h": 106,
+      "label": "Recibir fotogramas MJPEG",
+      "proposed": false
+    },
+    {
+      "id": "yolo",
+      "kind": "serviceTask",
+      "lane": 2,
+      "x": 727.5,
+      "y": 592.0,
+      "w": 175,
+      "h": 106,
+      "label": "Ejecutar YOLO local",
+      "proposed": false
+    },
+    {
+      "id": "zones",
+      "kind": "serviceTask",
+      "lane": 2,
+      "x": 955.0,
+      "y": 592.0,
+      "w": 190,
+      "h": 106,
+      "label": "Evaluar zonas y confirmaciones",
+      "proposed": false
+    },
+    {
+      "id": "fresh",
+      "kind": "exclusiveGateway",
+      "lane": 1,
+      "x": 1007,
+      "y": 336,
+      "w": 86,
+      "h": 78,
+      "label": "¿Observación vigente?"
+    },
+    {
+      "id": "persist",
+      "kind": "serviceTask",
+      "lane": 1,
+      "x": 1150.0,
+      "y": 322.0,
+      "w": 180,
+      "h": 106,
+      "label": "Actualizar estados y eventos",
+      "proposed": false
+    },
+    {
+      "id": "unknown",
+      "kind": "serviceTask",
+      "lane": 1,
+      "x": 725.0,
+      "y": 440.0,
+      "w": 210,
+      "h": 100,
+      "label": "Sin observación; abrir hueco",
+      "proposed": false
+    },
+    {
+      "id": "present",
+      "kind": "userTask",
+      "lane": 3,
+      "x": 1150.0,
+      "y": 757.0,
+      "w": 180,
+      "h": 106,
+      "label": "Consultar panel autenticado",
+      "proposed": false
+    },
+    {
+      "id": "has_alert",
+      "kind": "exclusiveGateway",
+      "lane": 3,
+      "x": 1007,
+      "y": 771,
+      "w": 86,
+      "h": 78,
+      "label": "¿Hay avisos?"
+    },
+    {
+      "id": "review",
+      "kind": "subProcess",
+      "lane": 3,
+      "x": 707.5,
+      "y": 757.0,
+      "w": 225,
+      "h": 106,
+      "label": "Revisar avisos",
+      "proposed": false
+    },
+    {
+      "id": "end",
+      "kind": "endEvent",
+      "lane": 3,
+      "x": 579,
+      "y": 789,
+      "w": 42,
+      "h": 42,
+      "label": "Ciclo revisado"
+    }
+  ],
+  "relations": [
+    {
+      "source": "start",
+      "target": "configure",
+      "label": "",
+      "points": [
+        [
+          161,
+          195.0
+        ],
+        [
+          250.0,
+          195.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "configure",
+      "target": "validate",
+      "label": "",
+      "points": [
+        [
+          345.0,
+          248.0
+        ],
+        [
+          345.0,
+          322.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "validate",
+      "target": "valid",
+      "label": "",
+      "points": [
+        [
+          440.0,
+          375.0
+        ],
+        [
+          547,
+          375.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "valid",
+      "target": "correct",
+      "label": "No",
+      "points": [
+        [
+          547,
+          375
+        ],
+        [
+          485,
+          375
+        ],
+        [
+          485,
+          195
+        ],
+        [
+          502.5,
+          195
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "correct",
+      "target": "configure",
+      "label": "",
+      "points": [
+        [
+          502.5,
+          195
+        ],
+        [
+          440,
+          195
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "valid",
+      "target": "capture",
+      "label": "Sí",
+      "points": [
+        [
+          590.0,
+          414
+        ],
+        [
+          590.0,
+          592.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "capture",
+      "target": "yolo",
+      "label": "",
+      "points": [
+        [
+          680.0,
+          645.0
+        ],
+        [
+          727.5,
+          645.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "yolo",
+      "target": "zones",
+      "label": "",
+      "points": [
+        [
+          902.5,
+          645.0
+        ],
+        [
+          955.0,
+          645.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "zones",
+      "target": "fresh",
+      "label": "",
+      "points": [
+        [
+          1050,
+          592
+        ],
+        [
+          1050,
+          414
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "fresh",
+      "target": "persist",
+      "label": "Sí",
+      "points": [
+        [
+          1093,
+          375.0
+        ],
+        [
+          1150.0,
+          375.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "fresh",
+      "target": "unknown",
+      "label": "No",
+      "points": [
+        [
+          1007,
+          375
+        ],
+        [
+          970,
+          375
+        ],
+        [
+          970,
+          490
+        ],
+        [
+          935,
+          490
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "persist",
+      "target": "present",
+      "label": "",
+      "points": [
+        [
+          1240,
+          428
+        ],
+        [
+          1350,
+          428
+        ],
+        [
+          1350,
+          810
+        ],
+        [
+          1330,
+          810
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "unknown",
+      "target": "present",
+      "label": "",
+      "points": [
+        [
+          725,
+          490
+        ],
+        [
+          705,
+          490
+        ],
+        [
+          705,
+          746
+        ],
+        [
+          1240,
+          746
+        ],
+        [
+          1240,
+          757
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "present",
+      "target": "has_alert",
+      "label": "",
+      "points": [
+        [
+          1150.0,
+          810.0
+        ],
+        [
+          1093,
+          810.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "has_alert",
+      "target": "review",
+      "label": "Sí",
+      "points": [
+        [
+          1007,
+          810.0
+        ],
+        [
+          932.5,
+          810.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "review",
+      "target": "end",
+      "label": "",
+      "points": [
+        [
+          707.5,
+          810.0
+        ],
+        [
+          621,
+          810.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "has_alert",
+      "target": "end",
+      "label": "No",
+      "points": [
+        [
+          1050,
+          849
+        ],
+        [
+          1050,
+          900
+        ],
+        [
+          470,
+          900
+        ],
+        [
+          470,
+          810
+        ],
+        [
+          579,
+          810
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    }
+  ],
+  "subprocess_details": [
+    {
+      "id": "review",
+      "title": "Subproceso [+] · revisión humana implementada",
+      "steps": [
+        "Consultar evidencia e historial",
+        "Confirmar o descartar; aportar motivo",
+        "Guardar decisión en AuditEvent"
+      ],
+      "proposed": false
+    }
+  ]
+}

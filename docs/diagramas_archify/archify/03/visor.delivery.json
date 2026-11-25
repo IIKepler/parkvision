@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "1dcf6bdd-3d5e-47b6-a441-b72427a5ef12",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\docs\\diagramas_archify\\figura_03_bpmn_fallas.json",
+  "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\03\\visor.html",
+  "specification": {
+    "sha256": "cfb2b16e0fd1d7b4fc2b78bf9980aa35cba6aa993ccdd49fdd83ed9ac9577984",
+    "bytes": 3921
+  },
+  "artifact": {
+    "sha256": "d190dd0cd9fb6bdc5b6eb4e94738c00a8dd15357e250f54af587ae8728487a07",
+    "bytes": 751030
+  }
+}

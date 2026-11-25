@@ -1,0 +1,342 @@
+{
+  "figure": 9,
+  "title": "Arquitectura lógica de ParkVision",
+  "height": 1470,
+  "subtitle": "Ruta lógica actual · ampliación física y multicámara diferenciadas como propuestas",
+  "objects": [
+    {
+      "id": "camera",
+      "kind": "box",
+      "x": 525,
+      "y": 145,
+      "w": 440,
+      "h": 100,
+      "label": "Android autorizado",
+      "sublabel": "MJPEG HTTP en LAN",
+      "proposed": false
+    },
+    {
+      "id": "capture",
+      "kind": "box",
+      "x": 525,
+      "y": 305,
+      "w": 440,
+      "h": 100,
+      "label": "live_transport.capture()",
+      "sublabel": "JPEG; secuencia; fecha de recepción",
+      "proposed": false
+    },
+    {
+      "id": "infer",
+      "kind": "box",
+      "x": 525,
+      "y": 465,
+      "w": 440,
+      "h": 100,
+      "label": "Inferencia YOLO local",
+      "sublabel": "live_transport.infer → LocalDetector",
+      "proposed": false
+    },
+    {
+      "id": "rules",
+      "kind": "box",
+      "x": 525,
+      "y": 625,
+      "w": 440,
+      "h": 100,
+      "label": "Ocupación y permanencia",
+      "sublabel": "live_state: observe / gap / check_expiries",
+      "proposed": false
+    },
+    {
+      "id": "pg",
+      "kind": "box",
+      "x": 525,
+      "y": 785,
+      "w": 440,
+      "h": 100,
+      "label": "PostgreSQL local",
+      "sublabel": "Live*; usuarios; AuditEvent",
+      "proposed": false
+    },
+    {
+      "id": "django",
+      "kind": "box",
+      "x": 525,
+      "y": 945,
+      "w": 440,
+      "h": 100,
+      "label": "Django · vistas y permisos",
+      "sublabel": "Estado, imagen vigente y avisos",
+      "proposed": false
+    },
+    {
+      "id": "user",
+      "kind": "box",
+      "x": 525,
+      "y": 1105,
+      "w": 440,
+      "h": 100,
+      "label": "Administrador / Guardia",
+      "sublabel": "Navegador; revisión y decisión humana",
+      "proposed": false
+    },
+    {
+      "id": "future",
+      "kind": "box",
+      "x": 1030,
+      "y": 145,
+      "w": 305,
+      "h": 100,
+      "label": "Cámaras IP ×4",
+      "sublabel": "RTSP/ONVIF propuesto",
+      "proposed": true
+    },
+    {
+      "id": "preview",
+      "kind": "box",
+      "x": 1030,
+      "y": 465,
+      "w": 305,
+      "h": 100,
+      "label": "Caché JPEG/JSON",
+      "sublabel": "Vista previa ≠ inferencia",
+      "proposed": false
+    },
+    {
+      "id": "manual",
+      "kind": "box",
+      "x": 1030,
+      "y": 785,
+      "w": 305,
+      "h": 100,
+      "label": "Visitas operativas",
+      "sublabel": "Declaración manual separada",
+      "proposed": false
+    },
+    {
+      "id": "remote",
+      "kind": "box",
+      "x": 1030,
+      "y": 1105,
+      "w": 305,
+      "h": 100,
+      "label": "Consulta remota",
+      "sublabel": "Opcional; por diseñar",
+      "proposed": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "camera",
+      "target": "capture",
+      "label": "",
+      "points": [
+        [
+          745.0,
+          245
+        ],
+        [
+          745.0,
+          305
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "capture",
+      "target": "infer",
+      "label": "",
+      "points": [
+        [
+          745.0,
+          405
+        ],
+        [
+          745.0,
+          465
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "infer",
+      "target": "rules",
+      "label": "",
+      "points": [
+        [
+          745.0,
+          565
+        ],
+        [
+          745.0,
+          625
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "rules",
+      "target": "pg",
+      "label": "",
+      "points": [
+        [
+          745.0,
+          725
+        ],
+        [
+          745.0,
+          785
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "pg",
+      "target": "django",
+      "label": "",
+      "points": [
+        [
+          745.0,
+          885
+        ],
+        [
+          745.0,
+          945
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "django",
+      "target": "user",
+      "label": "",
+      "points": [
+        [
+          745.0,
+          1045
+        ],
+        [
+          745.0,
+          1105
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "future",
+      "target": "capture",
+      "label": "Adaptador pendiente",
+      "points": [
+        [
+          1182,
+          245
+        ],
+        [
+          1182,
+          281
+        ],
+        [
+          965,
+          281
+        ],
+        [
+          965,
+          355
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    },
+    {
+      "source": "capture",
+      "target": "preview",
+      "label": "JPEG",
+      "points": [
+        [
+          965,
+          355
+        ],
+        [
+          1182,
+          355
+        ],
+        [
+          1182,
+          465
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "preview",
+      "target": "django",
+      "label": "Lectura local vigente",
+      "points": [
+        [
+          1182,
+          565
+        ],
+        [
+          1000,
+          565
+        ],
+        [
+          1000,
+          995
+        ],
+        [
+          965,
+          995
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "manual",
+      "target": "pg",
+      "label": "ORM",
+      "points": [
+        [
+          1030,
+          835.0
+        ],
+        [
+          965,
+          835.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": "tip"
+    },
+    {
+      "source": "django",
+      "target": "remote",
+      "label": "Acceso seguro futuro",
+      "points": [
+        [
+          965,
+          995
+        ],
+        [
+          1182,
+          995
+        ],
+        [
+          1182,
+          1105
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    }
+  ]
+}

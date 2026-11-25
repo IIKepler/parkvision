@@ -1,7 +1,6 @@
 {% extends 'base.html' %}{% load static %}{% block content %}
-<link rel="stylesheet" href="{% static 'css/monitor_grid.css' %}">
-<div class="page-heading"><div><span class="eyebrow">{% if user.is_administrator %}ADMINISTRACIÓN{% else %}SUPERVISIÓN{% endif %}</span><h1>{% if user.is_administrator %}Panel de administración{% else %}Resumen operativo{% endif %}</h1><p>Estados observados, pendientes y actividad del recinto.</p></div><a class="primary" href="{% url 'monitoring' %}">Abrir monitoreo</a></div>
-<p>Zona horaria del recinto: {{ installation.time_zone }}. Los registros MP4 usan su propio tiempo; no representa ocupación en vivo.</p>
-{% if not zone_count %}<p>Sin zonas configuradas en grabaciones.</p>{% endif %}
-<section data-monitor-metrics data-metrics-url="{% url 'monitor_metrics' %}"><p data-metrics-status role="status">Consultando registros…</p><div data-metrics-content></div></section>
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<div class="page-heading dashboard-heading"><h1>{% if user.is_administrator %}Panel de administración{% else %}Inicio{% endif %}</h1></div>
+<section data-monitor-metrics data-metrics-url="{% url 'monitor_metrics' %}"><p class="dashboard-status" data-metrics-status role="status">Cargando…</p><div data-metrics-content></div></section>
+{% include 'operations/live_map.html' %}<link rel="stylesheet" href="{% static 'css/live_map.css' %}"><script src="{% static 'js/live_map.js' %}" defer></script>
 <script src="{% static 'js/monitor_metrics.js' %}" defer></script>{% endblock %}

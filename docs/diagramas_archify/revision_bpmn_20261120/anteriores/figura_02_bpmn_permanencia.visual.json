@@ -1,0 +1,168 @@
+{
+  "figure": 2,
+  "title": "Control de permanencia · cámara en vivo",
+  "width": 1440,
+  "height": 660,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [
+    {
+      "id": "session",
+      "x": 90,
+      "y": 233,
+      "w": 220,
+      "h": 80,
+      "title": "Abrir sesión",
+      "subtitle": "Fuente y zonas activas",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "detect",
+      "x": 345,
+      "y": 233,
+      "w": 220,
+      "h": 80,
+      "title": "Detectar ocupación",
+      "subtitle": "Muestras válidas de YOLO",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "confirm",
+      "x": 600,
+      "y": 233,
+      "w": 220,
+      "h": 80,
+      "title": "Confirmar estado",
+      "subtitle": "2 s ocupado / 3 s libre",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "expiry",
+      "x": 855,
+      "y": 233,
+      "w": 220,
+      "h": 80,
+      "title": "Evaluar plazo",
+      "subtitle": "Límite e incertidumbre",
+      "proposed": false,
+      "component": false,
+      "subprocess": true
+    },
+    {
+      "id": "save",
+      "x": 1110,
+      "y": 233,
+      "w": 220,
+      "h": 80,
+      "title": "Guardar si vence",
+      "subtitle": "Aviso único por estancia",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "review",
+      "x": 1110,
+      "y": 408,
+      "w": 220,
+      "h": 76,
+      "title": "Revisar y reconocer",
+      "subtitle": "No confirma salida",
+      "proposed": false,
+      "component": false,
+      "subprocess": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "session",
+      "target": "detect",
+      "label": "",
+      "points": [
+        [
+          310,
+          273.0
+        ],
+        [
+          345,
+          273.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "detect",
+      "target": "confirm",
+      "label": "",
+      "points": [
+        [
+          565,
+          273.0
+        ],
+        [
+          600,
+          273.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "confirm",
+      "target": "expiry",
+      "label": "",
+      "points": [
+        [
+          820,
+          273.0
+        ],
+        [
+          855,
+          273.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "expiry",
+      "target": "save",
+      "label": "",
+      "points": [
+        [
+          1075,
+          273.0
+        ],
+        [
+          1110,
+          273.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "save",
+      "target": "review",
+      "label": "",
+      "points": [
+        [
+          1220.0,
+          313
+        ],
+        [
+          1220.0,
+          408
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    }
+  ]
+}

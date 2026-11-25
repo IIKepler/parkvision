@@ -64,6 +64,10 @@ def zone_summary(zone):
 @login_required
 @require_GET
 def zone_list(request):
+    if not VideoSource.objects.exists():
+        from django.urls import reverse
+
+        return redirect(reverse("live_plazas"))
     zones = visible_zones(request.user)
     selected_source = int(request.GET.get("source")) if request.GET.get("source", "").isdigit() else 0
     if selected_source:
@@ -103,6 +107,10 @@ def zone_status(request, pk):
 @administrator_required
 @require_http_methods(["GET", "POST"])
 def zone_edit(request, pk=None):
+    if pk is None and not VideoSource.objects.exists():
+        from django.urls import reverse
+
+        return redirect(reverse("live_plazas"))
     zone = get_object_or_404(ParkingZone, pk=pk) if pk else ParkingZone()
     form = ZoneForm(request.POST if request.method == "POST" else None, instance=zone)
     if request.method == "POST":

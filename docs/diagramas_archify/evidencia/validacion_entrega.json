@@ -1,0 +1,282 @@
+{
+  "date": "2026-11-20",
+  "status": "pass",
+  "errors": [],
+  "scope": "Rediseño visual según referencia. Las vistas compactas no sustituyen los modelos BPMN ni el detalle técnico.",
+  "archify": [
+    {
+      "figure": 1,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\01\\visor.html",
+      "specification_sha256": "1fbfc665a254f2dd4a917ff1b794a0176fe219a41451a08abb941aeaa47d56ea",
+      "artifact_sha256": "74792c4e90bf8eb09739f7dd3cffa3ff3f4960a95e8438664ae868aafcef8766",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/01/visor.finalize-summary.json"
+    },
+    {
+      "figure": 2,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\02\\visor.html",
+      "specification_sha256": "66b9bc9434c7401244d907f7380d63f75906115085d3a6b6a14b2fa45d0e69a8",
+      "artifact_sha256": "ebcc4de697a5f12bdcb0e4040da25f57138d3625fb0e3101346fdb2ba53e7230",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/02/visor.finalize-summary.json"
+    },
+    {
+      "figure": 3,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\03\\visor.html",
+      "specification_sha256": "cfb2b16e0fd1d7b4fc2b78bf9980aa35cba6aa993ccdd49fdd83ed9ac9577984",
+      "artifact_sha256": "d190dd0cd9fb6bdc5b6eb4e94738c00a8dd15357e250f54af587ae8728487a07",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/03/visor.finalize-summary.json"
+    },
+    {
+      "figure": 4,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\04\\visor.html",
+      "specification_sha256": "376e96b165257dc7e281ab6ca7c6648d5d87ae1aab1ce738c577740519d79f9f",
+      "artifact_sha256": "bdf4d381ce3c91e7ccc4a7f2ab4708287782e6df7ed9b1ebf88c443140e84eaa",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/04/visor.finalize-summary.json"
+    },
+    {
+      "figure": 5,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\05\\visor.html",
+      "specification_sha256": "f25ddaadee6b4f216ba9f0854db36fe61578b7d2f3fb4f3f2e0d78a39a41ae1b",
+      "artifact_sha256": "7ec776fc8941a9bfcbf219704b873c6cf010bf07c2ec61ad8ed4309548bddcfd",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/05/visor.finalize-summary.json"
+    },
+    {
+      "figure": 6,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\06\\visor.html",
+      "specification_sha256": "32bccf20ac106f7a3b7fc7ca94863467ca77202b83f42cec3a3a80553f4a1c88",
+      "artifact_sha256": "e66d4593c3f501105239d406e15777783901281ba5921bdfa358d397f3a280cd",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/06/visor.finalize-summary.json"
+    },
+    {
+      "figure": 7,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\07\\visor.html",
+      "specification_sha256": "742b2b565fceb33f8c370dcbf7b10a2440ac8024959a3a0aa9a1c6482099a539",
+      "artifact_sha256": "437c8ec4ee1c0470dcd05a067bcc492ea934cda590874f7bed83d96344939c13",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/07/visor.finalize-summary.json"
+    },
+    {
+      "figure": 8,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\08\\visor.html",
+      "specification_sha256": "96725df8ed6c0854eee69eea511e0f5774ef5e30d5adf4db3edeae5186801d18",
+      "artifact_sha256": "1b8a1430f4b55078d24007c839c80d693fca4791ee4690701b7ec0ef3e68144e",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/08/visor.finalize-summary.json"
+    },
+    {
+      "figure": 9,
+      "diagram_type": "architecture (complementaria)",
+      "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\09\\visor.html",
+      "specification_sha256": "e307cd43a8a39e76b050051050706d5572bb586ddf0fed12f60cdbbede293d31",
+      "artifact_sha256": "a1fe781b5ebc1504efdb29cc3c519c1d3f111cc26d7de99d22b06624eb792107",
+      "validation": {
+        "checksPassed": 9,
+        "checkCount": 9,
+        "compositionProfile": "showcase",
+        "compositionStatus": "pass",
+        "errors": 0,
+        "warnings": 0
+      },
+      "browser_evidence": "pass",
+      "visual_review": "not_requested",
+      "receipt": "archify/09/visor.finalize-summary.json"
+    }
+  ],
+  "BPMN": [
+    {
+      "file": "figura_01_bpmn_supervision.bpmn",
+      "sha256": "4388783e60c3d9d17ab56391ce9fbdce8b7a669ab55b2694907d039c716363d4",
+      "xsd": "pass",
+      "containers": 2,
+      "subprocesses": 1,
+      "structural_errors": []
+    },
+    {
+      "file": "figura_02_bpmn_permanencia.bpmn",
+      "sha256": "9b5c9509adf4599b457a613749c27101924f83a506c5fcc586467527649b61fa",
+      "xsd": "pass",
+      "containers": 3,
+      "subprocesses": 2,
+      "structural_errors": []
+    },
+    {
+      "file": "figura_03_bpmn_fallas.bpmn",
+      "sha256": "d786ca0ab1de0ade91ddabd221bd97238b31e733f4283d3442e8373113d1a227",
+      "xsd": "pass",
+      "containers": 3,
+      "subprocesses": 2,
+      "structural_errors": []
+    }
+  ],
+  "compact_geometry": {
+    "figures": 9,
+    "text_outside": 0,
+    "text_overlaps": 0
+  },
+  "images": [
+    {
+      "file": "figura_01_bpmn_supervision.png",
+      "width": 4200,
+      "height": 2304,
+      "sha256": "db88288b2b9eb49064782dc780bba36dcbd070b4e04a23bed784743f33f02f5f",
+      "svg_sha256": "84b2e73e1a41f17e4f9d4dd3655ea9680085c6f938f26ab499f0b3d2f0f92fcf"
+    },
+    {
+      "file": "figura_02_bpmn_permanencia.png",
+      "width": 4200,
+      "height": 1925,
+      "sha256": "41c051ae76597d776024e0b4a0fb3b5e8a54fc9999ed3ce6b2f6421b92e963ba",
+      "svg_sha256": "8efa4635a762d135f770f068439a6adb4a9ee952df772831d95f28f926681e56"
+    },
+    {
+      "file": "figura_03_bpmn_fallas.png",
+      "width": 4200,
+      "height": 2392,
+      "sha256": "610261bef6ec119d48033f28c641c0342f88696ed5a1ed4d2e968692d17c6624",
+      "svg_sha256": "effa54be9af21aef72c7eb6ee108fde9d091cd020399e01fc405f4ecff363484"
+    },
+    {
+      "file": "figura_04_uml_casos_uso.png",
+      "width": 4200,
+      "height": 2713,
+      "sha256": "83aa923256df6133bcecdbbda9a79dbac78346e9079fd2a5bf35283023483996",
+      "svg_sha256": "96da246ce8ee6dc5a38f5922b4888a980a4c391dfa6e7dfe034ef889e67c1daf"
+    },
+    {
+      "file": "figura_05_uml_componentes.png",
+      "width": 4200,
+      "height": 2304,
+      "sha256": "6658eb65ffa396456cd5afa0f2162388074977f80907d40bf18d14bc02fcc2da",
+      "svg_sha256": "f4411e434b2dcfc8e0ecef6b3bd677cb518b8e4eeb325764a5253428271ecd51"
+    },
+    {
+      "file": "figura_06_modelo_datos.png",
+      "width": 4200,
+      "height": 2713,
+      "sha256": "2fd685ada63e2929f297399e0f4075d45888eae9504f6092c7afae23a8d377f6",
+      "svg_sha256": "3596f072b3268ef00e0b31d2d49fea230507ce236f22d719d3e572ef1e821336"
+    },
+    {
+      "file": "figura_07_topologia_comunicaciones.png",
+      "width": 4200,
+      "height": 2304,
+      "sha256": "eca97878ada3f8d1825a82c517c229c860ea98b33ac78984c31c343e78bfcebd",
+      "svg_sha256": "27f1762148d3458b3046571ebcbaba918a77b7fd504e4fbefa568073c80358fe"
+    },
+    {
+      "file": "figura_08_infraestructura.png",
+      "width": 4200,
+      "height": 2392,
+      "sha256": "cbd4d4013642ecac4191308fbf2b5e65309d771c6c2f176fda766e625ff29bab",
+      "svg_sha256": "a3f2be5a6a0af502d866db5328e79371bccd5c97205bbdbb32d61193ee8d288b"
+    },
+    {
+      "file": "figura_09_arquitectura.png",
+      "width": 4200,
+      "height": 2071,
+      "sha256": "543d59c17213c617b71dd3f34b438483840210c134e92e0b1312d723901804e7",
+      "svg_sha256": "fab63105fd910bb22df286160bb9244d352427c8b1e60479160b081612b5159c"
+    }
+  ],
+  "Word": {
+    "pages": 9,
+    "page_size": "Letter 792×612 pt, horizontal",
+    "image_width_cm": 25.4,
+    "docx_sha256": "bf9ca37abc07f55530c0051e4562d1b86fd665cee1911fa81d12d93371b5f4c4",
+    "pdf_sha256": "e7dbcc85d9d830d5d75ca73c93d6df6ead120d6c76d76647fd4ea49005a8eba0"
+  },
+  "source_files_unchanged": true,
+  "git_new_paths": [],
+  "repository": {
+    "original_head": "2c8abc0736dfec05418179d5536e6b8edb298101",
+    "evidence_revision": "6a12563f2614ab9253e3e36ee679f1b995d53308"
+  },
+  "perceptual_review": "passed",
+  "UML": "Revisión manual; sin validador UML/XMI",
+  "rubric": "Criterio de tres procesos/subprocesos aportado por usuario; rúbrica específica no localizada."
+}

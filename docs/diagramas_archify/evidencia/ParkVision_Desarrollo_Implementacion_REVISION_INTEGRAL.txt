@@ -1,0 +1,1225 @@
+0002 4502154024630Asignatura: Proyecto de Título – TIHI84Sección: 2026/P TIHI84/D-IEI-N8-P1-C4/D Chillán IEIAcadémico guía: Fernando Sandor Rosas MardonesIntegrantes del equipo: Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia FuentesFecha de entrega: 25/11/202600Asignatura: Proyecto de Título – TIHI84Sección: 2026/P TIHI84/D-IEI-N8-P1-C4/D Chillán IEIAcadémico guía: Fernando Sandor Rosas MardonesIntegrantes del equipo: Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia FuentesFecha de entrega: 25/11/2026center1257935DESARROLLO E IMPLEMENTACIÓN DEL PROYECTO DE TÍTULOPlataforma de monitoreo inteligente para la gestión operativa y de seguridad en estacionamientos privados00DESARROLLO E IMPLEMENTACIÓN DEL PROYECTO DE TÍTULOPlataforma de monitoreo inteligente para la gestión operativa y de seguridad en estacionamientos privados
+0003 Asignatura: Proyecto de Título – TIHI84
+0004 Sección: 2026/P TIHI84/D-IEI-N8-P1-C4/D Chillán IEI
+0005 Académico guía: Fernando Sandor Rosas Mardones
+0006 Integrantes del equipo: Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia Fuentes
+0009 Fecha de entrega: 25/11/2026
+0011 Asignatura: Proyecto de Título – TIHI84
+0012 Sección: 2026/P TIHI84/D-IEI-N8-P1-C4/D Chillán IEI
+0013 Académico guía: Fernando Sandor Rosas Mardones
+0014 Integrantes del equipo: Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia Fuentes
+0017 Fecha de entrega: 25/11/2026
+0019 DESARROLLO E IMPLEMENTACIÓN
+0020  DEL PROYECTO DE TÍTULO
+0022 Plataforma de monitoreo inteligente para la gestión operativa y de seguridad en estacionamientos privados
+0024 DESARROLLO E IMPLEMENTACIÓN
+0025  DEL PROYECTO DE TÍTULO
+0027 Plataforma de monitoreo inteligente para la gestión operativa y de seguridad en estacionamientos privados
+0031 I. Introducción
+0032 Este informe desarrolla la propuesta de una plataforma web de monitoreo asistido para estacionamientos privados, orientada inicialmente a condominios residenciales de Chillán. Se busca apoyar la supervisión de ocupación, permanencia y eventos mediante cámaras autorizadas, registros consultables y alertas que deben ser revisadas por el personal. La propuesta comercial comprende instalación, configuración, capacitación y soporte, cuya contratación aún deberá evaluarse.
+0033 El antecedente operativo disponible es una entrevista a un trabajador de seguridad identificado como G01. El participante describió el uso de registros manuales, dificultades para recuperar información y fallas de imagen nocturna en parte de las doce cámaras que supervisa. Estos antecedentes corresponden a su testimonio; no equivalen a mediciones del recinto ni representan a todas las organizaciones de Ñuble. (Fuente primaria: entrevista G01, notas del equipo de proyecto; fecha exacta pendiente de consignar).
+0034 El núcleo de ParkVision se desplegará en un servidor local dedicado, físicamente independiente del computador utilizado por el guardia. Este servidor recibirá los flujos de las cámaras autorizadas, ejecutará YOLO para detección y seguimiento y alojará los servicios locales de reglas y persistencia. El personal de conserjería accederá al panel web desde su propio equipo mediante la red del recinto, sin ejecutar allí la inferencia. Como función deseable, se contempla una consulta remota de metadatos seleccionados; la pérdida de Internet no deberá interrumpir las funciones locales. Ninguna detección identificará por sí sola a un residente ni aplicará multas: las posibles infracciones requerirán revisión humana.
+0035 El documento presenta la selección de tecnologías, los diagramas de arquitectura, los indicadores y niveles de servicio propuestos, el plan de pruebas y las medidas de disponibilidad, continuidad y mantención. También reorganiza las actividades en siete sprints de dos semanas. El perfil inicial de evaluación contempla cuatro cámaras y hasta veinte plazas, sujeto a comprobar cobertura y capacidad de procesamiento.
+0036 La validación se realizará mediante cámaras autorizadas conectadas a la red local y escenarios controlados. Las sesiones de prueba deberán registrar condiciones de iluminación, encuadre y eventos observados. Mientras no exista un recinto que autorice un piloto, los resultados se identificarán como pruebas de laboratorio o simulaciones. Los umbrales descritos son metas de aceptación, no desempeño ya obtenido.
+0037 La solución objetivo recibirá imágenes directamente desde cámaras de la red local mediante protocolos compatibles, una vez integrados y probados (por ejemplo, RTSP). El servidor local dedicado se encargará de captura, inferencia YOLO, reglas y persistencia; el equipo del guardia se limitará a consultar el panel web. Actualmente existe una conexión MJPEG desde un teléfono Android en el computador de desarrollo; la entrada RTSP, el servidor separado y cuatro cámaras simultáneas permanecen pendientes de validación (Equipo ParkVision, 2026, módulos de captura y registros 012/013).
+0038 II. Detalle de las Tecnologías a implementar
+0039 2.1 Análisis cualitativo/cuantitativo de las tecnologías que serán implementadas
+0040 La selección de ParkVision compara interfaz, backend, base de datos, sistema operativo, infraestructura y detector de objetos a partir de funcionalidades constatadas en el repositorio, especificaciones oficiales y mediciones exploratorias del equipo de desarrollo (Equipo ParkVision, 2026; Django Software Foundation, s. f.-a; PostgreSQL Global Development Group, s. f.-a; Ultralytics, s. f.-a). Integración en código no equivale a validación en producción.
+0041 Se descarta reutilizar las puntuaciones subjetivas 1 a 5 del informe anterior porque carecían de reglas para asignar valores. La selección se fundamenta en requisitos indispensables —operación local sin Internet, autenticación, trazabilidad y revisión humana— y en evidencia comparable de integración, mantenimiento, costo total y carga de implementación. Los datos de rendimiento solo serán comparables cuando se midan con equipo, imágenes y condiciones equivalentes; los valores ausentes se declaran pendientes.
+0042 Capa / opciones
+0043 Selección actual o propuesta
+0044 Fundamento comprobable
+0045 Límite / decisión pendiente
+0046 Interfaz: Django Templates + HTML/CSS/JS; React
+0047 Mantener plantillas y JavaScript locales
+0048 El repositorio contiene templates/, static/js y formularios integrados con sesión y permisos de Django. No hay SPA React operativa. (Equipo ParkVision, 2026).
+0049 No se ha cuantificado esfuerzo de migración ni rendimiento comparativo de navegadores; validar accesibilidad y cuatro visores.
+0050 Backend: Django 5.2.x; Django 6.1.x; FastAPI
+0051 Conservar Django 5.2.x en el incremento académico
+0052 requirements.txt fija 5.2.17; accounts/operations usan ORM, autenticación, migraciones y vistas. Django 5.2 es LTS con soporte extendido hasta abril de 2028. (Django Software Foundation, s. f.-a; Equipo ParkVision, 2026).
+0053 Evaluar 6.1 en rama de prueba, sin migrar producción. FastAPI obliga a adaptar funciones ya implementadas; no se ha medido ahorro.
+0054 Datos: PostgreSQL 17.x; MariaDB
+0055 Conservar PostgreSQL
+0056 config/settings.py exige PostgreSQL; compose.yaml declara imagen 17.11; operaciones emplean bloqueo asesor y persistencia transaccional. (PostgreSQL Global Development Group, s. f.-a; Equipo ParkVision, 2026).
+0057 Una migración requiere equivalencia de esquemas, concurrencia, integridad y restauración; no hay benchmark comparativo.
+0058 SO: Windows de desarrollo; Ubuntu Server 24.04 LTS
+0059 Windows para pruebas; Ubuntu Server como destino propuesto
+0060 Se comprobó en Windows 11 un i5-11400H, 16 GB de RAM y GPU NVIDIA; el código local inicia procesos separados. (Equipo ParkVision, 2026; Canonical, 2024).
+0061 No se ha desplegado el procesador YOLO como servicio 24/7 en Ubuntu; faltan drivers, reinicio supervisado y recuperación.
+0062 Infraestructura: servidor local dedicado; nube
+0063 Servidor local dedicado para operación del recinto
+0064 Una cámara Android puede enviar MJPEG por LAN al procesador local; el puesto del guardia usará solo el panel. Esto evita depender de WAN para inferencia. (Equipo ParkVision, 2026).
+0065 Actualmente la ejecución probada es en el PC del desarrollador; falta cotizar servidor, UPS, almacenamiento, licencias y comparar costo total nube.
+0066 Detección: YOLO26s; YOLO26n
+0067 YOLO26s como línea base implementada
+0068 LocalDetector carga yolo26s.pt y selecciona dispositivo CUDA 0 si está disponible. Las variantes n y s están documentadas por el fabricante (Ultralytics, s. f.-a). (Ultralytics, s. f.-a; Equipo ParkVision, 2026).
+0069 No hay ensayo comparable de precisión y latencia en el dominio con el mismo conjunto anotado; no se declara superioridad.
+0075 Comparación de metodologías de desarrollo
+0076 Para la organización del proyecto se compararon Scrum y un enfoque predictivo por fases. La guía oficial de Scrum establece ciclos de inspección y adaptación mediante sprints; el modelo secuencial permite planificar con mayor anticipación cuando los requisitos se mantienen estables. En ParkVision, la conexión de cámaras, los ajustes de reglas y la evaluación del detector pueden requerir revisiones entre incrementos (Schwaber & Sutherland, 2020).
+0077 Criterio
+0078 Scrum (seleccionado como práctica adaptada)
+0079 Enfoque predictivo secuencial
+0080 Planificación
+0081 Sprints e incrementos revisables
+0082 Fases con hitos predefinidos
+0083 Cambios
+0084 Repriorización con evidencia al cierre del sprint
+0085 Replanificación de fases y dependencias
+0086 Pruebas
+0087 Pruebas durante los incrementos
+0088 Pruebas concentradas en hitos posteriores
+0089 Aplicación
+0090 Ajustar captura MJPEG, ROI, YOLO y alertas
+0091 Más adecuado con protocolos y requisitos estabilizados
+0092 Límite
+0093 Exige backlog, revisiones y evidencia de avance
+0094 Cambios tardíos aumentan el retrabajo
+0095 Se propone organizar el trabajo en siete sprints de dos semanas, con responsabilidades compartidas de desarrollo y pruebas. Este calendario es una planificación; su aplicación efectiva como Scrum solo podrá afirmarse con backlog versionado, revisiones y retrospectivas documentadas. La distribución de actividades y esfuerzo se desarrolla en el capítulo VII (Schwaber & Sutherland, 2020; Equipo ParkVision, 2026).
+0096 Django 5.2 frente a Django 6.1: gestión de tareas
+0097 Django incorporó el framework de tareas en la familia 6.0, mantenido en 6.1. La documentación oficial aclara que la API define y encola tareas, pero no incorpora un worker que las ejecute; por ello la actualización no elimina automáticamente los procesos de ejecución externos ni obliga a introducir Redis (Django Software Foundation, s. f.-b). ParkVision coordina sus procesos locales con PostgreSQL y bloqueos asesores, según su implementación documentada (Equipo ParkVision, 2026; PostgreSQL Global Development Group, s. f.-a).
+0098 La elección de Django 5.2.x responde a compatibilidad con el código actual y al ciclo de soporte extendido hasta abril de 2028. No implica que sea universalmente más rápido o más seguro que 6.1. Una actualización se considerará cuando pruebas de regresión, migraciones y compatibilidad de dependencias acrediten su conveniencia. (Django Software Foundation, s. f.-a).
+0099 Evaluación cuantitativa disponible y sus límites
+0100 Entorno de desarrollo observado el 15-11-2026: Intel Core i5-11400H, 16 GB DDR4, NVIDIA GeForce RTX 3050 Ti Laptop GPU con 4.096 MiB de VRAM. El controlador NVIDIA informa versión 610.62 y la prueba local de PyTorch devuelve torch.cuda.is_available() = True, nombre de GPU correcto y CUDA de PyTorch 12.8. LocalDetector devuelve device = 0 y modelo = yolo26s.pt. Se trata de verificaciones de configuración, no de rendimiento sostenido. (Equipo ParkVision, 2026; evidencia de consola del 15-11-2026, no auditada de forma independiente).
+0101 Indicador exploratorio
+0102 Captura inicial
+0103 Captura durante análisis declarado
+0104 Interpretación
+0105 Memoria GPU total en uso
+0106 2.691 MiB
+0107 2.635 MiB
+0108 Cambio de −56 MiB. No puede atribuirse a YOLO: no hubo control de procesos ajenos ni línea base con estado idéntico.
+0109 Utilización instantánea GPU
+0110 11 %
+0111 18 %
+0112 Cambio de +7 puntos porcentuales; muestras aisladas, no promedio de inferencia.
+0113 Temperatura GPU
+0114 75 °C
+0115 74 °C
+0116 No demuestra estabilidad térmica prolongada.
+0118 Las cifras de referencia publicadas por Ultralytics para YOLO26n y YOLO26s corresponden a entornos de evaluación distintos del equipo de desarrollo y del estacionamiento previsto. Se utilizan para seleccionar candidatos, no como estimaciones de FPS o precisión de ParkVision (Ultralytics, s. f.-a).
+0119 Comparación cuantitativa reproducible requerida
+0120 La elección de YOLO26s se mantiene como línea base porque está integrado, sin atribuirle superioridad general. Para una decisión cuantitativa se reservará un conjunto anotado de imágenes no usado para calibración y se ejecutarán ambos modelos en igual dispositivo, resolución, lote y versión de dependencias. Se registrarán TP/FP/FN, precisión, sensibilidad, latencia p50/p95, FPS y uso de RAM/VRAM. La comparación de plazas debe medirse por evento y separarse de las cajas de detección (de Almeida et al., 2015; Ultralytics, s. f.-a).
+0121 Medida
+0122 YOLO26n
+0123 YOLO26s
+0124 Condición de cierre
+0125 Precisión / sensibilidad
+0126 Pendiente
+0127 Pendiente
+0128 Imágenes anotadas y conteos VP/FP/FN
+0129 Latencia p50/p95 / FPS
+0130 Pendiente
+0131 Pendiente
+0132 Mismo host / resolución / carga
+0133 CPU / GPU / RAM / VRAM
+0134 Pendiente
+0135 Pendiente
+0136 Muestreo sostenido y procesos controlados
+0137 Errores por condición
+0138 Pendiente
+0139 Pendiente
+0140 Día, noche, contraluz y oclusiones
+0141 2.1.1 Soluciones comparables y factibilidad
+0142 Solución
+0143 Cobertura documentada
+0144 Diferencia frente al alcance ParkVision
+0145 Costo completo / estado
+0146 ParkVision
+0147 Django/PostgreSQL y detección YOLO local; captura MJPEG Android implementada; reglas de ocupación y revisión de avisos en evolución. (Equipo ParkVision, 2026).
+0148 Adaptación directa a visitas, permanencia, roles y bitácora del condominio; requiere desarrollo, pruebas y soporte.
+0149 Horas de desarrollo, servidor, red, UPS, licencia Ultralytics comercial, instalación y operación: pendientes de presupuesto.
+0150 Frigate NVR (Frigate, s. f.)
+0151 Grabador de video local con detección de objetos sobre cámaras IP, grabación y retransmisión documentadas. (Frigate, s. f.).
+0152 No se ha probado que cubra de forma nativa autorizaciones de visita, plazos de permanencia o revisión del turno; se requeriría integración.
+0153 No hay oferta ni estimación de horas de adaptación; no asignar costo cero.
+0154 ZoneMinder (ZoneMinder, s. f.)
+0155 Sistema de vigilancia local para captura, análisis, grabación y monitoreo de cámaras IP, entre otras. (ZoneMinder, s. f.).
+0156 Su plataforma de videovigilancia no acredita automáticamente las reglas específicas y expedientes de ParkVision.
+0157 Pendiente dimensionar servidor, integración, instalación y soporte con el mismo horizonte.
+0159 La comparación económica debe utilizar el mismo alcance: un recinto, hasta cuatro cámaras autorizadas, veinte plazas y un horizonte de doce meses. Se separan inversión inicial (servidor, GPU si corresponde, red, cámaras o adaptación, UPS y almacenamiento), desarrollo e instalación, costos de energía, licencia, respaldos y soporte. La evaluación no considera coste cero cuando faltan cotizaciones; se cuantifican solo los supuestos documentados del capítulo VII. La viabilidad comercial y el retorno siguen sin demostrarse hasta definir precios, ventas y costos efectivos.
+0160 Un punto de viabilidad comercial aún no resuelto es la licencia de Ultralytics. La documentación del fabricante diferencia AGPL-3.0 y Enterprise; para un servicio propietario que no se publicará integralmente bajo AGPL se debe consultar la licencia empresarial y su precio antes de presupuestar una venta cerrada. El uso académico del prototipo no acredita por sí mismo una licencia comercial futura. (Ultralytics, s. f.-b).
+0161 Síntesis de factibilidad técnica, económica e implementativa
+0162 Factibilidad técnica: el código integra Django/PostgreSQL, carga YOLO26s y utiliza una fuente MJPEG local. Se ha observado disponibilidad CUDA en el equipo de desarrollo, pero no se ha medido capacidad de cuatro cámaras IP ni se ha desplegado un servidor independiente. Esta factibilidad se considera preliminar (Equipo ParkVision, 2026).
+0163 Factibilidad económica: existe una estimación histórica de recursos del informe de Formulación, pero todavía faltan cotizaciones del equipo real, horas profesionales por perfil, licencia comercial y costos de operación confirmados. El capítulo VII presenta un escenario ilustrativo y explicita sus partidas pendientes; no establece rentabilidad demostrada.
+0164 Factibilidad implementativa: se requiere autorización del condominio, inspección de cámaras y red, prueba de compatibilidad por modelo, instalación segura en LAN, capacitación al guardia y acta de aceptación. La solución de cuatro cámaras con servidor dedicado es un diseño propuesto; el laboratorio actual con celular Android no sustituye una instalación real. La planificación de recepción está en 6.4.
+0165 Fuentes verificables y trazabilidad de este apartado
+0166 ID
+0167 Fuente y uso
+0168 URL y consulta
+0169 R1
+0170 Repositorio del proyecto: versiones, código y especificaciones (commit 2c8abc0 del 15-11-2026).
+0171 https://github.com/IIKepler/parkvision
+0172 F1
+0173 Django Software Foundation. Descarga y periodos de soporte por familia.
+0174 https://www.djangoproject.com/download/
+0175 F2
+0176 Django. Tasks framework, versión 6.1: API y necesidad de workers.
+0177 https://docs.djangoproject.com/en/6.1/topics/tasks/
+0178 F3
+0179 PostgreSQL Global Development Group. Explicit Locking / Advisory Locks, PostgreSQL 17.
+0180 https://www.postgresql.org/docs/17/explicit-locking.html
+0181 F4
+0182 Ultralytics. YOLO26: variantes y métricas de referencia.
+0183 https://docs.ultralytics.com/models/yolo26/
+0184 F5
+0185 Frigate. Introduction / funciones del NVR local.
+0186 https://docs.frigate.video/
+0187 F6
+0188 ZoneMinder. Funciones oficiales de videovigilancia.
+0189 https://zoneminder.com/features/
+0190 F7
+0191 Ultralytics. Condiciones de licencias AGPL-3.0 / Enterprise.
+0192 https://www.ultralytics.com/es/license
+0194 La selección tecnológica está documentada y sus límites son explícitos. Para demostrar factibilidad definitiva siguen pendientes: benchmark anotado, dimensionamiento bajo cuatro flujos simultáneos, cotizaciones equivalentes, resolución de licencia comercial y aceptación del recinto. No se asignan valores ni porcentajes de desempeño sin evidencia.
+0195 2.2 Herramientas, aplicaciones, lenguajes y componentes que serán implementados
+0196 El inventario describe tecnologías y versiones declaradas en los archivos de dependencias y configuración de ParkVision. El estado «integrado» indica existencia de código o configuración; «verificado» exige una ejecución identificable, y «propuesto» identifica una función pendiente. Se cita el repositorio como fuente de implementación y la documentación del fabricante para atributos generales de cada herramienta (Equipo ParkVision, 2026).
+0205 Componente y versión
+0206 Uso en ParkVision
+0207 Estado y fundamento
+0208 Límite / acción pendiente
+0209 Python 3.12 / Django 5.2.x (5.2.17 fijada)
+0210 Servidor web, autenticación, permisos, formularios, reglas y migraciones.
+0211 Integrado en requirements.txt, config/, accounts/ y operations/.
+0212 Mantener serie 5.2.x y ensayar actualizaciones de parche en base de prueba antes de producción.
+0213 HTML, CSS, JavaScript y plantillas Django
+0214 Panel local, navegación por roles, vistas de cámaras y alertas.
+0215 Integrado: templates/ y static/. No se registra frontend React de producción.
+0216 Probar con resolución, zoom, teclado y navegadores definidos; no atribuir FPS de captura a la interfaz.
+0217 PostgreSQL 17.x (imagen 17.11-bookworm) / psycopg 3.x (3.3.5)
+0218 Usuarios, zonas, historial, observaciones y coordinación por bloqueos transaccionales.
+0219 Integrado en settings.py y compose.yaml; operaciones de base y pruebas documentadas en 012/013.
+0220 Ensayar recuperación completa y resistencia al fallo del servidor; no usar SQLite para validar lo que depende de PostgreSQL.
+0221 Uvicorn 0.x (0.53.0) / WhiteNoise 6.x (6.12.0)
+0222 Servidor ASGI y entrega de estáticos.
+0223 Declarados en requirements.txt y empleados en runlocal.py.
+0224 El comando runlocal enlaza 127.0.0.1:8000 y es de laboratorio; para red de producción se requiere publicación segura y supervisión de servicios.
+0225 PyTorch 2.x (2.11.0) / torchvision 0.x (0.26.0)
+0226 Motor de inferencia y operaciones de visión.
+0227 Declarados en requirements-vision.txt. El usuario verificó CUDA disponible y PyTorch CUDA 12.8 en la RTX 3050 Ti.
+0228 Medir RAM/VRAM, latencias, reinicios y compatibilidad de controladores en el servidor de producción.
+0229 Ultralytics 8.x (8.4.157) / YOLO26s
+0230 Detección de personas y clases de vehículos mediante pesos locales.
+0231 Integrado en operations/vision.py; instancia LocalDetector comprobada con device=0, GPU RTX 3050 Ti y yolo26s.pt.
+0232 Faltan métricas de exactitud en el dominio y resolver licencia de explotación comercial (Ultralytics, s. f.-b).
+0233 OpenCV 5.x (5.0.0.93), Pillow 12.x, NumPy 2.x
+0234 Decodificación de fotogramas e imágenes; datos para inferencia.
+0235 Dependencias declaradas; el capturador vivo actual lee MJPEG y decodifica JPEG, no RTSP.
+0236 Ensayar protocolos por modelo de cámara y su latencia efectiva; no deducir RTSP por disponer de OpenCV.
+0237 Shapely 2.x (2.1.2) / lap 0.x
+0238 Validación geométrica de plazas y utilidades de seguimiento según módulo.
+0239 Dependencias declaradas en requirements; poligonal y sesiones representadas en el código.
+0240 Comprobar asociación persistente entre eventos, visitas y fuentes vivas con casos de prueba.
+0241 ReportLab 4.x (4.4.3)
+0242 Generación local de informes PDF.
+0243 Integrado en dependencies y operations/reports.py.
+0244 Verificar que reportes históricos y futuros distingan datos simulados y observaciones de cámaras reales.
+0245 Git / GitHub
+0246 Control de versiones, historial de cambios y documentación del proyecto.
+0247 Repositorio privado IIKepler/parkvision disponible; commit base identificado.
+0248 No subir imágenes de residentes, credenciales, base operativa ni llaves al repositorio.
+0250 Desarrollo y despliegue. El prototipo se desarrolla en Windows 11, con Python virtualizado en .venv y PostgreSQL local. La implementación objetivo es un servidor dedicado dentro del recinto, físicamente separado del computador del guardia, con los servicios de captura, inferencia, reglas y almacenamiento. Ubuntu Server 24.04 LTS se mantiene como sistema operativo propuesto, no desplegado ni certificado. Docker Compose contiene por ahora servicios web y de base de datos: no acredita un contenedor de inferencia YOLO operativo, GPU trasladada a Docker ni supervisión de cámaras en producción. La documentación de Django exige separar configuración de desarrollo y producción y ejecutar sus comprobaciones de despliegue. (Django Software Foundation, s. f.-c).
+0251 Separación de procesos. Según los módulos indicados en el repositorio, runlocal inicia Uvicorn, un trabajador de análisis y monitor_live_camera; live_worker.py ejecuta captura e inferencia en subprocesos, coordinando exclusión de GPU mediante PostgreSQL. Esta separación evita ejecutar YOLO durante las peticiones web, pero no garantiza operación 24/7: se deben implementar supervisión, reinicio, alarmas técnicas y recuperación después de caídas. El procesamiento de archivos MP4 históricos se mantiene diferenciado de la cámara en vivo (Equipo ParkVision, 2026).
+0252 Requisitos y dimensionamiento del servidor de producción (propuestos)
+0253 El dimensionamiento final no se fija mediante las especificaciones del computador de desarrollo. Se utilizarán las mediciones del benchmark del apartado 2.3 y de los casos PT-04/PT-05 para justificar CPU/GPU, memoria, red y almacenamiento. La propuesta de Ubuntu Server 24.04 LTS aún debe comprobarse con el driver y las versiones del modelo en el servidor elegido.
+0254 Elemento
+0255 Configuración de destino
+0256 Evidencia requerida
+0257 Servidor
+0258 CPU, GPU, RAM y disco por dimensionar
+0259 FPS, latencia, CPU/GPU y VRAM con 1/2/4 cámaras
+0260 Sistema operativo
+0261 Ubuntu Server 24.04 LTS (propuesto)
+0262 Instalación, controladores, servicio supervisado
+0263 Cámaras / red
+0264 Hasta 4 cámaras IP; LAN privada y switch
+0265 Ficha de protocolo/códec/óptica y carga de red
+0266 Respaldo / energía
+0267 Almacenamiento externo y UPS
+0268 Retención acordada y ensayo de apagado/restauración
+0269 Puesto de conserjería
+0270 PC separado, navegador autenticado
+0271 Login, roles y operación desde LAN
+0272 Compatibilidad de cliente, fuentes y plataforma
+0273 Entorno/elemento
+0274 Alcance actual
+0275 Evidencia y prueba de aceptación pendiente
+0276 Windows 11 + Edge (familia 157 en ensayos documentados)
+0277 Validación previa del panel en escritorio y resoluciones móviles simuladas en navegador.
+0278 Los archivos specs/012 y 013 registran pruebas automatizadas; no son certificación con usuarios reales. Repetir login, cámara, avisos y exportación en versión final.
+0279 Chrome y Firefox en Windows 11
+0280 Candidatos de compatibilidad para la interfaz local.
+0281 No existen resultados actuales suficientes en estos navegadores; registrar versión, tamaño de pantalla, autenticación, visibilidad y errores.
+0282 Android por Wi-Fi local / MJPEG HTTP
+0283 Fuente de demostración en vivo aceptada por capturador local; su dirección no queda expuesta al rol guardia.
+0284 El código implementa HTTP privado, respuesta multipart MJPEG y validación de tamaño. Hay evidencia puntual de imagen reciente y episodios de caída; sin continuidad prolongada demostrada.
+0285 Cámara IP o grabador de seguridad por red
+0286 Destino previsto en condominios.
+0287 Verificar por dispositivo endpoint, códec, protocolo, autenticación, alimentación, encuadre y condiciones de noche. RTSP/ONVIF aún no probados por ParkVision.
+0288 Ubuntu Server 24.04 LTS con GPU en red LAN
+0289 Plataforma propuesta para servidor local dedicado.
+0290 Pendiente instalación, validación de driver/CUDA, servicio de inferencia, reinicio, firewall, proxy HTTPS, respaldo y restauración.
+0292 Herramientas de pruebas, calidad y seguridad
+0293 Herramienta/control
+0294 Uso y condición comprobable
+0295 Estado
+0296 Pruebas de Django + PostgreSQL
+0297 Pruebas automáticas de permisos, operaciones, estados y migraciones en el motor real de base de datos.
+0298 Documentadas en specs/012 y 013; las cifras históricas deben citar el registro de ejecución y no extrapolarse al piloto.
+0299 Playwright 1.x (1.62.0)
+0300 Pruebas de interfaz, roles, tamaños de pantalla y funcionamiento JavaScript.
+0301 Declarado en requirements-ui.txt; el repositorio documenta recorridos de Edge y artefactos privados de QA.
+0302 Ruff 0.x (0.16.7) / coverage 7.x (7.16.1)
+0303 Análisis estático y cobertura de pruebas.
+0304 Declarados en requirements-dev.txt; la presencia de herramientas no demuestra cobertura objetivo ni ausencia de defectos.
+0305 Django check --deploy y revisión de HTTPS/CSRF
+0306 Control de SECRET_KEY, DEBUG, ALLOWED_HOSTS, cookies, orígenes y despliegue no expuesto.
+0307 Revisión y ejecución previstas para el entorno de producción.
+0308 pip-audit y registro de componentes
+0309 Búsqueda de vulnerabilidades conocidas en dependencias, con fecha, identificadores y acción.
+0310 Propuesta: no hay salida de auditoría de vulnerabilidades acreditada. La herramienta está documentada por PyPA.
+0311 OWASP ASVS 5.0.0: controles seleccionados
+0312 Elegir requisitos de autenticación, acceso, validación y protección de archivos; registrar ID, prueba y resultado.
+0313 Aplicación parcial propuesta; no se declara certificación ni cumplimiento integral.
+0314 Respaldo/restauración de PostgreSQL
+0315 Conservar configuración y datos, verificar restauración en una base separada y comprobar integridad.
+0316 El repositorio registra respaldos de cambios puntuales; falta procedimiento y ensayo completo de recuperación operativa.
+0318 El inventario de 2.2 describe el prototipo y el despliegue futuro. La compatibilidad con cámaras industriales, la publicación segura en LAN, los ensayos de restauración y la auditoría final siguen pendientes; estas verificaciones se incorporan al plan de pruebas sin atribuirles cumplimiento anticipado.
+0321 2.3 Detección de objetos y herramientas de apoyo
+0322 ParkVision utiliza la familia YOLO26 mediante Ultralytics con pesos locales y procesa clases person, car, motorcycle, bus y truck. El detector ofrece cajas, clase y confianza; la lógica de negocio vincula detecciones con plazas definidas geométricamente y genera estados que deben revisarse cuando una alerta pueda afectar a un residente. Un identificador de seguimiento temporal no equivale a identificación de una persona, patente o vehículo entre cámaras. (Ultralytics, s. f.-a; Equipo ParkVision, 2026).
+0323 El procesamiento en vivo actual recibe imágenes MJPEG por HTTP desde el celular en red privada, decodifica JPEG e infiere en un trabajador separado de Django. El transportador y el analizador usan colas acotadas, estado de frescura y supervisión de procesos; el visor puede mostrar video más reciente sin confundirlo con el último resultado de YOLO. La aplicación no acredita todavía integración RTSP ni cuatro flujos IP con inferencia simultánea.
+0324 Método de comparación de modelos y calidad de detección
+0325 Se propone comparar YOLO26s, actualmente configurado, con YOLO26n, variante de menor tamaño. Se utilizará un conjunto de imágenes de cámaras autorizadas, anotadas manualmente por clase y por plaza, dividido por sesiones de captura para evitar que fotogramas cercanos del mismo episodio se utilicen en calibración y prueba. Una maqueta con vehículos de juguete constituirá una prueba controlada de laboratorio, no representativa del desempeño con vehículos reales. La documentación de Ultralytics describe tareas de detección y validación, pero no proporciona una medida del sistema ParkVision. (de Almeida et al., 2015; Ultralytics, s. f.-a).
+0326 Etapa
+0327 Procedimiento previsto
+0328 Registro / aceptación
+0329 Muestra
+0330 Definir sesiones independientes de día, noche, contraluz, oclusiones y dos vehículos simultáneos si es posible; documentar escenarios no obtenidos.
+0331 Cantidad de escenas y objetos anotados; autorización, fecha, dispositivo, resolución y ángulo. Se propone reunir al menos 12 sesiones breves, sujeto a acceso.
+0332 Anotación
+0333 Etiquetar clase, caja, plaza y evento. Un segundo integrante revisa desacuerdos; conservar un conjunto de prueba sin usarlo para calibrar umbrales.
+0334 Archivo de verdad de referencia y registro de revisión; no retocar etiquetas luego de conocer un resultado para mejorarlo.
+0335 Ejecución equivalente
+0336 Mismo equipo, resolución, tamaño de entrada, clases, fotogramas y parámetros para n/s. Fijar pesos, versión, SHA-256 y estado de GPU.
+0337 Script, fecha, driver, RAM/VRAM, número de imágenes, latencia p50/p95, FPS de inferencia, errores.
+0338 Correspondencia de cajas
+0339 Emparejamiento único predicción-referencia por clase e IoU ≥ 0,5 como criterio inicial, fijado antes de ejecutar.
+0340 TP, FP y FN; precisión = TP/(TP+FP), recall = TP/(TP+FN). Informar denominador y casos sin datos.
+0341 Eventos por plaza
+0342 Definir coincidencia por zona/tipo y un mismo episodio temporal, con regla y tolerancia previamente fijadas.
+0343 Alertas correctas/omitidas/falsas por evento, no solo cajas; comprobar estado «sin observación» ante fallas.
+0344 Rendimiento integral
+0345 Medir captura → resultado → interfaz, junto con CPU, RAM, VRAM, red y pérdidas. Ensayar una cámara real y posteriormente perfil de cuatro canales.
+0346 Medianas y percentil 95 por canal; duración de ensayo; desconexión individual; comportamiento de los otros canales.
+0348 La elección del modelo final dependerá del rendimiento medido en escenas reales con las prioridades de operación. No se atribuye superioridad general a YOLO26s solo porque detectó más vehículos en una observación visual previa. Tampoco se define un umbral de aceptación universal de 90 % sin relacionarlo con las consecuencias de omitir un vehículo o generar una alerta falsa.
+0355 Evidencias existentes y límites
+0356 El día 15-11-2026 se verificaron en el computador de desarrollo un Intel Core i5-11400H, 16 GB DDR4, GPU NVIDIA GeForce RTX 3050 Ti Laptop, disponibilidad CUDA=True y selección del dispositivo 0 mediante LocalDetector. El archivo cargado es yolo26s.pt.
+0357 De acuerdo con el estado informado por el usuario, el visor en vivo muestra contornos de plazas y su estado, pero todavía no dibuja recuadros individuales de cada vehículo. La representación de cajas es una mejora pendiente y no se considerará terminada hasta contar con código integrado y prueba. Por separado, la detección de juguetes en la maqueta puede fallar por escala, perspectiva y distancia; cualquier resultado deberá documentarse sin extrapolarlo a un estacionamiento real. (Equipo ParkVision, 2026; resultados de la maqueta no generalizables al dominio real).
+0358 2.4 Cámaras y reemplazos opcionales
+0359 La fuente prevista de producción son cámaras IP o grabadores del recinto conectados a una LAN con acceso autorizado; para laboratorio se utiliza MJPEG desde un Android. Esta prueba no valida RTSP ni ONVIF. La interoperabilidad se debe comprobar por modelo, firmware, códec, perfil, autenticación, conexión, iluminación y estabilidad; ONVIF recomienda considerar Profile T como referencia actual para nuevos equipos, sin suponer compatibilidad por el mero nombre de la marca (ONVIF, 2025; Equipo ParkVision, 2026).
+0360 Criterios para aceptar o reemplazar una cámara
+0361 Verificación
+0362 Cómo comprobarla
+0363 Criterio de decisión propuesto
+0364 Acceso y seguridad
+0365 Confirmar propietario/autorización, fabricante, modelo, firmware, usuarios, endpoint local y segmentación LAN.
+0366 Aceptar solo si entrega imagen a usuario autorizado sin exponer credenciales ni requerir Internet para el núcleo.
+0367 Captura y compatibilidad
+0368 Probar flujo MJPEG ya soportado; para RTSP/ONVIF evaluar adaptador pendiente. Registrar códec, perfil y resolución efectiva.
+0369 No declarar compatible hasta observar recepción estable de fotogramas y reconexión en el entorno de ParkVision.
+0370 Cobertura geométrica
+0371 Registrar altura, distancia, ángulo, campo visual, cantidad de plazas y tamaño visible del vehículo en píxeles.
+0372 Aceptar cobertura solo si la muestra anotada permite detectar y separar cada plaza requerida sin zonas ciegas críticas.
+0373 Imagen y noche
+0374 Probar mañana, tarde, noche, reflejos/contraluz y oclusiones; registrar exposición y fallas.
+0375 Si la noche produce imágenes negras o insuficientes, corregir luz/ubicación/ajustes o cotizar sustitución; no presumir que 4 MP resuelve el problema.
+0376 Disponibilidad y recuperación
+0377 Cortar y restablecer alimentación/red de una cámara; registrar latencia de recuperación y estado de los demás canales.
+0378 El canal afectado debe quedar «sin observación», no «libre», y los demás canales no deberían detenerse por esa caída.
+0379 Condiciones físicas
+0380 Verificar alimentación/PoE, cableado, temperatura, grado IP y ubicación; comprobar fichas de fabricante por variante.
+0381 Seleccionar accesorios conforme al dispositivo, sin confundir las especificaciones de variantes diferentes.
+0383 La cámara del celular sirve como fuente de laboratorio para la conexión MJPEG y el ensayo de la maqueta. No equivale a cuatro cámaras industriales ni demuestra operación continua. El docente sugirió evaluar equipos disponibles del pañol de Informática y del FAB; su uso depende de autorización y disponibilidad documentadas. La observación de un guardia acerca de fallas de iluminación en parte de las cámaras de su recinto es un antecedente de entrevista, no una inspección ni una medición del sitio objetivo.
+0390 Alternativas y alcance de cotización
+0391 Alternativa
+0392 Uso posible
+0393 Dato económico y estado de evidencia
+0394 Reutilizar cámaras existentes
+0395 Primera opción, condicionada a inspección física y prueba de integración con el capturador local.
+0396 Costo de adquisición de cámara: ninguno si ya existe y se autoriza su uso. Adaptación, mantenimiento y cableado no necesariamente tienen costo cero.
+0397 Cámara USB interior, p. ej. Logitech C270
+0398 Solo para demostración o un puesto de prueba conectado directamente; no equivale a cámara exterior IP.
+0399 CLP 21.990, IVA incluido, Proveedor Tecnomas,
+0400 Faltaría comprobar si hay precios por mayoreo u oferta vigente. [Precio referencial del informe anterior; fecha/enlace específico de cotización por confirmar].
+0401 Cámara IP PoE de exterior, p. ej. Hikvision DS-2CD1043G2-LIU
+0402 Candidata condicionada a ficha del modelo, óptica, encuadre, alimentación y conexión realmente soportada.
+0403 CLP 45.990, IVA incluido, Proveedor Sotecom identificado con URL, fecha, variante, IVA, despacho y vigencia. [Precio referencial del informe anterior; fecha/enlace específico de cotización por confirmar].
+0404 Cámara IP Wi-Fi/Ethernet, p. ej. Tapo C320WS
+0405 Candidata para entorno local si proporciona flujo accesible, energía estable y señal suficiente.
+0406 CLP 50.160, IVA incluido, Proveedor IAI TECH, identificado con URL, fecha, variante, IVA, despacho y vigencia. [Precio referencial del informe anterior; fecha/enlace específico de cotización por confirmar].
+0408 El kit comparable debe detallar las cantidades y capacidades de cámaras autorizadas o de reemplazo, adaptadores/PoE, switch, cableado, fijaciones, protección climática, servidor, GPU si se requiere, SSD/disco según retención, UPS, instalación, configuración, licencia y soporte. Los precios de las tablas son referencias históricas sin cotización comercial final validada; deben actualizarse por modelo exacto, IVA, despacho, fuente y fecha de consulta antes del cierre del presupuesto.
+0409 III. Detalle de la Arquitectura a implementar
+0410 3.1 Diagrama BPMN
+0411 Se modelan tres procesos de negocio: supervisión de ocupación, control de permanencia y atención de alertas/fallas. En cada figura se distinguen eventos, actividades, decisiones y responsabilidades; los subprocesos de revisión o escalamiento se marcan con [+]. Los procesos humanos y los elementos futuros se muestran como propuestas, mientras el flujo de una cámara MJPEG corresponde al prototipo. Notación conceptual basada en BPMN 2.0.2; la validación formal con el personal del recinto sigue pendiente (Object Management Group, 2014; Equipo ParkVision, 2026).
+0413 Figura 1. Supervisión de ocupación y revisión de avisos. Fuente: elaboración propia, basada en BPMN 2.0.2 (OMG, 2014) y ParkVision (2026).
+0414 3.1.1 Supervisión de ocupación
+0415 En la versión documentada, el administrador configura una cámara MJPEG autorizada y sus zonas; el capturador entrega fotogramas recientes, el worker ejecuta YOLO26s y las reglas actualizan el estado. LiveCamera limita la operación actual a una fuente en vivo; cuatro fuentes IP independientes son un objetivo posterior. La Figura 1 representa el proceso de supervisión y la revisión humana de avisos, no la autorización automática de acceso (Equipo ParkVision, 2026).
+0416 La autorización de una visita requiere un registro y revisión de las reglas del recinto, que no pueden inferirse a partir de una caja YOLO. El subproceso propuesto comprende consultar antecedentes, comprobar vigencia y dejar constancia de la decisión. No se incluyen apertura de barrera, identificación facial ni sanciones automáticas (Equipo ParkVision, 2026).
+0418 Responsable
+0419 Acción y resultado
+0420 Administrador
+0421 Registra y configura cámaras autorizadas y zonas de supervisión.
+0422 Aplicación
+0423 Valida permisos y datos, mantiene estados y presenta resultados.
+0424 Procesador
+0425 Ejecuta inferencia y seguimiento fuera de la petición web.
+0426 Guardia
+0427 Consulta resultados y revisa alertas. La detección no impone sanciones.
+0430 3.1.2 Permanencia y revisión humana
+0431 Control de permanencia
+0433 Figura 2. Permanencia, pérdida de observación y revisión humana. Fuente: elaboración propia, BPMN 2.0.2 (OMG, 2014).
+0435 El prototipo registra estados de zona y abre LiveStay cuando confirma ocupación mediante muestras válidas durante 2 s; estima libre tras 3 s. Si la inferencia se vuelve obsoleta, conserva «Sin observación» y registra el hueco. La regla de vencimiento mide el plazo desde started_at, pero no asegura identidad continua después de una interrupción. Por ello, la Figura 2 termina en revisión humana de los avisos inciertos; registrar autorización de visitas sigue siendo función futura (Equipo ParkVision, 2026, operations/live_state.py).
+0441 3.1.3 Atención de fallas y alertas
+0443 Figura 3. Atención de fallas y escalamiento por responsables. Fuente: elaboración propia, BPMN 2.0.2 (OMG, 2014).
+0444 En el prototipo se utiliza una vigencia de 3 s para observaciones recientes. Ante pérdida de imagen o inferencia, se marca incertidumbre, se registra el hueco y se intenta recuperar la captura; esta lógica no acredita un mecanismo de supervisor 24/7. La Figura 3 representa además el escalamiento humano futuro, que necesitará ticket, responsable, plazos y pruebas. Las fallas de un canal no deben transformarse en plazas libres (Equipo ParkVision, 2026).
+0445 La verificación humana comprende revisar red, alimentación, endpoint y estado del trabajador con permisos del recinto. La coordinación con mantenedor externo, cierre de ticket, escalamiento y plazos contractuales son procesos propuestos que requieren responsable, procedimiento y pruebas. La reaparición de imagen no cierra automáticamente una incidencia operativa ni acredita continuidad del mismo vehículo.
+0447 3.2 Diagramas de caso de uso
+0449 Figura 4. Casos de uso actuales (trazo continuo) y funciones previstas (trazo discontinuo). Fuente: elaboración propia basada en UML 2.5.1 (OMG, 2017).
+0450 Los actores del prototipo son administrador y guardia, ambos autenticados; la cámara MJPEG es fuente de imágenes y no usuario. La configuración de múltiples cámaras IP y la gestión administrativa de autorizaciones se diferencian como ampliaciones futuras. El diagrama describe funciones por actor, mientras los BPMN de 3.1 muestran la secuencia operativa (Object Management Group, 2017; Equipo ParkVision, 2026).
+0451 El administrador configura usuarios, cámara y geometrías; el guardia consulta ocupación y reconoce avisos dentro de sus permisos. El código actual no automatiza autorización de ingreso ni soporta cuatro flujos simultáneos en vivo. Los plazos de visita deben quedar sujetos a la autoridad del administrador y a una regla aprobada por el condominio (Equipo ParkVision, 2026).
+0452 3.3 Diagrama de componentes
+0454 Figura 5. Componentes y contratos de comunicación de ParkVision; la integración RTSP es propuesta. Fuente: elaboración propia basada en UML 2.5.1 (OMG, 2017) y ParkVision (2026).
+0455 Los contratos implementados son cámara MJPEG privada → captura (HTTP multipart JPEG), captura → worker YOLO (fotogramas recientes), inferencia → reglas de zona y estancias, reglas → PostgreSQL (estados/eventos) y Django → navegador autenticado. Se identifican los módulos que implementan cada contrato; las comunicaciones remotas y la entrada RTSP/ONVIF no están integradas (Equipo ParkVision, 2026; PostgreSQL Global Development Group, s. f.-a).
+0456 La propuesta de producción separa los canales de captura, mantiene colas acotadas y evita que los cálculos de YOLO dependan del navegador. La tolerancia a la caída de una cámara deberá ensayarse con cuatro señales simultáneas; el modelo actual solo ofrece un LiveCamera. El panel remoto se mantiene como extensión opcional, sin proveedor ni presupuesto contratado.
+0458 3.4 Modelo de datos
+0461 Figura 6. Modelo lógico simplificado de datos LIVE, con cardinalidades y entidad futura de autorización diferenciada. Fuente: elaboración propia a partir de ParkVision (2026).
+0462 Reglas de integridad
+0463 Entidad
+0464 Restricción o función relevante
+0465 VideoAnalysis
+0466 Controla estado y progreso. La aplicación limita los análisis activos por fuente.
+0467 DetectionFrame
+0468 Almacena detecciones por instante; combinación análisis e instante única.
+0469 ZoneEvaluation
+0470 Relaciona zona, análisis y revisión; conserva una instantánea de la configuración evaluada.
+0471 PresenceAlert / EntryEvent
+0472 Registran intervalos de presencia y entradas detectadas en una zona del video.
+0473 ProcessingAlert
+0474 Distingue falla y estancamiento del análisis; no representa salud de una cámara física.
+0477 Correspondencia entre entidades actuales y necesidades pendientes
+0478 Entidad
+0479 Campos, claves o restricciones relevantes
+0480 Lectura y alcance
+0481 LiveCamera
+0482 PK id, smallint; CHECK id=1; endpoint varchar(400), estado y generación
+0483 Una fuente viva local; credenciales de cámara no van en URLs públicas.
+0484 LiveParkingZone
+0485 FK camera_id; vertices jsonb; is_visitor boolean; visitor_limit_seconds integer
+0486 La geometría y límite pertenecen a la cámara configurada.
+0487 LiveSession
+0488 FK camera_id; generation integer; states y zones jsonb; gap_open boolean
+0489 El estado de zonas se guarda como instantánea y hay unicidad por cámara y generación.
+0490 LiveStay
+0491 FK session_id/zone_id; timestamps; ended_at nullable; uncertain boolean
+0492 Una estancia abierta por pareja sesión-zona, sujeta a continuidad de muestras.
+0493 LiveEvent
+0494 FK session_id; kind varchar; reason varchar; created_at timestamptz
+0495 Registra transiciones, huecos y recuperación.
+0496 LiveExpiry
+0497 FK stay_id único; motivo, fecha y revisor nullable
+0498 Como máximo un vencimiento por estancia; requiere revisión.
+0499 Autorización, contacto, turnos, SMS en vivo
+0500 No existen tablas operativas equivalentes en los modelos Live* revisados
+0501 Diseño 013 pendiente; no deben atribuirse al flujo vivo actual.
+0503 Los atributos y tipos resumidos provienen de la descripción de models.py y migraciones 0013/0014 citadas en el informe; la tabla siguiente debe contrastarse con el esquema efectivo del commit de entrega. No se incorporan a las entidades LIVE campos de autorización, patentes ni continuidad entre cámaras que aún no existen. Para cerrar el diccionario deberán confirmarse los nulos, defaults, tamaños y restricciones efectivos en PostgreSQL (Equipo ParkVision, 2026).
+0504 Diccionario de datos operativo: campos y reglas (estado documentado)
+0505 El diccionario enumera los campos explícitamente documentados para el flujo LIVE; «por verificar» no constituye un valor del esquema ni un permiso para asignarlo arbitrariamente. Se revisará campo por campo contra models.py y las migraciones antes de la entrega final. La normalización y trazabilidad de requisitos se vinculan con ISO/IEC/IEEE 29148:2018 (ISO/IEC/IEEE, 2018; Equipo ParkVision, 2026).
+0506 Entidad.campo
+0507 Tipo / restricción reportados
+0508 Significado / observación
+0509 LiveCamera.id
+0510 smallint; PK; CHECK id=1
+0511 Una sola fuente viva; revisar migración.
+0512 LiveCamera.endpoint
+0513 varchar(400)
+0514 Origen privado; credenciales nunca públicas.
+0515 LiveParkingZone.camera_id
+0516 FK a LiveCamera
+0517 Zona perteneciente a cámara.
+0518 LiveParkingZone.vertices
+0519 jsonb
+0520 Polígono de plaza; verificar validez geométrica.
+0521 LiveParkingZone.is_visitor
+0522 boolean
+0523 Marca de zona de visita.
+0524 LiveParkingZone.visitor_limit_seconds
+0525 integer
+0526 Límite propuesto de permanencia.
+0527 LiveSession.camera_id / generation
+0528 FK / integer
+0529 Sesión y generación; revisar unicidad.
+0530 LiveSession.states / zones
+0531 jsonb
+0532 Instantánea de estados por zona.
+0533 LiveSession.gap_open
+0534 boolean
+0535 Hueco de observación en curso.
+0536 LiveStay.session_id / zone_id
+0537 FK / FK
+0538 Asocia estancia y plaza.
+0539 LiveStay.started_at / ended_at
+0540 timestamp con zona; ended_at nullable
+0541 Intervalo observado; no identidad garantizada.
+0542 LiveStay.uncertain
+0543 boolean
+0544 Incertidumbre ante hueco.
+0545 LiveEvent.session_id / kind / reason
+0546 FK / varchar / varchar
+0547 Transición y causa; tamaños por verificar.
+0548 LiveEvent.created_at
+0549 timestamp con zona
+0550 Momento del evento.
+0551 LiveExpiry.stay_id
+0552 FK; UNIQUE
+0553 Máximo un aviso por estancia.
+0554 LiveExpiry.revisor
+0555 FK nullable (según informe)
+0556 Revisión humana; nombre/tipo exactos por verificar.
+0557 Visita / autorización LIVE
+0558 No implementado en flujo LIVE
+0559 Diseño futuro, sin campos inventados.
+0560 3.5 Topología de comunicaciones
+0563 Figura 7. Topología de laboratorio y producción propuesta con flujos LAN y extensión remota opcional. Fuente: elaboración propia (2026).
+0564 En el laboratorio, runlocal atiende por 127.0.0.1:8000, dirección de bucle que no permite por sí misma acceso desde otro equipo. Docker Compose declara servicios web/base de datos, pero no un contenedor YOLO con GPU verificado. La Figura 7 separa esta topología del escenario futuro, donde el guardia accede al servidor local mediante una LAN protegida; no se atribuye despliegue ya realizado a la propuesta (Equipo ParkVision, 2026; Django Software Foundation, s. f.-c).
+0565 La fuente Android se recibe mediante IPv4 privada y HTTP MJPEG. Para cámaras IP del recinto deberá verificarse RTSP/ONVIF por modelo, códec, autenticación y puerto; para la interfaz se propone HTTPS en LAN, y el acceso a PostgreSQL debe permanecer restringido al servidor. El fabricante ONVIF recomendó Profile T para nuevas implementaciones frente a la retirada progresiva de Profile S (ONVIF, 2025).
+0566 El núcleo de captura, inferencia, reglas y base de datos no dependerá de Internet. Cualquier consulta remota será una ampliación claramente rotulada, sin capacidad de control del núcleo, y requerirá proveedor, base de legitimación, costos, seguridad y ensayo con WAN desconectada antes de seleccionarse.
+0568 3.6 Diagrama de Infraestructura
+0570 Figura 8. Infraestructura física propuesta, pendiente de dimensionamiento y cotización. Fuente: elaboración propia (2026).
+0572 El escenario comercial propone un servidor local dedicado y un PC de conserjería separado. El laboratorio disponible usa Windows 11, i5-11400H, 16 GB RAM y RTX 3050 Ti Laptop (4 GB VRAM); Ubuntu Server, switch, UPS y almacenamiento del recinto siguen pendientes de adquisición, configuración y medición. El diseño no implica alta disponibilidad: un solo servidor sigue siendo punto único de falla (Equipo ParkVision, 2026; NIST, 2010).
+0573 Se propone respaldar PostgreSQL y configuración en un dispositivo separado, definir retención y cifrado autorizados y verificar restauración en un entorno aislado. La periodicidad diaria y un RPO de 24 h son propuestas; ni la existencia de una copia ni una UPS demuestran que el servicio pueda recuperarse dentro del RTO objetivo (NIST, 2010; PostgreSQL Global Development Group, s. f.-b).
+0574 El dimensionamiento definitivo debe utilizar resultados por cámara: FPS de captura e inferencia, latencia extremo a extremo, CPU/GPU, RAM/VRAM, red y pérdidas. La disponibilidad CUDA observada en laboratorio no acredita cuatro flujos simultáneos. Los requisitos mínimos del servidor y su costo se fijarán tras ejecutar PT-04/PT-05 y contrastar fichas y cotizaciones (Equipo ParkVision, 2026).
+0575 3.7 Diagrama de Arquitectura
+0577 Figura 9. Arquitectura lógica del monitoreo actual y su evolución propuesta. Fuente: elaboración propia a partir de ParkVision (2026).
+0579 La Figura 9 identifica captura desde MJPEG como estado actual y RTSP/ONVIF multicámara como propuesta. El servidor de producción ejecutaría captura, YOLO, reglas, Django y PostgreSQL; el navegador de conserjería solo recibe vistas, estados y avisos autorizados. Los datos del panel proceden de las reglas locales, y la consulta externa de metadatos queda fuera del alcance de producción contratado (Equipo ParkVision, 2026).
+0580 La ocupación detectada no determina por sí sola una autorización. Una presencia en una zona restringida requiere revisar contexto y reglas. Tampoco se implementa reconocimiento facial, identificación por orden de alejamiento, lectura automática de patentes, cobro o aplicación de multas.
+0581 El estado reservado corresponde a una condición administrativa distinta de la ocupación física. El código revisado no contiene un módulo completo de reservas. Por ello, la interfaz y los diagramas de esta versión no lo presentan como una capacidad entregada.
+0582 Las entidades EntryEvent, Visit y SimulationSession siguen asociadas al flujo histórico de videos y no demuestran entrada física o visita identificada mediante cámara en vivo.
+0583 Referencias de modelado y límites de validación del capítulo III
+0584 Los procesos se modelan con referencia a BPMN 2.0.2 (Object Management Group, 2014) y los casos/componentes a UML 2.5.1 (Object Management Group, 2017). Las entidades se describen con base en el repositorio ParkVision (Equipo ParkVision, 2026).
+0585 Las cardinalidades y el diccionario son esquemas documentales de diseño; las restricciones exactas se corroborarán con las migraciones y una inspección de PostgreSQL antes de afirmar correspondencia completa.
+0586 La infraestructura, la topología de producción y las extensiones remotas son modelos propuestos; no acreditan por sí mismos compatibilidad multicámara ni disponibilidad 24/7.
+0587 Estas figuras no reemplazan pruebas de campo ni aprobación del recinto. El conjunto actual de límites del laboratorio y del escenario objetivo deberá revisarse con el docente y responsables operativos autorizados.
+0588 IV. Implementación de los KPI y SLA
+0589 4.1 Descripción de KPI
+0590 Para esta entrega se distingue entre indicadores de calidad de detección, desempeño temporal, funcionamiento de cámaras y continuidad del núcleo local. Las metas siguientes son criterios de aceptación propuestos, no resultados logrados ni niveles contractuales. El perfil objetivo corresponde a cuatro cámaras IP simultáneas y hasta veinte plazas; el código revisado solo admite una fuente MJPEG en vivo. Una prueba con cuatro MP4 mostrados a la vez no sustituye un ensayo de cuatro cámaras IP con inferencia concurrente (Equipo ParkVision, 2026). (ISO, 2023; ISO, 2016).
+0591 Las normas ISO/IEC 25010:2023 e ISO/IEC 25023:2016 ofrecen un marco para especificar y medir calidad, pero no determinan que una precisión de 90 %, una sensibilidad de 85 % o una disponibilidad de 95 % en laboratorio sean apropiadas para este caso. Esos umbrales deberán justificarse frente al riesgo operativo y revisarse con la administración del recinto. (ISO, 2023; ISO, 2016).
+0592 4.1.1 Indicadores, fórmulas y criterios de aceptación
+0593 Indicador y fórmula
+0594 Meta provisional y fundamento
+0595 Prueba / estado
+0596 KPI-01 Precisión de alertas: VP / (VP + FP) × 100.
+0597 ≥ 90 %, por tipo de aviso, cámara y condición; reduce carga de revisión, pero no mide omisiones. Solo propuesta. [Meta propuesta por el equipo; ISO/IEC 25023:2016 no fija estos umbrales].
+0598 PT-03: ampliar caso para incluir correspondencia evento–aviso. Sin resultado cuantitativo.
+0599 KPI-02 Sensibilidad de alertas: VP / (VP + FN) × 100.
+0600 ≥ 85 % inicial. Permite hasta 15 % de FN; no debe aceptarse sin revisar gravedad y clase de evento. [Meta propuesta por el equipo; ISO/IEC 25023:2016 no fija estos umbrales].
+0601 PT-03: ampliar caso para contar FN y separar tipos de evento. Pendiente.
+0602 KPI-03 Latencia de aviso: t_aviso_visible − t_inicio_evento. Informar p50, p95 y máximo.
+0603 p95 ≤ 5 s y máximo ≤ 10 s, provisional; incluye estabilización temporal y entrega al panel. [Meta propuesta por el equipo; ISO/IEC 25023:2016 no fija estos umbrales].
+0604 PT-04: inyectar eventos con marcas temporales y registrar distribución por cada canal. Pendiente.
+0605 KPI-04 Fluidez por canal: imágenes válidas inferidas / tiempo observado.
+0606 Reportar FPS de captura, de inferencia y de vista previa por separado; fijar mínimo tras línea base.
+0607 PT-04: cuatro señales reales en simultáneo, no cuatro MP4. Pendiente.
+0608 KPI-05 Cobertura de plazas: (libres + ocupadas) / configuradas × 100.
+0609 Mostrar cobertura junto al porcentaje ocupado; una zona sin observación no cuenta como libre.
+0610 Código: monitor_metrics.counts; comprobar frente a anotaciones por plaza. Parcial.
+0611 KPI-06 Aviso de pérdida de señal: t_aviso − t_última_muestra_válida.
+0612 ≤ 15 s propuestos; no confundir vigencia de 3 s del dato con notificación efectiva al operador.
+0613 PT-05: cortar canal, medir generación y visualización del aviso. Pendiente.
+0614 KPI-07 Disponibilidad local: (T_total − T_indisponible) / T_total × 100.
+0615 ≥ 95 % durante una ventana de ensayo declarada; no extrapolar a un mes ni a continuidad 24/7. [Meta propuesta por el equipo; ISO/IEC 25023:2016 no fija estos umbrales].
+0616 PT-05/PT-07: monitoreo automático; cortes, arranques y mantenimiento registrados. Pendiente.
+0617 KPI-08 Continuidad WAN: minutos de operación local efectiva / minutos de prueba × 100.
+0618 Ensayo de 24 h con Internet desconectado, con ingesta, inferencia, reglas, BD y panel LAN.
+0619 PT-07: registrar pruebas funcionales y fallos; todavía no ejecutada.
+0620 KPI-09 Capacidad bajo carga: RAM, VRAM, CPU/GPU, red, colas y pérdida de observación.
+0621 Comparar medición estable de 1, 2 y 4 cámaras; si se degrada un canal, declarar límite real.
+0622 PT-04: registrar series y p95 por canal; ensayo sostenido pendiente.
+0624 VP = evento real con alerta correspondiente; FP = alerta sin evento real; FN = evento real sin alerta. La relación evento–alerta se establecerá antes de medir mediante cámara, zona, clase de evento y ventana temporal, con una sola asociación por evento. Para métricas de detección de objetos se registrarán además cajas anotadas y coincidencia geométrica, sin mezclar estas métricas con la evaluación de avisos. Si VP + FP o VP + FN es cero, el resultado será «no calculable» e incluirá el número de casos evaluados.
+0627 4.1.2 Evidencia disponible al 15 de noviembre de 2026
+0628 Evidencia verificable
+0629 Dato obtenido y fuente
+0630 Alcance de la conclusión
+0631 Entorno de laboratorio
+0632 Intel Core i5-11400H, RAM DDR4 16 GB y RTX 3050 Ti Laptop GPU (4 GB). Capturas del estudiante del 15-11-2026.
+0633 Especificaciones del host de desarrollo, no dimensionamiento del servidor comercial.
+0634 Selección CUDA y detector
+0635 torch.cuda.is_available() = True; LocalDetector device = 0; modelo yolo26s.pt. Salida de consola del estudiante.
+0636 Acredita configuración del dispositivo; no demuestra FPS o precisión.
+0637 Uso gráfico exploratorio
+0638 Dos lecturas: 2.691 y 2.635 MiB de VRAM; 11 % y 18 % de utilización.
+0639 Muestras aisladas sin línea base controlada: no atribuir diferencias a YOLO.
+0640 Regresión documentada
+0641 La validación 012 registra 194 pruebas de Django/PostgreSQL y una inferencia de humo con JPEG sintético (Equipo ParkVision, 2026).
+0642 Resultados históricos declarados en repositorio; sus logs privados no se verificaron aquí. No miden exactitud.
+0643 Conexión del teléfono
+0644 Validación 013 registra recepción de fotogramas y correcciones de intermitencia; también falla posterior de conexión y pruebas sintéticas.
+0645 Conectividad observada en una sesión; no acredita estabilidad durante 24 h ni cuatro canales.
+0646 Reglas de frescura y ocupación
+0647 En live_state.py: dato vigente menor a 3 s; confirmación de ocupación 2 s y libre 3 s con muestras válidas.
+0648 Reglas inspeccionadas en código; requieren pruebas en condiciones reales para demostrar eficacia.
+0649 Modelo de cámaras
+0650 LiveCamera posee restricción CHECK id=1 y una única instancia configurada en el código actual.
+0651 La capacidad de cuatro cámaras IP simultáneas es un diseño de destino, no una capacidad entregada.
+0653 4.1.3 Protocolo reproducible y decisión sobre las metas
+0654 Cada acta de ensayo contendrá: ID de prueba, fecha y hora, commit de Git, versiones de Python/YOLO/PyTorch, modelo y hash de pesos, equipo y driver, número de cámaras, protocolo y resolución, zona/iluminación, muestra autorizada, evento esperado, script o instrumento, datos sin procesar, conteos, percentiles, error observado, responsable y decisión. La calibración del modelo y de las zonas debe hacerse con muestras distintas de las reservadas para evaluación final. (ISO, 2016; Google, 2016).
+0655 Se ejecutará una línea base de una cámara y después dos y cuatro señales IP activas a la vez durante una ventana sostenida registrada. Para cada canal se medirán FPS de llegada e inferencia, p95 de latencia, memoria, CPU/GPU, ancho de banda y huecos; se desconectará uno sin interrumpir deliberadamente los demás. Con el mismo conjunto anotado se contrastarán YOLO26s y YOLO26n. La muestra de maqueta permitirá demostrar funciones, pero no se extrapolará a vigilancia de automóviles reales. (Equipo ParkVision, 2026; de Almeida et al., 2015).
+0656 La sensibilidad provisional de 85 % implica permitir quince omisiones por cada cien eventos reales; esa tolerancia puede ser inaceptable en alertas de intrusión o seguridad. La aprobación de cada meta exige analizar las consecuencias de los falsos negativos y positivos, definir intervención humana y distinguir clases de riesgo. La ausencia de ensayos impide certificar estos umbrales en la presente versión. (Equipo ParkVision, 2026).
+0657 Criterios para revisar las metas de alertas
+0658 Una sensibilidad provisional de 85 % admite hasta 15 omisiones por cada 100 eventos verdaderos; no corresponde utilizar el mismo riesgo para estacionamiento indebido e intrusión. Las metas de precisión y sensibilidad se aprobarán por tipo de evento, con matriz de consecuencias, supervisión humana y aceptación del administrador. Sin conteos de prueba no se asigna estado «aprobado» (ISO, 2016; Equipo ParkVision, 2026).
+0659 4.2 Descripción de SLA
+0660 Los niveles de servicio que siguen constituyen un borrador para una futura instalación local y no un contrato suscrito ni una evidencia de funcionamiento 24/7. Se separan indicadores medidos (SLI), objetivos propuestos (SLO) y compromisos contractuales sujetos a aceptación (SLA), según la guía de ingeniería de confiabilidad de Google (Google, 2016).
+0665 4.2.1 Alcance, ventanas y compromisos propuestos
+0666 Dimensión
+0667 Compromiso de trabajo sujeto a acuerdo
+0668 Cómo se verifica / limitación
+0669 Servicio cubierto
+0670 Captura LAN de cámaras compatibles, inferencia YOLO, reglas, BD, panel del guardia, respaldo y soporte del núcleo local. Consulta remota/SMS excluidos hasta contratación.
+0671 Inventario instalado y pruebas de aceptación por cámara; exclusiones firmadas.
+0672 Ventana operativa
+0673 Ensayo de laboratorio: KPI-07 con objetivo exploratorio ≥95 % en la ventana medida. Operación continua propuesta: objetivo comercial ≥99 % mensual, sujeto a negociación y pruebas del perfil de cuatro cámaras.
+0674 La meta comercial de 99 % permitiría hasta 7,2 h indisponibles en un mes de 30 días; no se declara cumplida ni contratada. Separar explícitamente ensayo breve de disponibilidad mensual.
+0675 Horario de atención
+0676 Borrador: lunes–viernes 09:00–18:00, sin feriados. Canal de soporte, responsable y número: por contratar.
+0677 Sin guardia técnica fuera de horario, no prometer respuesta 24/7. El recinto aplica procedimiento manual ante falla.
+0678 Prioridad P1 — núcleo caído
+0679 Propuesta: primera respuesta ≤ 1 h hábil; recuperación objetivo ≤ 8 h hábiles desde aviso recibido.
+0680 Solo durante horario contratado; supervisión automática y escalamiento fuera de horario requieren presupuesto.
+0681 Prioridad P2 — cámara/canal degradado
+0682 Propuesta: primera respuesta ≤ 4 h hábiles; resolución objetivo ≤ 2 días hábiles.
+0683 Registrar hora, síntoma, impacto, intervención y prueba de recuperación.
+0684 Alerta de plaza o visita
+0685 El guardia revisa la evidencia y toma la decisión operativa; ParkVision no identifica al conductor ni aplica multas.
+0686 Responsable de seguridad del recinto; no equivale a incidente de soporte técnico.
+0687 RPO — pérdida máxima tolerable
+0688 Objetivo propuesto ≤ 24 h, sujeto a aprobación del cliente y a respaldo consistente verificado; no garantizado por ejecutar una copia diaria.
+0689 Comparar marca temporal del último dato recuperado contra la hora del incidente.
+0690 RTO — plazo de recuperación
+0691 Objetivo propuesto ≤ 8 h hábiles para núcleo y datos, sujeto a inventario, repuestos y pruebas completas de restauración.
+0692 Cronometrar desde incidente hasta operación validada de BD, config, acceso y cámara.
+0693 Revisión de compromisos
+0694 Informe mensual de incidentes, causas, tiempos, indisponibilidad bruta, excepciones y reincidencias.
+0695 Revisar con administrador del condominio; exclusiones solo por acuerdo previo, no después del incidente.
+0697 Para disponibilidad, el numerador de tiempo indisponible debe sumar caídas de aplicación, captura, procesamiento, base de datos, red local y energía que imposibiliten la función contratada. Reportar las causas por separado; una exclusión de ventanas planificadas o fallas ajenas exige definición contractual previa. El comportamiento del sistema sin Internet no compensa una caída de la propia LAN o del servidor.
+0698 4.2.2 Recuperación, escalamiento y responsabilidades (NIST, 2010).
+0699 La política de recuperación se basará en un análisis de impacto del negocio para establecer pérdida de datos tolerable, tiempo máximo admisible de interrupción y recursos requeridos. NIST SP 800-34 Rev. 1 distingue el punto objetivo de recuperación (RPO) del tiempo objetivo de recuperación (RTO); las metas de esta tabla son propuestas del proyecto, no cifras exigidas por NIST (NIST, 2010).
+0700 Procedimiento de recuperación propuesto: identificar alcance de falla → registrar ticket y hora → mantener al guardia informado y activar registro manual de contingencia → recuperar energía/red o servicio → restaurar base de datos y configuración desde copia probada cuando proceda → verificar permisos, estados, huecos, respaldos y caducidades → comprobar cámara, inferencia y panel → cerrar ticket con hora, evidencia y responsable. No volver a presentar una imagen antigua como transmisión vigente ni cerrar automáticamente una estancia durante una interrupción de señal.
+0705 Actividad
+0706 R
+0707 A
+0708 Definir KPI, instrumentos y actas
+0709 Joaquín Ulloa y Cristian Chandia
+0710 Joaquín Ulloa (coordinación académica)
+0711 Validar datos, clases de eventos y riesgo
+0712 Cristian Chandia y Joaquín Ulloa
+0713 Cristian Chandia (criterios del prototipo)
+0714 Ejecutar y documentar carga de cámaras
+0715 Joaquín Ulloa y Cristian Chandia
+0716 Joaquín Ulloa
+0717 Ensayo de respaldo y recuperación
+0718 Joaquín Ulloa y Cristian Chandia
+0719 Cristian Chandia
+0720 Aceptar condiciones de producción
+0721 Proveedor de servicio por designar
+0722 Administrador del recinto (cliente)
+0723 Resolver incidencias operativas del turno
+0724 Guardia o conserje del recinto
+0725 Administrador del recinto
+0726 Atender fallos técnicos contratados
+0727 Soporte del proveedor por contratar
+0728 Responsable del proveedor por designar
+0730 La asignación R/A precedente es una propuesta de trabajo y de futura operación, no un acta de aceptación de los integrantes ni de un condominio. Los responsables académicos deben confirmar el reparto; la contratación comercial requiere identificar personas, suplencias, contactos, cobertura fuera de horario y costo de cada servicio. Un solo servidor sigue siendo un punto único de falla; UPS, copias y supervisión reducen riesgos, pero no constituyen alta disponibilidad automática.
+0731 4.2.3 Límites de aceptación y medidas pendientes
+0732 Faltan conteos anotados por evento, ensayo de cuatro cámaras IP simultáneas, disponibilidad mensual, validación del cliente sobre omisiones y falsos avisos, acuerdo de cobertura y prueba cronometrada de restauración. Las fórmulas, metas y el borrador de SLA indican qué medir, no demuestran todavía el cumplimiento del servicio.
+0733 Fuentes y trazabilidad de medición IV
+0734 IIKepler / ParkVision (2026). https://github.com/IIKepler/parkvision Son evidencias documentales internas, no certificación externa.
+0735 ISO/IEC 25010:2023. Product quality model. https://www.iso.org/standard/78176.html.
+0736 ISO/IEC 25023:2016. Measurement of system and software product quality. https://www.iso.org/standard/35747.html. La norma no fija los umbrales concretos de ParkVision.
+0737 Google, Site Reliability Engineering. Service Level Objectives. https://sre.google/sre-book/service-level-objectives/. Guía técnica, no norma de contratación obligatoria.
+0738 NIST SP 800-34 Rev. 1 (2010, act. 2010). Contingency Planning Guide for Federal Information Systems. https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final. Marco conceptual de recuperación, no exigencia normativa chilena.
+0747 V. Plan de Pruebas y Aseguramiento de Calidad
+0748 5.1 Plan de Pruebas
+0749 El plan distingue preparación, ejecución, registro y cierre de pruebas de software. Se relaciona con los requisitos documentados y con los criterios de aceptación propuestos; el hecho de que un caso esté definido no significa que se haya ejecutado (ISO/IEC/IEEE, 2018; ISO, 2016; Equipo ParkVision, 2026).
+0750 5.1.1 Alcance, entorno y reglas de ejecución
+0751 Ámbito
+0752 Configuración de referencia
+0753 Interpretación/limitación
+0754 Base documental
+0755 Commit 2c8abc0736dfec05418179d5536e6b8edb298101, rama main (15-11-2026); docs/TRAZABILIDAD.md, specs 011/012/013 y módulos accounts/operations.
+0756 Evidencia de inspección del código; debe congelarse un commit de entrega.
+0757 Laboratorio
+0758 Windows 11; Intel i5-11400H; 16 GB DDR4; NVIDIA RTX 3050 Ti Laptop (4 GB); CUDA disponible según consola del estudiante.
+0759 PyTorch selecciona device=0 y yolo26s.pt; no se ha cuantificado una carga de cuatro cámaras.
+0760 Software declarado
+0761 Python 3.12; Django 5.2.x; PostgreSQL 17.x; PyTorch 2.11.0; Ultralytics 8.4.157; OpenCV 5.0.0.93; Edge para UI.
+0762 Versiones del repositorio, con precisión por archivo requirements y compose; comprobar versiones instaladas al ejecutar.
+0763 Pruebas de integración
+0764 Django/PostgreSQL, Playwright/Edge, inferencia sintética, tareas y restauración en BD aislada.
+0765 Los registros 012/013 declaran resultados históricos; logs bajo runtime no están publicados ni auditados aquí.
+0766 Ensayo físico pendiente
+0767 Una cámara Android MJPEG por HTTP en LAN; maqueta con cámara fija y vehículos de juguete.
+0768 Acredita demostración de laboratorio solo cuando se registren condiciones y resultados; no equivale a piloto exterior.
+0769 Destino propuesto
+0770 Cuatro cámaras IP simultáneas, servidor local dedicado separado del PC del guardia, LAN y UPS.
+0771 No alcanzado por el código actual: LiveCamera impone id=1. RTSP y multicámara deben implementarse y medirse.
+0772 Antes de ejecutar una prueba, el responsable registrará fecha, rama/commit, versión de Python y dependencias, archivo de pesos y SHA-256, hardware y controlador, permiso de uso de imágenes, tipo de cámara, protocolo, resolución, iluminación, número de canales, datos de entrada y resultados esperados. Los casos con imágenes de personas o vehículos se realizarán únicamente con material autorizado. Se separará el conjunto de calibración del de evaluación y se documentarán fallos, no solo aciertos.
+0782 Registro mínimo de resultados de pruebas
+0783 Cada ejecución PT debe conservar ID, requisito, fecha, commit, pesos y versión, operador responsable, equipo, cámara y protocolo, muestra autorizada, precondiciones, pasos, resultado esperado, resultado obtenido, errores y evidencia. Para no confundir planificación con ejecución, las pruebas no realizadas deben mostrar «No ejecutada» y no un porcentaje de éxito implícito (ISO/IEC/IEEE, 2018; OWASP, 2025).
+0784 Campo de acta
+0785 Ejemplo de registro válido
+0786 Estado en esta entrega
+0787 Identificación
+0788 PT-04 / commit / fecha y responsable
+0789 Completar en cada ejecución
+0790 Condiciones
+0791 Cámara, resolución, luz, hardware, modelo
+0792 Pendiente de sesión real
+0793 Métrica
+0794 Mediciones crudas, p50/p95, VP/FP/FN
+0795 Sin resultado nuevo acreditado
+0796 Evidencia
+0797 Log/captura autorizada y hash de muestra
+0798 Conservar bajo acceso restringido
+0799 Cierre
+0800 Aprobado / reprobado / no ejecutado + firma
+0801 No presumir aprobación
+0802 5.1.2 Catálogo de casos y criterios de aceptación
+0803 Estados de este catálogo: EH = evidencia histórica referenciada en repositorio, sin repetición durante esta edición; P = prueba pendiente de ejecución o de prueba física; PA = implementación o prueba parcial que no acredita el criterio completo; D = decisión documental o contractual todavía no resuelta. Los criterios futuros se expresan como propuestas de aceptación y no como resultados del prototipo.
+0804 ID y requisitos
+0805 Objetivo / preparación / pasos
+0806 Criterio, estado y evidencia
+0807 PT-01RF-001-01/02; RNF-011-02
+0808 Crear cuentas admin/guardia y probar acceso directo a rutas de configuración.
+0809 Guardia recibe 403/denegación y no altera datos; administrador conserva acciones autorizadas. EH: pruebas de roles/CSRF.
+0810 PT-02RF-011-02/03; RNF-011-02
+0811 Cámara MJPEG local: configurar IP privada, probar señal, iniciar/detener; repetir con ruta errónea.
+0812 Imagen reciente y estados coherentes, sin MP4; resultado físico de teléfono documentado de forma parcial. PA. RTSP se evalúa aparte como compatibilidad futura.
+0813 PT-03RF-011-05; KPI-01/02
+0814 Anotar eventos verdaderos y detecciones del mismo conjunto; contar VP/FP/FN por cámara y condición.
+0815 Informe de precisión y sensibilidad por evento, clase, iluminación y errores. P; sin cifras certificadas.
+0816 PT-04RF-013-02 (propuesto); RNF-012-03; KPI-03/04
+0817 Ejecutar cuatro flujos IP reales a la vez durante periodo declarado; medir FPS de llegada e inferencia, latencia p50/p95, CPU/GPU/RAM/VRAM, red y pérdidas.
+0818 Todos los canales se mantienen observables sin bloqueo; umbrales de KPI 4.1 revisados contra datos. P: versión actual solo permite una cámara viva.
+0819 PT-05RF-011-08; KPI-06
+0820 Interrumpir y restablecer la cámara; documentar secuencia de imagen, estado de canal, hueco y aviso.
+0821 Sin señal o sin observación no se representa como libre; al recuperar no se reutilizan detecciones viejas. EH sintética; física P.
+0822 PT-06RF-011-06/07/08; RF-013-08 (propuesto)
+0823 Ensayar permanencia y vencimiento: 2 s ocupado/3 s libre, corte, regreso y cambio de vehículo.
+0824 Se conserva inicio/hueco e incertidumbre; no se asegura continuidad de identidad ni se cierra estancia por simple reconocimiento de alerta. EH reglas sintéticas; conciliación real P.
+0825 PT-07RNF-011-01; KPI-07
+0826 Desconectar WAN manteniendo LAN, servidor, base y cámara; observar operación y eventos con cronómetro.
+0827 Núcleo local sigue operativo en ventana de prueba medida; corte de LAN/energía se reporta separadamente. P.
+0828 PT-08RNF-011-02; RF-001-02
+0829 Probar sesión anónima, CSRF ausente, guardia que cambia geometría y POST manipulado.
+0830 Las acciones denegadas no modifican tablas, incluso fuera de la UI. EH sintética con Django/PostgreSQL.
+0831 PT-09RNF-011-03; política de datos
+0832 Configurar política de retención autorizada y ejecutar expiración en BD/caché/evidencia sin afectar auditoría permitida.
+0833 Purgas automatizadas, recuperabilidad y excepciones documentadas; eliminación manual de MP4 no basta. P.
+0834 PT-10RNF-012-02; RPO/RTO cap. IV
+0835 Respaldar BD y configuración; restaurar a servidor/base aislados y comparar huellas, permisos y estados.
+0836 Datos completos y consistentes; registrar tiempo real y antigüedad recuperada. EH restauración 0013/0014; recuperación integral de producción P.
+0837 PT-11RF-012-08/09/10/11
+0838 Consultar métricas y exportaciones con ambos roles; comparar totales libres, ocupados, desconocidos.
+0839 Cobertura y ocupación calculadas sin contar unknown como libre; no atribuir PDF histórico a sesiones vivas. EH parcial.
+0840 PT-12RNF-011-04; uso de guardias
+0841 Solicitar a guardias ejecutar ingreso, consulta de plaza, reconocimiento y búsqueda; cronometrar tareas.
+0842 Registrar terminación, errores, asistencia, accesibilidad y observaciones. P: la entrevista G01 no sustituye ensayo.
+0843 PT-13RF-001-01; controles ASVS
+0844 Probar cierre de sesión, sesiones vencidas y cookies en configuración de entrega.
+0845 Acceso inválido después de logout; políticas de Secure/HttpOnly/SameSite documentadas y verificadas. EH parcial; revisión ASVS completa P.
+0846 PT-14RNF-011-02; ASVS v5.0.0-1.3.6
+0847 Enviar URL pública, loopback, redirección, esquema no HTTP, parámetro y credenciales incrustadas.
+0848 Captura rechaza destinos fuera de IPv4 privada y no revela credenciales. EH pruebas de contrato; pentest integral P.
+0849 PT-15RNF-011-01/03; gestión continuidad
+0850 Detener worker vivo; cerrar navegador; reiniciar app/servicios; reanudar bajo procedimiento documentado.
+0851 Historial conservado, hueco explícito, ausencia de doble worker y supervisión/alerta sin depender de la pestaña. EH parcial; resiliencia 24/7 P.
+0852 PT-16RF-011-03/08
+0853 Servir vista previa a 100 ms y resultado de inferencia más lento; forzar caducidad/fotograma fuera de secuencia.
+0854 No se muestra detección obsoleta como nueva; vista previa no modifica ocupación. EH sintética según validación 013.
+0855 PT-17RF-011-05/06
+0856 Secuencia vacía/ocupada de reloj controlado; interrupción durante 2/3 s y reanudación.
+0857 Cambia de estado solo tras muestras frescas sucesivas; el reloj del navegador no determina permanencia. EH sintética.
+0858 PT-18RF-011-07; RF-013-03/05 (propuestos)
+0859 Duplicar eventos de vencimiento y peticiones concurrentes; revisar, descartar y rectificar.
+0860 Una alerta por estancia; decisiones con actor/fecha y sin salida automática. EH para aviso interno; SMS/visita viva P.
+0861 PT-19Selección YOLO 2.1; KPI-01/02
+0862 Ejecutar YOLO26s y YOLO26n sobre las mismas muestras anotadas, sin entrenar con test.
+0863 Matriz de VP/FP/FN, latencia, memoria y casos de error por variante. P: antecedente visual sin comparación formal.
+0864 PT-20RF-013-01/03/08 (propuestos)
+0865 Asignación de visita a plaza/cámara, cambio de residente, salida, plazos 7199/7200/7201 s, contacto tardío.
+0866 Las autorizaciones son humanas; sin inferir identidad. Solo activar casos en etapa de implementación. P.
+0867 PT-21RNF-011-03; Ley 19.628/21.719
+0868 Revisar finalidad, acceso, conservación de imágenes/contactos y consentimiento/autorización del recinto.
+0869 Acta de tratamiento, controles de acceso y calendario de eliminación aprobados por responsable. D.
+0870 PT-22Uso comercial YOLO; licencia
+0871 Inventariar peso, código, distribución y modalidad de licencia de Ultralytics, incluyendo posible Enterprise.
+0872 Decisión legal documentada y costo en presupuesto antes de oferta cerrada. D.
+0873 PT-23Consulta remota propuesta
+0874 Probar VPN/autorización y sincronización de metadatos si se selecciona la extensión, sin vídeo por defecto.
+0875 No abre puertos públicos sin revisión; pérdida de WAN no impacta núcleo local. P/opcional.
+0876 PT-24RF-013-02/04 (propuestos)
+0877 Configurar varias cámaras y zonas propias por canal; cortar C2, conservar C1/C3/C4 y observar destinatario de turno.
+0878 Aislamiento real y ausencia de alertas duplicadas; versión actual de un solo LiveCamera no puede pasar. P.
+0879 Para evitar conflictos de trazabilidad se utiliza PT-01…PT-24 de forma única en todo el documento. El antiguo PT-02 se definía como “Captura RTSP en vivo” y ahora se corrige a ingesta MJPEG local implementada; RTSP se conserva como prueba de compatibilidad futura. Los identificadores RF/RNF son los históricos del repositorio y las referencias a 013 se califican como propuestas cuando no existe implementación equivalente.
+0880 5.1.3 Matriz de cobertura de requisitos y evidencias
+0881 Familia de requisitos
+0882 Casos PT
+0883 Evidencia trazable
+0884 Cobertura efectiva
+0885 RF-001-01/02 y controles web
+0886 PT-01, PT-08, PT-13
+0887 accounts/tests/test_access.py; validaciones de autenticación.
+0888 EH; revisar ejecución vigente del commit de entrega.
+0889 RF-011-02/03/08, RNF-011-02
+0890 PT-02, PT-05, PT-14, PT-16
+0891 operations/live_transport.py, live_views.py; test_monitor_increment.py.
+0892 EH sintética y recepción parcial de teléfono; corte real P.
+0893 RF-011-05/06/07 y RNF-011-03
+0894 PT-06, PT-17, PT-18
+0895 operations/live_state.py, live_worker.py y modelos LiveStay/Expiry.
+0896 EH reglas; continuidad del objeto y campo P.
+0897 RF-012-08/09/10/11
+0898 PT-11
+0899 operations/monitor_metrics.py, specs/012/validation.md.
+0900 EH lectura y UI; auditoría de datos reales P.
+0901 RF-013-02 (cuatro cámaras)
+0902 PT-04, PT-24
+0903 specs/013/spec.md; requerimiento diseñado.
+0904 P; restricción id=1 en LiveCamera.
+0905 RF-013-03/04/05/08 (visitas/SMS)
+0906 PT-18, PT-20, PT-24
+0907 specs/013/spec.md y tasks.md.
+0908 P para integración viva, turno y SMS; no confundir con visitas MP4 previas.
+0909 RNF-012-02 y continuidad
+0910 PT-07, PT-10, PT-15
+0911 verify_monitor_migration.py y validación 012/013.
+0912 EH respaldos migración; RPO/RTO y 24 h P.
+0913 Privacidad, licencia y operación
+0914 PT-09, PT-12, PT-21/22/23
+0915 Normativa y decisiones por definir, cap. IV/VI.
+0916 P o D; no certificación ni contratación vigente.
+0917 La matriz debe actualizarse al incorporar nuevas funciones y antes de cerrar el informe. Que una prueba exista en código no significa que se ejecutó sobre el commit final. Se mantiene el registro de defectos con ID, criticidad, versión, pasos de reproducción, causa, corrección, nueva evidencia y decisión de aceptación.
+0918 5.1.4 Responsabilidad RACI y paquete de evidencia
+0919 La siguiente distribución es una propuesta académica coherente con el reparto definido en el capítulo IV: R ejecuta; A aprueba y responde por la actividad; C es consultado; I recibe información. A es único por fila. La futura aceptación de un condominio requerirá autoridad y responsables contractuales identificados, sin asumir que los integrantes atenderán un servicio 24/7.
+0920 Actividad
+0921 R
+0922 A
+0923 C / I
+0924 Revisar catálogo RF/RNF y cobertura
+0925 Cristian Chandia
+0926 Cristian Chandia
+0927 Joaquín Ulloa / Docente guía
+0928 Preparar entorno e instrumentación
+0929 Joaquín Ulloa
+0930 Joaquín Ulloa
+0931 Cristian Chandia / Docente guía
+0932 Ejecutar pruebas backend, roles y seguridad
+0933 Joaquín Ulloa y Cristian Chandia
+0934 Joaquín Ulloa
+0935 Docente guía / Equipo
+0936 Evaluar modelo y etiquetado de muestras
+0937 Cristian Chandia y Joaquín Ulloa
+0938 Cristian Chandia
+0939 Operador del recinto si existe / Docente guía
+0940 Ejecutar multicámara y recuperación
+0941 Joaquín Ulloa y Cristian Chandia
+0942 Joaquín Ulloa
+0943 Responsable de infraestructura / Docente guía
+0944 Registrar defectos y validar corrección
+0945 Cristian Chandia y Joaquín Ulloa
+0946 Cristian Chandia
+0947 Joaquín Ulloa / Docente guía
+0948 Autorizar uso de cámaras/datos en piloto
+0949 Administrador del recinto
+0950 Administrador del recinto
+0951 Personal de seguridad / proveedor / Equipo académico
+0952 Aceptar nivel comercial / seguridad legal
+0953 Proveedor por designar
+0954 Responsable del proveedor
+0955 Cliente/asesoría legal / Operador
+0956 Por prueba se conservará: acta PT y resultado (aprobado/reprobado/no ejecutado), procedimiento y script, trazas recortadas sin secretos, entradas autorizadas o hash de muestras, versión de aplicación/pesos, fecha, host/cámara, tablas de medición, capturas cuando procedan y firma o aprobación del responsable. Para fallos se adjuntarán reproducciones y resultado de repetición. Los registros privados bajo runtime no se adjuntan automáticamente a GitHub ni pueden tratarse como verificados por quien no los inspeccionó.
+0959 5.1.5 Criterios de cierre y resultados disponibles
+0960 La aceptación académica puede distinguir capacidades verificadas y pendientes. No se declarará «validado en producción» hasta ejecutar PT-02 a PT-07 en cámaras reales, ensayos de restauración y seguridad, y obtener aceptación formal de un recinto. La maqueta no demuestra desempeño nocturno, lluvia o tráfico real. La validación 012 registra históricamente 194 pruebas Django/PostgreSQL y una prueba de humo de YOLO; la 013 describe el enlace MJPEG y correcciones, sin que sus trazas privadas se hayan vuelto a auditar para este informe (Equipo ParkVision, 2026).
+0961 A la fecha de esta revisión no se dispone de una evaluación anotada de precisión, un benchmark sostenido con cuatro cámaras IP simultáneas, una prueba de disponibilidad mensual, una política de retención implementada o una aceptación formal del usuario final. Estos pendientes se mantienen expresos para evitar que una meta del capítulo IV se presente como resultado de aceptación.
+0962 5.2 Normas y Estándares
+0963 La selección de normas, leyes y estándares se aplica de forma parcial y vinculada a controles trazables. ISO/IEC/IEEE 29148 orienta ingeniería de requisitos; ISO/IEC 25010 y 25023 guían calidad y medición; ISO/IEC 27001 orienta controles de seguridad; OWASP ASVS 5.0.0 proporciona requisitos verificables. BPMN y UML definen notación, mientras ONVIF/RTSP requieren pruebas por cámara. Aplicar controles seleccionados no equivale a certificar integralmente el sistema (ISO/IEC/IEEE, 2018; ISO, 2023; ISO, 2016; ISO, 2022; OWASP, 2025).
+0964 Norma / referencia
+0965 Objeto
+0966 Control / artefacto de ParkVision
+0967 Estado
+0968 ISO/IEC/IEEE 29148:2018 (ISO, edición indicada)
+0969 Ingeniería de requisitos.
+0970 Catálogo RF/RNF versionado, matriz de cobertura PT, criterios de aceptación, registro de cambios.
+0971 Parcial: existe trazabilidad en repositorio, queda cierre por requisito.
+0972 ISO/IEC 25010:2023 (ISO, edición indicada)
+0973 Modelo de calidad del producto.
+0974 Evaluar adecuación funcional, eficiencia, confiabilidad, seguridad e interacción; vincular KPI 4.1 a ensayos.
+0975 Parcial: características seleccionadas, resultados de campo pendientes.
+0976 ISO/IEC 25023:2016 (ISO, edición indicada)
+0977 Medición cuantitativa de calidad.
+0978 Definir denominador, ventana, instrumentos, percentiles y evidencia; no usar umbral arbitrario como exigencia ISO.
+0979 Parcial: fórmulas propuestas y pruebas sin ejecutar.
+0980 ISO/IEC 27001:2022 (ISO, edición indicada)
+0981 Sistema de gestión de seguridad de la información.
+0982 Inventario de activos, riesgo por cámara, accesos, respaldos, incidentes, tratamiento de datos y revisión.
+0983 Selección de prácticas; no existe SGSI certificado ni declaración integral de conformidad.
+0984 OWASP ASVS 5.0.0 (OWASP, 2025)
+0985 Verificación de seguridad web.
+0986 Subconjunto de IDs v5.0.0 explícitos en tabla posterior; ejecutar casos PT-01, 08, 13 y 14.
+0987 Parcial: pruebas de unidad/integ. no equivalen a auditoría integral.
+0988 BPMN 2.0.2 / UML 2.5.1 (OMG, 2014/2017)
+0989 Representación formal de procesos y diseño.
+0990 Diagramas del cap. III con responsables y límites de implementación; revisión por docente.
+0991 Modelo revisado; validación formal del diagrama pendiente.
+0992 ONVIF / RTSP
+0993 Interoperabilidad de cámaras IP.
+0994 Ficha por modelo/códec/resolución y protocolo y prueba del equipo real.
+0995 Propuesto para cámaras industriales; implementación actual es MJPEG/HTTP.
+0996 Ley 19.628 / Ley 21.719 (BCN, 1999/2024)
+0997 Protección y tratamiento de datos en Chile.
+0998 Finalidad, autorización, minimización, rol responsable, privacidad, retención, acceso y eliminación.
+0999 Análisis preventivo; Ley 21.719 comienza a regir 01-12-2026.
+1000 Licencia Ultralytics
+1001 AGPL-3.0 / Enterprise, según modalidad.
+1002 Identificar obligaciones o cotización, peso/modelo incluido, alcance de comercialización.
+1003 Pendiente de decisión y presupuesto; no afirmar licencia propietaria gratuita.
+1005 5.2.1 Privacidad, seguridad comercial y límites
+1006 Las imágenes de vigilancia y los registros de visitas pueden constituir datos personales si permiten identificar personas. Antes del piloto deben definirse finalidad, responsables, legitimación, información a residentes, acceso por rol, conservación y eliminación, y respuesta a incidentes. En Chile, la Ley N.º 21.719 modifica el régimen de la Ley N.º 19.628 desde el 1 de diciembre de 2026; esa fecha debe considerarse en un eventual despliegue posterior a la entrega (Biblioteca del Congreso Nacional de Chile, 1999, 2024). La descripción de controles no acredita cumplimiento jurídico integral.
+1007 Ultralytics distingue la licencia AGPL-3.0 de Enterprise para la incorporación de su código y modelos en productos propietarios. Antes de vender ParkVision como servicio cerrado deberá determinarse la modalidad aplicable y, si corresponde, cotizar la licencia empresarial; el uso académico no demuestra derecho de explotación comercial (Ultralytics, s. f.-b). Se prohíbe incorporar credenciales o imágenes personales al repositorio.
+1008 5.2.2 Fuentes verificadas y evidencia interna
+1009 ParkVision (2026) Repositorio privado IIKepler/parkvision. Docs: docs/TRAZABILIDAD.md; specs/011, 012 y 013; operations/live_state.py, live_transport.py, live_worker.py, monitor_metrics.py; config/settings.py.
+1010 ISO/IEC/IEEE 29148:2018 https://www.iso.org/standard/72089.html.
+1011 ISO/IEC 25010:2023 https://www.iso.org/standard/78176.html.
+1012 ISO/IEC 25023:2016 https://www.iso.org/standard/35747.html.
+1013 ISO/IEC 27001:2022 https://www.iso.org/standard/27001.
+1014 OWASP ASVS 5.0.0 https://asvs.owasp.org/ y requisitos oficiales CSV en https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/docs_en.
+1015 BCN: Ley 19.628 y Ley 21.719 https://www.bcn.cl/leychile/Navegar?idNorma=141599 y https://www.bcn.cl/leychile/Navegar?idNorma=1209272.
+1016 Ultralytics Licensing https://www.ultralytics.com/license.
+1017 VI. Plan de Implementación
+1018 El escenario de producción corresponde a un condominio con un servidor local dedicado, independiente del computador del guardia, y cuatro cámaras de red compatibles. El prototipo disponible se desarrolla en Windows con una cámara MJPEG; el despliegue Linux, el servicio supervisado y los cuatro canales son propuestas que requieren pruebas de aceptación. No se supone acceso remoto ni dependencia de servicios cloud para las funciones críticas.
+1022 6.1 Gestión de Disponibilidad
+1023 La disponibilidad se evaluará desde la operación: imagen válida recibida, inferencia fresca, reglas en ejecución, base de datos accesible y panel autenticado. Una imagen reciente sin resultado YOLO no demuestra vigilancia activa. El umbral de vigencia de 3 s es una regla implementada de ParkVision, no una medición de disponibilidad mensual (Equipo ParkVision, 2026; Google, 2016).
+1024 Componente
+1025 Supervisión y acción propuesta
+1026 Evidencia/aceptación
+1027 Cámaras de red
+1028 Comprobar recepción reciente, tiempo sin imagen y reconexión por canal; marcar «Sin señal» y mantener hueco.
+1029 PT-02, PT-05 y PT-24; corte de una cámara no debe bloquear las otras.
+1030 Inferencia YOLO
+1031 Proceso aislado, bloqueo de ejecución GPU y supervisión externa al navegador; reinicio controlado con registro.
+1032 PT-04 (rendimiento) y PT-15 (supervisión/reinicio); estado pendiente de ensayo en servidor dedicado.
+1033 PostgreSQL
+1034 Sondear salud del servicio, conexiones y espacio; copia recuperable independiente de la unidad activa.
+1035 PT-10 (respaldo/restauración integral); ensayo completo pendiente.
+1036 Aplicación web
+1037 Comprobación HTTP autenticada y supervisión del proceso; logs sin secretos.
+1038 PT-04 (rendimiento) y PT-15 (supervisión/reinicio); estado pendiente de ensayo en servidor dedicado.
+1039 Red y energía
+1040 Switch PoE y UPS; supervisión de puertos y apagado controlado.
+1041 PT-05 (corte de fuente), PT-24 (contingencia) y caso específico de UPS por definir.
+1043 Para negociación se propone 99,0 % de disponibilidad mensual del núcleo local durante la ventana operativa pactada. Si fueran 30 días completos sin exclusiones, la indisponibilidad admisible equivaldría a 7,2 horas; esta equivalencia matemática no representa un resultado medido ni un compromiso firmado. El KPI-07 de 95 % pertenece exclusivamente al ensayo de laboratorio y no sustituye el objetivo comercial. Deben pactarse exclusiones, horario, responsabilidades de red/energía y mecanismo de revisión de incumplimientos (Google, 2016).
+1044 6.2 Gestión de Continuidad
+1045 Ante una interrupción, la última observación fiable queda en el historial, mientras el estado actual pasa a «Sin observación». No se transforma una pérdida de señal en «plaza libre». El vencimiento del plazo administrativo puede continuar, pero un hueco impide afirmar que hubo permanencia visual continua del mismo vehículo. El guardia deberá conciliar manualmente las estancias ambiguas. Esta política es consistente con las reglas actuales de LiveSession y LiveStay, aunque el seguimiento de identidad entre cámaras sigue fuera de alcance.
+1046 Situación
+1047 Secuencia propuesta
+1048 Resultado exigido
+1049 Falla de cámara
+1050 Detectar caducidad → marcar desconocido → registrar hueco → reintentar captura → reiniciar confirmaciones.
+1051 Se conserva la cronología y no hay salida ni disponibilidad inferida desde un corte.
+1052 Falla de inferencia
+1053 Supervisor detecta heartbeat ausente → detiene resultados caducos → reinicia worker con política de no duplicación.
+1054 Panel informa indisponibilidad sin mostrar detección antigua como actual.
+1055 Pérdida de Internet
+1056 Red LAN y servidor continúan; se suspenden solamente consultas y avisos remotos opcionales.
+1057 Monitoreo local y registro operan sin acceso externo.
+1058 Pérdida de energía
+1059 UPS sostiene apagado ordenado, luego verificación de integridad de BD y reinicio de servicios.
+1060 Arranque sin asumir sesiones observadas durante el corte.
+1061 Corrupción de datos
+1062 Respaldo consistente → restauración en entorno segregado → comprobación de tablas, permisos y colas → retorno controlado.
+1063 Acta de recuperación con antigüedad de datos, duración y discrepancias.
+1065 Se proponen, sujetos a aceptación del recinto, RPO de hasta 24 horas y RTO de hasta 8 horas hábiles. RPO expresa pérdida máxima de datos aceptable y RTO el tiempo máximo para recuperar el servicio hasta un estado verificado. La periodicidad diaria de copias no demuestra por sí sola RPO/RTO; ambos requieren ensayo cronometrado con integridad validada y responsables identificados (NIST, 2010).
+1066 Procedimiento de comprobación: (1) generar respaldo consistente de base, configuración y metadatos/evidencias autorizadas; (2) almacenar fuera del equipo de producción; (3) restaurar en otro entorno; (4) comprobar autenticación, integridad, registros de cámaras, sesiones y alertas; (5) medir tiempo y pérdida efectiva; (6) documentar diferencias antes de regresar a operación. Para los datos de visitas deberán existir permisos de acceso y una política de retención aprobada.
+1067 6.3 Plan de Mantención
+1068 Frecuencia
+1069 Actividad
+1070 Ejecutor (R) / aprobación (A)
+1071 Diaria
+1072 Revisar salud por cámara, cola de avisos, disco, respaldo reciente y huecos de observación.
+1073 Guardia del recinto (R) / administrador del recinto (A).
+1074 Semanal
+1075 Validar integridad de copia, logs, espacio y recuperación de procesos; revisar falsos avisos.
+1076 Mantenedor TI (R) / responsable del servicio (A).
+1077 Mensual
+1078 Probar restauración en entorno aislado; actualizar inventario de dependencias y vulnerabilidades; revisar KPI/SLA.
+1079 Mantenedor TI (R) / responsable del servicio (A).
+1080 Trimestral
+1081 Verificar firmware, campo visual, iluminación, batería UPS y ejercicio de corte/reconexión.
+1082 Técnico CCTV (R) / administrador del recinto (A).
+1083 Por cambio
+1084 Antes de actualizar, respaldo y prueba de regresión; registrar versión, fecha, responsable y reversión.
+1085 Equipo de desarrollo (R) / responsable del servicio (A).
+1087 Los perfiles «mantenedor TI» y «técnico CCTV» corresponden a cargos previstos, no a personal contratado. Sus horas y precios forman parte del escenario presupuestario del capítulo VII y deben acordarse con un proveedor antes de ofrecer cobertura profesional.
+1092 6.3.1 Gestión de incidentes, cambios y configuración
+1093 Para cada incidente se registrarán origen, hora de detección, cámara o servicio afectado, criticidad, responsable, acciones, hora de recuperación y evidencia. El guardia activará registro manual cuando el sistema no observe una plaza; soporte verificará que no existan avisos duplicados o sesiones cerradas artificialmente. El procedimiento es propuesto y deberá probarse con PT-05, PT-15 y restauración PT-10 (NIST, 2010; Equipo ParkVision, 2026).
+1094 Los cambios de configuración, software y modelos seguirán: solicitud identificada → evaluación de impacto y seguridad → aprobación por responsable de servicio → respaldo → ejecución en ventana pactada → pruebas de regresión → aprobación o reversión → actualización de inventario y bitácora. No se aplicarán cambios de pesos, umbrales, retención o permisos sin versionar la configuración y registrar el motivo (ISO, 2022; Django Software Foundation, s. f.-c).
+1095 Tipo
+1096 Ejecutor (R) propuesto
+1097 Aprueba (A) propuesto
+1098 Evidencia y reversión
+1099 Cambio de modelo YOLO
+1100 Equipo de desarrollo / soporte TI
+1101 Responsable del servicio
+1102 Commit, hash de pesos, benchmark y retorno de versión
+1103 Cambio de zonas/plazos
+1104 Administrador autorizado
+1105 Administrador del recinto
+1106 Bitácora, versión de regla y prueba funcional
+1107 Actualización Django/BD
+1108 Mantenedor TI
+1109 Responsable del servicio
+1110 Respaldo, migración, rollback y regresión
+1111 Falla de cámara
+1112 Guardia registra / técnico CCTV atiende
+1113 Administrador del recinto
+1114 Ticket, pruebas de reconexión y cierre
+1115 6.4 Etapas de instalación y criterios de recepción
+1116 Etapa
+1117 Producto verificable
+1118 Condición para avanzar
+1119 Preparación
+1120 Permiso de acceso, levantamiento por cámara, cableado/PoE y matriz de privacidad.
+1121 Acta con autorización y ubicación sin divulgar credenciales.
+1122 Instalación local
+1123 Servidor, BD, worker y panel en la LAN; copias configuradas y acceso por roles.
+1124 Pruebas de sesión, acceso y respaldo exitosas.
+1125 Calibración
+1126 Plazas definidas por cámara con datos de configuración/versiones.
+1127 Verificar encuadres, iluminación y estado desconocido.
+1128 Aceptación
+1129 PT-01 a PT-24 según aplicabilidad, acta de defectos y resultados de KPI.
+1130 Cuatro cámaras simultáneas medidas si se ofrece kit de cuatro; no basta una simulación MP4.
+1131 Transferencia
+1132 Manual operativo, procedimiento de incidentes y RACI de soporte.
+1133 Recepción firmada por responsable del recinto.
+1135 VII. Ajustes del Cronograma y Evaluación Económica
+1136 7.1 Carta Gantt y EDT de catorce semanas
+1137 Se mantiene un horizonte académico propuesto de catorce semanas, organizado en siete bloques de dos semanas. La EDT recoge actividades, dependencias y esfuerzo previsto; no se disponen en este archivo de fechas reales de inicio/fin validadas ni de una planilla Gantt de seguimiento actualizada. La figura siguiente es un esquema temporal y no sustituye un calendario editable con fechas, responsables e hitos. Para demostrar viabilidad del plazo se debe contrastar el esfuerzo con la disponibilidad real del equipo (Equipo ParkVision, 2026).
+1138 EDT
+1139 Actividad
+1140 Semanas
+1141 Horas-persona
+1142 Dependencias
+1143 1.1
+1144 Levantamiento, permisos y RF/RNF
+1145 1–2
+1146 36
+1147 —
+1148 1.2
+1149 Arquitectura y diagramas BPMN/UML
+1150 2–4
+1151 54
+1152 1.1
+1153 1.3
+1154 Diccionario, migraciones y roles
+1155 3–5
+1156 64
+1157 1.1
+1158 1.4
+1159 Ingesta IP y aislamiento por canal
+1160 4–8
+1161 112
+1162 1.2
+1163 1.5
+1164 Analítica, transiciones y reglas
+1165 5–9
+1166 120
+1167 1.3, 1.4
+1168 1.6
+1169 Panel multicámara y alertas
+1170 6–10
+1171 96
+1172 1.3, 1.4
+1173 1.7
+1174 Servicios, seguridad y recuperación
+1175 8–11
+1176 84
+1177 1.3, 1.4
+1178 1.8
+1179 Banco anotado y benchmark
+1180 8–12
+1181 72
+1182 1.5
+1183 1.9
+1184 Pruebas integrales y correcciones
+1185 11–13
+1186 84
+1187 1.5–1.7
+1188 1.10
+1189 Cotizaciones y piloto controlado
+1190 9–13
+1191 48
+1192 1.4
+1193 1.11
+1194 Documentación, repetición y cierre
+1195 13–14
+1196 54
+1197 1.8–1.10
+1200 Evaluación de capacidad y coherencia del cronograma
+1201 La suma de la EDT es 824 horas-persona. Si dos integrantes trabajaran el mismo número de horas durante 14 semanas, el esfuerzo promedio requerido sería 824 / (2 × 14) = 29,43 horas semanales por persona. Esta cifra no constituye disponibilidad confirmada: deben consignarse horario académico, otras obligaciones, capacidad neta, buffers y fechas reales antes de declarar viable el plazo. Las dependencias con semanas coincidentes deben justificarse como trabajos parcialmente paralelos.
+1202 Control del cronograma
+1203 Valor / evidencia
+1204 Decisión pendiente
+1205 Horizonte y equipo
+1206 14 semanas; 2 integrantes (propuesto)
+1207 Confirmar fecha de inicio real y calendario
+1208 Esfuerzo EDT
+1209 824 horas-persona
+1210 Validar horas por tarea y perfil
+1211 Promedio por integrante
+1212 29,43 h/semana (cálculo teórico)
+1213 Confirmar horas efectivamente disponibles
+1214 Entregables críticos
+1215 Captura IP, banco anotado, pruebas, recuperación
+1216 Reservar corrección y repetición
+1217 Carta Gantt editable
+1218 Esquema visual presente en informe
+1219 Adjuntar cronograma calculable y actualizar fechas
+1220 7.2 Responsables, recursos y matriz RACI
+1221 Se separan los roles metodológicos académicos de las obligaciones del servicio ofrecido. Para el trabajo de título, Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia Fuentes desarrollan y prueban; para una eventual operación comercial se requieren cargos de administración del recinto, servicio técnico y responsable de soporte. No se afirma que estos últimos ya estén contratados.
+1222 Actividad
+1223 R (ejecuta)
+1224 A (aprueba)
+1225 C / I
+1226 Requisitos y alcance
+1227 Equipo de desarrollo
+1228 Product Owner académico
+1229 Guardia y administrador consultados
+1230 Desarrollo, BD y seguridad
+1231 Equipo de desarrollo
+1232 Responsable técnico de ParkVision
+1233 Revisor de QA informado
+1234 Pruebas de calidad y KPI
+1235 Responsable de QA (rol asignable)
+1236 Responsable técnico de ParkVision
+1237 Guardia consultado
+1238 Compras/instalación de cámaras
+1239 Técnico CCTV (propuesto)
+1240 Administrador del recinto
+1241 Mantenedor TI informado
+1242 Respaldo y restauración
+1243 Mantenedor TI (propuesto)
+1244 Responsable del servicio
+1245 Administrador informado
+1246 Atención de incidentes y SLA
+1247 Mantenedor TI (propuesto)
+1248 Responsable del servicio
+1249 Guardia informa / administrador consultado
+1250 Autorización y tratamiento de datos
+1251 Administrador del recinto
+1252 Responsable designado del tratamiento
+1253 Encargado TI consultado
+1254 Aceptación del piloto
+1255 Equipo de desarrollo y guardia
+1256 Administrador del recinto
+1257 Docente informado
+1263 7.3 Evaluación económica y flujo de caja preliminar
+1264 Se presenta un escenario ilustrativo basado en los supuestos económicos del informe de Formulación del 23-09-2026, no en cotizaciones vigentes ni contratos. Mantener el procesamiento local evita incorporar como obligatorio el gasto de la nube que contemplaba aquella formulación. Los valores son referencias para mostrar estructura y deben reemplazarse por ofertas verificadas de la arquitectura vigente. El costo de desarrollo debe calcularse con las 824 horas-persona de EDT y tarifas justificadas, no asignándole un valor de cero (Equipo ParkVision, 2026, Formulación; EDT de esta entrega).
+1265 Concepto (referencia histórica)
+1266 Supuesto CLP
+1267 Tipo y limitación
+1268 Servidor / equipo edge
+1269 $650.000
+1270 Inversión; estimación anterior, configuración por actualizar
+1271 SSD para evidencia
+1272 $80.000
+1273 Inversión; capacidad/retención por dimensionar
+1274 UPS
+1275 $100.000
+1276 Inversión; autonomía no ensayada
+1277 Red y habilitación
+1278 $70.000
+1279 Inversión; cableado y switch por cotizar
+1280 Respaldo externo
+1281 $60.000
+1282 Inversión; definir cifrado/retención
+1283 Subtotal de referencia
+1284 $960.000
+1285 Suma de supuestos; NO oferta firme
+1286 Energía
+1287 $11.520 / mes
+1288 80 W × 24 h × 30 d × $200/kWh: hipótesis histórica
+1289 Soporte
+1290 $30.000 / mes
+1291 2 h × $15.000/h: tarifa no verificada
+1292 Trabajo de desarrollo
+1293 824 h × tarifa/h por perfil
+1294 No valorado; completar fuente y roles
+1295 Licencia Ultralytics
+1296 Pendiente
+1297 Consultar modalidad AGPL/Enterprise
+1298 Cámaras nuevas, instalación y seguridad
+1299 Pendiente
+1300 Cantidad, accesorios, horas, IVA y despacho
+1301 Flujo de caja demostrativo y viabilidad pendiente
+1302 Para un horizonte ilustrativo de doce meses sin ingresos confirmados: inversión inicial de referencia = $960.000; gastos operativos estimados = 12 × ($11.520 + $30.000) = $498.240; salida de caja parcial = $1.458.240. El cálculo excluye desarrollo, cámaras sustituidas, licencias, impuestos, instalación, contingencia y depreciación, por lo que no representa costo completo ni presupuesto aprobado. El flujo neto mensual deberá incorporar ingresos por instalación/servicio menos gastos efectivos; sin precio validado ni clientes contratados no procede calcular VAN, TIR o plazo de retorno como resultado demostrado.
+1303 Período
+1304 Ingresos
+1305 Salidas estimadas
+1306 Flujo neto (parcial)
+1307 Mes 0
+1308 Sin ventas acreditadas
+1309 $960.000 supuesto histórico
+1310 −$960.000
+1311 Meses 1–12
+1312 Precio × clientes por definir
+1313 $41.520/mes (energía y soporte supuestos)
+1314 Ingresos por definir − $41.520/mes
+1315 Total 12 meses
+1316 Pendiente de hipótesis comercial
+1317 $1.458.240 parcial
+1318 No calculable sin ingresos y costos completos
+1319 7.4 Financiamiento, condiciones de implementación y costos faltantes
+1320 No existe financiamiento comprometido ni cliente contratante. Antes de ofertar un piloto comercial deberán identificarse fuente de financiamiento, cantidades y proveedores de hardware, tarifa por rol, licencia, IVA, soporte, precio de venta, método de cobro y horizonte de evaluación. Los valores publicados por proveedores en la bibliografía sirven como cotizaciones de referencia solo si se verifica modelo, fecha, disponibilidad y condiciones de compra. El dimensionamiento y la viabilidad se validarán con las pruebas del capítulo V.
+1321 VIII. Conclusiones
+1322 El examen documental de ParkVision permite identificar un prototipo local con Django, PostgreSQL y YOLO26s, con una conexión MJPEG de cámara Android, controles de acceso y manejo de estados de observación según los archivos y registros internos. También se reportó disponibilidad CUDA en una RTX 3050 Ti Laptop. Estos antecedentes no acreditan todavía cuatro cámaras IP en vivo, un servidor autónomo con supervisión ni operación continua en un condominio (Equipo ParkVision, 2026).
+1323 La arquitectura corregida distingue funciones actuales y propuestas, representa tres procesos de negocio, componentes, topología, infraestructura y entidades LIVE. Los KPI, SLA y casos de prueba precisan cómo evaluar detección, disponibilidad, continuidad y revisión humana. Persisten por validar el banco anotado, la carga multicámara, las restauraciones completas, las autorizaciones de visita y la aceptación del usuario final.
+1324 La evaluación económica utiliza un ejemplo de costos de formulación expresamente identificado como supuesto histórico. No se dispone de cotizaciones completas, tarifas de desarrollo, licencia Enterprise ni ventas verificadas; por tanto no se demuestra retorno de inversión ni factibilidad comercial definitiva. Los siguientes hitos son cerrar datos reales de ensayo, dimensionar el servidor, verificar cámaras y consolidar Gantt editable, presupuesto y condiciones de soporte antes de cualquier compromiso con un tercero.
+1325 IX. Referencias bibliográficas y fuentes de verificación
+1326 Automa Tecnología y Seguridad. (s. f.). Cámara Hikvision DS-2CD2043G2-I [cotización de referencia; no equivale al modelo DS-2CD1043G2-LIU]. https://www.automa.cl/producto/camara-ip-hikvision-4mp-ds-2cd2043g2-i-2-8mm-ir-40m/
+1327 Biblioteca del Congreso Nacional de Chile. (1999). Ley N.º 19.628 sobre protección de la vida privada. https://www.bcn.cl/leychile/Navegar?idNorma=141599
+1328 Biblioteca del Congreso Nacional de Chile. (2024). Ley N.º 21.719: Protección y tratamiento de datos personales. https://www.bcn.cl/leychile/Navegar?idNorma=1209272
+1329 Canonical. (2024). Ubuntu Server 24.04 LTS [documentación técnica]. https://ubuntu.com/server/docs
+1330 de Almeida, P. R. L., Oliveira, L. S., Britto, A. S., Silva, E. J., & Koerich, A. L. (2015). PKLot—A robust dataset for parking lot classification. Expert Systems with Applications, 42(11), 4937–4949. https://doi.org/10.1016/j.eswa.2015.02.009
+1331 Django Software Foundation. (s. f.-a). Supported versions / Download Django. https://www.djangoproject.com/download/
+1332 Django Software Foundation. (s. f.-b). Django 6.1: Tasks framework. https://docs.djangoproject.com/en/6.1/topics/tasks/
+1333 Django Software Foundation. (s. f.-c). Django 5.2: Deployment checklist. https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+1334 Equipo ParkVision. (2026). ParkVision: repositorio, modelos y registros técnicos (commit 2c8abc0, 15-11-2026) [repositorio de proyecto; acceso según permisos]. https://github.com/IIKepler/parkvision
+1335 Equipo ParkVision. (2026, 23 de septiembre). Formulación del Proyecto de Título [documento académico propio; estimaciones preliminares de costos].
+1336 Frigate. (s. f.). Frigate NVR: documentación oficial. https://docs.frigate.video/
+1337 Google. (2016). Service level objectives. En Site Reliability Engineering. https://sre.google/sre-book/service-level-objectives/
+1338 ISO. (2016). ISO/IEC 25023:2016: Measurement of system and software product quality. https://www.iso.org/standard/35747.html
+1339 ISO. (2022). ISO/IEC 27001:2022: Information security management systems—Requirements. https://www.iso.org/standard/27001
+1340 ISO. (2023). ISO/IEC 25010:2023: Product quality model. https://www.iso.org/standard/78176.html
+1341 ISO/IEC/IEEE. (2018). ISO/IEC/IEEE 29148:2018: Requirements engineering. https://www.iso.org/standard/72089.html
+1342 NIST. (2010). SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems. https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+1343 Object Management Group. (2014). Business Process Model and Notation (BPMN), versión 2.0.2. https://www.omg.org/spec/BPMN/2.0.2/
+1344 Object Management Group. (2017). Unified Modeling Language (UML), versión 2.5.1. https://www.omg.org/spec/UML/2.5.1/
+1345 ONVIF. (2025, 9 de octubre). ONVIF to end support for Profile S; recommends Profile T as replacement. https://www.onvif.org/pressrelease/onvif-to-end-support-for-profile-s/
+1346 OWASP. (2025). Application Security Verification Standard (ASVS), versión 5.0.0. https://asvs.owasp.org/
+1347 PostgreSQL Global Development Group. (s. f.-a). PostgreSQL 17: Explicit Locking / Advisory Locks. https://www.postgresql.org/docs/17/explicit-locking.html
+1348 PostgreSQL Global Development Group. (s. f.-b). PostgreSQL 17: Backup and Restore. https://www.postgresql.org/docs/17/backup.html
+1349 Schwaber, K., & Sutherland, J. (2020). The Scrum Guide. https://scrumguides.org/scrum-guide.html
+1350 Servicio de Impuestos Internos. (s. f.). IVA en Chile: tasa general 19 %. https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0572.htm
+1351 SP Digital. (s. f.). PC, switch PoE y UPS [precios sujetos a verificación de variante, fecha e IVA]. https://www.spdigital.cl/
+1352 Ultralytics. (s. f.-a). YOLO26: Modelos y variantes. https://docs.ultralytics.com/models/yolo26/
+1353 Ultralytics. (s. f.-b). Licenciamiento AGPL-3.0 y Enterprise. https://www.ultralytics.com/license
+1354 ZoneMinder. (s. f.). Características y documentación del sistema de videovigilancia. https://zoneminder.com/features/

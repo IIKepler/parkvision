@@ -9,6 +9,7 @@ from datetime import datetime
 from datetime import timezone as utc
 
 from django.db import connection, transaction
+from django.db.models import F
 from django.utils import timezone
 
 from .live_state import (
@@ -22,10 +23,14 @@ from .live_state import (
     preview_payload,
 )
 from .live_transport import capture, infer
-from .models import LiveCamera, LiveSession
+from .models import LiveCamera, LiveSession, MonitorCamera
+from .monitor_channels import SLOTS, frame_path, publish_frame
 
 LOCK_ID = 726042
 GPU_LOCK_ID = 726043
+MIN_FRAME_INTERVAL = 0.05
+SUPERVISOR_INTERVAL = 0.025
+HEALTH_INTERVAL = 0.25
 
 
 def advisory(lock, release=False):
@@ -57,6 +62,8 @@ def clear_cache(keep=None):
                 continue
             try:
                 path.unlink(missing_ok=True)
+                if path.name.startswith("frame-"):
+                    path.with_suffix(".json").unlink(missing_ok=True)
             except PermissionError:
                 # Retry when Windows releases a frame being read.
                 continue
@@ -115,6 +122,20 @@ def publish(camera, packet, boxes=None):
         current.reason = ""
         current.status = "En vivo"
         if boxes is not None:
+            metadata = path.with_suffix(".json")
+            temporary_metadata = metadata.with_suffix(".json.tmp")
+            temporary_metadata.write_text(
+                json.dumps(
+                    {
+                        "generation": current.generation,
+                        "sequence": sequence,
+                        "captured_at": received,
+                        "boxes": boxes[:100],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            os.replace(temporary_metadata, metadata)
             session = LiveSession.objects.select_for_update().get(
                 camera=current, generation=current.generation, ended_at=None
             )
@@ -174,6 +195,7 @@ def reset_on_start():
     from .live_views import finish
 
     with transaction.atomic():
+        MonitorCamera.objects.filter(active=True).update(active=False, revision=F("revision") + 1)
         camera = LiveCamera.objects.select_for_update().first()
         if camera:
             finish(camera, timezone.now())
@@ -217,10 +239,56 @@ def resume_existing_session():
     clear_cache()
 
 
+class MonitorCaptures:
+    def __init__(self, context):
+        self.context = context
+        self.channels = {}
+        self.next_sync = 0
+        self.next_frame = 0
+
+    def stop(self, slot):
+        channel = self.channels.pop(slot, None)
+        if channel:
+            _, process, frames = channel
+            stop_process(process)
+            frames.cancel_join_thread()
+            frames.close()
+        try:
+            frame_path(slot).unlink(missing_ok=True)
+        except PermissionError:
+            pass  # A Windows reader may still hold the previous revision.
+
+    def tick(self):
+        now = time.monotonic()
+        if now >= self.next_sync:
+            self.next_sync = now + 0.5
+            active = MonitorCamera.objects.filter(active=True).in_bulk()
+            for slot in SLOTS:
+                camera = active.get(slot)
+                channel = self.channels.get(slot)
+                if channel and camera and channel[0].revision == camera.revision and channel[1].is_alive():
+                    continue
+                if channel:
+                    self.stop(slot)
+                if camera:
+                    frames = self.context.Queue(maxsize=1)
+                    process = self.context.Process(target=capture, args=(camera.endpoint, frames), daemon=True)
+                    process.start()
+                    self.channels[slot] = camera, process, frames
+        if now >= self.next_frame:
+            self.next_frame = now + 0.1
+            for camera, _, frames in self.channels.values():
+                try:
+                    publish_frame(camera, frames.get_nowait())
+                except (queue.Empty, PermissionError):
+                    continue
+
+
 def run(resume=False):
     if not advisory(LOCK_ID):
         raise RuntimeError("Ya hay un procesador en vivo conectado a esta base.")
     context = multiprocessing.get_context("spawn")
+    monitor_captures = MonitorCaptures(context)
     capture_process = inference_process = None
     channels = []
     gpu = False
@@ -228,8 +296,10 @@ def run(resume=False):
     pending = None
     latest_packet = None
     last_sent_sequence = 0
+    last_published_sequence = 0
     ready = False
-    started = last_request = 0
+    started = last_request = last_frame = last_health = 0
+    last_reason = None
 
     def cleanup():
         nonlocal \
@@ -240,7 +310,8 @@ def run(resume=False):
             pending, \
             ready, \
             latest_packet, \
-            last_sent_sequence
+            last_sent_sequence, \
+            last_published_sequence
         stop_process(capture_process)
         stop_process(inference_process)
         capture_process = inference_process = None
@@ -253,6 +324,7 @@ def run(resume=False):
         gpu = False
         pending, ready = None, False
         latest_packet, last_sent_sequence = None, 0
+        last_published_sequence = 0
         clear_cache()
 
     try:
@@ -260,7 +332,15 @@ def run(resume=False):
             resume_existing_session()
         else:
             reset_on_start()
+        last_visit_check = 0.0
         while True:
+            iteration_started = time.monotonic()
+            monitor_captures.tick()
+            if time.monotonic() - last_visit_check >= 1:
+                from .operational_visits import observe
+
+                observe()
+                last_visit_check = time.monotonic()
             camera = LiveCamera.objects.first()
             key = (
                 (camera.generation, camera.desired)
@@ -278,7 +358,7 @@ def run(resume=False):
                     )
                     capture_process.start()
             if not key:
-                time.sleep(0.25)
+                time.sleep(0.1 if monitor_captures.channels else 0.25)
                 continue
             reason = None
             if not capture_process.is_alive():
@@ -327,12 +407,21 @@ def run(resume=False):
                 packet = frames.get_nowait()
                 if packet[2] is not None and 0 <= timezone.now().timestamp() - packet[1] < 3:
                     latest_packet = packet
-                    if camera.desired == "probe":
-                        publish(camera, packet)
-                    else:
-                        publish_preview(camera, packet)
             except queue.Empty:
                 pass
+            now = time.monotonic()
+            if (
+                latest_packet is not None
+                and latest_packet[0] != last_published_sequence
+                and now - last_frame >= MIN_FRAME_INTERVAL
+            ):
+                if camera.desired == "probe":
+                    published = publish(camera, latest_packet)
+                else:
+                    published = publish_preview(camera, latest_packet)
+                if published:
+                    last_published_sequence = latest_packet[0]
+                last_frame = now
             if (
                 camera.desired == "running"
                 and gpu
@@ -340,18 +429,22 @@ def run(resume=False):
                 and pending is None
                 and latest_packet is not None
                 and latest_packet[0] != last_sent_sequence
-                and time.monotonic() - last_request >= 0.5
+                and time.monotonic() - last_request >= MIN_FRAME_INTERVAL
                 and 0 <= timezone.now().timestamp() - latest_packet[1] < 3
             ):
                 pending = latest_packet
                 requests.put_nowait((pending[0], pending[2]))
                 last_sent_sequence = pending[0]
                 last_request = time.monotonic()
-            stale(camera, reason)
-            time.sleep(0.1)
+            if now - last_health >= HEALTH_INTERVAL or reason != last_reason:
+                stale(camera, reason)
+                last_health, last_reason = now, reason
+            time.sleep(max(0, SUPERVISOR_INTERVAL - (time.monotonic() - iteration_started)))
     except KeyboardInterrupt:
         pass
     finally:
+        for slot in SLOTS:
+            monitor_captures.stop(slot)
         cleanup()
         reset_on_start()
         advisory(LOCK_ID, release=True)

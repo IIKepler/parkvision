@@ -61,7 +61,6 @@
   };
   const render = (data) => {
     lastData = data;
-    root.querySelector('[data-alert-count]').textContent = data.total;
     toggle.querySelector('[data-alert-badge]').textContent = data.total > 99 ? '99+' : data.total;
     toggle.setAttribute('aria-label', `Avisos, ${data.total} pendientes`);
     toggle.dataset.pending = String(data.total > 0);
@@ -84,11 +83,20 @@
     const fragment = document.createDocumentFragment();
     (selected ? [selected] : []).forEach(item => {
       const article = element('article', '', 'notification-item');
-      article.append(element('h3', item.title), element('p', [item.source, item.zone].filter(Boolean).join(' · '), 'notification-source'));
-      article.append(element('p', item.reason));
+      const manualVisit = item.id.startsWith('operational-');
+      article.append(element('h3', item.title));
+      if (!manualVisit) {
+        article.append(element('p', [item.source, item.zone].filter(Boolean).join(' · '), 'notification-source'));
+        article.append(element('p', item.reason));
+      }
       const time = element('time', new Date(item.created_at).toLocaleString('es-CL'));
       time.dateTime = item.created_at;
-      article.append(time, element('p', item.detail, 'notification-detail'));
+      if (manualVisit) {
+        const date = element('p', '');
+        date.append(time); article.append(date);
+      } else {
+        article.append(time, element('p', item.detail, 'notification-detail'));
+      }
       const link = element('a', 'Ver evidencia', 'secondary');
       link.href = item.url; link.dataset.alertLink = item.id;
       const form = element('form', '', 'notification-review');

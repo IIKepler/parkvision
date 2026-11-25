@@ -3,10 +3,13 @@ from django.urls import path
 from accounts import views as accounts
 from operations import (
     analysis,
+    live_map,
     live_views,
+    monitor_channels,
     monitor_metrics,
     notification_reviews,
     notifications,
+    operational_visit_views,
     parking_views,
     video,
     views,
@@ -15,12 +18,17 @@ from operations import (
 )
 
 urlpatterns = [
+    path("plazas/", live_views.plazas, name="live_plazas"),
+    path("monitoreo/plano/estado/", live_map.state, name="live_map_state"),
+    path("monitoreo/plano/guardar/", live_map.save, name="live_map_save"),
     path("alertas/revisiones/", notification_reviews.history_list, name="notification_history_list"),
     path("alertas/revisiones/<str:key>/", notification_reviews.history, name="notification_history"),
     path("alertas/revisiones/<str:key>/guardar/", notification_reviews.review, name="notification_review"),
     path("monitoreo/vivo/", live_views.monitor, name="live_monitor"),
     path("monitoreo/vivo/estado/", live_views.state, name="live_state"),
     path("monitoreo/vivo/control/", live_views.control, name="live_control"),
+    path("monitoreo/vivo/canal/<int:slot>/imagen/", monitor_channels.frame, name="monitor_channel_frame"),
+    path("monitoreo/vivo/canal/<int:slot>/control/", monitor_channels.control, name="monitor_channel_control"),
     path("monitoreo/vivo/imagen/<int:generation>/<int:sequence>/", live_views.frame, name="live_frame"),
     path(
         "monitoreo/vivo/vista/<int:generation>/<int:sequence>/",
@@ -52,7 +60,9 @@ urlpatterns = [
         name="processing_alert_acknowledge",
     ),
     path("zonas/", zone_views.zone_list, name="zone_list"),
-    path("visitas/", visit_views.visit_list, name="visit_list"),
+    path("visitas/", operational_visit_views.center, name="visit_list"),
+    path("visitas/estado/", operational_visit_views.state, name="operational_visit_state"),
+    path("visitas/registro/<int:pk>/salida/", operational_visit_views.departure, name="operational_visit_departure"),
     path("visitas/analisis/<int:pk>/iniciar/", visit_views.simulation_create, name="simulation_create"),
     path("visitas/sesion/<int:pk>/", visit_views.simulation_detail, name="simulation_detail"),
     path("visitas/sesion/<int:pk>/estado/", visit_views.simulation_state, name="simulation_state"),

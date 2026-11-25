@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 4 · Vista Archify complementaria",
+    "subtitle": "UML · Casos de uso · fuente formal e impresión en carpeta principal",
+    "output": "docs/diagramas_archify/archify/04/visor.html",
+    "quality_profile": "showcase",
+    "locale": "es",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "6a12563f2614ab9253e3e36ee679f1b995d53308",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Administrador",
+      "sublabel": "Usuarios y configuración",
+      "pos": [
+        50,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "accounts/permissions.py",
+          "line": 6,
+          "end_line": 15
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Guardia",
+      "sublabel": "Monitoreo y decisiones",
+      "pos": [
+        430,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/notification_reviews.py",
+          "line": 57,
+          "end_line": 118
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Consulta de ocupación",
+      "sublabel": "Zonas y estado vigente",
+      "pos": [
+        810,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/live_views.py",
+          "line": 69,
+          "end_line": 106
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Revisión de avisos",
+      "sublabel": "Historial y motivo",
+      "pos": [
+        810,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/notification_reviews.py",
+          "line": 57,
+          "end_line": 118
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Visitas manuales",
+      "sublabel": "Datos declarados",
+      "pos": [
+        430,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/operational_visits.py",
+          "line": 65,
+          "end_line": 101
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "external",
+      "label": "Ampliación propuesta",
+      "sublabel": "Multicámara y permisos",
+      "pos": [
+        50,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docs/diagrama_solicitud.txt"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "n0",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Alcance de evidencia",
+      "items": [
+        "Copia de trabajo inspeccionada el 20-11-2026; snapshot documental distinto del HEAD original.",
+        "Inspección estática, sin ensayos de cámara, carga, recuperación o despliegue."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Notación y lectura",
+      "items": [
+        "La lámina SVG/PNG principal conserva la notación formal solicitada.",
+        "Este visor Archify complementa las responsabilidades y no valida BPMN/UML."
+      ]
+    }
+  ]
+}

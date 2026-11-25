@@ -1,0 +1,56 @@
+[
+  {
+    "page": 1,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 1. Vista operativa compacta. Proceso de supervisión de ocupación mediante una cámara Android MJPEG local, con validación de configuración, control de vigencia y \nsubproceso de revisión humana. Fuente: elaboración propia a partir de la copia de trabajo de ParkVision del 20 de noviembre de 2026; notación BPMN 2.0.2 (OMG, 2014). El \ndiagrama BPMN completo y sus subprocesos se conservan en el detalle técnico."
+  },
+  {
+    "page": 2,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 2. Vista operativa compacta. Control de permanencia por plaza, tratamiento de huecos de observación y revisión del vencimiento. El plazo puede vencer durante una \ninterrupción sin acreditar la continuidad del mismo vehículo. Fuente: elaboración propia a partir de ParkVision, 20 de noviembre de 2026; notación BPMN 2.0.2 (OMG, 2014). El \ndiagrama BPMN completo y sus subprocesos se conservan en el detalle técnico."
+  },
+  {
+    "page": 3,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 3. Vista operativa compacta. Atención de fallas de captura e inferencia: recuperación existente y subproceso de soporte propuesto. Los tickets y su cierre no se presentan \ncomo funciones implementadas. Fuente: elaboración propia a partir de ParkVision, 20 de noviembre de 2026; notación BPMN 2.0.2 (OMG, 2014). El diagrama BPMN completo y \nsus subprocesos se conservan en el detalle técnico."
+  },
+  {
+    "page": 4,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 4. Casos de uso de ParkVision para administrador y guardia, con ampliaciones multicámara y autorizaciones completas identificadas como propuestas. Fuente: elaboración \npropia a partir de ParkVision, 20 de noviembre de 2026; referencia UML 2.5.1 (OMG, 2017)."
+  },
+  {
+    "page": 5,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 5. Componentes de ParkVision e interfaces locales entre captura, inferencia, reglas, persistencia y aplicación web. El adaptador RTSP/ONVIF corresponde a una propuesta. \nFuente: elaboración propia a partir de ParkVision, 20 de noviembre de 2026; referencia UML 2.5.1 (OMG, 2017)."
+  },
+  {
+    "page": 6,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 6. Modelo lógico del monitoreo en vivo y resumen de entidades de apoyo, con claves y cardinalidades derivadas de los modelos y las migraciones locales. El diccionario \nadjunto detalla todos los campos. Fuente: elaboración propia a partir de ParkVision, 20 de noviembre de 2026."
+  },
+  {
+    "page": 7,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 7. Topología del laboratorio y escenario de producción propuesto, con protocolos actuales y conexiones futuras diferenciados. Fuente: elaboración propia a partir de la \nconfiguración de ParkVision y el alcance solicitado, 20 de noviembre de 2026."
+  },
+  {
+    "page": 8,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 8. Infraestructura física y servicios de software previstos para el servidor local dedicado, con Ubuntu Server 24.04 LTS propuesto y dimensionamiento pendiente. Fuente: \nelaboración propia, 20 de noviembre de 2026."
+  },
+  {
+    "page": 9,
+    "width_pt": 792.0,
+    "height_pt": 612.0,
+    "caption_text": "Figura 9. Arquitectura lógica por capas del monitoreo local de ParkVision y ampliaciones propuestas, con procesamiento YOLO separado de Django. Fuente: elaboración propia a \npartir de ParkVision, 20 de noviembre de 2026."
+  }
+]

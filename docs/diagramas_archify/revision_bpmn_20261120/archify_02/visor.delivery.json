@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "24e8ec56-eb11-46de-b63b-152989339f97",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\ParkVisionIA\\docs\\diagramas_archify\\revision_bpmn_20261120\\archify_02\\candidate.json",
+  "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\revision_bpmn_20261120\\archify_02\\visor.html",
+  "specification": {
+    "sha256": "59562b9e1b4eef5a6eb7292ede6601c21d4a11a1d2c1079b1df1c12aefb827ee",
+    "bytes": 3952
+  },
+  "artifact": {
+    "sha256": "7d3227dac5f7c1daef24bc1b12f4dea13ae159c230274d1715ae809a5cf3667a",
+    "bytes": 749456
+  }
+}

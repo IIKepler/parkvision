@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "adaefe8e-5d28-4b56-a33a-5ea317ebc8f6",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ParkVisionIA\\docs\\diagramas_archify\\figura_02_bpmn_permanencia.json",
+  "output": "D:\\ParkVisionIA\\docs\\diagramas_archify\\archify\\02\\visor.html",
+  "specification": {
+    "sha256": "66b9bc9434c7401244d907f7380d63f75906115085d3a6b6a14b2fa45d0e69a8",
+    "bytes": 3920
+  },
+  "artifact": {
+    "sha256": "ebcc4de697a5f12bdcb0e4040da25f57138d3625fb0e3101346fdb2ba53e7230",
+    "bytes": 750975
+  }
+}

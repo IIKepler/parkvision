@@ -1,5 +1,41 @@
 # Estado y punto de continuación
 
+## Video con detecciones automáticas · 18-11-2026
+
+RF-013-19/T-013-25 implementado: se retira Ver recuadros, se muestran automáticamente cajas del fotograma analizado y se elimina la espera fija de medio segundo entre análisis. Pendiente única, techo de despacho 20/s y actualización adaptativa; imagen/estado juntos en respuesta privada con caducidad. Modelo/tamaño/reglas conservados. 44 pruebas PostgreSQL y Edge con 12 capturas aprobados: 47 fotogramas analizados distintos en 6,009 s de fuente sintética, sin blancos/retrocesos, cajas sincronizadas y caducidad/cero comprobados. Web HTTP 200 y worker activo tras recarga --resume; cámara conservada detenida, generación 57. Sin migraciones; no se midieron FPS físicos del teléfono ni precisión YOLO. Usuario debe activar análisis para ensayo real; aceptación pendiente.
+
+## Procesador de cámara reanudado · 18-11-2026
+
+Usuario reportó «Procesador en vivo sin respuesta reciente». Se comprobó ausencia del bloqueo del worker: las recargas de interfaz habían dejado solo la web. Iniciado monitor_live_camera --resume en segundo plano; bloqueo PostgreSQL verificado activo. En la comprobación final la cámara está detenida por interfaz, sin imagen/inferencia vigente. La dirección guardada del teléfono responde HEAD HTTP 200 con Content-Type MJPEG, sin capturar imágenes en la prueba. Siguiente paso del usuario: Monitoreo → Conectar cámara → Activar análisis; Ver recuadros para cajas. No atribuir al HEAD recepción/decodificación ni precisión. Logs privados runtime/live-camera-20261118_195053.*.log.
+
+## Panel numérico oculto · 18-11-2026
+
+RF-013-18/T-013-24: se ocultan los campos de posición/tamaño/orientación; nombre y tipo siguen visibles. Edición visual por vértices y arrastre conserva guardado. QA Edge con persistencia y 12 capturas aprobado; web recargada HTTP 200, sin cámara/análisis. Sin migraciones ni cambios de datos operativos. Detalle en validación 013; aceptación visual pendiente.
+
+## Cuatro vértices editables · 18-11-2026
+
+RF-013-17/T-013-23 implementado por solicitud directa: cuatro tiradores independientes para dar perspectiva a la plaza, teclado, persistencia y campos de posición/tamaño sin %. Mapa y geometría de cámara siguen separados. 42 pruebas PostgreSQL y Edge con 12 capturas aprobados. Migración 0018 aplicada tras respaldo restaurado/comparado: 36 tablas/595 filas anteriores preservadas. Web recargada y editor actualizado verificado por HTTP 200, sin iniciar cámara ni análisis. Guía en MAPA_ESTACIONAMIENTO.md; aceptación visual pendiente.
+
+## Editor de Plazas independiente de cámara · 18-11-2026
+
+RF-013-16/T-013-22 implementado por solicitud directa y ampliación explícita «Crear y editar plazas en el mapa». Plazas permite crear, seleccionar, arrastrar y editar nombre/tipo/dimensiones/orientación sin cámara; conexión/configuración/análisis quedan en Monitoreo. Inicio conserva consulta. Las plazas independientes permanecen Sin observación. 40 pruebas PostgreSQL, QA Edge con persistencia y 12 capturas responsivas aprobados. Migración 0017 aplicada tras respaldo restaurado/comparado: 36 tablas/591 filas anteriores preservadas. Guía vigente en MAPA_ESTACIONAMIENTO.md y límites/evidencia en validación 013. Aceptación visual del usuario pendiente.
+
+## Ventana y acceso de alertas · 18-11-2026
+
+RF-013-15/T-013-21, dos solicitudes directas: título fijo «Alertas», sin los tres textos secundarios de visitas manuales indicados en la captura; enlace lateral Alertas retirado, acceso superior conservado. Fecha/evidencia/revisión vigentes. 25 pruebas PostgreSQL aprobadas y comprobación Edge sintética de textos/controles/navegación; estáticos preparados. Validación 013 detalla límites. Aceptación visual del usuario pendiente.
+
+## Mapa espacial · 16-11-2026
+
+T-013-19 implementada/verificada: Monitoreo integra cámara y plano esquemático ajustable, tipos y ocupación separados, sin observación al caducar. Configuración viva centralizada y accesos Cámaras/Zonas retirados del menú. 0016 aplicada tras respaldo restaurado: 35 tablas/551 filas previas preservadas. Combinaciones de 55 y 65 pruebas, 16 capturas Edge. Uso/límites/reversión en MAPA_ESTACIONAMIENTO.md. Aceptación visual y ensayo físico pendientes.
+
+## Visitas operativas · 16-11-2026
+
+T-013-17 autorizada e implementada: registro manual, plazo elegido por operador, privacidad al vencimiento y detalle histórico para administración. Migración 0015 aplicada con respaldo restaurado y comparación sin cambios de 33 tablas/536 filas. Web/worker reanudados. Validación y uso en VISITAS_OPERATIVAS.md y spec 013. Aceptación del usuario pendiente. El resto de cambios dictados de navegación/reportes/depuración continúa pendiente.
+
+## Inicio visual · 16-11-2026
+
+T-013-16 autorizada con «Dale, iniciemos». Dashboard de Inicio reorganizado en indicadores, distribución de ocupación y cámaras, con métricas administrativas por rol y texto mínimo. API, permisos y persistencia conservan sus contratos. La verificación y archivos están en specs/013-operacion-vivo/validation.md. El siguiente apartado a simplificar se definirá con el usuario. Detección general sin zonas y modo Demostración siguen pendientes.
+
 ## Estado vigente · 09-11-2026 · incremento 012 + 011
 
 Implementación autorizada con «Si»: mosaico de cuatro MP4, inicio idempotente al reproducir, Visitas aparte, dashboards por rol y cámara MJPEG local con zonas/plazos propios. Se conserva Django/PostgreSQL, la identidad visual, roles/CSRF/auditoría, MP4/manual, avisos/PDF anteriores y el tema. Base de trabajo: main, commit `21582c1856b061093cdb851de57e1780fd1e1be4`, inicialmente limpio; cambios actuales sin commit ni push.
@@ -149,3 +185,13 @@ Actualización cámara 15-11-2026: corregidos crash por archivo bloqueado en Win
 Fluidez de cámara 15-11-2026: vista previa consulta cada 100 ms con límites de solicitudes y pausa en pestaña oculta. QA sintético: 55 imágenes/6 s, cero blancos y 23 capturas aprobadas. Actualización web aplicada. Inferencia conserva cadencia previa y FPS reales del teléfono pendientes de medir.
 
 Fluidez con análisis activo, 15-11-2026: captura/publicación visual desacopladas de inferencia. La publicación de video no genera ocupación ni alertas. 41 pruebas y QA de integración aprobados, 56 imágenes/6 s y cero blancos con resultados simulados lentos. Procesos actualizados y web 200. Cámara mantiene su modo detenido previo a la recarga, lista para activar análisis. Medición física pendiente.
+
+## Ajuste posterior de Inicio · 16-11-2026
+
+RF-013-12/T-013-18 implementado y verificado: tarjeta Visitas en curso, sin atajos Monitoreo/Visitas/Informes en encabezado; menú lateral conservado. 48 pruebas y 16 capturas aprobadas. Web recargada. Aceptación visual del usuario pendiente.
+
+18-11-2026, cierre T-013-22: web local disponible en http://127.0.0.1:8000/acceso/ (HTTP 200), sin iniciar cámara ni análisis. Aceptación visual pendiente.
+
+25-11-2026. Monitoreo muestra tres cámaras simultáneas en una pestaña. Migración 0019 aplicada y validada con recuperación comparada. Se verificaron tres emisores MJPEG sintéticos, controles independientes y ajuste a 1440 y 390 píxeles en Edge. Queda probar los celulares en la red del recinto.
+
+25-11-2026. RF-013-21 sustituye la presentación fija de tres tarjetas. El mosaico permite añadir una a cuatro cámaras. La migración 0020 amplía la restricción del cuarto canal y conserva las cámaras guardadas.

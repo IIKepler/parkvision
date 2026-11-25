@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Figura 3 · proceso operativo (vista Archify complementaria)",
+    "output": "docs/diagramas_archify/revision_bpmn_20261120/archify_03/visor.html",
+    "quality_profile": "showcase",
+    "locale": "es",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "6a12563f2614ab9253e3e36ee679f1b995d53308",
+      "link_mode": "local-only"
+    }
+  },
+  "lanes": [
+    {
+      "id": "operation",
+      "label": "Detección y diagnóstico"
+    },
+    {
+      "id": "recovery",
+      "label": "Recuperación y revisión"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "detect",
+      "lane": "operation",
+      "col": 0,
+      "type": "backend",
+      "label": "Detectar pérdida",
+      "sublabel": "Captura o inferencia obsoleta",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_worker.py",
+          "line": 150,
+          "end_line": 179
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "lane": "operation",
+      "col": 1,
+      "type": "backend",
+      "label": "Registrar hueco",
+      "sublabel": "Sin observación; incertidumbre",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_state.py",
+          "line": 165,
+          "end_line": 177
+        }
+      ]
+    },
+    {
+      "id": "diagnose",
+      "lane": "operation",
+      "col": 2,
+      "type": "backend",
+      "label": "Diagnosticar origen",
+      "sublabel": "Captura, espera o fallo fatal",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_worker.py",
+          "line": 309,
+          "end_line": 358
+        }
+      ]
+    },
+    {
+      "id": "recover",
+      "lane": "recovery",
+      "col": 2,
+      "type": "backend",
+      "label": "Recuperar o detener",
+      "sublabel": "Reintento MJPEG; reinicio explícito",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_transport.py",
+          "line": 86,
+          "end_line": 139
+        }
+      ]
+    },
+    {
+      "id": "panel",
+      "lane": "recovery",
+      "col": 3,
+      "type": "backend",
+      "label": "Presentar condición",
+      "sublabel": "Estado y motivo en panel",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_views.py",
+          "line": 69,
+          "end_line": 101
+        }
+      ]
+    },
+    {
+      "id": "operator",
+      "lane": "recovery",
+      "col": 4,
+      "type": "backend",
+      "label": "Revisar incidencia",
+      "sublabel": "Soporte humano sigue propuesto",
+      "width": 168,
+      "sources": [
+        {
+          "path": "operations/live_views.py",
+          "line": 191,
+          "end_line": 211
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge1",
+      "from": "detect",
+      "to": "gap"
+    },
+    {
+      "id": "edge2",
+      "from": "gap",
+      "to": "diagnose"
+    },
+    {
+      "id": "edge3",
+      "from": "diagnose",
+      "to": "recover"
+    },
+    {
+      "id": "edge4",
+      "from": "recover",
+      "to": "panel"
+    },
+    {
+      "id": "edge5",
+      "from": "panel",
+      "to": "operator"
+    }
+  ],
+  "mainPath": [
+    "detect",
+    "gap",
+    "diagnose",
+    "recover",
+    "panel",
+    "operator"
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Fuente formal",
+      "items": [
+        "El SVG principal y el archivo .bpmn contienen eventos, compuertas y subprocesos.",
+        "Este renderer workflow de Archify no valida ni dibuja semántica BPMN 2.0.2."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Límite de evidencia",
+      "items": [
+        "Inspección estática de la copia local; sin pruebas de cámara, base de datos o rendimiento.",
+        "El soporte técnico futuro no se presenta como implementación."
+      ]
+    }
+  ]
+}

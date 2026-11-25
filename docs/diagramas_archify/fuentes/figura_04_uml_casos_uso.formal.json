@@ -1,0 +1,436 @@
+{
+  "figure": 4,
+  "title": "UML · Casos de uso",
+  "height": 1460,
+  "subtitle": "Actores reales: Administrador y Guardia · fuente MJPEG fuera de los actores humanos",
+  "objects": [
+    {
+      "id": "auth",
+      "kind": "useCase",
+      "x": 280,
+      "y": 148,
+      "w": 450,
+      "h": 134,
+      "label": "Autenticarse",
+      "proposed": false
+    },
+    {
+      "id": "users",
+      "kind": "useCase",
+      "x": 855,
+      "y": 148,
+      "w": 450,
+      "h": 134,
+      "label": "Administrar usuarios y roles",
+      "proposed": false
+    },
+    {
+      "id": "camera",
+      "kind": "useCase",
+      "x": 855,
+      "y": 333,
+      "w": 450,
+      "h": 134,
+      "label": "Configurar cámara y zonas",
+      "proposed": false
+    },
+    {
+      "id": "occupancy",
+      "kind": "useCase",
+      "x": 280,
+      "y": 333,
+      "w": 450,
+      "h": 134,
+      "label": "Consultar ocupación y mapa",
+      "proposed": false
+    },
+    {
+      "id": "monitor",
+      "kind": "useCase",
+      "x": 280,
+      "y": 518,
+      "w": 450,
+      "h": 134,
+      "label": "Ver cámara; iniciar o detener análisis",
+      "proposed": false
+    },
+    {
+      "id": "alerts",
+      "kind": "useCase",
+      "x": 855,
+      "y": 518,
+      "w": 450,
+      "h": 134,
+      "label": "Revisar avisos y decisiones",
+      "proposed": false
+    },
+    {
+      "id": "records",
+      "kind": "useCase",
+      "x": 280,
+      "y": 703,
+      "w": 450,
+      "h": 134,
+      "label": "Consultar registros visibles",
+      "proposed": false
+    },
+    {
+      "id": "visit",
+      "kind": "useCase",
+      "x": 855,
+      "y": 703,
+      "w": 450,
+      "h": 134,
+      "label": "Registrar visita y salida manual",
+      "proposed": false
+    },
+    {
+      "id": "limit",
+      "kind": "useCase",
+      "x": 280,
+      "y": 888,
+      "w": 450,
+      "h": 134,
+      "label": "Ajustar límite de plaza de visita",
+      "proposed": false
+    },
+    {
+      "id": "multi",
+      "kind": "useCase",
+      "x": 855,
+      "y": 888,
+      "w": 450,
+      "h": 134,
+      "label": "Integrar hasta cuatro cámaras IP",
+      "proposed": true
+    },
+    {
+      "id": "authorization",
+      "kind": "useCase",
+      "x": 855,
+      "y": 1063,
+      "w": 450,
+      "h": 134,
+      "label": "Gestionar autorizaciones completas",
+      "proposed": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "guard",
+      "target": "auth",
+      "label": "",
+      "points": [
+        [
+          170,
+          875
+        ],
+        [
+          245,
+          875
+        ],
+        [
+          245,
+          215.0
+        ],
+        [
+          280,
+          215.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "guard",
+      "target": "occupancy",
+      "label": "",
+      "points": [
+        [
+          170,
+          875
+        ],
+        [
+          245,
+          875
+        ],
+        [
+          245,
+          400.0
+        ],
+        [
+          280,
+          400.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "guard",
+      "target": "monitor",
+      "label": "",
+      "points": [
+        [
+          170,
+          875
+        ],
+        [
+          245,
+          875
+        ],
+        [
+          245,
+          585.0
+        ],
+        [
+          280,
+          585.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "guard",
+      "target": "records",
+      "label": "",
+      "points": [
+        [
+          170,
+          875
+        ],
+        [
+          245,
+          875
+        ],
+        [
+          245,
+          770.0
+        ],
+        [
+          280,
+          770.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "guard",
+      "target": "limit",
+      "label": "",
+      "points": [
+        [
+          170,
+          875
+        ],
+        [
+          245,
+          875
+        ],
+        [
+          245,
+          955.0
+        ],
+        [
+          280,
+          955.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "admin",
+      "target": "users",
+      "label": "",
+      "points": [
+        [
+          170,
+          310
+        ],
+        [
+          278,
+          310
+        ],
+        [
+          278,
+          103
+        ],
+        [
+          1080,
+          103
+        ],
+        [
+          1080,
+          148
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "admin",
+      "target": "camera",
+      "label": "",
+      "points": [
+        [
+          170,
+          310
+        ],
+        [
+          278,
+          310
+        ],
+        [
+          278,
+          309
+        ],
+        [
+          1080,
+          309
+        ],
+        [
+          1080,
+          333
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "guard",
+      "target": "alerts",
+      "label": "",
+      "points": [
+        [
+          170,
+          875
+        ],
+        [
+          278,
+          875
+        ],
+        [
+          278,
+          494
+        ],
+        [
+          1080,
+          494
+        ],
+        [
+          1080,
+          518
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "guard",
+      "target": "visit",
+      "label": "",
+      "points": [
+        [
+          170,
+          875
+        ],
+        [
+          278,
+          875
+        ],
+        [
+          278,
+          679
+        ],
+        [
+          1080,
+          679
+        ],
+        [
+          1080,
+          703
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "admin",
+      "target": "multi",
+      "label": "",
+      "points": [
+        [
+          170,
+          310
+        ],
+        [
+          278,
+          310
+        ],
+        [
+          278,
+          864
+        ],
+        [
+          1080,
+          864
+        ],
+        [
+          1080,
+          888
+        ]
+      ],
+      "proposed": true,
+      "arrow": ""
+    },
+    {
+      "source": "admin",
+      "target": "authorization",
+      "label": "",
+      "points": [
+        [
+          170,
+          310
+        ],
+        [
+          278,
+          310
+        ],
+        [
+          278,
+          1039
+        ],
+        [
+          1080,
+          1039
+        ],
+        [
+          1080,
+          1063
+        ]
+      ],
+      "proposed": true,
+      "arrow": ""
+    },
+    {
+      "source": "admin",
+      "target": "guard",
+      "label": "",
+      "points": [
+        [
+          145,
+          375
+        ],
+        [
+          145,
+          810
+        ]
+      ],
+      "proposed": false,
+      "arrow": "triangle"
+    }
+  ]
+}

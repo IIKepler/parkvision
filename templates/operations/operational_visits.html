@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/operational_visits.css' %}">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/operational_visits.js' %}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Visitas</h1><a class="secondary" href="{% url 'monitoring' %}">Monitoreo</a></div>
+<section class="panel visit-registration" aria-label="Registrar visita">
+<h2>Registrar visita</h2>
+<form method="post" autocomplete="off" id="visit-registration">{% csrf_token %}
+{{ form.non_field_errors }}
+<div class="visit-fields">{% for field in form %}{% if field.name != 'confirm_entry' %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endif %}{% endfor %}</div>
+<label class="visit-confirm">{{ form.confirm_entry }} {{ form.confirm_entry.label }}</label>{{ form.confirm_entry.errors }}
+<button class="primary" type="submit">Registrar ingreso</button>
+</form></section>
+<section id="operational-visits" data-state-url="{% url 'operational_visit_state' %}" data-exit-template="{% url 'operational_visit_departure' 0 %}">
+<div class="visit-heading"><h2>En curso</h2>{% if user.is_administrator %}<button class="secondary" type="button" id="visit-history" aria-pressed="false">Ver historial</button>{% endif %}</div>
+<p role="status" id="visit-status">Cargando…</p><div class="operational-visit-grid" id="visit-cards"></div>
+<nav class="visit-pages" aria-label="Páginas"><button class="secondary" id="visits-previous" type="button">Anterior</button><span id="visits-page"></span><button class="secondary" id="visits-next" type="button">Siguiente</button></nav>
+</section>
+<dialog id="visit-exit-dialog" aria-labelledby="visit-exit-title"><h2 id="visit-exit-title">¿Confirmas que la visita salió?</h2><p id="visit-exit-reference"></p><button type="button" id="visit-exit-cancel" class="secondary">Cancelar</button> <button type="button" id="visit-exit-confirm" class="primary">Confirmar salida</button></dialog>
+{% endblock %}

@@ -1,5 +1,7 @@
 # Especificaciones de ParkVision IA
 
+16-11-2026: spec 013, T-013-17 implementada/verificada para visitas manuales y privacidad temporal; autorización explícita actual. Otras tareas de 013 conservan su estado individual; no hay aprobación global inferida.
+
 013: [Operación en vivo y simplificación del guardia](013-operacion-vivo/spec.md), propuesta del 13-11-2026. Incluye turnos, SMS configurable y retiro definitivo MP4 solicitado. Plan y tareas preparados, implementación pendiente de aprobación conjunta. Siguiente número libre: 014.
 
 Índice creado el 10 de octubre de 2026. Complementa la documentación existente; no sustituye los incrementos históricos ni crea apps Django nuevas. Método: [SDD](../docs/METODO_SDD.md).
@@ -30,3 +32,5 @@ Las reglas detalladas se mantienen en la spec; los manuales explican uso y opera
 011: [Cámara en vivo local](011-camara-en-vivo/spec.md), implementada con aprobación conjunta 012 el 09-11-2026. Captura MJPEG, worker, zonas, permanencia y avisos verificados con fixtures; smoke con pesos locales aprobado. 0013/0014 aplicadas tras recuperación comprobada. Android real, rendimiento de campo y aceptación pendientes.
 
 012: [Monitoreo en mosaico](012-monitoreo-mosaico/spec.md), aprobado con «Si» e implementado el 09-11-2026: cuatro MP4, inicio al reproducir, Visitas aparte, dashboards por rol e integración 011. Regresión PostgreSQL y recorridos Edge aprobados; [evidencia y límites](012-monitoreo-mosaico/validation.md). Sin entrenamiento ni publicación. Próximo número libre: **013**.
+
+16-11-2026: RF-013-13/T-013-19, mapa espacial vivo implementado y verificado con migración aditiva 0016. Aceptación visual del usuario pendiente; resto de tareas conserva su estado. Guía en docs/MAPA_ESTACIONAMIENTO.md.

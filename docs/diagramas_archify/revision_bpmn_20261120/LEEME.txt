@@ -1,0 +1,38 @@
+PARKVISION - CORRECCIÓN FORMAL BPMN DE FIGURAS 1, 2 Y 3
+
+Abrir revision.html para cambios, evidencia y pendientes.
+Los HTML principales contienen la lámina y el detalle desplegable de sus subprocesos.
+Cada proceso contiene dos subprocesos BPMN, con inicio, tareas y término.
+
+ARCHIVOS
+SVG y PNG de 4200 px: lámina principal y contenido de subprocesos.
+.bpmn: modelo BPMN 2.0.2 no ejecutable, con coordenadas DI.
+.json: especificación workflow Archify complementaria, no fuente BPMN nativa.
+fuentes/*.bpmn.visual.json, *.formal.json y *.visual.json: inventario formal actual.
+figuras_01_03_corregidas.docx y .pdf: tres páginas carta horizontales, figuras a 24 cm.
+
+EDICIÓN Y REPRODUCCIÓN
+Editar el modelo con un editor BPMN o el generador fuentes/corregir_bpmn_123.py.
+Para reproducir contra el proyecto local: ejecutar ese generador, luego
+fuentes/renderizar_bpmn_123.py con Python/Playwright del entorno.
+Los visores Archify se reproducen con finalize workflow y el candidate.json
+de cada carpeta archify_01, archify_02 y archify_03, usando --repo-root del
+snapshot indicado en evidencia/fuentes_manifest.json.
+fuentes/entregar_bpmn_123.py prepara la prueba Word y el registro HTML.
+fuentes/exportar_bpmn_123.ps1 exporta con Word; verificar_word_bpmn_123.py
+rasteriza con el renderer empaquetado y comprueba también con PDFium.
+fuentes/validar_bpmn_123.py verifica esquema, grafos, geometría y conservación.
+El indicador --revision-visual solo debe utilizarse tras inspección humana de
+las láminas y todas las páginas Word; entonces crea el paquete ZIP.
+
+Los generadores anteriores generar.py y rediseno_referencia.py documentan
+entregas previas; no reproducen esta corrección de las figuras 1 a 3.
+
+LIMITACIONES
+Archify instalado no dispone de validación/renderer BPMN. Sus recibos workflow
+son complementarios; el XSD OMG y los controles del grafo se registran aparte.
+La revisión es estática. No mide cámaras, inferencia, PostgreSQL, carga ni recuperación.
+Los finales de iteración no significan detener el monitoreo. Un hueco no significa libre.
+Soporte y cierre del tercer carril de fallas permanecen propuestos, sin tickets ni SLA.
+No se han modificado el código funcional, las figuras 4 a 9 ni los documentos originales.
+Las versiones sustituidas se conservan localmente en anteriores/ y originales/.

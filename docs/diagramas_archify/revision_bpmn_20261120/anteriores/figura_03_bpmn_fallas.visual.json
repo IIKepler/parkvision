@@ -1,0 +1,325 @@
+{
+  "figure": 3,
+  "title": "Atención de fallas y alertas",
+  "width": 1440,
+  "height": 820,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [
+    {
+      "id": "loss",
+      "x": 90,
+      "y": 223,
+      "w": 220,
+      "h": 82,
+      "title": "Detectar pérdida",
+      "subtitle": "Imagen o inferencia obsoleta",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "gap",
+      "x": 345,
+      "y": 223,
+      "w": 220,
+      "h": 82,
+      "title": "Registrar hueco",
+      "subtitle": "Sin observación; incertidumbre",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "diag",
+      "x": 600,
+      "y": 223,
+      "w": 220,
+      "h": 82,
+      "title": "Diagnosticar",
+      "subtitle": "Captura / espera / error fatal",
+      "proposed": false,
+      "component": false,
+      "subprocess": true
+    },
+    {
+      "id": "retry",
+      "x": 855,
+      "y": 223,
+      "w": 220,
+      "h": 82,
+      "title": "Recuperar captura",
+      "subtitle": "MJPEG: timeout 3 s; espera 1 s",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "fatal",
+      "x": 1110,
+      "y": 223,
+      "w": 220,
+      "h": 82,
+      "title": "Si inferencia falla",
+      "subtitle": "Detener; reinicio explícito",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "panel",
+      "x": 855,
+      "y": 401,
+      "w": 220,
+      "h": 88,
+      "title": "Presentar condición",
+      "subtitle": "Panel autenticado; estado y motivo",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "human",
+      "x": 600,
+      "y": 401,
+      "w": 220,
+      "h": 88,
+      "title": "Revisar incidencia",
+      "subtitle": "Reiniciar si procede",
+      "proposed": false,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "case",
+      "x": 345,
+      "y": 569,
+      "w": 220,
+      "h": 80,
+      "title": "Escalar caso",
+      "subtitle": "Responsable y diagnóstico",
+      "proposed": true,
+      "component": false,
+      "subprocess": true
+    },
+    {
+      "id": "verify",
+      "x": 600,
+      "y": 569,
+      "w": 220,
+      "h": 80,
+      "title": "Verificar señal",
+      "subtitle": "Imagen e inferencia vigentes",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    },
+    {
+      "id": "close",
+      "x": 855,
+      "y": 569,
+      "w": 220,
+      "h": 80,
+      "title": "Registrar y cerrar",
+      "subtitle": "Evidencia de recuperación",
+      "proposed": true,
+      "component": false,
+      "subprocess": false
+    }
+  ],
+  "relations": [
+    {
+      "source": "loss",
+      "target": "gap",
+      "label": "",
+      "points": [
+        [
+          310,
+          264.0
+        ],
+        [
+          345,
+          264.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "gap",
+      "target": "diag",
+      "label": "",
+      "points": [
+        [
+          565,
+          264.0
+        ],
+        [
+          600,
+          264.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "diag",
+      "target": "retry",
+      "label": "",
+      "points": [
+        [
+          820,
+          264.0
+        ],
+        [
+          855,
+          264.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "diag",
+      "target": "fatal",
+      "label": "",
+      "points": [
+        [
+          710,
+          223
+        ],
+        [
+          710,
+          215
+        ],
+        [
+          1220,
+          215
+        ],
+        [
+          1220,
+          223
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "retry",
+      "target": "panel",
+      "label": "",
+      "points": [
+        [
+          965.0,
+          305
+        ],
+        [
+          965.0,
+          401
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "fatal",
+      "target": "panel",
+      "label": "",
+      "points": [
+        [
+          1220,
+          305
+        ],
+        [
+          1220,
+          375
+        ],
+        [
+          965,
+          375
+        ],
+        [
+          965,
+          401
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "panel",
+      "target": "human",
+      "label": "",
+      "points": [
+        [
+          855,
+          445.0
+        ],
+        [
+          820,
+          445.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": true
+    },
+    {
+      "source": "human",
+      "target": "case",
+      "label": "",
+      "points": [
+        [
+          600,
+          445
+        ],
+        [
+          560,
+          445
+        ],
+        [
+          560,
+          609
+        ],
+        [
+          565,
+          609
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "case",
+      "target": "verify",
+      "label": "",
+      "points": [
+        [
+          565,
+          609.0
+        ],
+        [
+          600,
+          609.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    },
+    {
+      "source": "verify",
+      "target": "close",
+      "label": "",
+      "points": [
+        [
+          820,
+          609.0
+        ],
+        [
+          855,
+          609.0
+        ]
+      ],
+      "proposed": true,
+      "arrow": true
+    }
+  ]
+}

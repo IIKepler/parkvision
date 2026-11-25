@@ -1,0 +1,346 @@
+{
+  "figure": 4,
+  "title": "Casos de uso · usuarios y permisos",
+  "width": 1440,
+  "height": 930,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [],
+  "relations": [
+    {
+      "source": "guard",
+      "target": "auth",
+      "label": "",
+      "points": [
+        [
+          175,
+          600
+        ],
+        [
+          265,
+          600
+        ],
+        [
+          265,
+          270.0
+        ],
+        [
+          335,
+          270.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "guard",
+      "target": "occupancy",
+      "label": "",
+      "points": [
+        [
+          175,
+          600
+        ],
+        [
+          265,
+          600
+        ],
+        [
+          265,
+          415.0
+        ],
+        [
+          335,
+          415.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "guard",
+      "target": "history",
+      "label": "",
+      "points": [
+        [
+          175,
+          600
+        ],
+        [
+          265,
+          600
+        ],
+        [
+          265,
+          560.0
+        ],
+        [
+          335,
+          560.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "admin",
+      "target": "users",
+      "label": "",
+      "points": [
+        [
+          175,
+          310
+        ],
+        [
+          285,
+          310
+        ],
+        [
+          285,
+          210
+        ],
+        [
+          815.0,
+          210
+        ],
+        [
+          815.0,
+          228
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "admin",
+      "target": "camera",
+      "label": "",
+      "points": [
+        [
+          175,
+          310
+        ],
+        [
+          285,
+          310
+        ],
+        [
+          285,
+          210
+        ],
+        [
+          1150.0,
+          210
+        ],
+        [
+          1150.0,
+          228
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "guard",
+      "target": "monitor",
+      "label": "",
+      "points": [
+        [
+          175,
+          600
+        ],
+        [
+          285,
+          600
+        ],
+        [
+          285,
+          355
+        ],
+        [
+          815.0,
+          355
+        ],
+        [
+          815.0,
+          373
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "guard",
+      "target": "alerts",
+      "label": "",
+      "points": [
+        [
+          175,
+          600
+        ],
+        [
+          285,
+          600
+        ],
+        [
+          285,
+          355
+        ],
+        [
+          1150.0,
+          355
+        ],
+        [
+          1150.0,
+          373
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "guard",
+      "target": "visits",
+      "label": "",
+      "points": [
+        [
+          175,
+          600
+        ],
+        [
+          285,
+          600
+        ],
+        [
+          285,
+          500
+        ],
+        [
+          815.0,
+          500
+        ],
+        [
+          815.0,
+          518
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "guard",
+      "target": "limit",
+      "label": "",
+      "points": [
+        [
+          175,
+          600
+        ],
+        [
+          285,
+          600
+        ],
+        [
+          285,
+          500
+        ],
+        [
+          1150.0,
+          500
+        ],
+        [
+          1150.0,
+          518
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "admin",
+      "target": "multi",
+      "label": "",
+      "points": [
+        [
+          175,
+          310
+        ],
+        [
+          285,
+          310
+        ],
+        [
+          285,
+          660
+        ],
+        [
+          650.0,
+          660
+        ],
+        [
+          650.0,
+          678
+        ]
+      ],
+      "proposed": true,
+      "arrow": false
+    },
+    {
+      "source": "admin",
+      "target": "permits",
+      "label": "",
+      "points": [
+        [
+          175,
+          310
+        ],
+        [
+          285,
+          310
+        ],
+        [
+          285,
+          660
+        ],
+        [
+          1080.0,
+          660
+        ],
+        [
+          1080.0,
+          678
+        ]
+      ],
+      "proposed": true,
+      "arrow": false
+    },
+    {
+      "source": "admin",
+      "target": "guard",
+      "label": "",
+      "points": [
+        [
+          175,
+          310
+        ],
+        [
+          235,
+          310
+        ],
+        [
+          235,
+          550
+        ],
+        [
+          150,
+          550
+        ],
+        [
+          150,
+          556
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    }
+  ]
+}

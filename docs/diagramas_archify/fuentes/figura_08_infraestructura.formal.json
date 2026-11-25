@@ -1,0 +1,275 @@
+{
+  "figure": 8,
+  "title": "Infraestructura TI propuesta",
+  "height": 1310,
+  "subtitle": "Escenario físico objetivo · todo el despliegue es propuesto y requiere dimensionamiento",
+  "objects": [
+    {
+      "id": "cams",
+      "kind": "box",
+      "x": 65,
+      "y": 225,
+      "w": 325,
+      "h": 130,
+      "label": "Cámaras IP compatibles",
+      "sublabel": "Hasta 4; modelo/códec/FPS por verificar",
+      "proposed": true
+    },
+    {
+      "id": "switch",
+      "kind": "box",
+      "x": 65,
+      "y": 495,
+      "w": 325,
+      "h": 130,
+      "label": "Switch y cableado LAN",
+      "sublabel": "PoE, ancho de banda y ubicación pendientes",
+      "proposed": true
+    },
+    {
+      "id": "ups",
+      "kind": "box",
+      "x": 65,
+      "y": 840,
+      "w": 325,
+      "h": 130,
+      "label": "UPS",
+      "sublabel": "Potencia y autonomía por dimensionar",
+      "proposed": true
+    },
+    {
+      "id": "hardware",
+      "kind": "box",
+      "x": 535,
+      "y": 220,
+      "w": 790,
+      "h": 125,
+      "label": "CPU · RAM · GPU/VRAM · almacenamiento",
+      "sublabel": "Especificaciones, capacidad y costo pendientes de benchmark",
+      "proposed": true
+    },
+    {
+      "id": "os",
+      "kind": "box",
+      "x": 535,
+      "y": 405,
+      "w": 790,
+      "h": 100,
+      "label": "Ubuntu Server 24.04 LTS propuesto",
+      "sublabel": "Instalación y supervisión de servicios pendientes",
+      "proposed": true
+    },
+    {
+      "id": "worker",
+      "kind": "box",
+      "x": 535,
+      "y": 605,
+      "w": 235,
+      "h": 150,
+      "label": "Captura e inferencia",
+      "sublabel": "YOLO local; proceso separado",
+      "proposed": true
+    },
+    {
+      "id": "web",
+      "kind": "box",
+      "x": 810,
+      "y": 605,
+      "w": 235,
+      "h": 150,
+      "label": "Aplicación Django",
+      "sublabel": "Autenticación, panel y reglas",
+      "proposed": true
+    },
+    {
+      "id": "pg",
+      "kind": "box",
+      "x": 1085,
+      "y": 605,
+      "w": 240,
+      "h": 150,
+      "label": "PostgreSQL",
+      "sublabel": "Datos persistentes locales",
+      "proposed": true
+    },
+    {
+      "id": "guard",
+      "kind": "box",
+      "x": 535,
+      "y": 955,
+      "w": 335,
+      "h": 150,
+      "label": "PC de conserjería",
+      "sublabel": "Solo navegador; no ejecuta YOLO",
+      "proposed": true
+    },
+    {
+      "id": "backup",
+      "kind": "box",
+      "x": 990,
+      "y": 955,
+      "w": 335,
+      "h": 150,
+      "label": "Dispositivo de respaldo",
+      "sublabel": "BD, configuración y archivos autorizados",
+      "proposed": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "cams",
+      "target": "switch",
+      "label": "LAN",
+      "points": [
+        [
+          227.5,
+          355
+        ],
+        [
+          227.5,
+          495
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    },
+    {
+      "source": "switch",
+      "target": "hardware",
+      "label": "Red local",
+      "points": [
+        [
+          390,
+          560
+        ],
+        [
+          460,
+          560
+        ],
+        [
+          460,
+          282
+        ],
+        [
+          535,
+          282
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    },
+    {
+      "source": "hardware",
+      "target": "os",
+      "label": "SO previsto",
+      "points": [
+        [
+          930.0,
+          345
+        ],
+        [
+          930.0,
+          405
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    },
+    {
+      "source": "os",
+      "target": "web",
+      "label": "Servicios locales",
+      "points": [
+        [
+          930.0,
+          505
+        ],
+        [
+          927.5,
+          605
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    },
+    {
+      "source": "ups",
+      "target": "hardware",
+      "label": "Alimentación protegida",
+      "points": [
+        [
+          390,
+          905
+        ],
+        [
+          452,
+          905
+        ],
+        [
+          452,
+          190
+        ],
+        [
+          930,
+          190
+        ],
+        [
+          930,
+          220
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    },
+    {
+      "source": "web",
+      "target": "guard",
+      "label": "HTTPS / LAN",
+      "points": [
+        [
+          927,
+          755
+        ],
+        [
+          927,
+          850
+        ],
+        [
+          702,
+          850
+        ],
+        [
+          702,
+          955
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    },
+    {
+      "source": "pg",
+      "target": "backup",
+      "label": "Copia y restauración",
+      "points": [
+        [
+          1205.0,
+          755
+        ],
+        [
+          1205.0,
+          855.0
+        ],
+        [
+          1157.5,
+          855.0
+        ],
+        [
+          1157.5,
+          955
+        ]
+      ],
+      "proposed": true,
+      "arrow": "tip"
+    }
+  ]
+}

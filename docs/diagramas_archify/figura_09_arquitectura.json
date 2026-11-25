@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 9 · Vista Archify complementaria",
+    "subtitle": "Arquitectura lógica de ParkVision · fuente formal e impresión en carpeta principal",
+    "output": "docs/diagramas_archify/archify/09/visor.html",
+    "quality_profile": "showcase",
+    "locale": "es",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "6a12563f2614ab9253e3e36ee679f1b995d53308",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Fuente autorizada",
+      "sublabel": "MJPEG actual; IP futuro",
+      "pos": [
+        50,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/live_transport.py",
+          "line": 26,
+          "end_line": 49
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Captura local",
+      "sublabel": "JPEG y secuencia",
+      "pos": [
+        430,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/live_transport.py",
+          "line": 86,
+          "end_line": 139
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Visión y reglas",
+      "sublabel": "YOLO + estado de zona",
+      "pos": [
+        810,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/live_state.py",
+          "line": 147,
+          "end_line": 223
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "database",
+      "label": "Persistencia",
+      "sublabel": "PostgreSQL local",
+      "pos": [
+        810,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "config/settings.py",
+          "line": 71,
+          "end_line": 85
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Aplicación Django",
+      "sublabel": "Autenticación y panel",
+      "pos": [
+        430,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/live_views.py",
+          "line": 69,
+          "end_line": 106
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "external",
+      "label": "Usuarios operativos",
+      "sublabel": "Revisión humana",
+      "pos": [
+        50,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "operations/notification_reviews.py",
+          "line": 57,
+          "end_line": 118
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "n0",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Alcance de evidencia",
+      "items": [
+        "Copia de trabajo inspeccionada el 20-11-2026; snapshot documental distinto del HEAD original.",
+        "Inspección estática, sin ensayos de cámara, carga, recuperación o despliegue."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Notación y lectura",
+      "items": [
+        "La lámina SVG/PNG principal conserva la notación formal solicitada.",
+        "Este visor Archify complementa las responsabilidades y no valida BPMN/UML."
+      ]
+    }
+  ]
+}

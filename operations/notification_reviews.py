@@ -10,7 +10,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from accounts.models import User
 
-from .models import AuditEvent, Installation, VisitAlert
+from .models import AuditEvent, Installation, OperationalVisitExpiry, VisitAlert
 from .visits import visible_visits
 
 
@@ -26,6 +26,7 @@ def alert_for(user, key):
         "visit": VisitAlert.objects.filter(visit__in=visible_visits(user)),
         "parking": visible_expiries(user),
         "live": live_alerts(user),
+        "operational": OperationalVisitExpiry.objects.all(),
     }
     kind, _, pk = key.partition("-")
     if kind not in queries or not pk.isdigit():
@@ -116,6 +117,7 @@ def history(request, key):
         "visit": lambda: reverse("visit_detail", args=[alert.visit_id]),
         "parking": lambda: reverse("parking_evidence", args=[alert.pk]),
         "live": lambda: reverse("live_history"),
+        "operational": lambda: reverse("visit_list"),
     }[kind]()
     return render(
         request,

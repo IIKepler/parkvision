@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-20",
+  "source_files_checked": 122,
+  "sources_unchanged": true,
+  "report": "C:/Users/keple/Downloads/ParkVision_Desarrollo_Implementacion_REVISION_INTEGRAL.docx",
+  "other_figures": {
+    "figura_04_uml_casos_uso.html": "a0ed522c4d218720ea79f3366303acac8f3189dca3e99fed7a24f0a8e4167e09",
+    "figura_04_uml_casos_uso.json": "376e96b165257dc7e281ab6ca7c6648d5d87ae1aab1ce738c577740519d79f9f",
+    "figura_04_uml_casos_uso.png": "83aa923256df6133bcecdbbda9a79dbac78346e9079fd2a5bf35283023483996",
+    "figura_04_uml_casos_uso.svg": "96da246ce8ee6dc5a38f5922b4888a980a4c391dfa6e7dfe034ef889e67c1daf",
+    "figura_05_uml_componentes.html": "f2949b0887d09cfe7a505d6ab6648184ebf29bfb875940ec67778657b46024c4",
+    "figura_05_uml_componentes.json": "f25ddaadee6b4f216ba9f0854db36fe61578b7d2f3fb4f3f2e0d78a39a41ae1b",
+    "figura_05_uml_componentes.png": "6658eb65ffa396456cd5afa0f2162388074977f80907d40bf18d14bc02fcc2da",
+    "figura_05_uml_componentes.svg": "f4411e434b2dcfc8e0ecef6b3bd677cb518b8e4eeb325764a5253428271ecd51",
+    "figura_06_modelo_datos.html": "8a0880f2cde5c08d432351e347266c87c4a678cdb6ae6e6042809a0cbbbbc71d",
+    "figura_06_modelo_datos.json": "32bccf20ac106f7a3b7fc7ca94863467ca77202b83f42cec3a3a80553f4a1c88",
+    "figura_06_modelo_datos.png": "2fd685ada63e2929f297399e0f4075d45888eae9504f6092c7afae23a8d377f6",
+    "figura_06_modelo_datos.svg": "3596f072b3268ef00e0b31d2d49fea230507ce236f22d719d3e572ef1e821336",
+    "figura_07_topologia_comunicaciones.html": "eda0cc74fdc3ead4faa0cca1977b77d54c55b886598302d70cc8e7b6417fe610",
+    "figura_07_topologia_comunicaciones.json": "742b2b565fceb33f8c370dcbf7b10a2440ac8024959a3a0aa9a1c6482099a539",
+    "figura_07_topologia_comunicaciones.png": "eca97878ada3f8d1825a82c517c229c860ea98b33ac78984c31c343e78bfcebd",
+    "figura_07_topologia_comunicaciones.svg": "27f1762148d3458b3046571ebcbaba918a77b7fd504e4fbefa568073c80358fe",
+    "figura_08_infraestructura.html": "6fb9f88488ad42b6ce925846c64cc0d4aebef7a7022c446c7e452c416ea5e9c9",
+    "figura_08_infraestructura.json": "96725df8ed6c0854eee69eea511e0f5774ef5e30d5adf4db3edeae5186801d18",
+    "figura_08_infraestructura.png": "cbd4d4013642ecac4191308fbf2b5e65309d771c6c2f176fda766e625ff29bab",
+    "figura_08_infraestructura.svg": "a3f2be5a6a0af502d866db5328e79371bccd5c97205bbdbb32d61193ee8d288b",
+    "figura_09_arquitectura.html": "cea2b1ea9aa4ee6076516291dc1ac4a9ccdbc7a04ddf72e01c2f27b06a163510",
+    "figura_09_arquitectura.json": "e307cd43a8a39e76b050051050706d5572bb586ddf0fed12f60cdbbede293d31",
+    "figura_09_arquitectura.png": "543d59c17213c617b71dd3f34b438483840210c134e92e0b1312d723901804e7",
+    "figura_09_arquitectura.svg": "fab63105fd910bb22df286160bb9244d352427c8b1e60479160b081612b5159c"
+  }
+}

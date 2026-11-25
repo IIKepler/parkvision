@@ -1,0 +1,522 @@
+{
+  "date": "2026-11-20",
+  "repository": "D:\\ParkVisionIA",
+  "origin": "https://github.com/IIKepler/parkvision.git",
+  "original_head": "2c8abc0736dfec05418179d5536e6b8edb298101",
+  "working_tree_dirty": true,
+  "snapshot_root": "D:\\tmp\\parkvision-archify-evidence-20261120",
+  "snapshot_revision": "6a12563f2614ab9253e3e36ee679f1b995d53308",
+  "files": [
+    {
+      "path": "operations/alert_evidence.py",
+      "sha256": "7a7cbe64d36b9641c489149c74070c456252a2a936a5f0bbdb3b974dfbde6588"
+    },
+    {
+      "path": "operations/analysis.py",
+      "sha256": "e4dd2ddcc9280753b7648a6bb3d8337588e9058914b12bda4713e07b2fc6fddf"
+    },
+    {
+      "path": "operations/apps.py",
+      "sha256": "bbfcd9fa6d304eba644594f70eba145e78b40cedb7ff2b979e9ec2f426ebd3ee"
+    },
+    {
+      "path": "operations/context.py",
+      "sha256": "ffb973deee9d7f82af6a7199959d2b542d07b0f77e11308d58fe83dbd9000a7b"
+    },
+    {
+      "path": "operations/forms.py",
+      "sha256": "bea47404b530aaedc6fa77884443e815a3c6653e8eb4ce841c6159de5744da70"
+    },
+    {
+      "path": "operations/live_map.py",
+      "sha256": "0776d48e506274fc97c1c9d7fe4f5026a792688734ffed91e7d687fed1d6d526"
+    },
+    {
+      "path": "operations/live_state.py",
+      "sha256": "95b2822b26cc64c5ee97f72ab11655684ce0b82294712325d5ae9c40950bb31c"
+    },
+    {
+      "path": "operations/live_transport.py",
+      "sha256": "09828bd9c1d83c1578753c6398e8e0735412059378ca26b175322c7e64388cc7"
+    },
+    {
+      "path": "operations/live_views.py",
+      "sha256": "a926c60fa8cb47e2000f2909367965fb4ebbadbe5e9106e9ee2d7a6ad3f6a14f"
+    },
+    {
+      "path": "operations/live_worker.py",
+      "sha256": "9de123dcedb8ce396759e531d4a20e7c5d3453463ff2b4859535a7632ab79f94"
+    },
+    {
+      "path": "operations/live_zone_delete.py",
+      "sha256": "4540a50af306981e4d3a911dcdcea9aabb2879950e2de0722a56ca11ca800f1e"
+    },
+    {
+      "path": "operations/middleware.py",
+      "sha256": "8a22d0e8e83e86676a9236b83510ac4cc1df8d1b3278f8c3f02121823541556c"
+    },
+    {
+      "path": "operations/models.py",
+      "sha256": "0f8518f9ee7c8fd4dff1711baffd6c7f9796865c7781b5487d9a094f00aa5a85"
+    },
+    {
+      "path": "operations/monitor_metrics.py",
+      "sha256": "6c1d4763082338ae45fb0d479720781f6f1f6c24f4a8c4282ef5bab8ecc4fec3"
+    },
+    {
+      "path": "operations/notifications.py",
+      "sha256": "f5f91efdabf3870758650556ee5abde9dccd63008d0034def564dd95cab31ead"
+    },
+    {
+      "path": "operations/notification_reviews.py",
+      "sha256": "adc32006c944865d4c2c0d09f35cab7a6ca77f51079f3c494a40f8ee3820fa35"
+    },
+    {
+      "path": "operations/operational_visits.py",
+      "sha256": "1bed8e5d3a374b4b2694e8318578cdc8ceb299d9d1ce4b0efb6c0f95f3534fa6"
+    },
+    {
+      "path": "operations/operational_visit_views.py",
+      "sha256": "dabe9fff9aa0e448899df23a3c8c56af280502d74b6df2115d4c50061020280a"
+    },
+    {
+      "path": "operations/parking.py",
+      "sha256": "f090c7cf382b2c1b8fcfdef8815ec68382c04b8c789958c7c4018d6d1ea5d946"
+    },
+    {
+      "path": "operations/parking_views.py",
+      "sha256": "812634102e411389d9a073852086fa901b200845df3013e900edc30cb7b60014"
+    },
+    {
+      "path": "operations/reports.py",
+      "sha256": "86685e25a79e80a933a06dcfe4e12c9ea4da21dfb9b56f0ce68846fda63c912f"
+    },
+    {
+      "path": "operations/video.py",
+      "sha256": "990958a9069a0a36f25f46ee132efff3bfdc29956cd39ac7190c43d6b8823ff6"
+    },
+    {
+      "path": "operations/views.py",
+      "sha256": "d6358b5c591388233fdefca9c23db1ac99fd418dcc84874b467fc2e42dee2c9c"
+    },
+    {
+      "path": "operations/vision.py",
+      "sha256": "3f9eb4d388a31cae9457def0945f1e770b42bba4d5b7ed1fab5ff6abf1b4492c"
+    },
+    {
+      "path": "operations/visits.py",
+      "sha256": "7566c57ead1c65d0ad66aad8e4844adcec3131ed5fa5c16947f1e29a5e6d374e"
+    },
+    {
+      "path": "operations/visit_views.py",
+      "sha256": "6cd17355cce81ce36713ef304fbd8afa4897d921e7caf447a56be5cec72ce3df"
+    },
+    {
+      "path": "operations/zones_engine.py",
+      "sha256": "1968d874af80ddb69c10d12dd73dfba3a964caf3b8fc6c536fdacf51f5763693"
+    },
+    {
+      "path": "operations/zone_forms.py",
+      "sha256": "5a7b9fe41ce10915408b1faf154fb98135d1143e46eb88764dde40dd03fcbabe"
+    },
+    {
+      "path": "operations/zone_geometry.py",
+      "sha256": "79406e2d62ad264290c713d0f2c2799e3285f0d50ae4f40a0ce3b403f8cc7ed7"
+    },
+    {
+      "path": "operations/zone_views.py",
+      "sha256": "a6d689e83c57eaa447f207712b1096eabf26a7166f3b1c54ed4820fb7822ecb6"
+    },
+    {
+      "path": "operations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/migrations/0001_initial.py",
+      "sha256": "169ef05beee632ce7602b7a3ecd8f17719c099d990ff354ed24e9b8a8715c841"
+    },
+    {
+      "path": "operations/migrations/0002_initial_installation_audit_guard.py",
+      "sha256": "2ee5c54bf714841b439fb71cd653f48e4f7c0218840b731b2af0d06c759de7b9"
+    },
+    {
+      "path": "operations/migrations/0003_alter_auditevent_action_videosource.py",
+      "sha256": "4be57c55f370d861f791a80025d2aafe96a07592da415cf294734d6f64064e3b"
+    },
+    {
+      "path": "operations/migrations/0004_visionworker_alter_auditevent_action_videoanalysis_and_more.py",
+      "sha256": "1c46f32204cea5af35125c1d07ab184ebc5ac4ffa1c24db7e80545341874a3cf"
+    },
+    {
+      "path": "operations/migrations/0005_alter_videoanalysis_requested_by.py",
+      "sha256": "a1026c721b54f96f7d164ca5db0a8c9cac056bea99479fa7e554a19726c48ea7"
+    },
+    {
+      "path": "operations/migrations/0006_videoanalysis_image_size_and_more.py",
+      "sha256": "29d55037b1dfae12410f5dc8e166dfd71c9ef1ecd0a5bdfbd760ff9f3764aa44"
+    },
+    {
+      "path": "operations/migrations/0007_alter_auditevent_action_parkingzone_zoneevaluation_and_more.py",
+      "sha256": "9b94d3cf22b3a4aa3ad6e8a3a986948a133da970da69431d1c5bfebfe037a5b4"
+    },
+    {
+      "path": "operations/migrations/0008_accessible_alerts.py",
+      "sha256": "73862ea9537a1c09043deafe3f1ad7874e6132c3b8dc14137c6053e6475b0731"
+    },
+    {
+      "path": "operations/migrations/0009_zone_vertices.py",
+      "sha256": "1dde5fcf6a247f90f3617ea58c39acb58809c08786c55786d066b347fbd76083"
+    },
+    {
+      "path": "operations/migrations/0010_zone_deleted_audit.py",
+      "sha256": "76aec05706b98f0d45e37177e6d3d2d6da5e3ec819753e0439125c95c4467bd6"
+    },
+    {
+      "path": "operations/migrations/0011_entry_visits_mp4.py",
+      "sha256": "3fd857070350d2096bb8a159946da279e258f19768ec04a1900155507be6f270"
+    },
+    {
+      "path": "operations/migrations/0012_parking_playback.py",
+      "sha256": "381532ee8e212ff2d6fdef680eefdd1a52bae2d02c3ff069ee57551076ebcc01"
+    },
+    {
+      "path": "operations/migrations/0013_live_camera.py",
+      "sha256": "da93a30447fd20e753c54b50ac28103fb40414b68657942bb4d425eb696e63e7"
+    },
+    {
+      "path": "operations/migrations/0014_live_request_time.py",
+      "sha256": "d18c2a2afb2b42be8a449f2dbe74d33050e561777129423e1c795cc954980cde"
+    },
+    {
+      "path": "operations/migrations/0015_operational_visits.py",
+      "sha256": "8250db4efd50bc6d2dcd6f1d2529ae0ac7614ea6f626253998f857da658cf769"
+    },
+    {
+      "path": "operations/migrations/0016_live_map_placement.py",
+      "sha256": "2e495b9c29fe75e79c3d1592100eaba1dda4cd3a23fe1742b6bbe951d5aa4575"
+    },
+    {
+      "path": "operations/migrations/0017_independent_map_spaces.py",
+      "sha256": "cfcb0f083ab387e789830f5ce1ee32e38660fdc3d3e04bdebc4297babac67616"
+    },
+    {
+      "path": "operations/migrations/0018_map_corner_vertices.py",
+      "sha256": "84c4a7c69660203d4056b4b097f910c711bab544c618713707b94cccc9c7275d"
+    },
+    {
+      "path": "operations/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/templatetags/parkvision.py",
+      "sha256": "326ee0e810ddc575e2f10a3a85bb75657441829689d31017c6d384d4fa04dd1c"
+    },
+    {
+      "path": "operations/templatetags/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/tests/test_alert_evidence.py",
+      "sha256": "785eeb04cf7eb473ef6e69ef9e2adf7b68b2cab0255a4845aa89632d1b32b4ed"
+    },
+    {
+      "path": "operations/tests/test_analysis.py",
+      "sha256": "d8b41bd2df6cebd04485b44402fc89beb9a5837fc0641f1aff1770721e461934"
+    },
+    {
+      "path": "operations/tests/test_live_map.py",
+      "sha256": "12c98b5893410bab12b897b68430d7b90fe26f95ef76531da47478555be2f4a3"
+    },
+    {
+      "path": "operations/tests/test_live_schedule.py",
+      "sha256": "2c47e6d380c66eb820d8b14b78b0da5939b07dce898e6154d775522c0f727090"
+    },
+    {
+      "path": "operations/tests/test_live_update.py",
+      "sha256": "9897ffe3dd77e86619ed00329acbae10e4bbc15380f6a555e454600d1d8a10f3"
+    },
+    {
+      "path": "operations/tests/test_live_workflow.py",
+      "sha256": "981cbea8ac93406c344644480cee8ecd180c0342bf693c414dac5091bcd6d8aa"
+    },
+    {
+      "path": "operations/tests/test_monitor_increment.py",
+      "sha256": "8d3a5f2becf4692c3d498610997c4144e3fc7037b2dacda93af5b9fec10afedd"
+    },
+    {
+      "path": "operations/tests/test_notifications.py",
+      "sha256": "f2326fd68f43dcdbbfa6d90fc48e169ce28b7a43dd566ab27091939bd2ee4e00"
+    },
+    {
+      "path": "operations/tests/test_notification_reviews.py",
+      "sha256": "239a3681ccf0e173c3f8b0a239f7098c262a00d026b7c47a1590171441cc6c27"
+    },
+    {
+      "path": "operations/tests/test_operational_visits.py",
+      "sha256": "1b99b047c54dee82d95d101eb52da2b361ebfdf94f40db0eee76537acba8647d"
+    },
+    {
+      "path": "operations/tests/test_parking.py",
+      "sha256": "269dcb23f73018ce657142a0720efdba06137c826cdcae2c18be069e1954b238"
+    },
+    {
+      "path": "operations/tests/test_polygon_zones.py",
+      "sha256": "6d910323fdeb082333d25d83b62c0866ceaecadc6b19a58d0ac97d3495f9dd0f"
+    },
+    {
+      "path": "operations/tests/test_runlocal.py",
+      "sha256": "4cd2c332722810ffd26d03ab6b394c4c0bbf10bcfd7e6097b64c860c445a7209"
+    },
+    {
+      "path": "operations/tests/test_training.py",
+      "sha256": "90f0e906b669f1dd6c034aac8d05deaf112202c37dbf7a612c3a42003e40df19"
+    },
+    {
+      "path": "operations/tests/test_video.py",
+      "sha256": "8f45a9c497c904e6d9a8a77d4d9fbcd360ebe3a28e377627693a6cee414e2b52"
+    },
+    {
+      "path": "operations/tests/test_visits.py",
+      "sha256": "1d7158487ac29e0cb0634548fce8eed27c72a42d75b487f5a29ea9c49c0d5d9a"
+    },
+    {
+      "path": "operations/tests/test_visit_workspace.py",
+      "sha256": "ae1b9be7e6e420aa50a1fb8b8f9ad28e4dcfb9acdd0193744c962e690f954bac"
+    },
+    {
+      "path": "operations/tests/test_zones.py",
+      "sha256": "097014dd6949318a5c72bf7638757f98e2926dca6790ebc40c167090352827a9"
+    },
+    {
+      "path": "operations/tests/test_zone_bulk_delete.py",
+      "sha256": "e6757d93a37953e0a4eaba63074ec408fcbfea02e95845071c44f3a01f8b20f3"
+    },
+    {
+      "path": "operations/tests/test_zone_delete.py",
+      "sha256": "c1d12d0a31bfed76d15db31c4e03891c3ed5fa9a14a90b7179da4a8b80e66190"
+    },
+    {
+      "path": "operations/tests/test_zone_duration.py",
+      "sha256": "abda757839cdd672f16833755a32f670bfe9b04bf6fc49c69447086c2541ee0e"
+    },
+    {
+      "path": "operations/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "operations/management/commands/analyze_videos.py",
+      "sha256": "20f402184333fdb40f7c67b2a7d42e56a7b314f2b12a1f7862d1bff91374d81c"
+    },
+    {
+      "path": "operations/management/commands/monitor_live_camera.py",
+      "sha256": "eabfdead6dd20557a104782576d2d4853fe2e40763255bf2e72bb4c37bbf1ae6"
+    },
+    {
+      "path": "operations/management/commands/reset_live_zones.py",
+      "sha256": "2fad1f141d8a37dec7a841dd3142b05702b29b1c4787545371fddbce24a52fc2"
+    },
+    {
+      "path": "operations/management/commands/runlocal.py",
+      "sha256": "64f4ab90cccee3289f93886b0d67bbc6cde99d59e95ebf540a82b50a3ebd2ea8"
+    },
+    {
+      "path": "operations/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "accounts/apps.py",
+      "sha256": "e70687dc364736414740e2a754a9f099af4bcb9a9e0688579d7d8b0cbe9662a4"
+    },
+    {
+      "path": "accounts/forms.py",
+      "sha256": "7cbfad2eed014507aa1e745ee7555fa1b5a40587a401e683bb4fc08b8c58e8cf"
+    },
+    {
+      "path": "accounts/models.py",
+      "sha256": "e53096898239c828a28ead81a2360dd4329e9414ef2507765d0f2f1a1740f0d3"
+    },
+    {
+      "path": "accounts/permissions.py",
+      "sha256": "8b6285451d85b481e071a009b1b9a4a0f9a142db7101f98e8b716b5b1018dbad"
+    },
+    {
+      "path": "accounts/services.py",
+      "sha256": "ae4fad244f17febaf73b6b704ced58c3fbaccf439d065a5c4d3aeb7ed83d6b06"
+    },
+    {
+      "path": "accounts/signals.py",
+      "sha256": "fa04197f40b349ceda625f0a56935a9aa39f7210bb0eff7fc1a0e5a77a2c5242"
+    },
+    {
+      "path": "accounts/views.py",
+      "sha256": "09cd3c199bc4d00ed04d79d0f93185e2e76f5f88dc384db4a87f2c703dc4e330"
+    },
+    {
+      "path": "accounts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "accounts/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "accounts/migrations/0001_initial.py",
+      "sha256": "01229f93e8793fd120f7bca07f69a435437162c517064050d39dd2af8060f9ad"
+    },
+    {
+      "path": "accounts/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "accounts/tests/test_access.py",
+      "sha256": "6cde575c630ccb59182dcbcb277cbfec1dc91c2e0472b5f588e48a90e390a9c5"
+    },
+    {
+      "path": "accounts/tests/test_account_ui.py",
+      "sha256": "be538d7f6085b72ae2428ffcf002ae87573a42022c0d38c93fa107962ad60f75"
+    },
+    {
+      "path": "accounts/tests/test_bootstrap.py",
+      "sha256": "ad656a49753f79270f4c30b0a861d66813e9cac6b84c094dfd9d591ad4c03ec5"
+    },
+    {
+      "path": "accounts/tests/test_login_ui.py",
+      "sha256": "51657cc34c4850b1290d4c0ac9516796b953bf206d81b27c2142a0beff84d481"
+    },
+    {
+      "path": "accounts/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "accounts/management/commands/initial_admin.py",
+      "sha256": "8acad929b68310588b59710383913e4cf35122f05e0dcdc301b53ea0091a1174"
+    },
+    {
+      "path": "accounts/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "config/asgi.py",
+      "sha256": "b54d510d0819a4a7d4b8d1f04fb93df4d5bbf5afd30ce0a6f1c7ab91ff79022d"
+    },
+    {
+      "path": "config/settings.py",
+      "sha256": "6a0b81040ad7ad474c0b3129281507b7233034315584d275f24fb465ae047713"
+    },
+    {
+      "path": "config/urls.py",
+      "sha256": "a712a797a6d441754eaae0b24e442d0befd2b208c35b921b9af2baed32bc3196"
+    },
+    {
+      "path": "config/wsgi.py",
+      "sha256": "eb7f8735b681c167c367035512691ea8a41bf6986db9fc43c28c51f3841ecac4"
+    },
+    {
+      "path": "config/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "c31d880289e3c2ca4dc45f0f3074a1e5113dd65c8f41a5cc545b139aa063ca1f"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "a1731b07aa90867623104c9076e0b850349d1ba6344ccd69eb06a1a087c8a152"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ca2190b6d6e84a9cfc9f698694304276f0e8e563f6f88e85035b65cf0df109cd"
+    },
+    {
+      "path": "requirements-vision.txt",
+      "sha256": "8b20595396b5987a5ec4f4288ce782ca461eb67a360079d469e9fddeb89f9b8d"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "0d20a287b913cbd6a3c8f7716540d921bddd01a6aae41ae695374ade7e954a51"
+    },
+    {
+      "path": "docs/ALCANCE.md",
+      "sha256": "c75d53d95f17f2df99373d42cf96e4a588195af056130459e0e494b9b4286182"
+    },
+    {
+      "path": "docs/ESTADO_PROYECTO.md",
+      "sha256": "d65123785a4b85b6bdafc567c9c3f81d67d8944d69aa8c3104d5175f0923fe77"
+    },
+    {
+      "path": "docs/VALIDACION.md",
+      "sha256": "6181c4f4a89a6508c78bafdd28f69491ece3703acbf8c887564d0d8738ccb68f"
+    },
+    {
+      "path": "docs/MONITOREO_MOSAICO_VIVO.md",
+      "sha256": "2a1c8eaae974bc7c8678aff844f51ebd804aeea17560f6071c45ef64ee3846eb"
+    },
+    {
+      "path": "docs/VISITAS_OPERATIVAS.md",
+      "sha256": "622c82e85be6812a5c8ed3857058e1092c770fa34b163c1f59971816b8114f11"
+    },
+    {
+      "path": "docs/MAPA_ESTACIONAMIENTO.md",
+      "sha256": "2c61d13b7d44720c65be31809d1e782c6b24002db2739cf08a32d94eb83456d1"
+    },
+    {
+      "path": "docs/ARQUITECTURA.md",
+      "sha256": "4b7702c51b91c0aa506cb6be71d348c8e129f74ecfa76185f4771324e2894069"
+    },
+    {
+      "path": "templates/operations/live_monitor.html",
+      "sha256": "60b64b85e4447413499114db3f2494ed98bbdc3695a8c33467ecb8fd2c45d33f"
+    },
+    {
+      "path": "templates/operations/live_map.html",
+      "sha256": "c239061fdc769b6f9fed2e2ec0ae414eb64ced690d1ddf8171174f1594b510d5"
+    },
+    {
+      "path": "templates/operations/live_plazas.html",
+      "sha256": "f060a1f8ea4bee86c92811500836a16730037a7a2fe2f1ac8d3b4c58007993fe"
+    },
+    {
+      "path": "templates/operations/operational_visits.html",
+      "sha256": "fd534d0a7530c81d9afdef918122e67af8f80931a3bdf2545d045565a3d7dc34"
+    },
+    {
+      "path": "static/js/live_monitor.js",
+      "sha256": "5c05a66486513b8ecfd88420e7a20d5ee7d5ca9c6c5177d5868cc077c7c0be7c"
+    },
+    {
+      "path": "static/js/live_map.js",
+      "sha256": "b6fd59b37eff66231d1a1f3caaa0fe46e39ad489141bff56fac42fecf174daa5"
+    },
+    {
+      "path": "static/js/notifications.js",
+      "sha256": "5e15605bc58163d08d2206fd195cbe5b4362a1c95e7f6a7897df5c52abfb2b0d"
+    }
+  ],
+  "documents": [
+    {
+      "path": "C:\\Users\\keple\\Downloads\\ParkVision_Desarrollo_Implementacion_REVISION_INTEGRAL.docx",
+      "copy": "originales\\ParkVision_Desarrollo_Implementacion_REVISION_INTEGRAL.docx",
+      "sha256": "c3c42cc7c69e522753bab1f0fe4be1e6451c8c45957222c15a2415b513b11db0"
+    },
+    {
+      "path": "C:\\Users\\keple\\Downloads\\Desarrollo e Implementación Proyecto de Título REVISION.docx",
+      "copy": "originales\\Desarrollo e Implementación Proyecto de Título REVISION.docx",
+      "sha256": "4501e4c44fde6023fe751cfc45529a973dcbc92a8afafdbec782e9edc45bd74d"
+    },
+    {
+      "path": "C:\\Users\\keple\\Downloads\\Instrucciones Evaluacion + Rubrica UA2.docx",
+      "copy": "originales\\Instrucciones Evaluacion + Rubrica UA2.docx",
+      "sha256": "63803ba9d76b5686244d8b94286174f12cd457d55954e61f0ba1802fffacbe4f"
+    },
+    {
+      "path": "C:\\Users\\keple\\Downloads\\Instrucciones Evaluacion + Rubrica UA2 (1).docx",
+      "copy": "originales\\Instrucciones Evaluacion + Rubrica UA2 (1).docx",
+      "sha256": "63803ba9d76b5686244d8b94286174f12cd457d55954e61f0ba1802fffacbe4f"
+    }
+  ],
+  "scope": "Inspección estática; sin ejecución del sistema ni conexión a cámaras o BD."
+}

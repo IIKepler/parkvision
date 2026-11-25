@@ -1,5 +1,13 @@
 # ParkVision IA
 
+18-11-2026: Monitoreo muestra detecciones automáticamente al activar análisis, con actualización de imagen/resultado conjunta y procesamiento sin la espera fija anterior de medio segundo. Guía y límites en [Monitoreo local](docs/MONITOREO_MOSAICO_VIVO.md).
+
+18-11-2026: [Plazas con editor de mapa espacial](docs/MAPA_ESTACIONAMIENTO.md), independiente de conexión/análisis: crear, mover y ajustar cada vértice de las plazas en el plano; cámara y análisis en Monitoreo. Las plazas independientes conservan estado Sin observación.
+
+16-11-2026: [Mapa del estacionamiento](docs/MAPA_ESTACIONAMIENTO.md) en Monitoreo: plano esquemático ajustable conectado a zonas vivas, estados con caducidad y configuración administrativa integrada.
+
+16-11-2026: [Visitas operativas y privacidad](docs/VISITAS_OPERATIVAS.md): registro manual, duración elegida y contacto visible al guardia solo mientras la visita está abierta y vigente; detalle posterior para administración. Los MP4 operativos se retiraron previamente; las descripciones siguientes conservan contexto histórico.
+
 Actualización 09-11-2026: mosaico de cuatro MP4, inicio al reproducir, Visitas aparte y métricas diferenciadas por rol. Cámara Android MJPEG local implementada con worker y zonas/permanencia independientes; teléfono real y precisión todavía pendientes de ensayo. [Guía de uso, límites y recuperación](docs/MONITOREO_MOSAICO_VIVO.md) · [Verificación del incremento](specs/012-monitoreo-mosaico/validation.md).
 
 ParkVision IA es un prototipo para ayudar a organizar y controlar el uso de estacionamientos privados. La idea es facilitar la administración, la seguridad y la trazabilidad sin depender de herramientas externas.

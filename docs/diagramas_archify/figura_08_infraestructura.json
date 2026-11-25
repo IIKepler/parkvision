@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Figura 8 · Vista Archify complementaria",
+    "subtitle": "Infraestructura TI propuesta · fuente formal e impresión en carpeta principal",
+    "output": "docs/diagramas_archify/archify/08/visor.html",
+    "quality_profile": "showcase",
+    "locale": "es",
+    "repository": {
+      "url": "https://github.com/IIKepler/parkvision.git",
+      "revision": "6a12563f2614ab9253e3e36ee679f1b995d53308",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Cámaras y LAN",
+      "sublabel": "Producción propuesta",
+      "pos": [
+        50,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docs/diagrama_solicitud.txt"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Servidor dedicado",
+      "sublabel": "CPU/RAM/GPU por medir",
+      "pos": [
+        430,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docs/diagrama_solicitud.txt"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Ubuntu propuesto",
+      "sublabel": "24.04 LTS por instalar",
+      "pos": [
+        810,
+        90
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docs/diagrama_solicitud.txt"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Servicios locales",
+      "sublabel": "YOLO, Django y PostgreSQL",
+      "pos": [
+        810,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docs/diagrama_solicitud.txt"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "PC del guardia",
+      "sublabel": "Solo navegador",
+      "pos": [
+        430,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docs/diagrama_solicitud.txt"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "external",
+      "label": "UPS y respaldo",
+      "sublabel": "Dimensionar y restaurar",
+      "pos": [
+        50,
+        300
+      ],
+      "size": [
+        235,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docs/diagrama_solicitud.txt"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "n0",
+      "to": "n1",
+      "variant": "dashed"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2",
+      "variant": "dashed"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3",
+      "variant": "dashed"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4",
+      "variant": "dashed"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Alcance de evidencia",
+      "items": [
+        "Copia de trabajo inspeccionada el 20-11-2026; snapshot documental distinto del HEAD original.",
+        "Inspección estática, sin ensayos de cámara, carga, recuperación o despliegue."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Notación y lectura",
+      "items": [
+        "La lámina SVG/PNG principal conserva la notación formal solicitada.",
+        "Este visor Archify complementa las responsabilidades y no valida BPMN/UML."
+      ]
+    }
+  ]
+}

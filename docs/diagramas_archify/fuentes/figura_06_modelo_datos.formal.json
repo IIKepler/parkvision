@@ -1,0 +1,301 @@
+{
+  "figure": 6,
+  "title": "Modelo lógico de datos y relaciones",
+  "height": 1770,
+  "subtitle": "Esquema Django/migraciones 0013–0018 · claves y cardinalidades; diccionario completo adjunto",
+  "objects": [
+    {
+      "id": "camera",
+      "kind": "entity",
+      "x": 500,
+      "y": 120,
+      "w": 400,
+      "h": 263,
+      "label": "LiveCamera",
+      "fields": [
+        "PK id: smallint; CHECK id=1",
+        "endpoint: varchar(400)",
+        "desired, status, reason",
+        "generation, revision: integer",
+        "received_at, result_at: tz*",
+        "image_seq, result_seq: bigint"
+      ]
+    },
+    {
+      "id": "zone",
+      "kind": "entity",
+      "x": 24,
+      "y": 485,
+      "w": 410,
+      "h": 263,
+      "label": "LiveParkingZone",
+      "fields": [
+        "PK id: bigint",
+        "FK camera_id → LiveCamera",
+        "name: varchar(100)",
+        "vertices: jsonb; revision: int",
+        "is_enabled, is_visitor: bool",
+        "visitor_limit_seconds: int"
+      ]
+    },
+    {
+      "id": "session",
+      "kind": "entity",
+      "x": 965,
+      "y": 485,
+      "w": 410,
+      "h": 263,
+      "label": "LiveSession",
+      "fields": [
+        "PK id: bigint",
+        "FK camera_id; created_by_id",
+        "generation: int; UNIQUE(cam,gen)",
+        "started_at; ended_at: tz NULL",
+        "zones, states: jsonb",
+        "gap_open; last_observed_at"
+      ]
+    },
+    {
+      "id": "stay",
+      "kind": "entity",
+      "x": 500,
+      "y": 850,
+      "w": 400,
+      "h": 263,
+      "label": "LiveStay",
+      "fields": [
+        "PK id: bigint",
+        "FK session_id; zone_id",
+        "zone_name: varchar(100)",
+        "started_at; last_observed_at",
+        "ended_at: tz NULL; uncertain",
+        "limit_seconds: int NULL"
+      ]
+    },
+    {
+      "id": "event",
+      "kind": "entity",
+      "x": 965,
+      "y": 850,
+      "w": 410,
+      "h": 230,
+      "label": "LiveEvent",
+      "fields": [
+        "PK id: bigint; FK session_id",
+        "zone_key: bigint NULL; SIN FK",
+        "kind: varchar(30)",
+        "reason: varchar(250)",
+        "created_at: timestamptz"
+      ]
+    },
+    {
+      "id": "expiry",
+      "kind": "entity",
+      "x": 500,
+      "y": 1215,
+      "w": 400,
+      "h": 230,
+      "label": "LiveExpiry",
+      "fields": [
+        "PK id: bigint",
+        "FK/UQ stay_id → LiveStay",
+        "created_at; reason: varchar(250)",
+        "acknowledged_at: tz NULL",
+        "FK acknowledged_by_id NULL"
+      ]
+    },
+    {
+      "id": "map",
+      "kind": "entity",
+      "x": 24,
+      "y": 850,
+      "w": 410,
+      "h": 230,
+      "label": "LiveMapPlacement",
+      "fields": [
+        "PK id: bigint",
+        "FK/UQ zone_id NULL",
+        "name; is_visitor; accessible",
+        "x,y,width,height,angle: float",
+        "vertices: jsonb; revision: int"
+      ]
+    },
+    {
+      "id": "user",
+      "kind": "entity",
+      "x": 24,
+      "y": 1215,
+      "w": 410,
+      "h": 230,
+      "label": "accounts.User / AuditEvent",
+      "fields": [
+        "User: PK id; role admin/guard",
+        "Session.created_by → User (1)",
+        "Expiry.ack_by → User (0..1)",
+        "AuditEvent.actor → User (0..1)",
+        "Decisión en details JSON, sin FK"
+      ]
+    },
+    {
+      "id": "manual",
+      "kind": "entity",
+      "x": 965,
+      "y": 1215,
+      "w": 410,
+      "h": 230,
+      "label": "OperationalVisit / Expiry",
+      "fields": [
+        "Visit: PK id; FK registered_by",
+        "declared_name, phone, plate",
+        "duration_seconds; due_at",
+        "Expiry: FK/UQ visit_id",
+        "Sin FK a LiveStay ni a zona"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "source": "camera",
+      "target": "zone",
+      "label": "",
+      "points": [
+        [
+          500,
+          350
+        ],
+        [
+          230,
+          350
+        ],
+        [
+          230,
+          485
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "camera",
+      "target": "session",
+      "label": "",
+      "points": [
+        [
+          900,
+          350
+        ],
+        [
+          1170,
+          350
+        ],
+        [
+          1170,
+          485
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "zone",
+      "target": "stay",
+      "label": "",
+      "points": [
+        [
+          434,
+          650
+        ],
+        [
+          465,
+          650
+        ],
+        [
+          465,
+          950
+        ],
+        [
+          500,
+          950
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "session",
+      "target": "stay",
+      "label": "",
+      "points": [
+        [
+          965,
+          735
+        ],
+        [
+          930,
+          735
+        ],
+        [
+          930,
+          950
+        ],
+        [
+          900,
+          950
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "session",
+      "target": "event",
+      "label": "",
+      "points": [
+        [
+          1170.0,
+          748
+        ],
+        [
+          1170.0,
+          850
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "stay",
+      "target": "expiry",
+      "label": "",
+      "points": [
+        [
+          700.0,
+          1113
+        ],
+        [
+          700.0,
+          1215
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    },
+    {
+      "source": "zone",
+      "target": "map",
+      "label": "",
+      "points": [
+        [
+          229.0,
+          748
+        ],
+        [
+          229.0,
+          850
+        ]
+      ],
+      "proposed": false,
+      "arrow": ""
+    }
+  ]
+}

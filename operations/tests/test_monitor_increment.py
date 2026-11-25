@@ -147,6 +147,9 @@ class MonitorIncrementTests(TestCase):
 @override_settings(**SETTINGS)
 class ConcurrentPlayTests(TransactionTestCase):
     def test_two_clients_create_only_one_run(self):
+        from operations.models import Installation
+
+        Installation.objects.get_or_create(pk=1)
         user = User.objects.create_user("parallel.guard", role="guard")
         source = VideoSource.objects.create(
             name="Fixture concurrencia", video="qa.mp4", size=1, created_by=user

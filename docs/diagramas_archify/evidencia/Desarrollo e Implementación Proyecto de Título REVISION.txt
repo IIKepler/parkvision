@@ -1,0 +1,404 @@
+0002 4502154024630Asignatura: Proyecto de Título – TIHI84Sección: 2026/P TIHI84/D-IEI-N8-P1-C4/D Chillán IEIAcadémico guía: Fernando Sandor Rosas MardonesIntegrantes del equipo: Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia FuentesFecha de entrega: 25/11/202600Asignatura: Proyecto de Título – TIHI84Sección: 2026/P TIHI84/D-IEI-N8-P1-C4/D Chillán IEIAcadémico guía: Fernando Sandor Rosas MardonesIntegrantes del equipo: Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia FuentesFecha de entrega: 25/11/2026center1257935DESARROLLO E IMPLEMENTACIÓN DEL PROYECTO DE TÍTULOPlataforma de monitoreo inteligente para la gestión operativa y de seguridad en estacionamientos privados00DESARROLLO E IMPLEMENTACIÓN DEL PROYECTO DE TÍTULOPlataforma de monitoreo inteligente para la gestión operativa y de seguridad en estacionamientos privados
+0003 Asignatura: Proyecto de Título – TIHI84
+0004 Sección: 2026/P TIHI84/D-IEI-N8-P1-C4/D Chillán IEI
+0005 Académico guía: Fernando Sandor Rosas Mardones
+0006 Integrantes del equipo: Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia Fuentes
+0009 Fecha de entrega: 25/11/2026
+0011 Asignatura: Proyecto de Título – TIHI84
+0012 Sección: 2026/P TIHI84/D-IEI-N8-P1-C4/D Chillán IEI
+0013 Académico guía: Fernando Sandor Rosas Mardones
+0014 Integrantes del equipo: Joaquín Francisco Ulloa Sánchez y Cristian Ignacio Chandia Fuentes
+0017 Fecha de entrega: 25/11/2026
+0019 DESARROLLO E IMPLEMENTACIÓN
+0020  DEL PROYECTO DE TÍTULO
+0022 Plataforma de monitoreo inteligente para la gestión operativa y de seguridad en estacionamientos privados
+0024 DESARROLLO E IMPLEMENTACIÓN
+0025  DEL PROYECTO DE TÍTULO
+0027 Plataforma de monitoreo inteligente para la gestión operativa y de seguridad en estacionamientos privados
+0031 I. Introducción
+0032 Este informe desarrolla la propuesta de una plataforma web de monitoreo asistido para estacionamientos privados, orientada inicialmente a condominios residenciales de Chillán. Se busca apoyar la supervisión de ocupación, permanencia y eventos mediante cámaras autorizadas, registros consultables y alertas que deben ser revisadas por el personal. La propuesta comercial comprende instalación, configuración, capacitación y soporte, cuya contratación aún deberá evaluarse.
+0033 El antecedente operativo disponible es una entrevista a un trabajador de seguridad identificado como G01. El participante describió el uso de registros manuales, dificultades para recuperar información y fallas de imagen nocturna en parte de las doce cámaras que supervisa. Estos antecedentes corresponden a su testimonio; no equivalen a mediciones del recinto ni representan a todas las organizaciones de Ñuble.
+0034 El núcleo del sistema se ejecutará en la red local: captura de video, análisis, reglas, base de datos y panel de conserjería. Como función deseable, se contempla un panel remoto de consulta que reciba únicamente metadatos seleccionados. La pérdida de Internet no debe interrumpir las funciones locales. La detección no identificará automáticamente a residentes ni aplicará multas; toda posible ocupación indebida requiere revisar la autorización correspondiente.
+0035 El documento presenta la selección de tecnologías, los diagramas de arquitectura, los indicadores y niveles de servicio propuestos, el plan de pruebas y las medidas de disponibilidad, continuidad y mantención. También reorganiza las actividades en siete sprints de dos semanas. El perfil inicial de evaluación contempla cuatro cámaras y hasta veinte plazas, sujeto a comprobar cobertura y capacidad de procesamiento.
+0036 La validación se realizará con videos autorizados y escenarios controlados. Mientras no exista un recinto que autorice un piloto, los resultados deberán identificarse como pruebas de laboratorio o simulación. Los umbrales descritos son metas de aceptación; no se presentan como desempeño ya obtenido. Las fechas, muestras, resultados y compromisos de soporte que aún no están definidos se mantienen pendientes.
+0037 La implementación revisada recibe archivos MP4 y los procesa mediante un trabajador local separado de la aplicación web. Una vez completado el análisis, el usuario puede consultar detecciones y evaluar zonas. No se ha comprobado una conexión directa a cámaras en vivo. La reproducción de un archivo y la simulación de permanencias no deben presentarse como vigilancia en tiempo real.
+0038 II. Detalle de las Tecnologías a implementar
+0039 2.1 Análisis cualitativo/cuantitativo de las tecnologías que serán implementadas
+0040 Se aplica una matriz de decisión de 1 a 5, donde 5 es más favorable. Los puntajes son una valoración del equipo sobre el diseño propuesto, no resultados experimentales. Para tecnologías se pondera rendimiento 30 %, integración 25 %, costo 20 %, mantenimiento 15 % e implementación en 14 semanas 10 %. Puntaje = suma de peso × valoración / 100.
+0042 Alternativa de solución
+0043 Rend.
+0044 Integr.
+0045 Costo
+0046 Mant.
+0047 Plazo
+0048 Total
+0049 Analítica local y panel remoto
+0050 4
+0051 5
+0052 4
+0053 4
+0054 4
+0055 4,25
+0056 Procesamiento íntegro cloud
+0057 4
+0058 3
+0059 2
+0060 4
+0061 3
+0062 3,25
+0063 VMS comercial con analítica
+0064 4
+0065 3
+0066 2
+0067 5
+0068 4
+0069 3,50
+0076 La valoración favorece el procesamiento local con consulta remota porque permite diseñar continuidad sin Internet y transmitir solo registros seleccionados. El procesamiento íntegro en la nube requeriría enviar video y prever una alternativa ante pérdida del enlace. La opción comercial exige cotizar licencias y comprobar integraciones. Estas diferencias sustentan una selección preliminar que deberá contrastarse en la prueba de concepto.
+0077 2.2 Herramientas, aplicaciones, lenguajes y componentes que serán implementados
+0079 Tecnología actual y función
+0080 Alternativas
+0081 Razón y limitación
+0082 Dificultad y costo
+0083 Python 3.12Lenguaje del servidor y de IA
+0084 Node.js con JavaScript o TypeScript; Java; C#
+0085 Comparte lenguaje entre web y visión. Node.js no ejecuta el backend actual.
+0086 Media. Sin pago por licencia de Python; equipo y operación aparte.
+0087 Django 5.2.17Aplicación web
+0088 FastAPI; Flask
+0089 El autor lo eligió porque facilita páginas y aplicaciones web. Integra usuarios, formularios y datos; exige aprender su estructura.
+0090 Media. Licencia BSD, sin tarifa de adquisición.
+0091 PostgreSQLDatos y coordinación
+0092 MySQL; SQLite
+0093 Mantiene relaciones, transacciones y bloqueos ya usados. Requiere administrar y respaldar el servicio.
+0094 Media. Sin tarifa de adquisición; mantenimiento local.
+0095 HTML CSS y JavaScriptInterfaz local
+0096 React o Vue; Bootstrap para estilos
+0097 Evita un segundo proceso de compilación. Las interacciones complejas requieren código propio.
+0098 Media. Sin tarifa por usar estos estándares.
+0099 Uvicorn y WhiteNoiseServidor y archivos estáticos
+0100 Daphne o Hypercorn; Nginx para estáticos
+0101 Encajan en el arranque local. La capacidad bajo carga aún debe medirse.
+0102 Baja a media. Licencias abiertas; configuración y operación aparte.
+0103 Procesador local separadoAnálisis fuera de la web
+0104 Celery con Redis; servicio remoto de IA
+0105 La web no tiene que ejecutar el detector en cada petición. Conserva los videos localmente; no prueba escalabilidad multicámara.
+0106 Media. Equipo, energía y mantenimiento; sin servicio remoto contratado.
+0107 ReportLab, OpenCV y PillowPDF e imágenes
+0108 WeasyPrint; impresión del navegador.
+0109 Generan reportes locales. El diseño del PDF debe mantenerse en código.
+0110 Baja a media. Licencias abiertas; sin tarifa de adquisición.
+0112 La solución actual es adecuada como prototipo local de gestión y análisis de estacionamientos. Las alternativas permiten explicar sus ventajas y límites; pero cabe recalcar que todavía falta validar precisión y funcionamiento en un recinto real. Con imágenes de cámaras al momento, sin necesidad de guardar un MP4.
+0113 2.3 Detección de objetos y herramientas de apoyo
+0114 El código configura YOLO26s con la biblioteca Ultralytics 8.4.157 y espera encontrar los pesos en una ruta local. Estos nombres y versiones describen la configuración declarada del repositorio.
+0115 El análisis contempla personas y clases de vehículos, como automóviles, motocicletas, buses y camiones. El seguimiento asigna identificadores temporales dentro del video. Estos identificadores no reconocen a una persona, una patente ni un vehículo a través de cámaras diferentes.
+0116 La asociación a una zona se determina mediante la posición del centro de la detección respecto de la región configurada. Por ello, el diagrama no debe describir una regla basada en el porcentaje de superposición si esa no es la operación implementada. La iluminación, el encuadre y las obstrucciones deben evaluarse con muestras concretas.
+0117 Modelo
+0118 Aporte para comparar
+0119 Límite y valoración
+0120 YOLO26s(Actual)
+0121 Detecta personas, autos, motos, buses y camiones. Ya está integrado.
+0122 Base funcional adecuada. En una prueba visual detectó más vehículos que YOLO26n; no hay evaluación anotada que demuestre superioridad general.
+0123 YOLO26n
+0124 Variante menor de la misma familia. Fue un antecedente local.
+0125 Omitió vehículos en el ensayo cenital documentado. Menor tamaño no garantiza suficiencia.
+0126 YOLO11 o YOLOv8
+0127 Comparan otras generaciones conservando la biblioteca.
+0128 Hay que fijar tamaño y pesos. No existe comparación sistemática local.
+0129 RT-DETR
+0130 Alternativa basada en transformers.
+0131 Requiere adaptar y evaluar consumo, velocidad y detecciones en el mismo escenario.
+0132 Faster R-CNN o SSDLite
+0133 Dos líneas base de otras arquitecturas; SSDLite permite explorar equipos limitados.
+0134 Exigen adaptación y pruebas. No se midió cuál responde mejor al estacionamiento.
+0139 2.4 Cámaras y reemplazos opcionales
+0140 La fuente implementada es un archivo MP4. Para una maqueta puede grabarse un video con un teléfono y cargarlo posteriormente, siempre que el formato sea compatible. Conectar el teléfono como cámara en vivo requiere una integración adicional y no se presenta como función terminada.
+0141 La futura conexión a cámaras del recinto deberá comprobar acceso autorizado, protocolo, formato, encuadre, estabilidad y calidad de día y noche. La compatibilidad no puede garantizarse por la marca del dispositivo. No se recomienda comprar o reemplazar cámaras antes de verificar esas condiciones.
+0142 Primero se aprovecharán las cámaras que ya tenga el recinto. Hay que comprobar acceso al video, encuadre, detalle de vehículos y estabilidad de día y noche. Solo se plantea reemplazo si una cámara falla o no sirve. Los equipos existentes aún no se han inspeccionado.
+0143 Opción
+0144 Funcionamiento y aptitud
+0145 Costo opcional por unidad
+0146 Cámara existentePrimera opción
+0147 Usar un flujo local autorizado de cámara o grabador compatible. Verificar modelo, formato y calidad antes de adaptar el sistema.
+0148 Sin compra de cámara si resulta suficiente. Adaptaciones solo si hacen falta.
+0149 Logitech C270 USBMaqueta interior
+0150 720p y 30 imágenes por segundo. Conexión directa al computador. Sin protección exterior acreditada.
+0151 CLP 21.990IVA incluidoProveedor Tecnomas
+0152 HikvisionDS-2CD1043G2-LIUReemplazo exterior
+0153 4 MP, red cableada y PoE. IP67 y rango de −30 a 60 °C. Candidata si encuadre y detalle cumplen.
+0154 CLP 45.990IVA incluidoProveedor Sotecom
+0155 Tapo C320WSReemplazo exterior
+0156 4 MP, Wi-Fi o Ethernet y adaptador eléctrico. IP66 y rango de −20 a 45 °C. Comprobar señal y proteger alimentación.
+0157 CLP 50.160IVA incluidoProveedor IAI TECH
+0159 III. Detalle de la Arquitectura a implementar
+0161 3.1 Diagrama BPMN
+0162 Los procesos siguientes representan la operación del prototipo. Se utilizan eventos de inicio y fin, tareas y compuertas exclusivas. Los carriles del primer proceso separan responsabilidades dentro de una misma solución.
+0163 239903019685084022361971041
+0164 Figura 1. Supervisión de ocupación y detalle del subproceso.
+0165 El administrador carga la fuente; la web valida y registra el trabajo. El procesador toma el análisis pendiente, lee el archivo y guarda resultados. La evaluación de zonas utiliza el análisis completado. La rama de falla se gestiona como una incidencia de procesamiento.
+0166 Validar autorización comprende abrir evidencia, revisar regla y vigencia, consultar antecedentes y registrar decisión. Resolver caso comprende revisar el registro, comunicar al responsable por canales del condominio y cerrar con motivo. La cámara no identifica al residente ni acredita por sí sola autorización.
+0173 Responsable
+0174 Acción y resultado
+0175 Administrador
+0176 Carga material autorizado y configura las zonas necesarias.
+0177 Aplicación
+0178 Valida permisos y datos, mantiene estados y presenta resultados.
+0179 Procesador
+0180 Ejecuta inferencia y seguimiento fuera de la petición web.
+0181 Guardia
+0182 Consulta resultados y revisa alertas. La detección no impone sanciones.
+0185 Control de permanencia
+0186 2327275215265
+0187 Figura 2. Permanencia durante reproducción de plazas.
+0188 La reproducción de plazas utiliza avances enviados por el navegador. El modo manual admite velocidad normal o acelerada; el modo de detección se mantiene a velocidad normal. La pérdida de observación produce un estado desconocido, pero actualmente conserva el inicio de estancia y puede generar un vencimiento. Esta alerta debe interpretarse con cautela hasta resolver la regla de continuidad.
+0189 Atención de fallas de cámara
+0190 208407021653500
+0191 Figura 3. Atención de fallas de cámara y detalle del subproceso.
+0192 Entrada: ausencia de imágenes válidas durante quince segundos. A más tardar al cumplirse ese umbral, las plazas afectadas pasan a desconocido y se emite un aviso. Se reintenta la conexión con espera progresiva hasta sesenta segundos, sin detener otras cámaras. El conserje verifica el alcance y la administración coordina con el mantenedor. Salida: falla documentada o recuperación confirmada.
+0193 Verificar incidencia comprende revisar red y alimentación sin modificar equipo sin autorización, comprobar el estado y registrar afectación. Coordinar mantenimiento comprende abrir solicitud al proveedor, registrar intervención y confirmar recuperación con dos segundos de imágenes válidas. Los intervalos desconocidos no producen alertas de infracción.
+0194 3.2 Diagramas de caso de uso
+0195 33051753089910
+0196 Figura 4. Casos de uso y actores.
+0197 Las asociaciones identifican actores participantes; no expresan orden temporal. Autenticar es precondición de las funciones protegidas. La cámara interviene como sistema externo en la ingesta; el mantenedor dispone de privilegios técnicos acotados y no accede por defecto a imágenes de residentes
+0198 El administrador configura usuarios, cámaras, zonas y reglas. El conserje supervisa, consulta y resuelve alertas dentro de sus permisos. El mantenedor atiende funciones técnicas autorizadas. Las funciones remotas se limitan a consulta y no modifican las reglas locales del MVP. La representación de actores y relaciones se revisará con UML 2.5.1 (Object Management Group, 2017).
+0199 3.3 Diagrama de componentes
+0200 1993516130112
+0201 Figura 5. Componentes y dependencias.
+0202 El adaptador entrega frames sin bloquear los demás canales; inferencia aplica pesos versionados y ROI. El motor crea sesiones y alertas y persiste en la misma transacción. La API controla roles, presenta el panel y registra decisiones. El sincronizador realiza reintentos idempotentes; la API remota recibe registros y ofrece lectura administrativa. Las dependencias SQL se implementan mediante una capa de repositorios, sin acceso directo desde el navegador.
+0203 La implementación debe mantener separadas la captura de cada cámara, la inferencia, las reglas y la persistencia. Así, una falla de un canal no detendrá los restantes. La cola de sincronización será persistente y secundaria respecto de la operación local. Los fallos de publicación remota se registrarán y reintentarán sin duplicar eventos.
+0204 3.4 Modelo de datos
+0205 2800353267075
+0206 Figura 6. Modelo lógico y cardinalidades.
+0207 Reglas de integridad
+0208 Entidad
+0209 Restricción o función relevante
+0210 VideoAnalysis
+0211 Controla estado y progreso. La aplicación limita los análisis activos por fuente.
+0212 DetectionFrame
+0213 Almacena detecciones por instante; combinación análisis e instante única.
+0214 ZoneEvaluation
+0215 Relaciona zona, análisis y revisión; conserva una instantánea de la configuración evaluada.
+0216 PresenceAlert / EntryEvent
+0217 Registran intervalos de presencia y entradas detectadas en una zona del video.
+0218 ProcessingAlert
+0219 Distingue falla y estancamiento del análisis; no representa salud de una cámara física.
+0221 3.5 Topología de comunicaciones
+0223 Figura 7. Dos variantes de acceso local. No deben superponerse como si fueran el mismo despliegue.
+0224 En ejecución nativa, el comando de arranque utiliza por defecto la interfaz de bucle local y el puerto 8000. En la composición Docker, la web publica HTTPS en el puerto 8443 del anfitrión, limitado por defecto a la interfaz local. La base de datos se comunica dentro de la red de contenedores.
+0225 Los puertos de PostgreSQL y otras opciones dependen de la configuración efectiva. Acceder desde otro equipo de la red requiere revisar enlaces de escucha, hosts permitidos, certificados y reglas de red. No debe afirmarse que el prototipo queda disponible para todo el recinto sin realizar esa configuración y comprobarla.
+0226 Un dominio o una plataforma de alojamiento no son requisitos del funcionamiento local. Si posteriormente se solicita una demostración remota, deberá documentarse una arquitectura distinta y sus condiciones de acceso. El diagrama vigente no incorpora Internet, Vercel, un panel cloud ni transmisión de imágenes a terceros.
+0228 3.6 Diagrama de Infraestructura
+0230 Figura 8. Despliegue físico y recursos de soporte.
+0231 El nodo local reúne servicios del MVP para disminuir administración, pero representa un punto único de falla. UPS, reinicio supervisado y respaldo disminuyen riesgo sin equivaler a alta disponibilidad. El dimensionamiento es inicial y su aprobación depende del ensayo. La base local y las evidencias usan volúmenes persistentes; una actualización de contenedor no elimina registros.
+0232 Se realizará respaldo consistente diario de PostgreSQL y configuración, y copia incremental de evidencias autorizadas. La unidad separada se cifra y se prueba restauración. La rotación de siete días implica que una imagen eliminada del sistema activo puede persistir en copia hasta siete días; la política aprobada debe reflejarlo y la restauración reejecutará las purgas vencidas. La nube conserva metadatos mínimos, no la grabación NVR.
+0233 Las capacidades indicadas son un punto de partida. Antes de aceptar el despliegue se medirán CPU, memoria, almacenamiento, tráfico, latencia y comportamiento ante reinicios con el perfil del Anexo 1. La suficiencia del disco depende del número y tamaño de evidencias; no se deduce solo de su capacidad nominal.
+0234 3.7 Diagrama de Arquitectura
+0236 Figura 9. Arquitectura lógica y responsabilidades.
+0238 La presentación permite operar sobre videos y registros. La aplicación aplica permisos y reglas; el procesador genera detecciones y seguimiento; la persistencia conserva datos y archivos. Esta separación facilita identificar dónde se produce una falla sin atribuir al detector decisiones que pertenecen a la lógica de negocio.
+0239 La ocupación detectada no determina por sí sola una autorización. Una presencia en una zona restringida requiere revisar contexto y reglas. Tampoco se implementa reconocimiento facial, identificación por orden de alejamiento, lectura automática de patentes, cobro o aplicación de multas.
+0240 El estado reservado corresponde a una condición administrativa distinta de la ocupación física. El código revisado no contiene un módulo completo de reservas. Por ello, la interfaz y los diagramas de esta versión no lo presentan como una capacidad entregada.
+0241 El registro de entrada corresponde a un evento observado en una zona del video. No equivale a un sistema comprobado de acceso físico al recinto. Las visitas se registran y cierran con intervención del operador.
+0244 IV. Implementación de los KPI y SLA
+0245 4.1 Descripción de KPI
+0246 Los siguientes indicadores concretan las metas del informe. Se medirán en semanas 11–12 y se repetirán después de las correcciones en semanas 13–14. Joaquín consolidará rendimiento y continuidad; Cristian revisará detección y uso. Ambos verificarán los registros. No hay resultados medidos que puedan consignarse en esta versión.
+0247 Indicador y cálculo
+0248 Meta y condiciones
+0249 Evidencia
+0250 Precisión = VP / (VP + FP) × 100
+0251 ≥ 90 % por tipo de alerta y condición del conjunto etiquetado.
+0252 Etiquetas, alertas y matriz de resultados. PT-03.
+0253 Sensibilidad = VP / (VP + FN) × 100
+0254 ≥ 85 % por tipo de alerta y condición.
+0255 Eventos esperados y omisiones. PT-03.
+0256 Latencia visual = aviso en panel − inicio de condición observable
+0257 Con 4 cámaras: p95 ≤ 5 s; máximo ≤ 10 s, incluidos los 2 s de persistencia.
+0258 Marcas temporales sincronizadas y distribución completa. PT-04.
+0259 Tiempo de aviso de falla = aviso − última imagen válida
+0260 ≤ 15 s, medido de forma independiente de la latencia visual.
+0261 Cortes controlados por canal. PT-05.
+0262 Disponibilidad = (tiempo observado − indisponibilidad) / tiempo observado × 100
+0263 ≥ 95 % en una ventana de prueba declarada. No extrapolar automáticamente a un mes de operación.
+0264 Monitoreo del núcleo local e incidentes, incluyendo energía y mantenimiento. PT-05.
+0265 Continuidad sin Internet
+0266 24 h de ensayo sin detener ingesta, reglas, persistencia ni panel local.
+0267 Logs locales y verificación de eventos. PT-07.
+0269 VP corresponde a alertas correctas, FP a alertas incorrectas y FN a eventos esperados que no generaron alerta. Se fijarán antes de evaluar la regla de asociación evento–alerta y la tolerancia temporal. Si no hay casos para un denominador, se informará «no calculable» y el tamaño de muestra; no se asignará 100 %. Las fallas de cámara se evalúan aparte de las alertas visuales.
+0270 La ocupación, cantidad de alertas, permanencia observada y estado de cámaras serán indicadores operativos del panel. No acreditan por sí mismos ahorro de trabajo o reducción de incidentes. La comparación con el proceso manual requiere una medición adicional todavía pendiente.
+0271 4.2 Descripción de SLA
+0272 Se proponen niveles de servicio para evaluar el prototipo y negociar una eventual contratación. No constituyen un contrato vigente ni disponibilidad de soporte permanente del equipo estudiantil. El umbral de 95 % proviene del RNF-04; deberá revisarse antes de ofrecer el sistema como servicio de producción.
+0273 Aspecto
+0274 Compromiso propuesto y alcance
+0275 Operación
+0276 Núcleo local diseñado para operar las 24 horas. Objetivo de disponibilidad ≥ 95 % en la ventana de evaluación; definir periodo contractual antes de contratar.
+0277 Rendimiento
+0278 Aplicar las metas del apartado 4.1 únicamente al perfil de cámaras, iluminación, cobertura y hardware validado.
+0279 Atención de soporte
+0280 Propuesta: lunes a viernes, 09:00 a 18:00, hora de Chile, excluidos feriados. Responsable comercial y canal: [POR COMPLETAR].
+0281 Incidentes
+0282 Registrar caída del núcleo, pérdida de cámaras y degradaciones. Prioridades, tiempos de primera respuesta y resolución: [POR COMPLETAR Y ACORDAR].
+0283 Datos y recuperación
+0284 Respaldo diario consistente y restauración verificada. RPO y RTO objetivo: [POR COMPLETAR tras definir tolerancia a pérdida y tiempo de recuperación].
+0285 Consulta remota
+0286 Función deseable; mostrar última actualización y advertencia de antigüedad. Una caída WAN no debe interrumpir operación local.
+0287 Revisión
+0288 Registrar incidentes, causas y cambios; revisar cumplimiento con el cliente antes de acordar exclusiones, escalamiento o compensaciones.
+0290 La disponibilidad bruta incluirá interrupciones por energía y mantenimiento. Además, se informará el desglose por causa, sin eliminar silenciosamente periodos desfavorables. Una exclusión futura requerirá acuerdo y evidencia. La atención de una alerta de seguridad corresponde al personal del recinto; el soporte técnico de la plataforma no reemplaza esa función.
+0291 V. Plan de Pruebas y Aseguramiento de Calidad
+0292 5.1 Plan de Pruebas
+0293 Se propone evaluar el núcleo obligatorio antes de la extensión remota. El entorno inicial será controlado, con videos autorizados o cámaras disponibles para ensayo. Se documentarán procedencia, permisos, resolución, condiciones de iluminación, modelo y configuración. El conjunto de prueba se separará del material usado para calibrar umbrales.
+0294 ID
+0295 Objeto de prueba
+0296 Condición de aceptación / estado
+0297 PT-01
+0298 Permisos y configuración
+0299 Guardia no modifica geometría ni gestiona usuarios; comprobar también rechazo directo en servidor. Repetir en entorno de entrega.
+0300 PT-02
+0301 Captura RTSP en vivo
+0302 Pendiente de integración; fuera del prototipo MP4.
+0303 PT-03
+0304 Calidad de detecciones
+0305 Comparar muestra anotada y calcular métricas. Pendiente de evidencia cuantitativa.
+0306 PT-04
+0307 Carga de cuatro cámaras
+0308 Pendiente de captura en vivo y ensayo de capacidad; no sustituir por cuatro MP4 en cola.
+0309 PT-05
+0310 Falla de cámara
+0311 Pendiente. Una falla del análisis no valida desconexión de cámara.
+0312 PT-06
+0313 Permanencia
+0314 Comprobar modos, reloj, duplicados y pérdida de observación. Regla del estado desconocido pendiente de resolución.
+0315 PT-07
+0316 Operación sin Internet
+0317 Ejecutar 24 h con recursos previamente instalados. Registrar interrupciones. Pendiente.
+0318 PT-08
+0319 Seguridad de acceso
+0320 Comprobar inicio y cierre de sesión, roles, CSRF y bloqueo temporal. No equivale a una auditoría de seguridad completa.
+0321 PT-09
+0322 Retención automática
+0323 Pendiente de implementación y política. Eliminación manual no acredita retención automática.
+0324 PT-10
+0325 Respaldo y restauración
+0326 Restaurar datos y archivos en entorno aislado. Repetir y conservar evidencia.
+0327 PT-11
+0328 Consulta y PDF
+0329 Comprobar filtros, acceso y contenido exportado. ParkingExpiry no está incluido en el PDF actual.
+0330 PT-12
+0331 Usabilidad con guardias
+0332 Ejecutar tareas y registrar errores y tiempos. La entrevista G01 no reemplaza esta prueba.
+0335 Ambos integrantes revisarán código y resultados. Cada fallo se registrará, corregirá y volverá a probar. La aceptación exige aprobar los casos obligatorios y documentar las limitaciones y funciones deseables pendientes.
+0336 5.2 Normas y Estándares
+0337 Las referencias siguientes guiarán requisitos, modelos y controles. Su uso no equivale a certificación. Las disposiciones legales y licencias deberán revisarse para la fecha y modalidad de una eventual contratación.
+0338 Referencia
+0339 Aplicación y evidencia prevista
+0340 ISO/IEC/IEEE 29148:2018
+0341 Requisitos verificables y trazabilidad entre HU, RF, RNF y pruebas. Matriz y cambios versionados (International Organization for Standardization, 2018).
+0342 BPMN 2.0.2 y UML 2.5.1
+0343 Procesos, actores y componentes con notación consistente. Revisar decisiones, carriles, relaciones y límites de subprocesos antes de cerrar los diagramas (Object Management Group, 2014, 2017).
+0344 RTSP y perfiles ONVIF
+0345 Ficha de compatibilidad por cámara: URL, códec, firmware, perfil, permisos y resultado de ingesta. El soporte declarado deberá comprobarse en el equipo (ONVIF, s. f.).
+0346 OWASP ASVS
+0347 Seleccionar controles de autenticación, autorización, sesiones, validación de entradas y registro. Documentar versión y controles utilizados; no declarar cumplimiento integral sin pruebas (OWASP Foundation, s. f.).
+0348 Protección de datos
+0349 Definir finalidad, autorizaciones, acceso, retención y tratamiento de evidencias. Revisar Ley 19.628 y la transición prevista por Ley 21.719; no presentar la exclusión de biometría del MVP como una prohibición legal general (Biblioteca del Congreso Nacional de Chile, 1999, 2024b).
+0350 Seguridad privada
+0351 Revisar el encuadre de instalación y soporte del servicio y las responsabilidades aplicables, sin atribuir autorizaciones automáticas al proveedor (Biblioteca del Congreso Nacional de Chile, 2024a).
+0352 Licencias
+0353 Inventariar código, dependencias, pesos y videos. Confirmar permisos de uso y distribución del modelo seleccionado antes de ofrecerlo comercialmente.
+0355 VI. Plan de Implementación
+0356 Se propone implementar primero en laboratorio: preparar servidor y red, desplegar servicios y migraciones, configurar usuarios y zonas, ejecutar pruebas y capacitar al operador. Una instalación en un recinto requerirá autorización, revisión de cobertura y aceptación documentada. La extensión remota se incorporará después de verificar las funciones obligatorias.
+0357 6.1 Gestión de Disponibilidad
+0358 La puesta en marcha debe comprobar acceso a PostgreSQL, existencia del modelo y disponibilidad de archivos. La ejecución nativa coordina los procesos web y de análisis. Si un proceso termina inesperadamente, no debe presumirse recuperación automática: el operador debe revisar el motivo, reiniciar cuando corresponda y verificar los trabajos afectados.
+0359 La evaluación de disponibilidad debe realizarse con una carga conocida. La configuración de un trabajador limita el paralelismo; no demuestra procesamiento multicámara simultáneo. Las alertas consultadas desde el navegador dependen de que continúen las peticiones y de que el servidor responda.
+0360 6.2 Gestión de Continuidad
+0361 Antes de una demostración se preparará un respaldo consistente de la base de datos, los archivos necesarios y la configuración. Las credenciales y los pesos se conservarán de manera controlada, fuera del repositorio. La restauración se ensayará en una ubicación independiente para evitar dañar el entorno de trabajo.
+0362 Etapa
+0363 Procedimiento propuesto
+0364 Respaldo
+0365 Copia consistente diaria de PostgreSQL y configuración; copia incremental de evidencias autorizadas. Almacenar en unidad separada y cifrada, con rotación de siete días.
+0366 Detección y contención
+0367 Registrar inicio, alcance y último respaldo disponible. Evitar escrituras sobre almacenamiento dañado y proteger los registros existentes.
+0368 Restauración
+0369 Preparar entorno compatible, recuperar base y configuración, comprobar integridad, volver a aplicar purgas vencidas y verificar conexión a cámaras y panel.
+0370 Retorno
+0371 Confirmar operación, resolver cola pendiente sin duplicados y documentar datos no recuperados y duración del incidente. No reconstruir automáticamente periodos de ocupación desconocida.
+0372 Validación
+0373 Ejecutar PT-10 antes de aceptar el prototipo. Registrar fecha, copia utilizada, tiempo real de recuperación y antigüedad de los datos recuperados.
+0375 El RPO expresa la pérdida máxima de datos admisible y el RTO el tiempo máximo de recuperación admisible. Ambos objetivos permanecen [POR COMPLETAR]. La copia diaria describe una frecuencia propuesta; por sí sola no demuestra un RPO ni garantiza restauración dentro de un plazo. El informe de prueba deberá comparar los tiempos reales con los valores acordados.
+0376 6.3 Plan de Mantención
+0377 Tipo / periodicidad propuesta
+0378 Actividad y responsable
+0379 Operativa / diaria
+0380 Revisar cámaras, alertas técnicas, espacio y resultado del respaldo. Durante el prototipo: Joaquín; el operador reporta fallas observadas.
+0381 Preventiva / semanal
+0382 Revisar logs, crecimiento de datos y cola de sincronización. Cristian verificará coherencia de reglas, zonas e historial; ambos revisarán incidencias.
+0383 Correctiva / por incidente
+0384 Registrar, reproducir, priorizar y corregir. Probar en entorno separado antes de actualizar; conservar versión anterior y procedimiento de reversión.
+0385 Evolutiva / por sprint
+0386 Cristian priorizará cambios según valor y alcance; Joaquín coordinará dependencias. Actualizar requisitos, pruebas y documentación cuando cambie el comportamiento.
+0387 Seguridad / ante avisos y revisión periódica
+0388 Revisar dependencias, cuentas y accesos. Programar actualizaciones según impacto; la periodicidad comercial y responsable definitivo quedan por acordar.
+0389 Restauración / antes de aceptación y tras cambios relevantes
+0390 Verificar que las copias puedan recuperarse y que no se reincorporen evidencias vencidas. Documentar resultado de PT-10.
+0392 Cada intervención registrará fecha, motivo, versión anterior y nueva, respaldo, prueba de aceptación y responsable. Las mantenciones de cámaras o red se coordinarán con quien tenga autorización sobre esos equipos. Los integrantes mantienen responsabilidades académicas; una operación comercial requerirá definir proveedor y condiciones de soporte.
+0393 VII. Ajustes del Cronograma
+0394 7.1 Revisión de Carta Gantt o desarrollo de fases
+0395 Se mantiene el horizonte de catorce semanas del informe. La siguiente distribución expresa una planificación revisada, no un avance ejecutado. Se ajusta la prueba de campo a validación controlada mientras no exista acceso formal a un recinto. Fecha de inicio, fecha de término y avance real: [POR COMPLETAR].
+0396 Sprint / semanas
+0397 Actividades y entrega verificable
+0398 1 / 1–2
+0399 Consolidar diagnóstico, permisos de material, backlog y alcance. Revisar HU/RF/RNF existentes y criterios de aceptación; levantar una línea base manual solo si hay acceso real.
+0400 2 / 3–4
+0401 Cerrar arquitectura, diagramas y esquema de datos. Probar ingesta y benchmark inicial de cuatro cámaras; decidir recursos, versiones y licencia del detector.
+0402 3 / 5–6
+0403 Implementar conexión por canal, estados de cámara, zonas ROI y persistencia. Probar compatibilidad y pérdidas de imagen.
+0404 4 / 7–8
+0405 Integrar detección, estabilización, sesiones y reglas de permanencia. Calibrar con material separado del conjunto final de prueba.
+0406 5 / 9–10
+0407 Completar panel, revisión humana, historial, indicadores y controles por rol. Incorporar consulta remota solo si el núcleo obligatorio cumple los criterios previos.
+0408 6 / 11–12
+0409 Ejecutar PT-01 a PT-12 con videos autorizados y escenarios controlados. Medir KPI, documentar defectos y ensayar respaldo y recuperación.
+0410 7 / 13–14
+0411 Corregir, repetir pruebas afectadas, consolidar resultados y limitaciones. Preparar documentación de instalación, uso, mantenimiento y defensa.
+0413 Joaquín Francisco Ulloa Sánchez facilitará el proceso como Scrum Master y Cristian Ignacio Chandia Fuentes priorizará el producto como Product Owner. Ambos desarrollarán y probarán. Se usarán prácticas de Scrum adaptadas al equipo de dos personas, sin declarar roles independientes que no existen.
+0414 Los ajustes se registrarán con causa, actividad afectada, esfuerzo pendiente y nueva fecha. Si el benchmark, los permisos o la licencia bloquean el avance, se revisará alcance antes de ampliar funciones. La aceptación no se sustituirá por una fecha de cierre: los casos no aprobados deberán quedar informados.
+0415 VIII. Conclusiones
+0416 La nueva planificación concentra el proyecto en una plataforma de supervisión asistida con operación local y consulta administrativa remota opcional. La arquitectura separa captura, analítica, reglas, datos y presentación; esta distribución permite identificar qué debe seguir funcionando cuando se pierde Internet y qué información deja de ser confiable cuando una cámara no entrega imagen.
+0417 Las metas de detección, latencia y disponibilidad sirven como criterios de prueba, pero su cumplimiento todavía debe demostrarse. El testimonio de G01 y los videos disponibles permiten preparar escenarios; no reemplazan una evaluación en un recinto ni permiten afirmar reducción de incidentes, ahorro económico o aceptación comercial.
+0418 Antes de cerrar el prototipo se deberán corregir los detalles señalados en los diagramas, completar muestra y objetivos de recuperación, ejecutar las pruebas y documentar los resultados. Una oferta comercial posterior requerirá validar capacidad, licencias, tratamiento de datos, soporte y condiciones de instalación con un cliente. Esta distinción permite presentar una propuesta evaluable sin atribuirle resultados que aún no se han obtenido.
+0433 IX. Bibliografía
+0434 BIBLIOGRAPHYBCN. (28 de Agosto de 1999). BCN. Obtenido de Biblioteca del Congreso Nacional de Chile: https://www.bcn.cl/leychile/navegar?idNorma=141599
+0435 BCN. (10 de Diciembre de 2024). BCN. Obtenido de Biblioteca del Congreso Nacional de Chile: https://www.bcn.cl/leychile/navegar?idNorma=1209272
+0436 BCN. (2024 de Marzo de 21). BCN. Obtenido de Biblioteca del Congreso Nacional de Chile: https://www.bcn.cl/leychile/navegar?idNorma=1202067
+0437 BPMN. (Enero de 2014). BPMN. Obtenido de Business Process Model and Notation: https://www.omg.org/spec/BPMN/2.0.2
+0438 ISO. (2018). ISO/IEC/IEEE 29148:2018. Obtenido de ISO/IEC/IEEE 29148:2018: https://www.iso.org/standard/72089.html
+0439 Joseph Redmon, A. F. (2018). YOLOv3. Obtenido de YOLOv3: An Incremental Improvement: https://arxiv.org/pdf/1804.02767
+0440 ONVIF. (s.f.). ONVIF. Obtenido de Profile T: https://www.onvif.org/profiles/profile-t/
+0441 OWASP. (s.f.). OWASP. Obtenido de OWASP Application Security Verification Standard (ASVS): https://owasp.org/projects/asvs
+0442 UML. (Diciembre de 2017). Unified Modeling Language. Obtenido de UML: https://www.omg.org/spec/UML/2.5.1
+0444 X. Anexos
+0445 Anexo 1. Perfil inicial para pruebas y control de cambios
+0446 Estos parámetros se referencian en tecnologías, arquitectura y plan de pruebas. Proceden del informe de formulación y deben fijarse antes de ejecutar la evaluación final.
+0447 Parámetro
+0448 Línea base propuesta
+0449 Regla de cambio
+0450 Cámaras y plazas
+0451 4 cámaras y hasta 20 plazas
+0452 Ampliar solo si se mantiene RNF-02, RNF-03 y RNF-04.
+0453 Video
+0454 Subflujo H.264 hasta 1280 × 720; supuesto 2 Mbit/s por cámara
+0455 Confirmar bitrate y legibilidad por cámara; sin degradar NVR.
+0456 Detección
+0457 5 imágenes/s por cámara; confianza inicial 0,50; presencia estable 2 s
+0458 Calibrar en validación y congelar antes del conjunto de prueba.
+0459 Permanencia
+0460 120 minutos por plaza de visitas, solo escenario de ensayo
+0461 El administrador fija el límite real según reglamento.
+0462 Falla de imagen
+0463 Estado desconocido y alerta en ≤ 15 s sin imágenes válidas
+0464 Nunca convertir cámara sin imagen en plaza libre.
+0465 Conservación
+0466 Imágenes 30 días; metadatos 90 días; copias rotativas 7 días
+0467 Acordar finalidad y plazo con cliente; gestionar eliminación en copias.
+0468 Sincronización
+0469 Cada 60 s; advertir antigüedad > 5 min; ensayo offline 24 h
+0470 Controlar cola, reloj e idempotencia.
+0472 Todo cambio se registrará con fecha, valor anterior y nuevo, motivo, responsable y requisitos afectados. Se evaluará su efecto en modelo de datos, pruebas, presupuesto y cronograma antes de incorporarlo al siguiente sprint. Las cifras son metas y supuestos del diseño, no datos obtenidos.

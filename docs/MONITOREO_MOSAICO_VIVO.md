@@ -1,5 +1,23 @@
 # Monitoreo en mosaico y cámara local
 
+## Añadir cámaras a Monitoreo · 25-11-2026
+
+En **Monitoreo**, pulsa **Añadir cámara**, escribe la dirección en **Ingresar IP de la cámara** y pulsa **Guardar cámara**. La nueva tarjeta aparece desconectada. Pulsa **Conectar cámara** para ver su imagen. Puedes repetir el alta hasta tener cuatro cámaras. Solo administración puede añadirlas.
+
+Puedes pegar la URL de IP Webcam, la IP con puerto o solo la IP privada. Con la IP sola se usa el puerto 8080 y la ruta /video. La Cámara 1 permite activar YOLO. Las cámaras 2 a 4 muestran video en vivo. Cada tarjeta conserva su lugar al desconectar o recargar.
+
+El mosaico se distribuye según la cantidad de cámaras guardadas y el ancho del panel. Cada celular debe ser accesible desde el equipo que ejecuta ParkVision. Una señal perdida en un canal adicional aparece como **Esperando señal** cuando caduca su última imagen.
+
+## Análisis de la cámara principal · 18-11-2026
+
+En Monitoreo, **Configurar cámara** permite guardar la dirección MJPEG del celular. Con la transmisión del teléfono encendida y PC/celular en la misma red local, pulsa **Conectar cámara** para ver imagen y **Activar análisis** para YOLO. Los recuadros aparecen automáticamente sobre cada fotograma analizado. **Desconectar** detiene la cámara.
+
+La actualización aprovecha el último fotograma disponible con una sola inferencia pendiente, sin la espera anterior de medio segundo. Imagen y detecciones viajan juntas en una respuesta privada; el navegador adapta las consultas al tiempo de respuesta y descarta imágenes atrasadas. Durante la preparación del modelo, o si el resultado caduca mientras sigue llegando video, se muestra imagen sin recuadros antiguos. La frecuencia real depende del teléfono, red y equipo; el techo de envío es 20 análisis/s, no una medición de FPS alcanzados. Se conservan modelo, tamaño de entrada y reglas de ocupación.
+
+«Procesador en vivo sin respuesta reciente» indica que el worker no está atendiendo la cámara; tener la web disponible no basta. Para futuros arranques, con el servidor anterior cerrado, usa `python manage.py runlocal` desde el entorno del proyecto para iniciar web y procesadores juntos. Si la web ya está activa y solo falta el worker, mantenimiento puede iniciar `python manage.py monitor_live_camera --resume`, que conserva la acción/sesión vigente y registra discontinuidad cuando corresponde. No ejecutes workers duplicados; el bloqueo PostgreSQL lo impide.
+
+Los apartados siguientes conservan contexto del incremento original; los nombres de controles actuales son los indicados arriba.
+
 Incremento 012 + 011, autorizado el 09-11-2026. Esta guía describe la implementación local; no acredita un piloto, precisión del detector ni aceptación del usuario.
 
 ## Grabaciones y visitas

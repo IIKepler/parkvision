@@ -1,0 +1,145 @@
+{
+  "figure": 6,
+  "title": "Modelo de datos · monitoreo en vivo",
+  "width": 1440,
+  "height": 930,
+  "reference": "Imagen proporcionada por el usuario; variante compacta verde",
+  "nodes": [],
+  "relations": [
+    {
+      "source": "camera",
+      "target": "zone",
+      "label": "1 : 0..N",
+      "points": [
+        [
+          375,
+          307.0
+        ],
+        [
+          405,
+          307.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "camera",
+      "target": "session",
+      "label": "1 : 0..N",
+      "points": [
+        [
+          232.5,
+          232
+        ],
+        [
+          232.5,
+          218
+        ],
+        [
+          862.5,
+          218
+        ],
+        [
+          862.5,
+          232
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "session",
+      "target": "event",
+      "label": "1 : 0..N",
+      "points": [
+        [
+          1005,
+          307.0
+        ],
+        [
+          1035,
+          307.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "session",
+      "target": "stay",
+      "label": "1 : 0..N",
+      "points": [
+        [
+          862.5,
+          382
+        ],
+        [
+          862.5,
+          520
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "zone",
+      "target": "stay",
+      "label": "1 : 0..N",
+      "points": [
+        [
+          547.5,
+          382
+        ],
+        [
+          547.5,
+          452
+        ],
+        [
+          862.5,
+          452
+        ],
+        [
+          862.5,
+          520
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "stay",
+      "target": "expiry",
+      "label": "1 : 0..1",
+      "points": [
+        [
+          1005,
+          595.0
+        ],
+        [
+          1035,
+          595.0
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    },
+    {
+      "source": "zone",
+      "target": "map",
+      "label": "0..1 : 0..1",
+      "points": [
+        [
+          547.5,
+          382
+        ],
+        [
+          547.5,
+          520
+        ]
+      ],
+      "proposed": false,
+      "arrow": false
+    }
+  ]
+}

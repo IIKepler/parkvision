@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/live_map.css' %}">{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>Plazas</h1></header>
+{% include 'operations/live_map.html' with map_editable=True %}
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/live_map.js' %}" defer></script>{% endblock %}

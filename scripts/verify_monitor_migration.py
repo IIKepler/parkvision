@@ -30,6 +30,12 @@ def fingerprint(conn, limits=None):
     for table in names:
         if limits is not None and table not in limits:
             continue
+        columns = limits[table]["columns"] if limits else [
+            row[0] for row in conn.execute(
+                "SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name=%s ORDER BY ordinal_position",
+                (table,),
+            )
+        ]
         has_id = bool(
             conn.execute(
                 "SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name=%s AND column_name='id'",
@@ -44,10 +50,10 @@ def fingerprint(conn, limits=None):
             else None
         )
         query = sql.SQL(
-            "SELECT row_to_json(t)::text FROM {} t WHERE id <= %s ORDER BY id"
+            "SELECT row_to_json(t)::text FROM (SELECT {} FROM {}) t WHERE id <= %s ORDER BY id"
             if has_id
-            else "SELECT row_to_json(t)::text FROM {} t ORDER BY 1"
-        ).format(sql.Identifier(table))
+            else "SELECT row_to_json(t)::text FROM (SELECT {} FROM {}) t ORDER BY 1"
+        ).format(sql.SQL(", ").join(map(sql.Identifier, columns)), sql.Identifier(table))
         count = 0
         digest = hashlib.sha256()
         with conn.cursor() as cursor:
@@ -56,13 +62,14 @@ def fingerprint(conn, limits=None):
                 digest.update(row[0].encode())
                 digest.update(b"\n")
                 count += 1
-        result[table] = {"count": count, "sha256": digest.hexdigest(), "max_id": maximum}
+        result[table] = {"count": count, "sha256": digest.hexdigest(), "max_id": maximum, "columns": columns}
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--label", choices=["012", "013_visits", "013_map", "013_reset", "013_map_edit", "013_map_vertices", "013_channels"], default="012")
     args = parser.parse_args()
     import django
 
@@ -74,9 +81,9 @@ def main():
     config = settings.DATABASES["default"]
     values = dict(host=config["HOST"], port=config["PORT"], user=config["USER"], password=config["PASSWORD"])
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    recovery = "parkvision_restore_012_" + stamp
+    recovery = "parkvision_restore_" + args.label + "_" + stamp
     assert recovery != config["NAME"]
-    directory = ROOT / "runtime/backups" / ("increment012_" + stamp)
+    directory = ROOT / "runtime/backups" / ("increment" + args.label + "_" + stamp)
     directory.mkdir(parents=True, exist_ok=False)
     dump = directory / "before.dump"
     report = {

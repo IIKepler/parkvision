@@ -46,6 +46,20 @@ def validate_endpoint(value):
         ) from None
 
 
+def camera_input(value):
+    """Accept an IP Webcam address as typed in Monitoreo."""
+    if isinstance(value, str):
+        value = value.strip()
+        if "://" not in value:
+            host, slash, path = value.partition("/")
+            if ":" not in host:
+                host += ":8080"
+            value = "http://" + host + slash + path
+        if not urlsplit(value).path.strip("/"):
+            value = value.rstrip("/") + "/video"
+    return validate_endpoint(value)
+
+
 def latest_put(channel, value):
     try:
         channel.put_nowait(value)

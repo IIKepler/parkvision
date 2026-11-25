@@ -1,0 +1,794 @@
+{
+  "figure": 3,
+  "title": "Proceso BPMN de atención de fallas y recuperación",
+  "lanes": [
+    [
+      "01 / Detección y recuperación local",
+      170,
+      500,
+      false
+    ],
+    [
+      "02 / Operación y verificación",
+      710,
+      220,
+      false
+    ],
+    [
+      "03 / Escalamiento de soporte — propuesto",
+      960,
+      280,
+      true
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": 0,
+      "x": 98.0,
+      "y": 288.0,
+      "w": 44,
+      "h": 44,
+      "label": "Pérdida o falla",
+      "kind": "startEvent",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "detect",
+      "lane": 0,
+      "x": 220.0,
+      "y": 265.0,
+      "w": 180,
+      "h": 90,
+      "label": "Detectar pérdida o error",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "gap",
+      "lane": 0,
+      "x": 460.0,
+      "y": 265.0,
+      "w": 180,
+      "h": 90,
+      "label": "Registrar hueco y Sin observación",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "diagnose",
+      "lane": 0,
+      "x": 710.0,
+      "y": 265.0,
+      "w": 180,
+      "h": 90,
+      "label": "Diagnosticar falla",
+      "kind": "subProcess",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "capture",
+      "lane": 0,
+      "x": 1012.0,
+      "y": 282.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Captura recuperable?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": "Sí: fallo de transporte HTTP/MJPEG con proceso de captura vivo. No: procesamiento o capturador muerto; este último también detiene y requiere reinicio explícito."
+    },
+    {
+      "id": "retry",
+      "lane": 0,
+      "x": 1210.0,
+      "y": 265.0,
+      "w": 180,
+      "h": 90,
+      "label": "Reconectar MJPEG",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "fatal",
+      "lane": 0,
+      "x": 1012.0,
+      "y": 532.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Fallo fatal?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": "Fatal: error de inferencia, proceso de captura o inferencia muerto, preparación mayor de 90 s o solicitud pendiente mayor de 30 s. Esperar GPU, preparar o tener una solicitud pendiente dentro del umbral no es fatal por sí solo.",
+      "labelPos": [
+        930,
+        490
+      ]
+    },
+    {
+      "id": "wait",
+      "lane": 0,
+      "x": 1210,
+      "y": 515.0,
+      "w": 180,
+      "h": 90,
+      "label": "Esperar resultado vigente",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "stop",
+      "lane": 0,
+      "x": 710,
+      "y": 515.0,
+      "w": 180,
+      "h": 90,
+      "label": "Detener; pedir reinicio",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "recovered",
+      "lane": 0,
+      "x": 1552.0,
+      "y": 282.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Imagen e inferencia válidas?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "update",
+      "lane": 0,
+      "x": 1490.0,
+      "y": 515.0,
+      "w": 180,
+      "h": 90,
+      "label": "Actualizar estado",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "ok",
+      "lane": 0,
+      "x": 1558.0,
+      "y": 623.0,
+      "w": 44,
+      "h": 44,
+      "label": "Retomar monitoreo",
+      "kind": "endEvent",
+      "proposed": false,
+      "documentation": "",
+      "labelPos": [
+        1690,
+        650
+      ]
+    },
+    {
+      "id": "notify",
+      "lane": 1,
+      "x": 1490.0,
+      "y": 795.0,
+      "w": 180,
+      "h": 90,
+      "label": "Informar condición en panel",
+      "kind": "serviceTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "review",
+      "lane": 1,
+      "x": 1180.0,
+      "y": 795.0,
+      "w": 180,
+      "h": 90,
+      "label": "Revisar incidencia",
+      "kind": "userTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "support",
+      "lane": 1,
+      "x": 972.0,
+      "y": 812.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Requiere soporte?",
+      "kind": "exclusiveGateway",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "action",
+      "lane": 1,
+      "x": 660.0,
+      "y": 795.0,
+      "w": 180,
+      "h": 90,
+      "label": "Revisar o reiniciar",
+      "kind": "userTask",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "pending",
+      "lane": 1,
+      "x": 458.0,
+      "y": 818.0,
+      "w": 44,
+      "h": 44,
+      "label": "Verificación pendiente",
+      "kind": "endEvent",
+      "proposed": false,
+      "documentation": ""
+    },
+    {
+      "id": "escalate",
+      "lane": 2,
+      "x": 910.0,
+      "y": 1035.0,
+      "w": 180,
+      "h": 90,
+      "label": "Escalar al responsable",
+      "kind": "subProcess",
+      "proposed": true,
+      "documentation": ""
+    },
+    {
+      "id": "verify",
+      "lane": 2,
+      "x": 1160.0,
+      "y": 1035.0,
+      "w": 180,
+      "h": 90,
+      "label": "Verificar recuperación",
+      "kind": "manualTask",
+      "proposed": true,
+      "documentation": ""
+    },
+    {
+      "id": "valid",
+      "lane": 2,
+      "x": 1452.0,
+      "y": 1052.0,
+      "w": 56,
+      "h": 56,
+      "label": "¿Recuperación efectiva?",
+      "kind": "exclusiveGateway",
+      "proposed": true,
+      "documentation": ""
+    },
+    {
+      "id": "close",
+      "lane": 2,
+      "x": 1590.0,
+      "y": 1035.0,
+      "w": 180,
+      "h": 90,
+      "label": "Registrar y cerrar",
+      "kind": "manualTask",
+      "proposed": true,
+      "documentation": ""
+    },
+    {
+      "id": "end",
+      "lane": 2,
+      "x": 1658.0,
+      "y": 1168.0,
+      "w": 44,
+      "h": 44,
+      "label": "Fin de incidencia",
+      "kind": "endEvent",
+      "proposed": true,
+      "documentation": ""
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow_1",
+      "source": "start",
+      "target": "detect",
+      "label": "",
+      "points": [
+        [
+          142.0,
+          310.0
+        ],
+        [
+          220.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_2",
+      "source": "detect",
+      "target": "gap",
+      "label": "",
+      "points": [
+        [
+          400.0,
+          310.0
+        ],
+        [
+          460.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_3",
+      "source": "gap",
+      "target": "diagnose",
+      "label": "",
+      "points": [
+        [
+          640.0,
+          310.0
+        ],
+        [
+          710.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_4",
+      "source": "diagnose",
+      "target": "capture",
+      "label": "",
+      "points": [
+        [
+          890.0,
+          310.0
+        ],
+        [
+          1012.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_5",
+      "source": "capture",
+      "target": "retry",
+      "label": "Sí",
+      "points": [
+        [
+          1068.0,
+          310.0
+        ],
+        [
+          1210.0,
+          310.0
+        ]
+      ],
+      "at": [
+        1170,
+        290
+      ]
+    },
+    {
+      "id": "flow_6",
+      "source": "capture",
+      "target": "fatal",
+      "label": "No",
+      "points": [
+        [
+          1040.0,
+          338.0
+        ],
+        [
+          1040.0,
+          532.0
+        ]
+      ],
+      "at": [
+        1080,
+        435
+      ]
+    },
+    {
+      "id": "flow_7",
+      "source": "fatal",
+      "target": "stop",
+      "label": "Sí",
+      "points": [
+        [
+          1012.0,
+          560.0
+        ],
+        [
+          890,
+          560.0
+        ]
+      ],
+      "at": [
+        920,
+        540
+      ]
+    },
+    {
+      "id": "flow_8",
+      "source": "fatal",
+      "target": "wait",
+      "label": "No",
+      "points": [
+        [
+          1068.0,
+          560.0
+        ],
+        [
+          1210,
+          560.0
+        ]
+      ],
+      "at": [
+        1170,
+        540
+      ]
+    },
+    {
+      "id": "flow_9",
+      "source": "retry",
+      "target": "recovered",
+      "label": "",
+      "points": [
+        [
+          1390.0,
+          310.0
+        ],
+        [
+          1552.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_10",
+      "source": "wait",
+      "target": "recovered",
+      "label": "",
+      "points": [
+        [
+          1300.0,
+          515.0
+        ],
+        [
+          1300,
+          450
+        ],
+        [
+          1460,
+          450
+        ],
+        [
+          1460,
+          310
+        ],
+        [
+          1552.0,
+          310.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_11",
+      "source": "recovered",
+      "target": "update",
+      "label": "Sí",
+      "points": [
+        [
+          1580.0,
+          338.0
+        ],
+        [
+          1580.0,
+          515.0
+        ]
+      ],
+      "at": [
+        1620,
+        450
+      ]
+    },
+    {
+      "id": "flow_12",
+      "source": "update",
+      "target": "ok",
+      "label": "",
+      "points": [
+        [
+          1580.0,
+          605.0
+        ],
+        [
+          1580.0,
+          623.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_13",
+      "source": "recovered",
+      "target": "notify",
+      "label": "No",
+      "points": [
+        [
+          1608.0,
+          310.0
+        ],
+        [
+          1770,
+          310
+        ],
+        [
+          1770,
+          840
+        ],
+        [
+          1670.0,
+          840.0
+        ]
+      ],
+      "at": [
+        1750,
+        740
+      ]
+    },
+    {
+      "id": "flow_14",
+      "source": "stop",
+      "target": "notify",
+      "label": "",
+      "points": [
+        [
+          800.0,
+          605.0
+        ],
+        [
+          800,
+          690
+        ],
+        [
+          1580,
+          690
+        ],
+        [
+          1580.0,
+          795.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_15",
+      "source": "notify",
+      "target": "review",
+      "label": "",
+      "points": [
+        [
+          1490.0,
+          840.0
+        ],
+        [
+          1360.0,
+          840.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_16",
+      "source": "review",
+      "target": "support",
+      "label": "",
+      "points": [
+        [
+          1180.0,
+          840.0
+        ],
+        [
+          1028.0,
+          840.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_17",
+      "source": "support",
+      "target": "action",
+      "label": "No",
+      "points": [
+        [
+          972.0,
+          840.0
+        ],
+        [
+          840.0,
+          840.0
+        ]
+      ],
+      "at": [
+        875,
+        820
+      ]
+    },
+    {
+      "id": "flow_18",
+      "source": "action",
+      "target": "pending",
+      "label": "",
+      "points": [
+        [
+          660.0,
+          840.0
+        ],
+        [
+          502.0,
+          840.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_19",
+      "source": "support",
+      "target": "escalate",
+      "label": "Sí",
+      "points": [
+        [
+          1000.0,
+          868.0
+        ],
+        [
+          1000.0,
+          1035.0
+        ]
+      ],
+      "at": [
+        1040,
+        975
+      ]
+    },
+    {
+      "id": "flow_20",
+      "source": "escalate",
+      "target": "verify",
+      "label": "",
+      "points": [
+        [
+          1090.0,
+          1080.0
+        ],
+        [
+          1160.0,
+          1080.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_21",
+      "source": "verify",
+      "target": "valid",
+      "label": "",
+      "points": [
+        [
+          1340.0,
+          1080.0
+        ],
+        [
+          1452.0,
+          1080.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_22",
+      "source": "valid",
+      "target": "close",
+      "label": "Sí",
+      "points": [
+        [
+          1508.0,
+          1080.0
+        ],
+        [
+          1590.0,
+          1080.0
+        ]
+      ],
+      "at": [
+        1549,
+        1060
+      ]
+    },
+    {
+      "id": "flow_23",
+      "source": "close",
+      "target": "end",
+      "label": "",
+      "points": [
+        [
+          1680.0,
+          1125.0
+        ],
+        [
+          1680.0,
+          1168.0
+        ]
+      ],
+      "at": null
+    },
+    {
+      "id": "flow_24",
+      "source": "valid",
+      "target": "escalate",
+      "label": "No",
+      "points": [
+        [
+          1480.0,
+          1108.0
+        ],
+        [
+          1480,
+          1180
+        ],
+        [
+          1000,
+          1180
+        ],
+        [
+          1000.0,
+          1125.0
+        ]
+      ],
+      "at": [
+        1400,
+        1170
+      ]
+    }
+  ],
+  "subprocesses": {
+    "diagnose": {
+      "title": "Diagnosticar captura y procesamiento",
+      "steps": [
+        "Comprobar imagen y vigencia",
+        "Distinguir captura de procesamiento",
+        "Distinguir espera de error fatal"
+      ],
+      "proposed": false
+    },
+    "escalate": {
+      "title": "Escalar al responsable y documentar intervención",
+      "steps": [
+        "Comunicar condición y evidencia",
+        "Asignar responsable de revisión",
+        "Diagnosticar y ejecutar corrección"
+      ],
+      "proposed": true
+    }
+  }
+}

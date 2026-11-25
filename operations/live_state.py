@@ -23,6 +23,21 @@ def image_path(generation, sequence):
     return cache_dir() / f"frame-{int(generation)}-{int(sequence)}.jpg"
 
 
+def detections(camera, now):
+    path = image_path(camera.generation, camera.result_seq).with_suffix(".json")
+    try:
+        if path.stat().st_size > 100000:
+            return None
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data["sequence"] != camera.result_seq or data["generation"] != camera.generation:
+            return None
+        if not fresh(datetime.fromtimestamp(data["captured_at"], utc.utc), now):
+            return None
+        return data["boxes"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def preview_path(generation, sequence):
     return cache_dir() / f"preview-{int(generation)}-{int(sequence)}.jpg"
 
@@ -126,6 +141,7 @@ def payload(camera, now=None):
         result_seq=camera.result_seq,
         received_at=camera.received_at.isoformat() if camera.received_at else None,
         result_at=camera.result_at.isoformat() if camera.result_at else None,
+        boxes=detections(camera, now) if observed else None,
         zones=zones,
         states=states,
         session=session.pk if session else None,
