@@ -61,7 +61,8 @@ trap 'rm -rf -- "$work"' EXIT
 repo archive "$sha" -- "${paths[@]}" | tar -x -C "$work"
 docker_cmd build -q -t "$app:candidate" "$work"
 check() {
-    docker_cmd run --rm --network host --env-file "$root/app/.env.app" --cap-drop ALL         "$app:candidate" python manage.py "$@"
+    docker_cmd run --rm --network host --env-file "$root/app/.env.app" --cap-drop ALL \
+        "$app:candidate" python manage.py "$@"
 }
 if ! (check check && check makemigrations --check --dry-run && check migrate --check); then
     echo "$sha" > failed
@@ -70,6 +71,12 @@ if ! (check check && check makemigrations --check --dry-run && check migrate --c
 fi
 if [[ "$change_detector" == yes ]]; then
     docker_cmd build -q -t "$det:candidate" "$work/inference_service"
+    if ! docker_cmd run --rm --network none --cap-drop ALL --read-only \
+        --volumes-from inference_service-detector-1:ro "$det:candidate" \
+        python -c 'from inference_service.api import Detector; Detector("/models/yolo26s.onnx", "CPUExecutionProvider")'; then
+        echo "$sha" > failed
+        exit 1
+    fi
     docker_cmd tag "$det:latest" "$det:previous"
 fi
 docker_cmd tag "$app:live" "$app:previous"
