@@ -145,3 +145,6 @@ Cada cámara adicional conectada muestra las detecciones de su propio fotograma 
 ## RF-013-23 · Inferencia ONNX en un servidor independiente
 
 Por solicitud del 10-12-2026, el supervisor en vivo podrá enviar el JPEG del turno a una API privada autenticada. El modelo exportado conservará sus clases, umbrales y coordenadas. Ante pérdida de la API sigue el video, caducan las observaciones y la detección se recupera al volver el servicio. El modo local sigue disponible. El ensayo se realizará sin Azure.
+
+## RF-013-24 · Tráfico del mosaico
+Conservar la caducidad, asociación imagen/detecciones, permisos y ritmo de video al reducir solicitudes. Pausar el transporte en pestañas ocultas y recuperar tras cortes.

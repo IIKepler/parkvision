@@ -11,6 +11,7 @@ from django.http import Http404, HttpResponse, JsonResponse
 from django.views.decorators.http import require_GET, require_POST
 
 from .live_state import FRESH_SECONDS, cache_dir
+from .live_stream import stream
 from .live_transport import MAX_JPEG, camera_input
 from .models import AuditEvent, Installation, MonitorCamera
 
@@ -44,13 +45,15 @@ def publish_frame(camera, packet, boxes=None):
     os.replace(temp, path)
 
 
-def read_frame(camera, analyzed):
+def read_frame(camera, analyzed, previous=None):
     try:
         with frame_path(camera.slot, analyzed).open("rb") as stream:
             revision, captured = HEADER.unpack(stream.read(HEADER.size))
             age = time.time() - captured
             if revision != camera.revision or not 0 <= age < FRESH_SECONDS:
                 return None
+            if previous == (revision, captured, analyzed):
+                return HttpResponse(status=304)
             if analyzed:
                 (size,) = BOX_LENGTH.unpack(stream.read(BOX_LENGTH.size))
                 if not 0 < size <= MAX_BOX_BYTES:
@@ -79,11 +82,33 @@ def frame(request, slot):
     """Serve a JPEG unless the viewer explicitly requests detection metadata."""
     if slot not in SLOTS:
         raise Http404
+    if request.GET.get("stream") in ("1", "once") and request.GET.get("analysis") == "1":
+        previous = None
+
+        def sample():
+            nonlocal previous
+            response = channel_data(slot, True, previous)
+            if response.status_code == 304:
+                return None, 0.15
+            previous = None
+            if response.status_code == 200:
+                previous = (
+                    int(response["X-Camera-Revision"]),
+                    float(response["X-Captured-At"]),
+                    response.has_header("X-Detection-Bytes"),
+                )
+            return response, 0.15 if response["X-Camera-State"] == "active" else 1.5
+
+        return stream(request, sample)
+    return channel_data(slot, request.GET.get("analysis") == "1")
+
+
+def channel_data(slot, analysis, previous=None):
     camera = MonitorCamera.objects.filter(slot=slot).first()
     response = HttpResponse(status=204)
     if camera and camera.active:
-        result = read_frame(camera, analyzed=True) if request.GET.get("analysis") == "1" else None
-        response = result or read_frame(camera, analyzed=False) or response
+        result = read_frame(camera, True, previous) if analysis else None
+        response = result or read_frame(camera, False, previous) or response
     response["X-Camera-State"] = "active" if camera and camera.active else "stopped" if camera else "empty"
     response["X-Camera-Revision"] = str(camera.revision if camera else 0)
     return response

@@ -1,5 +1,6 @@
 import base64
 import json
+import time
 from datetime import datetime
 from datetime import timezone as utc
 
@@ -17,6 +18,7 @@ from accounts.models import User
 from accounts.permissions import administrator_required
 
 from .live_state import fresh, gap, image_path, payload, preview_path, preview_payload, zone_snapshot
+from .live_stream import stream
 from .live_transport import MAX_JPEG, camera_input, validate_endpoint
 from .models import (
     AuditEvent,
@@ -118,10 +120,54 @@ def plazas(request):
 @login_required
 @require_GET
 def state(request):
+    if request.GET.get("stream") == "1" and request.GET.get("with_frame") == "1":
+        after = request.GET.get("after")
+        previous = None
+        heartbeat = 0
+
+        def sample():
+            nonlocal after, previous, heartbeat
+            camera = camera_for(request.user).first()
+            active = camera and camera.is_enabled and camera.desired != "stopped"
+            now = time.monotonic()
+            # A new analysis or preview wakes the viewer immediately. Recheck
+            # freshness/status periodically even if the worker has stopped.
+            analyzing = (
+                active
+                and camera.result_seq == camera.image_seq
+                and fresh(camera.result_at, timezone.now())
+                and fresh(camera.received_at, timezone.now())
+            )
+            preview = preview_payload(camera) if active and not analyzing else None
+            marker = camera and (
+                camera.generation,
+                camera.revision,
+                camera.desired,
+                camera.image_seq,
+                camera.result_seq,
+                camera.status,
+                camera.reason,
+                camera.is_enabled,
+                preview and preview["image_seq"],
+            )
+            delay = 0.05 if active else 1
+            if marker == previous and now < heartbeat:
+                return None, delay
+            previous, heartbeat = marker, now + (0.5 if active else 1)
+            result = state_data(camera, True, after)
+            if result["frame"]:
+                after = result["frame"]["key"]
+            return JsonResponse(result), delay
+
+        return stream(request, sample)
     camera = camera_for(request.user).first()
+    return JsonResponse(state_data(camera, request.GET.get("with_frame") == "1", request.GET.get("after")))
+
+
+def state_data(camera, with_frame, after):
     data = payload(camera) if camera else None
     response = {"camera": data}
-    if request.GET.get("with_frame") == "1":
+    if with_frame:
         response["frame"] = None
         if data:
             snapshot = (
@@ -129,7 +175,7 @@ def state(request):
             )
             kind = "preview" if snapshot.get("is_preview") else "analysis"
             key = f"{kind}:{snapshot['generation']}/{snapshot['image_seq']}"
-            if snapshot["image_fresh"] and request.GET.get("after") != key:
+            if snapshot["image_fresh"] and after != key:
                 path = (preview_path if kind == "preview" else image_path)(
                     snapshot["generation"], snapshot["image_seq"]
                 )
@@ -144,7 +190,7 @@ def state(request):
                             response["frame"] = {"key": key, "jpeg": base64.b64encode(jpeg).decode("ascii")}
                 except OSError:
                     pass
-    return JsonResponse(response)
+    return response
 
 
 @login_required

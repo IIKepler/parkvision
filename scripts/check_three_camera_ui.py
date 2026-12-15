@@ -176,6 +176,34 @@ class ThreeCameraBrowserTest(StaticLiveServerTestCase):
                     expect(card.locator("[data-live-counts], [data-channel-counts]")).to_have_text(
                         "Personas: 0 · Vehículos: 0", timeout=90000
                     )
+                if os.getenv("PARKVISION_QA_TRAFFIC"):
+                    requests = []
+
+                    def record(request):
+                        if "/monitoreo/vivo/" in request.url:
+                            requests.append(request.url)
+
+                    page.on("request", record)
+                    page.evaluate("""() => {
+                      window.framesSeen = new Set();
+                      window.draws = [0,0,0];
+                      const labels = [...document.querySelectorAll('[data-channel-image]')];
+                      const draw = CanvasRenderingContext2D.prototype.drawImage;
+                      CanvasRenderingContext2D.prototype.drawImage = function(...args) {
+                        const i = labels.indexOf(this.canvas);
+                        if (i >= 0) window.draws[i]++;
+                        return draw.apply(this,args);
+                      };
+                      window.samples = setInterval(() => {
+                        const img = document.querySelector('[data-live-image]');
+                        if (img && !img.hidden) window.framesSeen.add(img.dataset.frameKey);
+                      }, 16);
+                    }""")
+                    page.wait_for_timeout(15000)
+                    stats = page.evaluate("() => {clearInterval(samples);return [framesSeen.size,...draws]}")
+                    page.remove_listener("request", record)
+                    print("15s GETs", len(requests), "primary unique / secondary paints", stats, flush=True)
+                    self.assertTrue(all(stats))
                 # A cached viewer reads the card URL directly and only decodes JPEG.
                 for card in cards.all()[1:]:
                     mime = card.evaluate("""async card => {

@@ -203,3 +203,5 @@ RF-013-22/T-013-28 implementado. Siete pruebas focalizadas aprobadas con cuatro 
 09-12-2026. Corregido el fallo de visualización del mosaico con lectores JPEG anteriores al activar análisis. La web local sirve el cliente actualizado. Prueba en Edge con cuatro señales aprobada. Pendiente comprobar las dos cámaras físicas cuando respondan desde el PC.
 
 10-12-2026. El procesador en vivo admite el servicio ONNX opcional (RF-013-23/T-013-29). Se validaron el paquete nativo, la equivalencia CPU y el mosaico con servicios separados en el mismo equipo. Pendiente ensayo en servidor externo con cámaras físicas. Ver [validación](../specs/013-operacion-vivo/validation.md) y [guía del servidor](../inference_service/README.md).
+
+RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tramos de 12 s, pausa en segundo plano y respaldo individual. Se conservan las rutas JPEG y JSON y el supervisor de inferencia. Validado en local. Pendiente publicación y ensayo en la nube.

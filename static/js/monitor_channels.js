@@ -46,63 +46,66 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
     }
   }
   async function refresh() {
-    if (closed || editing || reader) return;
+    if (closed || editing || reader || document.hidden) return;
     const controller = new AbortController();
     reader = controller;
-    const timeout = setTimeout(() => controller.abort(), 3500);
-    const sent = performance.now();
+    const started = performance.now();
     try {
-      const response = await fetch(frameUrl, {signal: controller.signal, cache: 'no-store'});
-      if (!response.ok || !response.headers.has('X-Camera-State')) throw Error();
-      if (editing || controller.signal.aborted) return;
-      state = response.headers.get('X-Camera-State');
-      const latestRevision = response.headers.get('X-Camera-Revision');
-      if (field && latestRevision !== revision) {
-        changedElsewhere = true;
-        error.textContent = 'La configuración cambió en otra sesión. Recarga para editarla.';
-      }
-      if (latestRevision !== revision) hide();
-      revision = latestRevision;
-      controls();
-      if (response.status === 204) {
-        hide();
-        status.textContent = {empty: 'Sin configurar', stopped: 'Desconectada', active: 'Esperando señal'}[state];
-      } else {
-        const captured = Number(response.headers.get('X-Captured-At'));
-        if (captured < lastCapture) return;
-        const payload = await response.blob();
-        const metadataSize = Number(response.headers.get('X-Detection-Bytes'));
-        const boxes = metadataSize ? JSON.parse(await payload.slice(0, metadataSize).text()) : null;
-        const picture = await createImageBitmap(payload.slice(metadataSize, payload.size, 'image/jpeg'));
-        try {
-          const remaining = Number(response.headers.get('X-Fresh-Ms')) - (performance.now() - sent);
-          if (editing || controller.signal.aborted || remaining <= 0) return;
-          if (canvas.width !== picture.width) canvas.width = picture.width;
-          if (canvas.height !== picture.height) canvas.height = picture.height;
-          const context = canvas.getContext('2d');
-          context.drawImage(picture, 0, 0);
-          if (boxes) drawDetections(context, boxes);
-          else counts.textContent = 'Esperando análisis';
-          lastCapture = captured;
-          canvas.hidden = false;
-          empty.hidden = true;
-          status.textContent = 'En vivo';
-          clearTimeout(expiry);
-          expiry = setTimeout(() => { hide(); status.textContent = 'Esperando señal'; }, remaining);
-        } finally {
-          picture.close();
+      for await (const [response,sent] of liveResponses(frameUrl,controller)) {
+        if (!response.ok || !response.headers.has('X-Camera-State')) throw Error();
+        if (editing || controller.signal.aborted) return;
+        state = response.headers.get('X-Camera-State');
+        const latestRevision = response.headers.get('X-Camera-Revision');
+        if (field && latestRevision !== revision) {
+          changedElsewhere = true;
+          error.textContent = 'La configuración cambió en otra sesión. Recarga para editarla.';
+        }
+        if (latestRevision !== revision) hide();
+        revision = latestRevision;
+        controls();
+        if (response.status === 204) {
+          hide();
+          status.textContent = {empty: 'Sin configurar', stopped: 'Desconectada', active: 'Esperando señal'}[state];
+        } else {
+          const captured = Number(response.headers.get('X-Captured-At'));
+          if (captured < lastCapture) continue;
+          const payload = await response.blob();
+          const metadataSize = Number(response.headers.get('X-Detection-Bytes'));
+          const boxes = metadataSize ? JSON.parse(await payload.slice(0, metadataSize).text()) : null;
+          const picture = await createImageBitmap(payload.slice(metadataSize, payload.size, 'image/jpeg'));
+          try {
+            const remaining = Number(response.headers.get('X-Fresh-Ms')) - (performance.now() - sent);
+            if (editing || controller.signal.aborted) return;
+            if (remaining <= 0) continue;
+            if (canvas.width !== picture.width) canvas.width = picture.width;
+            if (canvas.height !== picture.height) canvas.height = picture.height;
+            const context = canvas.getContext('2d');
+            context.drawImage(picture, 0, 0);
+            if (boxes) drawDetections(context, boxes);
+            else counts.textContent = 'Esperando análisis';
+            lastCapture = captured;
+            canvas.hidden = false;
+            empty.hidden = true;
+            status.textContent = 'En vivo';
+            clearTimeout(expiry);
+            expiry = setTimeout(() => { hide(); status.textContent = 'Esperando señal'; }, remaining);
+          } finally {
+            picture.close();
+          }
         }
       }
     } catch {
-      if (!editing && !closed) {
+      if (!editing && !closed && !document.hidden) {
         hide();
         status.textContent = 'Sin conexión';
       }
     } finally {
-      clearTimeout(timeout);
       reader = null;
       clearTimeout(timer);
-      if (!closed && !editing) timer = setTimeout(refresh, state === 'active' && !document.hidden ? 150 : 1500);
+      if (!closed && !editing && !document.hidden) {
+        const delay = state === 'active' ? 150 : 1500;
+        timer = setTimeout(refresh, Math.max(0,delay-(performance.now()-started)));
+      }
     }
   }
   form.addEventListener('submit', async event => {
@@ -140,6 +143,11 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
     }
   });
   refresh();
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(timer);
+    if (document.hidden) reader?.abort();
+    else refresh();
+  });
   window.addEventListener('pagehide', () => {
     closed = true;
     clearTimeout(timer);

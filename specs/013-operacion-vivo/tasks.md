@@ -106,3 +106,5 @@ RF-013-22. Integrar el reparto del detector, la publicación por revisión y los
 ## T-013-29 · Servicio ONNX independiente · 10-12-2026
 
 RF-013-23. Exportar y empaquetar YOLO26s, integrar el cliente de inferencia en vivo y probar el servicio con cuatro fuentes. Evidencia en [validación](validation.md).
+
+T-013-30 · RF-013-24. Medir GET, imágenes distintas y detecciones con cuatro fuentes, validar caducidad y desconexión independiente.

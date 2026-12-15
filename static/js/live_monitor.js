@@ -59,26 +59,27 @@
       // Retry the next frame while keeping the currently displayed fresh image.
     } finally {clearTimeout(decodeTimeout);frameBusy=false;}
   }
+  let reader;
   async function refresh(){
-    if(closed)return;
+    if(closed||document.hidden)return;
     if(busy||commandBusy){scheduleRefresh();return;}
     busy=true;
     const requestStarted=performance.now();
-    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
+    const controller=reader=new AbortController();
     try{
-      const sent=performance.now();
       const url=new URL(root.dataset.stateUrl,location.href);
       if(root.dataset.bundledFrame){url.searchParams.set('with_frame','1');url.searchParams.set('after',requested);}
-      const response=await fetch(url,{cache:'no-store',signal:controller.signal});
-      if(!response.ok||response.redirected)throw Error('No se pudo consultar la cámara.');
-      const result=await response.json(),elapsed=performance.now()-sent;camera=result.camera;
-      if(camera){for(const snapshot of [camera,camera.preview].filter(Boolean)){snapshot.remaining_ms=Math.max(0,snapshot.remaining_ms-elapsed);snapshot.image_fresh=snapshot.image_fresh&&snapshot.remaining_ms>0;}camera.observed=camera.observed&&camera.image_fresh;}
-      bundledFrame=result.frame||null;initialized=true;render();
-    }catch(e){if(performance.now()>=displayUntil)hide();error.textContent=e.name==='AbortError'?'La cámara no responde. Reintentando…':e.message;}
-    finally{clearTimeout(timeout);busy=false;scheduleRefresh(Math.max(0,50-(performance.now()-requestStarted)));}
+      for await (const [response,sent] of liveResponses(url,controller)) {
+        if(closed||commandBusy||controller.signal.aborted)return;
+        const result=await response.json(),elapsed=performance.now()-sent;camera=result.camera;
+        if(camera){for(const snapshot of [camera,camera.preview].filter(Boolean)){snapshot.remaining_ms=Math.max(0,snapshot.remaining_ms-elapsed);snapshot.image_fresh=snapshot.image_fresh&&snapshot.remaining_ms>0;}camera.observed=camera.observed&&camera.image_fresh;}
+        bundledFrame=result.frame||null;initialized=true;render();
+      }
+    }catch(e){if(commandBusy||closed||document.hidden)return;if(performance.now()>=displayUntil)hide();error.textContent=e.name==='AbortError'?'La cámara no responde. Reintentando…':e.message;}
+    finally{reader=null;busy=false;scheduleRefresh(Math.max(0,(camera?.desired==='stopped'?1000:50)-(performance.now()-requestStarted)));}
   }
   function scheduleRefresh(delay=50){clearTimeout(stateTimer);if(!closed)stateTimer=setTimeout(()=>{if(document.hidden)scheduleRefresh(250);else refresh();},delay);}
-  async function send(data){if(commandBusy||!initialized)return;commandBusy=true;controls();error.textContent='';try{const response=await fetch(root.dataset.controlUrl,{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':token},body:JSON.stringify({...data,generation:camera?.generation,revision:camera?.revision})});const result=await response.json();if(!response.ok)throw Error(result.error||'No se pudo completar la acción.');camera=result.camera;render();return true;}catch(e){error.textContent=e.message;return false;}finally{commandBusy=false;controls();}}
+  async function send(data){if(commandBusy||!initialized)return;commandBusy=true;reader?.abort();controls();error.textContent='';try{const response=await fetch(root.dataset.controlUrl,{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':token},body:JSON.stringify({...data,generation:camera?.generation,revision:camera?.revision})});const result=await response.json();if(!response.ok)throw Error(result.error||'No se pudo completar la acción.');camera=result.camera;render();return true;}catch(e){error.textContent=e.message;return false;}finally{commandBusy=false;controls();scheduleRefresh(0);}}
   root.querySelectorAll('[data-live-action]').forEach(button=>button.addEventListener('click',()=>send({action:button.dataset.liveAction})));
   const config=root.querySelector('[data-live-config]');config?.addEventListener('submit',async event=>{event.preventDefault();await send({action:'configure',name:config.elements.name.value,endpoint:config.elements.endpoint.value,enabled:config.elements.enabled.checked});});
   function updatePoints(){zoneForm.elements.vertices.value=JSON.stringify(points);draw();}
@@ -91,6 +92,6 @@
   root.querySelectorAll('[data-live-limit]').forEach(form=>form.addEventListener('submit',async event=>{event.preventDefault();await send({action:'limit',zone:Number(form.dataset.zone),limit:Number(form.elements.limit.value)*60});}));
   // One state request and one decoding image at a time; never build a frame backlog.
   const timer=setInterval(()=>{if(displayed&&performance.now()>=displayUntil){hide();displayed=null;requested='';root.querySelector('[data-live-counts]').textContent='Sin observación reciente';}},50);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-  refresh();addEventListener('resize',draw);addEventListener('pagehide',()=>{closed=true;clearInterval(timer);clearTimeout(stateTimer);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)reader?.abort();else refresh();});
+  refresh();addEventListener('resize',draw);addEventListener('pagehide',()=>{closed=true;reader?.abort();clearInterval(timer);clearTimeout(stateTimer);});
 })();

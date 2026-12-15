@@ -306,3 +306,5 @@ RF-013-10 → T-013-16: dashboard_metrics.html, dashboard.css, monitor_metrics.j
 | RF-013-22 | T-013-28 | SharedInference y MonitorCaptures, monitor_channels y tarjetas del mosaico | test_live_schedule, test_monitor_channels y check_three_camera_ui con PostgreSQL/Edge | Siete pruebas focalizadas aprobadas; cuatro fuentes de prueba, rendimiento físico pendiente |
 
 | RF-013-23 | T-013-29 | inference_service, operations.remote_inference, live_transport y live_worker | Comparación CPU, test_runlocal y recorrido con la API en check_three_camera_ui | 248 detecciones coincidentes en 128 imágenes y recuperación con cuatro señales de prueba. [Evidencia](../specs/013-operacion-vivo/validation.md) |
+
+RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tramos de 12 s, pausa en segundo plano y respaldo individual. Se conservan las rutas JPEG y JSON y el supervisor de inferencia. Código en operations/live_stream.py, live_views.py, monitor_channels.py y static/js/live_stream.js, live_monitor.js y monitor_channels.js. Pruebas en operations/tests/test_live_stream.py y scripts/check_three_camera_ui.py.
