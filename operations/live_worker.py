@@ -8,6 +8,7 @@ import time
 from datetime import datetime
 from datetime import timezone as utc
 
+from django.conf import settings
 from django.db import connection, transaction
 from django.db.models import F
 from django.utils import timezone
@@ -22,7 +23,7 @@ from .live_state import (
     preview_path,
     preview_payload,
 )
-from .live_transport import capture, infer
+from .live_transport import capture, infer, infer_remote
 from .models import LiveCamera, LiveSession, MonitorCamera
 from .monitor_channels import SLOTS, frame_path, publish_frame
 
@@ -239,24 +240,145 @@ def resume_existing_session():
     clear_cache()
 
 
-class MonitorCaptures:
+class SharedInference:
+    """One model, one outstanding request, and one replaceable candidate per slot."""
+
     def __init__(self, context):
         self.context = context
+        self.process = None
+        self.requests = self.results = None
+        self.latest = {}
+        self.pending = None
+        self.busy = self.ready = False
+        self.last_slot = 0
+        self.request_id = 0
+        self.remote = settings.LIVE_INFERENCE == "remote"
+        self.remote_retry_at = 0.0
+        self.last_request = self.next_attempt = 0.0
+        self.wait_reason = ""
+
+    def offer(self, slot, camera, packet):
+        self.latest[slot] = camera, packet
+
+    def forget(self, slot):
+        self.latest.pop(slot, None)
+        if self.pending and self.pending[0] == slot:
+            # Keep the worker busy until the old reply arrives, but discard its result.
+            self.pending = None
+
+    def stop(self):
+        if self.process is not None:
+            stop_process(self.process)
+            for channel in (self.requests, self.results):
+                channel.cancel_join_thread()
+                channel.close()
+            if not self.remote:
+                advisory(GPU_LOCK_ID, release=True)
+        self.process = self.pending = None
+        self.busy = self.ready = False
+        self.latest.clear()
+        self.remote_retry_at = 0.0
+
+    def tick(self, enabled):
+        now = time.monotonic()
+        if not enabled:
+            self.stop()
+            return ""
+        if self.process is None:
+            if now < self.next_attempt:
+                return self.wait_reason
+            if not self.remote and not advisory(GPU_LOCK_ID):
+                self.wait_reason = "Esperando al procesador de análisis."
+                self.next_attempt = now + 0.5
+                return self.wait_reason
+            self.requests, self.results = (self.context.Queue(maxsize=1) for _ in range(2))
+            self.process = self.context.Process(
+                target=infer_remote if self.remote else infer, args=(self.requests, self.results), daemon=True
+            )
+            self.process.start()
+            self.started = now
+
+        try:
+            token, boxes = self.results.get_nowait()
+        except queue.Empty:
+            token, boxes = None, None
+        if (
+            token == "error"
+            or not self.process.is_alive()
+            or (not self.ready and now - self.started > 90)
+            or (self.busy and now - self.last_request > 30)
+        ):
+            self.stop()
+            self.wait_reason = (
+                "El servicio ONNX no responde. Reintentando."
+                if self.remote
+                else "El procesador en vivo no responde. Revisa el modelo local."
+            )
+            self.next_attempt = now + 10
+            raise RuntimeError(self.wait_reason)
+        if token == "ready":
+            self.ready = True
+        elif self.busy and token == self.request_id:
+            if boxes == "unavailable":
+                self.remote_retry_at = now + 1
+            elif self.pending and boxes is not None:
+                slot, camera, packet = self.pending
+                if slot == 1:
+                    publish(camera, packet, boxes)
+                else:
+                    try:
+                        publish_frame(camera, packet, boxes)
+                    except PermissionError:
+                        pass  # Retry with the next frame after a Windows reader releases the cache.
+            self.busy = False
+            self.pending = None
+        if not self.ready:
+            if self.remote:
+                return "Preparando el cliente ONNX. Imagen disponible sin detección vigente."
+            return "Preparando el modelo local. Imagen disponible sin detección vigente."
+        if now < self.remote_retry_at:
+            return "Servicio ONNX no disponible. Reintentando."
+        if not self.busy and now - self.last_request >= MIN_FRAME_INTERVAL:
+            # Start just after the last served slot, even when Camera 1 is idle.
+            slot_count = 1 + len(SLOTS)
+            for offset in range(slot_count):
+                slot = (self.last_slot + offset) % slot_count + 1
+                candidate = self.latest.pop(slot, None)
+                if candidate is None:
+                    continue
+                camera, packet = candidate
+                if not fresh(datetime.fromtimestamp(packet[1], utc.utc), timezone.now()):
+                    continue
+                self.request_id += 1
+                self.requests.put_nowait((self.request_id, packet[2]))
+                self.pending = slot, camera, packet
+                self.busy = True
+                self.last_request, self.last_slot = now, slot
+                break
+        return ""
+
+
+class MonitorCaptures:
+    def __init__(self, context, inference):
+        self.context = context
+        self.inference = inference
         self.channels = {}
         self.next_sync = 0
         self.next_frame = 0
 
     def stop(self, slot):
+        self.inference.forget(slot)
         channel = self.channels.pop(slot, None)
         if channel:
             _, process, frames = channel
             stop_process(process)
             frames.cancel_join_thread()
             frames.close()
-        try:
-            frame_path(slot).unlink(missing_ok=True)
-        except PermissionError:
-            pass  # A Windows reader may still hold the previous revision.
+        for analyzed in (False, True):
+            try:
+                frame_path(slot, analyzed).unlink(missing_ok=True)
+            except PermissionError:
+                pass  # A Windows reader may still hold the previous revision.
 
     def tick(self):
         now = time.monotonic()
@@ -272,14 +394,21 @@ class MonitorCaptures:
                     self.stop(slot)
                 if camera:
                     frames = self.context.Queue(maxsize=1)
-                    process = self.context.Process(target=capture, args=(camera.endpoint, frames), daemon=True)
+                    process = self.context.Process(
+                        target=capture, args=(camera.endpoint, frames), daemon=True
+                    )
                     process.start()
                     self.channels[slot] = camera, process, frames
         if now >= self.next_frame:
             self.next_frame = now + 0.1
             for camera, _, frames in self.channels.values():
                 try:
-                    publish_frame(camera, frames.get_nowait())
+                    packet = frames.get_nowait()
+                    if packet[2] is None:
+                        self.inference.forget(camera.slot)
+                    else:
+                        self.inference.offer(camera.slot, camera, packet)
+                    publish_frame(camera, packet)
                 except (queue.Empty, PermissionError):
                     continue
 
@@ -288,42 +417,22 @@ def run(resume=False):
     if not advisory(LOCK_ID):
         raise RuntimeError("Ya hay un procesador en vivo conectado a esta base.")
     context = multiprocessing.get_context("spawn")
-    monitor_captures = MonitorCaptures(context)
-    capture_process = inference_process = None
-    channels = []
-    gpu = False
-    current_key = None
-    pending = None
-    latest_packet = None
-    last_sent_sequence = 0
+    inference = SharedInference(context)
+    monitor_captures = MonitorCaptures(context, inference)
+    capture_process = frames = None
+    current_key = latest_packet = None
     last_published_sequence = 0
-    ready = False
-    started = last_request = last_frame = last_health = 0
+    last_frame = last_health = last_visit_check = 0.0
     last_reason = None
 
-    def cleanup():
-        nonlocal \
-            capture_process, \
-            inference_process, \
-            channels, \
-            gpu, \
-            pending, \
-            ready, \
-            latest_packet, \
-            last_sent_sequence, \
-            last_published_sequence
+    def stop_primary():
+        nonlocal capture_process, frames, latest_packet, last_published_sequence
+        inference.forget(1)
         stop_process(capture_process)
-        stop_process(inference_process)
-        capture_process = inference_process = None
-        for channel in channels:
-            channel.cancel_join_thread()
-            channel.close()
-        channels = []
-        if gpu:
-            advisory(GPU_LOCK_ID, release=True)
-        gpu = False
-        pending, ready = None, False
-        latest_packet, last_sent_sequence = None, 0
+        if frames is not None:
+            frames.cancel_join_thread()
+            frames.close()
+        capture_process = frames = latest_packet = None
         last_published_sequence = 0
         clear_cache()
 
@@ -332,15 +441,14 @@ def run(resume=False):
             resume_existing_session()
         else:
             reset_on_start()
-        last_visit_check = 0.0
         while True:
-            iteration_started = time.monotonic()
+            now = time.monotonic()
             monitor_captures.tick()
-            if time.monotonic() - last_visit_check >= 1:
+            if now - last_visit_check >= 1:
                 from .operational_visits import observe
 
                 observe()
-                last_visit_check = time.monotonic()
+                last_visit_check = now
             camera = LiveCamera.objects.first()
             key = (
                 (camera.generation, camera.desired)
@@ -348,103 +456,61 @@ def run(resume=False):
                 else None
             )
             if key != current_key:
-                cleanup()
+                stop_primary()
                 current_key = key
                 if key:
-                    frames, requests, results = (context.Queue(maxsize=1) for _ in range(3))
-                    channels = [frames, requests, results]
+                    frames = context.Queue(maxsize=1)
                     capture_process = context.Process(
                         target=capture, args=(camera.endpoint, frames, camera.image_seq), daemon=True
                     )
                     capture_process.start()
-            if not key:
-                time.sleep(0.1 if monitor_captures.channels else 0.25)
-                continue
-            reason = None
-            if not capture_process.is_alive():
-                fail(camera, "La captura se detuvo. Comprueba la conexión e inicia nuevamente la cámara.")
-                cleanup()
-                current_key = None
-                continue
-            if camera.desired == "running" and not gpu:
-                gpu = advisory(GPU_LOCK_ID)
-                if gpu:
-                    inference_process = context.Process(target=infer, args=(requests, results), daemon=True)
-                    inference_process.start()
-                    started = time.monotonic()
-                else:
-                    reason = "Esperando al análisis MP4 activo. La detección en vivo comenzará al terminar."
-            if gpu:
-                if not ready:
-                    reason = "Preparando el modelo local. Imagen disponible sin detección vigente."
-                failed = False
+            running = bool(key and camera.desired == "running")
+            if key:
+                if not capture_process.is_alive():
+                    fail(camera, "La captura se detuvo. Comprueba la conexión e inicia nuevamente la cámara.")
+                    stop_primary()
+                    current_key = None
+                    continue
                 try:
-                    sequence, boxes = results.get_nowait()
-                    if sequence == "ready":
-                        ready = True
-                    elif sequence == "error":
-                        failed = True
-                    elif pending and sequence == pending[0]:
-                        publish(camera, pending, boxes)
-                        pending = None
+                    packet = frames.get_nowait()
+                    if packet[2] is None:
+                        latest_packet = None
+                        inference.forget(1)
+                    elif fresh(datetime.fromtimestamp(packet[1], utc.utc), timezone.now()):
+                        latest_packet = packet
+                        if running:
+                            inference.offer(1, camera, packet)
                 except queue.Empty:
                     pass
                 if (
-                    failed
-                    or not inference_process.is_alive()
-                    or (not ready and time.monotonic() - started > 90)
-                    or (pending and time.monotonic() - last_request > 30)
+                    latest_packet
+                    and latest_packet[0] != last_published_sequence
+                    and now - last_frame >= MIN_FRAME_INTERVAL
                 ):
-                    fail(
-                        camera,
-                        "El procesador en vivo no responde. Revisa el modelo local y reinicia el monitoreo.",
-                    )
-                    cleanup()
+                    publisher = publish_preview if running else publish
+                    if publisher(camera, latest_packet):
+                        last_published_sequence = latest_packet[0]
+                    last_frame = now
+            try:
+                reason = inference.tick(running or bool(monitor_captures.channels))
+            except RuntimeError as error:
+                reason = str(error)
+                if running and not inference.remote:
+                    fail(camera, reason)
+                    stop_primary()
                     current_key = None
                     continue
-            # Always drain capture, including while YOLO has an outstanding request.
-            try:
-                packet = frames.get_nowait()
-                if packet[2] is not None and 0 <= timezone.now().timestamp() - packet[1] < 3:
-                    latest_packet = packet
-            except queue.Empty:
-                pass
-            now = time.monotonic()
-            if (
-                latest_packet is not None
-                and latest_packet[0] != last_published_sequence
-                and now - last_frame >= MIN_FRAME_INTERVAL
-            ):
-                if camera.desired == "probe":
-                    published = publish(camera, latest_packet)
-                else:
-                    published = publish_preview(camera, latest_packet)
-                if published:
-                    last_published_sequence = latest_packet[0]
-                last_frame = now
-            if (
-                camera.desired == "running"
-                and gpu
-                and ready
-                and pending is None
-                and latest_packet is not None
-                and latest_packet[0] != last_sent_sequence
-                and time.monotonic() - last_request >= MIN_FRAME_INTERVAL
-                and 0 <= timezone.now().timestamp() - latest_packet[1] < 3
-            ):
-                pending = latest_packet
-                requests.put_nowait((pending[0], pending[2]))
-                last_sent_sequence = pending[0]
-                last_request = time.monotonic()
-            if now - last_health >= HEALTH_INTERVAL or reason != last_reason:
-                stale(camera, reason)
+            if key and (now - last_health >= HEALTH_INTERVAL or reason != last_reason):
+                stale(camera, reason if running else None)
                 last_health, last_reason = now, reason
-            time.sleep(max(0, SUPERVISOR_INTERVAL - (time.monotonic() - iteration_started)))
+            interval = SUPERVISOR_INTERVAL if key or monitor_captures.channels else 0.25
+            time.sleep(max(0, interval - (time.monotonic() - now)))
     except KeyboardInterrupt:
         pass
     finally:
         for slot in SLOTS:
             monitor_captures.stop(slot)
-        cleanup()
+        stop_primary()
+        inference.stop()
         reset_on_start()
         advisory(LOCK_ID, release=True)

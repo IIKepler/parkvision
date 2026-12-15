@@ -137,3 +137,11 @@ Administración configura tres direcciones privadas de IP Webcam desde Monitoreo
 ## RF-013-21 · Alta progresiva de cámaras
 
 Administración añade una cámara por vez hasta cuatro. Monitoreo muestra únicamente cámaras guardadas, incluidas las desconectadas. Las direcciones y los números existentes se conservan. El panel vacío ofrece la primera alta; con cuatro cámaras deja de ofrecerla. Validar el límite y las altas concurrentes en servidor. El mosaico distribuye las tarjetas según cantidad y ancho del panel.
+
+## RF-013-22 · Detecciones simultáneas en vivo
+
+Cada cámara adicional conectada muestra las detecciones de su propio fotograma y el conteo de personas y vehículos. Las cuatro pueden analizar en la misma sesión. Perder señal, desconectar o reconfigurar una cámara invalida sus resultados. La cámara principal conserva sus modos, plazas y alertas.
+
+## RF-013-23 · Inferencia ONNX en un servidor independiente
+
+Por solicitud del 10-12-2026, el supervisor en vivo podrá enviar el JPEG del turno a una API privada autenticada. El modelo exportado conservará sus clases, umbrales y coordenadas. Ante pérdida de la API sigue el video, caducan las observaciones y la detección se recupera al volver el servicio. El modo local sigue disponible. El ensayo se realizará sin Azure.

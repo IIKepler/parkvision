@@ -49,9 +49,10 @@
   {% for channel in monitor_slots %}
   <section class="live-camera-card" aria-labelledby="camera-{{ channel.slot }}-title" data-monitor-channel
            data-revision="{{ channel.revision }}" data-frame-url="{% url 'monitor_channel_frame' channel.slot %}">
-    <header><h2 id="camera-{{ channel.slot }}-title">Cámara {{ channel.slot }}</h2><span>Video en vivo</span></header>
+    <header><h2 id="camera-{{ channel.slot }}-title">Cámara {{ channel.slot }}</h2><span>Video y análisis</span></header>
     <div class="live-stage"><canvas data-channel-image role="img" aria-label="Video de cámara {{ channel.slot }}" hidden></canvas><p data-channel-empty>Sin imagen reciente</p></div>
     <p data-channel-status role="status">Consultando…</p>
+    <p data-channel-counts role="status">Sin observación de detecciones</p>
     <form class="form-stack" action="{% url 'monitor_channel_control' channel.slot %}" method="post">
       {% csrf_token %}
       {% if user.is_administrator %}

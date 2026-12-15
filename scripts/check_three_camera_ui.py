@@ -2,15 +2,19 @@
 
 import io
 import os
+import re
+import secrets
 import socket
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import threading
 import time
 from contextlib import ExitStack
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.request import urlopen
 
 from django.conf import settings
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
@@ -45,12 +49,12 @@ class ThreeCameraBrowserTest(StaticLiveServerTestCase):
 
         class CameraHandler(BaseHTTPRequestHandler):
             def do_GET(self):
-                jpeg = pictures[self.path]
                 self.send_response(200)
                 self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
                 self.end_headers()
                 try:
                     while True:
+                        jpeg = pictures[self.path]
                         self.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpeg + b"\r\n")
                         self.wfile.flush()
                         time.sleep(0.08)
@@ -71,12 +75,58 @@ class ThreeCameraBrowserTest(StaticLiveServerTestCase):
             ExitStack() as stack,
         ):
             threading.Thread(target=server.serve_forever, daemon=True).start()
+            # Optional integration with the real standalone model, on this test machine only.
+            model = os.getenv("PARKVISION_QA_ONNX_MODEL")
+            worker_env = dict(
+                os.environ, POSTGRES_DB=connection.settings_dict["NAME"], PARKVISION_LIVE_CACHE_ROOT=tmp
+            )
+            if model:
+                with socket.socket() as probe:
+                    probe.bind(("127.0.0.1", 0))
+                    port = probe.getsockname()[1]
+                origin = f"http://127.0.0.1:{port}"
+                token = secrets.token_urlsafe(32)
+                worker_env.update(
+                    PARKVISION_LIVE_INFERENCE="remote",
+                    PARKVISION_ONNX_URL=origin,
+                    PARKVISION_ONNX_TOKEN=token,
+                    PARKVISION_MODEL_PATH=str(Path(tmp) / "absent.pt"),
+                )
+
+                def start_api():
+                    child = subprocess.Popen(
+                        [
+                            sys.executable,
+                            "-m",
+                            "uvicorn",
+                            "inference_service.api:app",
+                            "--port",
+                            str(port),
+                            "--no-access-log",
+                            "--log-level",
+                            "warning",
+                        ],
+                        cwd=settings.BASE_DIR,
+                        env=dict(os.environ, PARKVISION_ONNX_TOKEN=token, PARKVISION_ONNX_MODEL=model),
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                    )
+                    stack.callback(stop_child, child)
+                    for _ in range(100):
+                        if child.poll() is not None:
+                            self.fail("El servicio ONNX terminó antes de estar listo.")
+                        try:
+                            with urlopen(origin + "/health", timeout=1) as response:
+                                self.assertEqual(response.status, 200)
+                            return child
+                        except OSError:
+                            time.sleep(0.1)
+                    self.fail("El servicio ONNX no estuvo disponible.")
+
+                api = start_api()
             worker = subprocess.Popen(
                 [sys.executable, "manage.py", "monitor_live_camera"],
                 cwd=settings.BASE_DIR,
-                env=dict(
-                    os.environ, POSTGRES_DB=connection.settings_dict["NAME"], PARKVISION_LIVE_CACHE_ROOT=tmp
-                ),
+                env=worker_env,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             try:
@@ -121,6 +171,20 @@ class ThreeCameraBrowserTest(StaticLiveServerTestCase):
                 expect(page.locator("[data-live-image]")).to_be_visible(timeout=20000)
                 for canvas in page.locator("[data-channel-image]").all():
                     expect(canvas).to_be_visible(timeout=20000)
+                cards.first.get_by_role("button", name="Activar análisis").click()
+                for card in cards.all():
+                    expect(card.locator("[data-live-counts], [data-channel-counts]")).to_have_text(
+                        "Personas: 0 · Vehículos: 0", timeout=90000
+                    )
+                # A cached viewer reads the card URL directly and only decodes JPEG.
+                for card in cards.all()[1:]:
+                    mime = card.evaluate("""async card => {
+                        const response = await fetch(card.dataset.frameUrl, {cache: 'no-store'});
+                        const blob = await response.blob();
+                        if (blob.type === 'image/jpeg') (await createImageBitmap(blob)).close();
+                        return blob.type;
+                    }""")
+                    self.assertEqual(mime, "image/jpeg")
                 for index, canvas in enumerate(page.locator("[data-channel-image]").all(), 1):
                     rgb = canvas.evaluate("(c) => [...c.getContext('2d').getImageData(0,0,1,1).data]")
                     if index == 3:
@@ -134,10 +198,61 @@ class ThreeCameraBrowserTest(StaticLiveServerTestCase):
                     )
                     self.assertEqual(len(set(positions)), columns)
                     self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                # Switch just one MJPEG feed to the reference image bundled with the detector.
+                bus = Path(sysconfig.get_path("purelib")) / "ultralytics" / "assets" / "bus.jpg"
+                pictures["/lime"] = bus.read_bytes()
+                positive = re.compile(r"Personas: [1-9]\d* · Vehículos: [1-9]\d*")
+                expect(cards.nth(1).locator("[data-channel-counts]")).to_have_text(positive, timeout=30000)
+                has_vehicle_box = (
+                    cards.nth(1)
+                    .locator("canvas")
+                    .evaluate("""canvas => {
+                    const {width, height} = canvas;
+                    const pixels = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+                    for (let y = 0; y < height; y++) {
+                        let run = 0;
+                        for (let x = 0; x < width; x++) {
+                            const i = (y * width + x) * 4;
+                            const amber = pixels[i] === 255 && pixels[i + 1] === 206 && pixels[i + 2] === 98;
+                            run = amber ? run + 1 : 0;
+                            if (run >= 20) return true;
+                        }
+                    }
+                    return false;
+                }""")
+                )
+                self.assertTrue(has_vehicle_box, "Falta el borde de vehículo en el fotograma analizado.")
+                expect(cards.nth(2).locator("[data-channel-counts]")).to_have_text(
+                    "Personas: 0 · Vehículos: 0"
+                )
+                # All four feeds now contain the same known people and vehicle.
+                for color in colors:
+                    pictures["/" + color] = pictures["/lime"]
+                for card in cards.all():
+                    expect(card.locator("[data-live-counts], [data-channel-counts]")).to_have_text(
+                        positive, timeout=30000
+                    )
+                if model:
+                    stop_child(api)
+                    for card in cards.all():
+                        counts = card.locator("[data-live-counts], [data-channel-counts]")
+                        expect(counts).to_have_text(
+                            re.compile("Sin observación|Esperando análisis"), timeout=20000
+                        )
+                        expect(card.locator("[data-live-image], [data-channel-image]")).to_be_visible()
+                    start_api()
+                    for card in cards.all():
+                        expect(card.locator("[data-live-counts], [data-channel-counts]")).to_have_text(
+                            positive, timeout=30000
+                        )
                 cards.nth(1).get_by_text("Desconectar", exact=True).click()
                 expect(cards.nth(1).locator("[data-channel-image]")).to_be_hidden()
                 expect(cards.nth(2).locator("[data-channel-status]")).to_have_text("En vivo")
-                expect(page.locator("[data-live-image]")).to_be_visible()
+                expect(cards.nth(2).locator("[data-channel-counts]")).to_have_text(positive)
+                cards.first.get_by_role("button", name="Desconectar").click()
+                expect(cards.first.locator("[data-live-image]")).to_be_hidden()
+                cards.nth(1).get_by_role("button", name="Conectar cámara").click()
+                expect(cards.nth(1).locator("[data-channel-counts]")).to_have_text(positive, timeout=20000)
                 page.reload()
                 expect(cards.nth(1).locator("input[name=endpoint]")).to_have_value(
                     f"http://{host}:{server.server_port}/lime"

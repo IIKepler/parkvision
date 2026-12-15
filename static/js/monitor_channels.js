@@ -6,13 +6,18 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
   const canvas = card.querySelector('canvas');
   const empty = card.querySelector('[data-channel-empty]');
   const status = card.querySelector('[data-channel-status]');
+  const counts = card.querySelector('[data-channel-counts]');
   const error = card.querySelector('[data-channel-error]');
+  // Only viewers that decode the detection bundle request it. The base URL serves a JPEG.
+  const frameUrl = new URL(card.dataset.frameUrl, document.baseURI);
+  frameUrl.searchParams.set('analysis', '1');
   let state = 'empty';
   let revision = card.dataset.revision;
   let editing = false;
   let changedElsewhere = false;
   let timer, expiry, reader;
   let closed = false;
+  let lastCapture = 0;
 
   function controls() {
     start.disabled = editing || state === 'active' || (!field && state === 'empty') || changedElsewhere;
@@ -23,6 +28,22 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
     clearTimeout(expiry);
     canvas.hidden = true;
     empty.hidden = false;
+    counts.textContent = 'Sin observación de detecciones';
+    lastCapture = 0;
+  }
+  function drawDetections(context, boxes) {
+    const people = boxes.filter(box => box.kind === 'person').length;
+    counts.textContent = `Personas: ${people} · Vehículos: ${boxes.length - people}`;
+    context.lineWidth = Math.max(2, canvas.width / 450);
+    const fontSize = Math.max(14, Math.round(canvas.width / 50));
+    context.font = `bold ${fontSize}px sans-serif`;
+    for (const box of boxes) {
+      const [left, top, right, bottom] = box.xyxy;
+      const x = left * canvas.width, y = top * canvas.height;
+      context.strokeStyle = context.fillStyle = box.kind === 'person' ? '#66c3ff' : '#ffce62';
+      context.strokeRect(x, y, (right - left) * canvas.width, (bottom - top) * canvas.height);
+      context.fillText(box.label, x, Math.max(fontSize, y));
+    }
   }
   async function refresh() {
     if (closed || editing || reader) return;
@@ -31,7 +52,7 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
     const timeout = setTimeout(() => controller.abort(), 3500);
     const sent = performance.now();
     try {
-      const response = await fetch(card.dataset.frameUrl, {signal: controller.signal, cache: 'no-store'});
+      const response = await fetch(frameUrl, {signal: controller.signal, cache: 'no-store'});
       if (!response.ok || !response.headers.has('X-Camera-State')) throw Error();
       if (editing || controller.signal.aborted) return;
       state = response.headers.get('X-Camera-State');
@@ -40,19 +61,29 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
         changedElsewhere = true;
         error.textContent = 'La configuración cambió en otra sesión. Recarga para editarla.';
       }
+      if (latestRevision !== revision) hide();
       revision = latestRevision;
       controls();
       if (response.status === 204) {
         hide();
         status.textContent = {empty: 'Sin configurar', stopped: 'Desconectada', active: 'Esperando señal'}[state];
       } else {
-        const picture = await createImageBitmap(await response.blob());
+        const captured = Number(response.headers.get('X-Captured-At'));
+        if (captured < lastCapture) return;
+        const payload = await response.blob();
+        const metadataSize = Number(response.headers.get('X-Detection-Bytes'));
+        const boxes = metadataSize ? JSON.parse(await payload.slice(0, metadataSize).text()) : null;
+        const picture = await createImageBitmap(payload.slice(metadataSize, payload.size, 'image/jpeg'));
         try {
           const remaining = Number(response.headers.get('X-Fresh-Ms')) - (performance.now() - sent);
           if (editing || controller.signal.aborted || remaining <= 0) return;
           if (canvas.width !== picture.width) canvas.width = picture.width;
           if (canvas.height !== picture.height) canvas.height = picture.height;
-          canvas.getContext('2d').drawImage(picture, 0, 0);
+          const context = canvas.getContext('2d');
+          context.drawImage(picture, 0, 0);
+          if (boxes) drawDetections(context, boxes);
+          else counts.textContent = 'Esperando análisis';
+          lastCapture = captured;
           canvas.hidden = false;
           empty.hidden = true;
           status.textContent = 'En vivo';

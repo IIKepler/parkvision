@@ -1,5 +1,9 @@
 # Validación y pruebas
 
+## 10-12-2026 · Comparación PyTorch y ONNX en COCO128
+
+En las 128 imágenes, ambos formatos devolvieron las mismas 248 detecciones emparejadas por imagen y clase (211 personas, 15 autos, 8 motos, 7 buses y 7 camiones). Con PyTorch en la GPU del equipo y ONNX Runtime en CPU, 247 cajas superaron el umbral de superposición de 0,98; una caja de persona alcanzó 0,97939. La mayor diferencia absoluta de confianza fue 0,00250. Al ejecutar ambos en CPU, todas las cajas superaron 0,98, con mínimo 0,99988. Se contrastaron predicciones del modelo, sin medir precisión contra etiquetas ni ensayar vehículos a escala. Los resultados por ejecución se guardaron en `runtime/qa/onnx-parity-gpu.json` y `runtime/qa/onnx-parity-cpu.json`. [Parámetros de exportación y posprocesamiento](VISION.md).
+
 ## Vigente · mosaico, métricas y cámara local · 09-11-2026
 
 194 pruebas PostgreSQL aprobadas frente a línea base de 172; recorridos Edge de mosaico/vivo sintético y Visitas, ambos roles/temas; inferencia local de humo aprobada con pesos existentes. Migraciones 0013/0014 con respaldo restaurado y 27 tablas/8.694 filas previas idénticas. [Evidencia detallada y pruebas pendientes](../specs/012-monitoreo-mosaico/validation.md). Sin Android real, precisión, piloto o aceptación del usuario. Las notas inferiores describen etapas anteriores; «ocupación por visión pendiente» se refiere a campo, no a la estimación MP4 ya implementada.
@@ -228,3 +232,7 @@ RF-013-19/T-013-25: 44 pruebas PostgreSQL aprobadas; scheduler con captura/infer
 25-11-2026 · Monitoreo de tres cámaras. 37 pruebas PostgreSQL y un recorrido Edge con tres emisores MJPEG sintéticos aprobados. Detalles en [T-013-26](../specs/013-operacion-vivo/validation.md).
 
 25-11-2026. Alta progresiva de una a cuatro cámaras: 51 pruebas PostgreSQL/Edge aprobadas con señales sintéticas. Migración 0020 aplicada tras comparar copia restaurada y datos previos. [Evidencia de T-013-27](../specs/013-operacion-vivo/validation.md).
+
+## 08-12-2026 · Análisis simultáneo de cuatro señales MJPEG
+
+Siete pruebas focalizadas aprobadas con PostgreSQL temporal y Edge. YOLO detectó personas y vehículos en las cuatro señales de prueba. Regresión general de 242 pruebas con tres fallos de cuentas reproducidos en la revisión previa. [Resultados y límites](../specs/013-operacion-vivo/validation.md).

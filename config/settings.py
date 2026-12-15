@@ -109,6 +109,18 @@ LIVE_CACHE_ROOT = Path(os.getenv("PARKVISION_LIVE_CACHE_ROOT", BASE_DIR / "runti
 VIDEO_MAX_UPLOAD_BYTES = 1024 * 1024 * 1024
 VISION_MODEL_PATH = Path(os.getenv("PARKVISION_MODEL_PATH", BASE_DIR / "runtime" / "models" / "yolo26s.pt"))
 VISION_DEVICE = os.getenv("PARKVISION_VISION_DEVICE", "auto")
+LIVE_INFERENCE = os.getenv("PARKVISION_LIVE_INFERENCE", "local")
+ONNX_URL = os.getenv("PARKVISION_ONNX_URL", "")
+ONNX_TOKEN = os.getenv("PARKVISION_ONNX_TOKEN", "")
+if LIVE_INFERENCE not in ("local", "remote"):
+    raise ImproperlyConfigured("PARKVISION_LIVE_INFERENCE debe ser local o remote.")
+if LIVE_INFERENCE == "remote":
+    from operations.remote_inference import validate_remote
+
+    try:
+        validate_remote(ONNX_URL, ONNX_TOKEN)
+    except ValueError as exc:
+        raise ImproperlyConfigured(str(exc)) from exc
 VISION_IMAGE_SIZE = int(os.getenv("PARKVISION_IMAGE_SIZE", "1280"))
 if VISION_IMAGE_SIZE not in {640, 960, 1280}:
     raise ImproperlyConfigured("PARKVISION_IMAGE_SIZE debe ser 640, 960 o 1280.")

@@ -1,5 +1,6 @@
-"""Independent, view-only feeds in the live monitor."""
+"""Private transport and analyzed frames for the additional live cameras."""
 
+import json
 import os
 import struct
 import time
@@ -15,43 +16,74 @@ from .models import AuditEvent, Installation, MonitorCamera
 
 SLOTS = MonitorCamera.SLOTS
 HEADER = struct.Struct("!Id")
+BOX_LENGTH = struct.Struct("!I")
+MAX_BOX_BYTES = 65536
 
 
-def frame_path(slot):
-    return cache_dir() / f"monitor-{slot}.frame"
+def frame_path(slot, analyzed=False):
+    suffix = "analysis" if analyzed else "frame"
+    return cache_dir() / f"monitor-{slot}.{suffix}"
 
 
-def publish_frame(camera, packet):
+def publish_frame(camera, packet, boxes=None):
     _, captured, jpeg = packet
-    path = frame_path(camera.slot)
+    path = frame_path(camera.slot, analyzed=boxes is not None)
     if jpeg is None:
         path.unlink(missing_ok=True)
+        frame_path(camera.slot, analyzed=True).unlink(missing_ok=True)
         return
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix(".tmp")
-    temp.write_bytes(HEADER.pack(camera.revision, captured) + jpeg)
+    temp = path.with_name(path.name + ".tmp")
+    metadata = b""
+    if boxes is not None:
+        encoded = json.dumps(boxes[:100], separators=(",", ":")).encode("utf-8")
+        if len(encoded) > MAX_BOX_BYTES:
+            raise ValueError("Resultado de detección demasiado grande.")
+        metadata = BOX_LENGTH.pack(len(encoded)) + encoded
+    temp.write_bytes(HEADER.pack(camera.revision, captured) + metadata + jpeg)
     os.replace(temp, path)
+
+
+def read_frame(camera, analyzed):
+    try:
+        with frame_path(camera.slot, analyzed).open("rb") as stream:
+            revision, captured = HEADER.unpack(stream.read(HEADER.size))
+            age = time.time() - captured
+            if revision != camera.revision or not 0 <= age < FRESH_SECONDS:
+                return None
+            if analyzed:
+                (size,) = BOX_LENGTH.unpack(stream.read(BOX_LENGTH.size))
+                if not 0 < size <= MAX_BOX_BYTES:
+                    return None
+                metadata = stream.read(size)
+                if len(metadata) != size:
+                    return None
+            jpeg = stream.read(MAX_JPEG + 1)
+            if not 0 < len(jpeg) <= MAX_JPEG:
+                return None
+        if analyzed:
+            response = HttpResponse(metadata + jpeg, content_type="application/octet-stream")
+            response["X-Detection-Bytes"] = str(size)
+        else:
+            response = HttpResponse(jpeg, content_type="image/jpeg")
+        response["X-Captured-At"] = str(captured)
+        response["X-Fresh-Ms"] = str(int(1000 * (FRESH_SECONDS - age)))
+        return response
+    except (OSError, struct.error):
+        return None
 
 
 @login_required
 @require_GET
 def frame(request, slot):
+    """Serve a JPEG unless the viewer explicitly requests detection metadata."""
     if slot not in SLOTS:
         raise Http404
     camera = MonitorCamera.objects.filter(slot=slot).first()
     response = HttpResponse(status=204)
     if camera and camera.active:
-        try:
-            with frame_path(slot).open("rb") as stream:
-                revision, captured = HEADER.unpack(stream.read(HEADER.size))
-                age = time.time() - captured
-                if revision == camera.revision and 0 <= age < FRESH_SECONDS:
-                    jpeg = stream.read(MAX_JPEG + 1)
-                    if 0 < len(jpeg) <= MAX_JPEG:
-                        response = HttpResponse(jpeg, content_type="image/jpeg")
-                        response["X-Fresh-Ms"] = str(int(1000 * (FRESH_SECONDS - age)))
-        except (OSError, struct.error):
-            pass
+        result = read_frame(camera, analyzed=True) if request.GET.get("analysis") == "1" else None
+        response = result or read_frame(camera, analyzed=False) or response
     response["X-Camera-State"] = "active" if camera and camera.active else "stopped" if camera else "empty"
     response["X-Camera-Revision"] = str(camera.revision if camera else 0)
     return response

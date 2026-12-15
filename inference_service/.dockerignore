@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!__init__.py
+!api.py
+!detector.py
+!protocol.py

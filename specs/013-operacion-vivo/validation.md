@@ -131,3 +131,17 @@ Comprobación física previa por metadatos, sin leer imágenes: GPU CUDA disponi
 ## T-013-27 · 25-11-2026
 
 51 pruebas PostgreSQL aprobadas, incluido un recorrido Edge con cuatro transmisiones MJPEG sintéticas. Se partió de cero cámaras y se guardaron y conectaron una por una. Con cuatro, se comprobó el límite del formulario, dos columnas en escritorio y una en móvil sin desplazamiento horizontal. Se verificaron recarga, permisos y rechazo de solicitudes desactualizadas. La restauración y la migración 0020 conservaron el contenido previo de 37 tablas y 627 filas. Servicio local actualizado. Ensayo con cuatro dispositivos físicos pendiente.
+
+## T-013-28 · Detecciones simultáneas · 08-12-2026
+
+Siete pruebas focalizadas aprobadas con PostgreSQL temporal, incluido Edge con cuatro emisores MJPEG de prueba y los pesos locales yolo26s.pt. Se comprobó el reparto de turnos y descarte de respuestas tras desconexión, caducidad, asociación entre JPEG y cajas, permisos y recuperación de una cámara con la principal detenida. El recorrido de interfaz pasó de cuatro señales de color con cero detecciones a una con la imagen de referencia de personas y bus de Ultralytics, y después a las cuatro con resultados positivos. Se verificaron los conteos por tarjeta y el trazo de vehículo en el lienzo. Falta medir frecuencia y latencia con cuatro cámaras físicas.
+
+La suite general de cuentas y operaciones más el recorrido inicial ejecutó 242 pruebas. Pasaron 239. Los tres fallos de cuentas se reprodujeron también sobre HEAD sin cambios: textos esperados de Inicio, zona horaria en el panel y encabezado del guardia. El entorno de prueba utilizó una base desechable, sin migración de la base operativa.
+
+09-12-2026. Se reprodujo en Edge el fallo al usar la dirección de imagen de una tarjeta con un lector JPEG anterior mientras YOLO estaba activo. Se corrigió la plantilla y el cliente que solicita detecciones. Tras el cambio pasaron las siete pruebas focalizadas con PostgreSQL y cuatro señales MJPEG de prueba. Se actualizaron los estáticos y se verificó por HTTP el contenido del JavaScript servido. Las dos fuentes físicas configuradas agotaron el tiempo de conexión desde el PC durante la comprobación.
+
+## T-013-29 · Servicio ONNX independiente · 10-12-2026
+
+El detector ONNX en CPU coincidió con las 248 detecciones de PyTorch en CPU sobre 128 imágenes. La superposición mínima de cajas (IoU) fue 0,999948. Informe local en `runtime/qa/onnx-service-parity-cpu.json`.
+
+Pasaron 17 pruebas del arranque y del monitoreo con PostgreSQL temporal, incluyendo Edge y cuatro fuentes MJPEG de prueba. El video siguió visible al detener la API y las detecciones se recuperaron al reiniciarla. Se extrajo el paquete y se verificaron el modelo, la salud de la API, el rechazo sin clave y la detección autenticada de personas y un bus. La ejecución fue nativa en Windows. Pendientes la construcción en Docker y el ensayo en un servidor independiente con las cámaras físicas.

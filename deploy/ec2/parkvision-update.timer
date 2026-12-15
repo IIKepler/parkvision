@@ -1,0 +1,11 @@
+[Unit]
+Description=Buscar versiones nuevas de ParkVision
+
+[Timer]
+OnBootSec=90s
+OnUnitInactiveSec=3min
+AccuracySec=15s
+Unit=parkvision-update.service
+
+[Install]
+WantedBy=timers.target

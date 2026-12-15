@@ -1,5 +1,9 @@
 # ParkVision IA
 
+El monitoreo en vivo puede enviar fotogramas a un servidor ONNX privado. [Instalación del detector y configuración de ParkVision](inference_service/README.md).
+
+08-12-2026: Monitoreo admite detecciones YOLO simultáneas en las cuatro cámaras en vivo, con recuadros y conteos por tarjeta. [Uso de las cámaras en vivo](docs/MONITOREO_MOSAICO_VIVO.md).
+
 18-11-2026: Monitoreo muestra detecciones automáticamente al activar análisis, con actualización de imagen/resultado conjunta y procesamiento sin la espera fija anterior de medio segundo. Guía y límites en [Monitoreo local](docs/MONITOREO_MOSAICO_VIVO.md).
 
 18-11-2026: [Plazas con editor de mapa espacial](docs/MAPA_ESTACIONAMIENTO.md), independiente de conexión/análisis: crear, mover y ajustar cada vértice de las plazas en el plano; cámara y análisis en Monitoreo. Las plazas independientes conservan estado Sin observación.

@@ -98,3 +98,11 @@ RF-013-20. Integrar las tres vistas en la ruta de Monitoreo, adaptar los campos 
 ## T-013-27 · Solicitud directa del 25-11-2026
 
 RF-013-21. Integrar «Añadir cámara», habilitar el cuarto canal, comprobar el alta individual y desplegar la migración compatible.
+
+## T-013-28 · Análisis simultáneo solicitado el 08-12-2026
+
+RF-013-22. Integrar el reparto del detector, la publicación por revisión y los recuadros y conteos por tarjeta. Verificar las cuatro entradas, desconexión, reconexión y caducidad.
+
+## T-013-29 · Servicio ONNX independiente · 10-12-2026
+
+RF-013-23. Exportar y empaquetar YOLO26s, integrar el cliente de inferencia en vivo y probar el servicio con cuatro fuentes. Evidencia en [validación](validation.md).

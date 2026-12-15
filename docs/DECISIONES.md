@@ -155,3 +155,11 @@ Usuario solicita video más fluido con análisis activo y eliminar Ver recuadros
 Por solicitud del usuario, Monitoreo incorpora tres vistas en el panel existente. El worker comparte el transporte MJPEG validado, con dos capturas independientes de visualización. La inferencia y la geometría de detección siguen asociadas al primer canal. El navegador obtiene fotogramas de ParkVision mediante una sesión autenticada.
 
 25-11-2026. Por solicitud del usuario, el mosaico se construye con las cámaras guardadas. Administración puede registrar hasta cuatro de forma progresiva. La cámara principal mantiene el análisis; las tres adicionales ofrecen video.
+
+## 08-12-2026 · Detector compartido por las cámaras activas
+
+RF-013-22 amplía la detección a los cuatro canales. El supervisor mantiene una copia del modelo y alterna las cámaras que tienen un fotograma reciente. Cada resultado se entrega con el JPEG que se analizó y la revisión de su cámara. La captura y la presentación de los demás canales continúan cuando uno se desconecta. El esquema de datos existente permite el cambio sin migración.
+
+## 10-12-2026 · Servicio de inferencia opcional para la presentación
+
+Por solicitud del usuario, el supervisor en vivo admite un servidor ONNX independiente. El modo predeterminado sigue usando los pesos locales. El equipo de captura conserva acceso a la red de cámaras y envía los fotogramas al servidor autenticado. La preparación y validación preceden a la elección y activación del proveedor.

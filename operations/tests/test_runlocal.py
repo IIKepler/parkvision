@@ -67,6 +67,15 @@ class RunLocalTests(SimpleTestCase):
         self.assertIn("uvicorn", self.subprocess.Popen.call_args.args[0])
         self.stop_child.assert_called_once_with(self.worker)
 
+    @override_settings(LIVE_INFERENCE="remote")
+    def test_remote_starts_live_without_local_weights(self):
+        runlocal.settings.VISION_MODEL_PATH.is_file.return_value = False
+        self.command.handle(port=8000)
+        calls = self.subprocess.Popen.call_args_list
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0].args[0][-1], "monitor_live_camera")
+        self.assertIn("uvicorn", calls[1].args[0])
+
     def test_worker_exit_does_not_leave_web_running_alone(self):
         self.worker.poll.return_value = 1
         with self.assertRaisesMessage(CommandError, "YOLO se detuvo"):

@@ -15,9 +15,9 @@ DATA = RUNTIME / "pgdata"
 VERSION = "17.11"
 
 
-def run(args, **kwargs):
+def run(args, *, check=True, **kwargs):
     return subprocess.run(
-        [str(a) for a in args], check=True, creationflags=subprocess.CREATE_NO_WINDOW, **kwargs
+        [str(a) for a in args], check=check, creationflags=subprocess.CREATE_NO_WINDOW, **kwargs
     )
 
 
@@ -87,19 +87,22 @@ def main():
                 password_file.unlink(missing_ok=True)
         print("PostgreSQL preparado. Ejecuta start para iniciar solo en 127.0.0.1.")
     elif args.action == "start":
-        run(
-            [
-                BIN / "pg_ctl.exe",
-                "-D",
-                DATA,
-                "-l",
-                RUNTIME / "postgres.log",
-                "-o",
-                f"-h 127.0.0.1 -p {int(config['POSTGRES_PORT'])}",
-                "-w",
-                "start",
-            ]
-        )
+        ctl = [BIN / "pg_ctl.exe", "-D", DATA]
+        status = run([*ctl, "status"], check=False, stdout=subprocess.DEVNULL)
+        if status.returncode == 3:  # pg_ctl reports that this data directory has no running server.
+            run(
+                [
+                    *ctl,
+                    "-l",
+                    RUNTIME / "postgres.log",
+                    "-o",
+                    f"-h 127.0.0.1 -p {int(config['POSTGRES_PORT'])}",
+                    "-w",
+                    "start",
+                ]
+            )
+        else:
+            status.check_returncode()
         import psycopg
 
         with psycopg.connect(

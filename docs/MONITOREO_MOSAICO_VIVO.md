@@ -4,7 +4,11 @@
 
 En **Monitoreo**, pulsa **Añadir cámara**, escribe la dirección en **Ingresar IP de la cámara** y pulsa **Guardar cámara**. La nueva tarjeta aparece desconectada. Pulsa **Conectar cámara** para ver su imagen. Puedes repetir el alta hasta tener cuatro cámaras. Solo administración puede añadirlas.
 
-Puedes pegar la URL de IP Webcam, la IP con puerto o solo la IP privada. Con la IP sola se usa el puerto 8080 y la ruta /video. La Cámara 1 permite activar YOLO. Las cámaras 2 a 4 muestran video en vivo. Cada tarjeta conserva su lugar al desconectar o recargar.
+Puedes pegar la URL de IP Webcam, la IP con puerto o solo la IP privada. Con la IP sola se usa el puerto 8080 y la ruta /video. Cada tarjeta conserva su lugar al desconectar o recargar.
+
+Las cuatro cámaras pueden mostrar detecciones en vivo al mismo tiempo. En la cámara 1 pulsa **Activar análisis**. En las cámaras 2 a 4, **Conectar cámara** inicia la captura y el análisis automáticamente. Cada tarjeta muestra los recuadros y conteos de personas y vehículos correspondientes a su propia imagen. Mientras espera un resultado reciente, la tarjeta adicional muestra video y «Esperando análisis». Al desconectar una cámara, las demás continúan.
+
+YOLO comparte el tiempo de inferencia entre las cámaras activas y analiza el fotograma más reciente disponible en cada turno. La frecuencia por cámara depende del equipo y del número de señales. La configuración de plazas, permanencias y alertas sigue asociada a la cámara 1.
 
 El mosaico se distribuye según la cantidad de cámaras guardadas y el ancho del panel. Cada celular debe ser accesible desde el equipo que ejecuta ParkVision. Una señal perdida en un canal adicional aparece como **Esperando señal** cuando caduca su última imagen.
 

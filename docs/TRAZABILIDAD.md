@@ -302,3 +302,7 @@ RF-013-10 → T-013-16: dashboard_metrics.html, dashboard.css, monitor_metrics.j
 | RF-013-20 | T-013-26 | MonitorCamera, migración 0019, monitor_channels, MonitorCaptures y live_monitor.html | test_monitor_channels.py y scripts/check_three_camera_ui.py, tres MJPEG sintéticos en PostgreSQL/Edge | Verificado en escritorio y móvil simulado. Prueba física pendiente |
 
 | RF-013-21 | T-013-27 | live_views.monitor, plantilla live_monitor, MonitorCamera y migración 0020 | test_monitor_channels y check_three_camera_ui | Alta individual, límite de cuatro, recarga y disposición adaptable |
+
+| RF-013-22 | T-013-28 | SharedInference y MonitorCaptures, monitor_channels y tarjetas del mosaico | test_live_schedule, test_monitor_channels y check_three_camera_ui con PostgreSQL/Edge | Siete pruebas focalizadas aprobadas; cuatro fuentes de prueba, rendimiento físico pendiente |
+
+| RF-013-23 | T-013-29 | inference_service, operations.remote_inference, live_transport y live_worker | Comparación CPU, test_runlocal y recorrido con la API en check_three_camera_ui | 248 detecciones coincidentes en 128 imágenes y recuperación con cuatro señales de prueba. [Evidencia](../specs/013-operacion-vivo/validation.md) |

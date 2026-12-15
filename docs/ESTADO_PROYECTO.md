@@ -195,3 +195,11 @@ RF-013-12/T-013-18 implementado y verificado: tarjeta Visitas en curso, sin ataj
 25-11-2026. Monitoreo muestra tres cámaras simultáneas en una pestaña. Migración 0019 aplicada y validada con recuperación comparada. Se verificaron tres emisores MJPEG sintéticos, controles independientes y ajuste a 1440 y 390 píxeles en Edge. Queda probar los celulares en la red del recinto.
 
 25-11-2026. RF-013-21 sustituye la presentación fija de tres tarjetas. El mosaico permite añadir una a cuatro cámaras. La migración 0020 amplía la restricción del cuarto canal y conserva las cámaras guardadas.
+
+## 08-12-2026 · Detección en cuatro cámaras en vivo
+
+RF-013-22/T-013-28 implementado. Siete pruebas focalizadas aprobadas con cuatro señales de prueba y YOLO real. Ver [validación y fallos previos de la suite general](../specs/013-operacion-vivo/validation.md). Pendiente ensayo con los dispositivos de la presentación.
+
+09-12-2026. Corregido el fallo de visualización del mosaico con lectores JPEG anteriores al activar análisis. La web local sirve el cliente actualizado. Prueba en Edge con cuatro señales aprobada. Pendiente comprobar las dos cámaras físicas cuando respondan desde el PC.
+
+10-12-2026. El procesador en vivo admite el servicio ONNX opcional (RF-013-23/T-013-29). Se validaron el paquete nativo, la equivalencia CPU y el mosaico con servicios separados en el mismo equipo. Pendiente ensayo en servidor externo con cámaras físicas. Ver [validación](../specs/013-operacion-vivo/validation.md) y [guía del servidor](../inference_service/README.md).

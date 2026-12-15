@@ -1,0 +1,62 @@
+name: parkvision-ec2
+x-app: &app
+  image: parkvision-ec2:live
+  restart: unless-stopped
+  network_mode: host
+  env_file: .env.app
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /tmp
+  volumes:
+    - runtime:/app/runtime
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    env_file: .env.db
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/01-app-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d parkvision"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  web:
+    <<: *app
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    tmpfs:
+      - /tmp
+      - /app/staticfiles:uid=10001,gid=10001,mode=0750
+    command: ["sh", "docker/ec2-web.sh"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18000/acceso/', timeout=5).close()"]
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 30s
+  live:
+    <<: *app
+    env_file:
+      - .env.app
+      - ../inference_service/.env
+    environment:
+      PARKVISION_LIVE_INFERENCE: remote
+      PARKVISION_ONNX_URL: http://127.0.0.1:8091
+      PARKVISION_IMAGE_SIZE: "640"
+    depends_on:
+      web:
+        condition: service_healthy
+    command: ["python", "manage.py", "monitor_live_camera", "--resume"]
+
+volumes:
+  database:
+  runtime:

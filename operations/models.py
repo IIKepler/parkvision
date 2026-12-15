@@ -484,7 +484,7 @@ class LiveCamera(models.Model):
 
 
 class MonitorCamera(models.Model):
-    """Additional viewing channels in the live monitor."""
+    """Additional live cameras with independent capture and detection results."""
 
     SLOTS = (2, 3, 4)
     slot = models.PositiveSmallIntegerField(primary_key=True)

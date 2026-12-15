@@ -50,3 +50,11 @@ Ampliar RF-013-02 según RF-013-20. Mantener la cámara principal y sus sesiones
 ## Alta progresiva en Monitoreo
 
 Extender la restricción de MonitorCamera al canal 4. Renderizar las cámaras existentes, calcular el siguiente número libre y comprobarlo bajo bloqueo de instalación al guardar el alta. Verificar permisos, recarga, conservación de conexiones y tamaños de pantalla en PostgreSQL y Edge.
+
+## Análisis del mosaico en vivo
+
+Compartir el proceso YOLO y su bloqueo PostgreSQL entre las cámaras. Alternar por turno el último fotograma disponible de cada canal. Asociar la respuesta al canal, revisión y captura originales. Mantener una vista previa cuando falte análisis vigente y verificar aislamiento con PostgreSQL y señales sintéticas.
+
+## Inferencia independiente en vivo
+
+RF-013-23. Mantener la captura y el reparto de turnos en el supervisor. Permitir que el procesador de inferencia envíe el JPEG a una API autenticada que ejecute el modelo ONNX. Verificar equivalencia, asociación al fotograma y recuperación del mosaico tras una caída de la API.

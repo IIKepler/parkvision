@@ -1,3 +1,4 @@
+import json
 import tempfile
 import time
 from pathlib import Path
@@ -64,6 +65,32 @@ class MonitorChannelTests(TestCase):
         self.assertEqual(self.control(2, 1, "stop").status_code, 200)
         self.client.logout()
         self.assertEqual(self.frame(2).status_code, 302)
+
+    def test_analyzed_bundle_matches_source_and_falls_back_to_fresh_preview(self):
+        with tempfile.TemporaryDirectory() as tmp, override_settings(LIVE_CACHE_ROOT=Path(tmp)):
+            for slot in (2, 3, 4):
+                self.control(slot, endpoint=f"10.0.0.{slot}")
+                camera = MonitorCamera.objects.get(slot=slot)
+                url = reverse("monitor_channel_frame", args=[slot]) + "?analysis=1"
+                boxes = [{"label": f"channel-{slot}", "xyxy": [0, 0, 1, 1]}]
+                analyzed = (1, time.time(), f"analyzed-{slot}".encode())
+                publish_frame(camera, analyzed, boxes)
+                publish_frame(camera, (2, time.time(), b"latest"))
+                response = self.client.get(url)
+                size = int(response["X-Detection-Bytes"])
+                self.assertEqual(json.loads(response.content[:size]), boxes)
+                self.assertEqual(response.content[size:], analyzed[2])
+                self.assertEqual(self.frame(slot).content, b"latest")
+                publish_frame(camera, (3, time.time() - 5, b"stale"), [])
+                self.assertEqual(self.client.get(url).content, b"latest")
+                publish_frame(camera, analyzed, boxes)
+                self.control(slot, camera.revision, "stop")
+                self.control(slot, camera.revision + 1)
+                self.assertEqual(self.client.get(url).status_code, 204)
+                camera.refresh_from_db()
+                publish_frame(camera, analyzed, boxes)
+                publish_frame(camera, (0, time.time(), None))
+                self.assertEqual(self.client.get(url).status_code, 204)
 
     def test_add_only_requested_cards_and_preserve_existing_connections(self):
         url = reverse("live_monitor")

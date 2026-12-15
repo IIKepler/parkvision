@@ -68,7 +68,8 @@ class Command(BaseCommand):
             raise CommandError(
                 "PostgreSQL no responde. Para la instalación portátil: python scripts/portable_postgres.py start"
             ) from error
-        if not settings.VISION_MODEL_PATH.is_file():
+        local_weights = settings.VISION_MODEL_PATH.is_file()
+        if settings.LIVE_INFERENCE == "local" and not local_weights:
             raise CommandError(
                 "Falta el modelo local. Ejecuta python scripts/prepare_vision.py explícitamente."
             )
@@ -84,9 +85,9 @@ class Command(BaseCommand):
             children.append((name, process))
 
         try:
-            if not online:
+            if not online and local_weights:
                 launch("YOLO", ["manage.py", "analyze_videos"])
-            else:
+            elif online:
                 self.stdout.write("Se reutiliza el procesador YOLO que ya está activo.")
             from operations.live_worker import LOCK_ID as LIVE_LOCK
 

@@ -1,0 +1,25 @@
+services:
+  vercel-web:
+    extends:
+      file: compose.ec2.yaml
+      service: web
+    environment:
+      DJANGO_ALLOWED_HOSTS: parkvisionia.vercel.app
+      PARKVISION_LOCAL_HTTP: "false"
+    command:
+      - sh
+      - -ec
+      - |
+        python manage.py collectstatic --noinput --verbosity 0
+        exec uvicorn config.asgi:application --host 127.0.0.1 --port 18002 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:18002/acceso/',headers={'Host':'parkvisionia.vercel.app','X-Forwarded-Proto':'https'}),timeout=5).close()"]
+  origin:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./origin.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../origin-tls/server.crt:/tls/server.crt:ro
+      - ../origin-tls/server.key:/tls/server.key:ro
+      - ../origin-tls/ca.crt:/tls/ca.crt:ro

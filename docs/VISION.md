@@ -82,6 +82,12 @@ Reiniciar web y procesador después de cambiar configuración. No cargar pesos d
 - Ultralytics distribuye código y modelos bajo AGPL-3.0 y ofrece una alternativa Enterprise. Revisar los [términos oficiales](https://www.ultralytics.com/license) antes de uso comercial, distribución o integración cerrada. No se eligió ni cambió la licencia del código propio.
 - [Documentación oficial de predicción](https://docs.ultralytics.com/modes/predict/).
 
+## Exportación para ONNX Runtime · 10-12-2026
+
+El detector operativo usa `runtime/models/yolo26s.pt`. La copia exportada es `runtime/models/yolo26s.onnx` (FP32, opset 17, dimensiones dinámicas). Con Ultralytics 8.4.157 se obtiene la misma rama de detección que usa ParkVision con `YOLO(ruta_pt).export(format="onnx", device="cpu", imgsz=1280, batch=1, opset=17, dynamic=True, simplify=False, nms=None)`. La salida tiene 84 canales: cuatro coordenadas y 80 puntuaciones de clase por candidato.
+
+Para reproducir las detecciones en otro servidor, aplicar el mismo ajuste de tamaño con relleno a múltiplos de 32, RGB normalizado y formato NCHW. Elegir la clase de mayor puntuación por candidato, filtrar las cinco clases de ParkVision con confianza superior a 0,35, aplicar supresión por clase con IoU 0,70 y devolver hasta 100 cajas por imagen, escaladas a sus dimensiones originales. El lote de verificación y su comparación uno a uno están en `runtime/qa/check_onnx_parity.py`; la prueba usa imágenes públicas de COCO128.
+
 ## Límites comprobados
 
 El MP4 local de 45 segundos se procesó con NVIDIA RTX 3050 Ti Laptop GPU: 225 muestras, entrada 1280 y resultados persistidos. Esto comprueba funcionamiento, no precisión ni tiempo real. En su vista cenital YOLO26n omitía vehículos; YOLO26s detectó más, pero todavía omite autos y puede dar falsos positivos. No se cambiaron etiquetas ni se inventaron detecciones para compensarlo.

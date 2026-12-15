@@ -2,7 +2,6 @@
 
 import base64
 import http.client
-import io
 import ipaddress
 import multiprocessing
 import os
@@ -11,7 +10,9 @@ import time
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
-MAX_JPEG = 2 * 1024 * 1024
+from inference_service.protocol import MAX_JPEG
+from inference_service.protocol import valid_jpeg as jpeg_valid
+
 PRIVATE = tuple(ipaddress.ip_network(net) for net in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
 
 
@@ -74,23 +75,6 @@ def latest_put(channel, value):
             pass
 
 
-def jpeg_valid(data):
-    from PIL import Image
-
-    try:
-        if len(data) > MAX_JPEG:
-            return False
-        with Image.open(io.BytesIO(data)) as image:
-            return (
-                image.format == "JPEG"
-                and 0 < image.width <= 4096
-                and 0 < image.height <= 4096
-                and image.width * image.height <= 8_500_000
-            )
-    except Exception:
-        return False
-
-
 def capture(endpoint, channel, initial_sequence=0):
     """Literal host, no redirects/proxy; replace queued frames, reconnect with bounded delay."""
     validate_endpoint(endpoint)
@@ -144,6 +128,25 @@ def capture(endpoint, channel, initial_sequence=0):
         time.sleep(1)
 
 
+def infer_remote(requests, responses):
+    from django.conf import settings
+
+    from .remote_inference import RemoteDetector
+
+    detector = RemoteDetector(settings.ONNX_URL, settings.ONNX_TOKEN, settings.VISION_IMAGE_SIZE)
+    responses.put(("ready", None))
+    while parent_alive():
+        try:
+            sequence, jpeg = requests.get(timeout=1)
+        except queue.Empty:
+            continue
+        try:
+            boxes = detector.detect(sequence, jpeg)
+        except (OSError, http.client.HTTPException, ValueError, RecursionError):
+            boxes = "unavailable"
+        responses.put((sequence, boxes))
+
+
 def infer(requests, responses):
     import django
 
@@ -162,9 +165,13 @@ def infer(requests, responses):
                 sequence, jpeg = requests.get(timeout=1)
             except queue.Empty:
                 continue
-            frame = cv2.imdecode(np.frombuffer(jpeg, dtype=np.uint8), cv2.IMREAD_COLOR)
+            try:
+                frame = cv2.imdecode(np.frombuffer(jpeg, dtype=np.uint8), cv2.IMREAD_COLOR)
+            except cv2.error:
+                frame = None
             if frame is None:
-                raise ValueError("Imagen inválida")
+                responses.put((sequence, None))
+                continue
             boxes = detector.detect(frame, 0.35, settings.VISION_IMAGE_SIZE)
             responses.put((sequence, boxes))
     except Exception:

@@ -1,5 +1,9 @@
 # Arquitectura del proyecto
 
+## Detección en las cuatro cámaras en vivo · 08-12-2026
+
+El supervisor captura MJPEG por cámara y reparte los turnos de un proceso YOLO compartido. Conserva el último fotograma disponible de cada cámara y una sola solicitud de inferencia en curso. El resultado de la cámara 1 alimenta su sesión de plazas y alertas. Para los canales 2 a 4 se publica un archivo temporal por canal con la revisión, el instante de captura, las detecciones y el JPEG original. Django comprueba la revisión y la vigencia antes de entregar el resultado al navegador autenticado. [Operación del mosaico](MONITOREO_MOSAICO_VIVO.md).
+
 ## Extensión 007 · 17-10-2026
 
 ParkingZone incorpora plaza/visitas/límite. ParkingPlayback fija polígonos y cronología estimada desde DetectionFrame; el web no ejecuta inferencia. parking.py aplica confirmación temporal, huecos desconocidos y reloj vinculado al MP4; parking_views serializa comandos por fuente y versión. ParkingExpiry deduplica por sesión/plaza/permanencia y se integra en el feed local. Las sesiones de entradas 006 siguen independientes. La eliminación confirmada de zona retira solo su parte de las sesiones nuevas; la de cámara usa cascada. Monitoreo selecciona una fuente por vez; CSS/JS locales, sin nuevos servicios ni dependencias. Migración 0012 aditiva.
