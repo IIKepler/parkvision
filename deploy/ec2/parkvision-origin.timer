@@ -1,0 +1,11 @@
+[Unit]
+Description=Verificar la IP de ParkVision al arrancar y cada minuto
+
+[Timer]
+OnBootSec=25s
+OnUnitInactiveSec=60s
+AccuracySec=3s
+Unit=parkvision-origin.service
+
+[Install]
+WantedBy=timers.target

@@ -1,5 +1,6 @@
 import https from 'node:https';
 import { pipeline } from 'node:stream';
+import { currentOrigin, forgetOrigin, register } from '../lib/origin.mjs';
 
 const publicHost = 'parkvisionia.vercel.app';
 const forwarded = [
@@ -9,7 +10,7 @@ const forwarded = [
 ];
 const agent = new https.Agent({ keepAlive: true, maxSockets: 32, timeout: 30000 });
 
-export default function gateway(req, res) {
+export default async function gateway(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
   if (req.headers.host !== publicHost || !req.url.startsWith('/') || req.url.startsWith('//')) {
     res.writeHead(404).end();
@@ -20,12 +21,26 @@ export default function gateway(req, res) {
     if (req.headers[name] !== undefined) headers[name] = req.headers[name];
   }
   const credentials = JSON.parse(Buffer.from(process.env.ORIGIN_TLS, 'base64').toString());
-  const upstream = https.request({
-    hostname: process.env.ORIGIN_IP,
+  const tls = {
     servername: 'origin.parkvision.internal',
     ca: credentials.ca,
     cert: credentials.cert,
     key: credentials.key,
+  };
+  if (req.headers['x-parkvision-ip'] !== undefined) {
+    try {
+      await register(req, res, tls);
+    } catch (error) {
+      console.error('Origin registration failed', error.code || error.name);
+      res.writeHead(503).end();
+    }
+    return;
+  }
+  const hostname = await currentOrigin();
+  if (!hostname) return res.writeHead(503).end();
+  const upstream = https.request({
+    ...tls,
+    hostname,
     agent,
     method: req.method,
     path: req.url,
@@ -42,6 +57,7 @@ export default function gateway(req, res) {
   });
   upstream.on('timeout', () => upstream.destroy(new Error('Origin timeout')));
   upstream.on('error', error => {
+    forgetOrigin(hostname);
     console.error('Origin unavailable', error.code || 'timeout');
     if (!res.headersSent) res.writeHead(503).end('ParkVision temporalmente fuera de servicio.');
     else res.destroy();

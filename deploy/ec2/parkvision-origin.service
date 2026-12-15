@@ -1,0 +1,17 @@
+[Unit]
+Description=Registrar el origen de ParkVision en Vercel
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+RuntimeDirectory=parkvision-origin
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+ProtectSystem=strict
+ProtectHome=read-only
+NoNewPrivileges=yes
+PrivateTmp=yes
+ExecStart=/bin/bash /home/ubuntu/parkvision/delivery/register-origin.sh
+TimeoutStartSec=45
