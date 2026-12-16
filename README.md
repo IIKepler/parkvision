@@ -1,74 +1,140 @@
 # ParkVision IA
 
-El monitoreo en vivo puede enviar fotogramas a un servidor ONNX privado. [Instalación del detector y configuración de ParkVision](inference_service/README.md).
+ParkVision IA es un prototipo académico para gestionar estacionamientos privados. Permite registrar visitas, configurar plazas en un mapa y monitorear hasta cuatro cámaras MJPEG. El administrador configura el recinto, las cámaras y los usuarios. El guardia opera el monitoreo y registra las visitas.
 
-08-12-2026: Monitoreo admite detecciones YOLO simultáneas en las cuatro cámaras en vivo, con recuadros y conteos por tarjeta. [Uso de las cámaras en vivo](docs/MONITOREO_MOSAICO_VIVO.md).
+Django sirve el panel y PostgreSQL conserva los datos. Un proceso independiente lee las cámaras y analiza los fotogramas con YOLO26s local o con un servidor privado de ONNX Runtime. El rendimiento con tres o cuatro cámaras simultáneas en EC2 queda pendiente de medición.
 
-18-11-2026: Monitoreo muestra detecciones automáticamente al activar análisis, con actualización de imagen/resultado conjunta y procesamiento sin la espera fija anterior de medio segundo. Guía y límites en [Monitoreo local](docs/MONITOREO_MOSAICO_VIVO.md).
+| Quiero… | Dónde empezar |
+| --- | --- |
+| Hacer una demostración con la instancia ya configurada | [Arranque en AWS](#arranque-en-aws) |
+| Instalar el proyecto desde cero | [Instalación local en Windows](#instalación-local-en-windows) |
+| Volver a abrir una instalación local | [Arranque local y apagado](#arranque-local-y-apagado) |
+| Ver video y detecciones | [Conectar las cámaras](#conectar-las-cámaras) |
+| Usar un detector separado | [Configurar ONNX](#configurar-onnx) |
 
-18-11-2026: [Plazas con editor de mapa espacial](docs/MAPA_ESTACIONAMIENTO.md), independiente de conexión/análisis: crear, mover y ajustar cada vértice de las plazas en el plano; cámara y análisis en Monitoreo. Las plazas independientes conservan estado Sin observación.
+## Arranque en AWS
 
-16-11-2026: [Mapa del estacionamiento](docs/MAPA_ESTACIONAMIENTO.md) en Monitoreo: plano esquemático ajustable conectado a zonas vivas, estados con caducidad y configuración administrativa integrada.
+Estos pasos corresponden al despliegue existente de ParkVision con AWS Academy, EC2, Vercel y ZeroTier. Para usar el panel basta un navegador. El PC de desarrollo puede estar apagado.
 
-16-11-2026: [Visitas operativas y privacidad](docs/VISITAS_OPERATIVAS.md): registro manual, duración elegida y contacto visible al guardia solo mientras la visita está abierta y vigente; detalle posterior para administración. Los MP4 operativos se retiraron previamente; las descripciones siguientes conservan contexto histórico.
+1. En AWS Academy pulsa **Start Lab**. En EC2, región Norte de Virginia, busca **ParkVision-IA**. Si está detenida, selecciona **Estado de la instancia → Iniciar instancia**. Espera a que pasen las comprobaciones de estado.
+2. En cada teléfono activa ZeroTier y la transmisión de IP Webcam. Comprueba que tanto EC2 como los teléfonos estén autorizados en la misma red privada.
+3. Abre [ParkVision en Vercel](https://parkvisionia.vercel.app/acceso/) e inicia sesión con tu cuenta del servidor. Si la IP pública cambió, espera a que EC2 la registre en Vercel. El servicio reintenta cada minuto.
+4. Abre **Monitoreo**. El procesador intenta reanudar la sesión anterior. Si alguna tarjeta sigue desconectada, sigue los [pasos de conexión](#conectar-las-cámaras). Verifica la imagen y las detecciones en cada tarjeta antes de presentar.
+5. Al terminar, detén las transmisiones. En EC2 elige **Detener instancia** y comprueba que figure como detenida antes de pulsar **End Lab**. Evita **Terminar instancia**, que elimina la instancia. Cerrar el navegador deja los recursos activos y el disco puede seguir generando costos mientras la instancia está detenida.
 
-Actualización 09-11-2026: mosaico de cuatro MP4, inicio al reproducir, Visitas aparte y métricas diferenciadas por rol. Cámara Android MJPEG local implementada con worker y zonas/permanencia independientes; teléfono real y precisión todavía pendientes de ensayo. [Guía de uso, límites y recuperación](docs/MONITOREO_MOSAICO_VIVO.md) · [Verificación del incremento](specs/012-monitoreo-mosaico/validation.md).
+La sesión del laboratorio y EC2 deben permanecer activas durante la demostración. Vercel recibe las solicitudes y las reenvía a EC2. Allí se ejecutan la web, PostgreSQL, el procesador de cámaras y el detector ONNX. El acceso público al panel no requiere instalar ZeroTier en el dispositivo del espectador.
 
-ParkVision IA es un prototipo para ayudar a organizar y controlar el uso de estacionamientos privados. La idea es facilitar la administración, la seguridad y la trazabilidad sin depender de herramientas externas.
+**Actualizaciones.** La instancia configurada consulta la rama `main` unos 90 segundos después de arrancar y luego periódicamente. Una actualización puede interrumpir el video. Evita publicar durante la demostración. Las migraciones pendientes requieren revisión y respaldo. Los cambios de infraestructura, pesos y pasarela se gestionan por separado. Consulta la [guía de despliegue y diagnóstico de EC2](deploy/ec2/README.md).
 
-Esta versión incluye usuarios, permisos, historial, cámaras simuladas con MP4, detección YOLO, zonas rectangulares/poligonales, alertas de presencia prolongada con revisión humana y reportes PDF. No hay sitio piloto: la ocupación real y las cámaras en vivo no están validadas.
+## Instalación local en Windows
 
-Desde el 17 de octubre: monitoreo por cámara con espacios delineados, ocupación estimada desde detecciones guardadas y prueba manual diferenciada. Contadores automáticos para plazas configuradas como visitas, límite inicial de dos horas, escala de ensayo y alertas internas persistentes. [Cómo configurar y probar](docs/MONITOREO_ESTACIONAMIENTOS.md).
+Usa PowerShell en Windows de 64 bits con Git, Python 3.12, el lanzador `py` y `curl.exe`. Necesitas Internet para descargar dependencias, PostgreSQL y el modelo. Esta ruta usa CPU y PostgreSQL portátil. Si ya tienes el repositorio, abre PowerShell en la carpeta que contiene `manage.py` y omite la clonación.
 
-## ¿Qué ya está listo?
-
-- Inicio de sesión y cierre de sesión.
-- Interfaz clara/oscura con control de tema en la barra superior y menú retráctil **Perfil**: contraseña y salida; gestionar usuarios y configurar el recinto solo para administradores.
-- Roles para administrador y guardia.
-- Creación, edición y desactivación de usuarios.
-- Cambios de contraseña y control de acceso por permisos.
-- Configuración básica de la organización y la zona horaria.
-- Historial de acciones y acceso con filtros.
-- Registro de auditoría para mantener un control ordenado.
-- Preparación para ejecutar el sistema localmente con PostgreSQL.
-- Biblioteca de videos MP4 como cámaras simuladas: carga, edición, desactivación y retiro por administrador.
-- Monitoreo de varios videos con reproducción en bucle, pausa y avance; disponible para guardias.
-- Tema automático según la hora del equipo: claro de 09:00 a 21:00 y oscuro el resto del día, también en el login. El botón manual conserva la elección hasta el siguiente cambio horario.
-- Análisis YOLO26s en un proceso independiente, con cola, progreso y cancelación.
-- Recuadros de vehículos sincronizados con la reproducción y conservados en PostgreSQL.
-- Zonas rectangulares o poligonales de 3 a 20 puntos sobre el MP4, con ajuste de vértices, revisiones y umbral de presencia.
-- Eliminación de zona y su historial con confirmación explícita del administrador; conserva cámara, video, detecciones, otras zonas y auditoría.
-- Alertas de prueba confirmables o descartables por administrador y guardia.
-- Exportación PDF por análisis, con resultados, revisión humana y límites de validez.
-- Zonas de entrada, pasos de personas/vehículos con seguimiento local y visitas confirmadas por el guardia, en minutos u horas. Gestión simplificada en Monitoreo → Visitas; registro y salida en panel compacto, historial y datos técnicos plegados.
-- Reloj compartido del MP4, salida manual y aviso visual de plazo excedido fuera de Monitoreo; visitas incluidas en PDF. [Uso y límites](docs/VISITAS.md).
-
-## ¿Qué todavía no está implementado?
-
-- Carga de cámaras en tiempo real.
-- Ocupación de terreno validada; la estimación sobre MP4 sí está implementada.
-- Reservas y permanencias reales en un sitio piloto; las visitas simuladas sobre MP4 sí están implementadas.
-- Reglas operativas avanzadas y validación de precisión en un sitio piloto.
-- Retención de evidencias, reportes agregados y respaldos automáticos.
-
-La solución sigue siendo un prototipo académico y no reemplaza un sistema operativo completo de vigilancia.
-
-## ¿Cómo se usa este proyecto?
-
-Para iniciar web y YOLO juntos en el entorno local ya preparado, desde PowerShell en `D:\ParkVisionIA`:
+### 1. Obtener el proyecto
 
 ```powershell
-.\.venv\Scripts\python.exe manage.py runlocal
+git clone https://github.com/IIKepler/parkvision.git ParkVisionIA
+Set-Location .\ParkVisionIA
 ```
 
-Mantener la terminal abierta y PostgreSQL encendido. `runserver` por sí solo no inicia el procesador de videos. Detalles en [VISION.md](docs/VISION.md).
+### 2. Instalar las dependencias y preparar YOLO
 
-Es un punto de partida para una aplicación que, más adelante, ayudará a:
+```powershell
+py -3.12 -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+& $py -m pip install -r requirements-vision.txt
+& $py -m pip check
+& $py scripts/prepare_vision.py
+```
 
-- ver el estado de un estacionamiento,
-- administrar usuarios y permisos,
-- revisar accesos y acciones,
-- preparar la base para análisis visual real.
+`requirements-vision.txt` incluye las dependencias web. El último comando descarga y verifica el SHA-256 de `runtime/models/yolo26s.pt`. El arranque habitual no descarga pesos. Para usar una GPU NVIDIA consulta [YOLO local](docs/VISION.md) antes de instalar PyTorch.
+
+### 3. Configurar el entorno y PostgreSQL
+
+En una instalación nueva ejecuta una vez los siguientes comandos.
+
+```powershell
+& $py scripts/configure.py --local-http --port 55432
+& $py scripts/portable_postgres.py prepare
+& $py scripts/portable_postgres.py start
+```
+
+El primer comando genera `.env` con secretos aleatorios a partir de [`.env.example`](.env.example). Si ya existe, el script lo conserva. Guarda las credenciales originales si ya hay datos en `runtime/pgdata`. El segundo comando prepara PostgreSQL 17.11 dentro de `runtime/` y el tercero inicia el servicio y crea la base si falta.
+
+| Variable en `.env` | Uso local |
+| --- | --- |
+| `PARKVISION_LOCAL_HTTP` | `true` solo para desarrollo en `127.0.0.1`. Usa HTTPS para acceso en red. |
+| `POSTGRES_HOST`, `POSTGRES_PORT` | `127.0.0.1` y `55432` para esta instalación portátil. |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Base, rol y clave de PostgreSQL. El acceso web usa cuentas independientes. |
+| `PARKVISION_TIME_ZONE` | `America/Santiago` para el horario del recinto. |
+| `PARKVISION_LIVE_INFERENCE` | `local` para YOLO en el equipo o `remote` para ONNX. |
+| `PARKVISION_VISION_DEVICE` | `auto` por defecto. Usa `cpu` para forzar el procesador. |
+
+Si ya administras PostgreSQL, crea una base y un rol con permisos para aplicar las migraciones en su esquema. Configura los valores `POSTGRES_*` correspondientes en `.env` y omite todos los comandos de `portable_postgres.py`.
+
+### 4. Crear las tablas y la primera cuenta
+
+```powershell
+& $py manage.py check
+& $py manage.py migrate
+& $py manage.py initial_admin
+& $py manage.py runlocal
+```
+
+Sigue las instrucciones de `initial_admin` para elegir el usuario y la contraseña. El comando solo funciona cuando aún no hay un administrador activo. Entra en [el panel local](http://127.0.0.1:8000/acceso/) y usa **Perfil** para gestionar usuarios y crear la cuenta de guardia. La base local y la de AWS son independientes.
+
+## Arranque local y apagado
+
+En una nueva ventana de PowerShell, desde la raíz del proyecto, ejecuta lo siguiente.
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py scripts/portable_postgres.py start
+& $py manage.py runlocal
+```
+
+Mantén abierta la terminal. `runlocal` reúne los archivos estáticos e inicia la web y los procesadores necesarios. `runserver` por sí solo deja fuera el análisis de cámaras. Abre [http://127.0.0.1:8000/acceso/](http://127.0.0.1:8000/acceso/).
+
+Para salir, pulsa **Ctrl+C** en esa terminal. Cuando vuelva el indicador de PowerShell, detén PostgreSQL portátil.
+
+```powershell
+& $py scripts/portable_postgres.py stop
+```
+
+## Conectar las cámaras
+
+1. En cada teléfono inicia el servidor de **IP Webcam**. Para AWS usa la IP privada asignada al teléfono en **ZeroTier → Member Devices → ZT IP**. Para desarrollo en la misma red local puedes usar la IP del teléfono accesible desde el PC.
+2. Como administrador, abre **Monitoreo**. Para una tarjeta existente usa **Configurar cámara → Guardar conexión**. Para otra señal usa **Añadir cámara → Guardar cámara**. Introduce una dirección distinta por teléfono, por ejemplo `http://10.2.147.38:8080/video`. Sustituye la IP y el puerto por los de tu dispositivo.
+3. En la cámara 1 pulsa **Conectar cámara** y después **Activar análisis**. En las cámaras 2 a 4, **Conectar cámara** inicia también el análisis.
+4. Comprueba que la imagen cambia y que los recuadros y conteos corresponden a cada señal. Para probar la independencia entre cámaras, desconecta una secundaria y verifica que las demás sigan actualizándose.
+
+El equipo que ejecuta el procesador debe poder acceder al video. Mantén los puertos de las cámaras dentro de la red privada. Una plaza **Sin observación** carece de una lectura vigente y no se debe contar como libre. Consulta el [mosaico en vivo](docs/MONITOREO_MOSAICO_VIVO.md), el [mapa de plazas](docs/MAPA_ESTACIONAMIENTO.md) y las [visitas operativas](docs/VISITAS_OPERATIVAS.md).
+
+## Configurar ONNX
+
+Esta sección es opcional para desarrollo local. En el despliegue de EC2 existente, [Compose](compose.ec2.yaml) ya dirige el procesador al detector de la misma instancia en `http://127.0.0.1:8091` con tamaño de entrada 640.
+
+Para instalar otro detector, prepara el [modelo ONNX](docs/VISION.md) y sigue la [guía del servicio](inference_service/README.md) para configurar Docker Compose, los pesos y el token privado. Comprueba que `/health` devuelva `ready: true`. En el `.env` de ParkVision configura estas variables y reinicia el procesador.
+
+```dotenv
+PARKVISION_LIVE_INFERENCE=remote
+PARKVISION_ONNX_URL=https://detector.example.org
+PARKVISION_ONNX_TOKEN=<token privado del detector>
+```
+
+Reemplaza los dos últimos valores. Usa HTTPS entre equipos o el túnel privado descrito en la guía. Al habilitar este modo, el procesador envía fotogramas JPEG al detector. Conserva los secretos, pesos, videos, registros y respaldos fuera de Git.
+
+## Solución de problemas
+
+| Síntoma | Qué revisar |
+| --- | --- |
+| PostgreSQL no arranca | Ejecuta `& $py scripts/portable_postgres.py status` y revisa `Get-Content runtime/postgres.log -Tail 30`. Comprueba el puerto y conserva el directorio de datos. |
+| Puerto web ocupado | Prueba `& $py manage.py runlocal --port 8001` y abre el panel en ese puerto. |
+| Falta el modelo local | Ejecuta `& $py scripts/prepare_vision.py` y revisa `PARKVISION_MODEL_PATH` si configuraste una ruta personalizada. |
+| Vercel no responde | Comprueba la sesión del laboratorio, el estado de EC2 y el registro de la IP según la [guía de EC2](deploy/ec2/README.md). |
+| Sin señal | Verifica que IP Webcam siga transmitiendo, que el servidor pueda acceder a la URL y que ambos dispositivos estén autorizados en ZeroTier si usas AWS. |
+| Hay video sin detecciones | Revisa **Diagnóstico**, el estado del análisis y, en modo remoto, la disponibilidad del detector y la coincidencia del token. |
 
 ## Documentación
 
@@ -94,8 +160,8 @@ Es un punto de partida para una aplicación que, más adelante, ayudará a:
 - [Trazabilidad de objetivos](docs/TRAZABILIDAD.md)
 - [Validación de la adaptación documental SDD](docs/VALIDACION_SDD.md)
 
-## Importante
+## Límites y licencias
 
-El arranque no descarga modelos: su preparación es un paso explícito. La inferencia permanece local y detecta vehículos y personas cuando el modelo incluye esas clases; no identifica personas ni patentes. Videos y pesos quedan fuera del repositorio.
+El sistema detecta personas y vehículos sin identificar rostros ni patentes. La validación de ocupación en terreno y las pruebas con la maqueta siguen pendientes. Las referencias a MP4 en documentos históricos corresponden a etapas anteriores del prototipo.
 
-No se ha asignado aún una licencia formal al código propio. Esa decisión debe tomarse con cuidado antes de compartirlo públicamente.
+El código propio aún no tiene una licencia formal asignada. Revisa las [licencias de las dependencias y los pesos](docs/DEPENDENCIAS.md) antes de una integración comercial.
