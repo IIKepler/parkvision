@@ -222,6 +222,23 @@ def observe(session, boxes, now):
     check_expiries(session, now)
 
 
+def visible_vehicles(primary_boxes):
+    """Each view covers the whole site. Never add counts across angles."""
+    from .models import MonitorCamera
+    from .monitor_channels import read_frame
+
+    def observations():
+        yield primary_boxes
+        for channel in MonitorCamera.objects.filter(active=True, slot__in=MonitorCamera.SLOTS):
+            yield read_frame(channel, True, metadata_only=True)
+
+    counts = []
+    for boxes in observations():
+        if isinstance(boxes, list) and all(isinstance(b, dict) and "kind" in b for b in boxes):
+            counts.append(sum(b["kind"] in ("car", "truck", "bus", "motorcycle") for b in boxes))
+    return max(counts, default=None)
+
+
 def overview(user):
     from .monitor_metrics import counts
 
@@ -240,4 +257,6 @@ def overview(user):
             received_at=data["received_at"],
             **counts(list(data["states"].values())),
         )
+    if user.is_administrator:
+        result["visible_vehicles"] = visible_vehicles(data["boxes"] if camera else None)
     return result

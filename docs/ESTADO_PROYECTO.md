@@ -1,5 +1,9 @@
 # Estado y punto de continuación
 
+## 16-12-2026 · RF-013-25
+
+Inicio de administración muestra Vehículos visibles con el máximo vigente por cámara. Pruebas sintéticas aprobadas. Pendiente ensayo con los tres ángulos reales de la maqueta.
+
 ## Video con detecciones automáticas · 18-11-2026
 
 RF-013-19/T-013-25 implementado: se retira Ver recuadros, se muestran automáticamente cajas del fotograma analizado y se elimina la espera fija de medio segundo entre análisis. Pendiente única, techo de despacho 20/s y actualización adaptativa; imagen/estado juntos en respuesta privada con caducidad. Modelo/tamaño/reglas conservados. 44 pruebas PostgreSQL y Edge con 12 capturas aprobados: 47 fotogramas analizados distintos en 6,009 s de fuente sintética, sin blancos/retrocesos, cajas sincronizadas y caducidad/cero comprobados. Web HTTP 200 y worker activo tras recarga --resume; cámara conservada detenida, generación 57. Sin migraciones; no se midieron FPS físicos del teléfono ni precisión YOLO. Usuario debe activar análisis para ensayo real; aceptación pendiente.

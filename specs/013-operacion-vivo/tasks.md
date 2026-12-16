@@ -108,3 +108,5 @@ RF-013-22. Integrar el reparto del detector, la publicación por revisión y los
 RF-013-23. Exportar y empaquetar YOLO26s, integrar el cliente de inferencia en vivo y probar el servicio con cuatro fuentes. Evidencia en [validación](validation.md).
 
 T-013-30 · RF-013-24. Medir GET, imágenes distintas y detecciones con cuatro fuentes, validar caducidad y desconexión independiente.
+
+T-013-31 · RF-013-25. Calcular el máximo vigente para administración, mostrarlo con su criterio y verificar duplicados, pérdida de señal, cero y permisos.

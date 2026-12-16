@@ -5,8 +5,10 @@ from pathlib import Path
 
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from accounts.models import User
+from operations.live_state import image_path
 from operations.models import LiveCamera, MonitorCamera
 from operations.monitor_channels import publish_frame
 
@@ -52,6 +54,57 @@ class MonitorChannelTests(TestCase):
             self.assertEqual(self.frame(2).status_code, 204)
             primary.refresh_from_db()
             self.assertEqual(primary.desired, "running")
+
+    def test_dashboard_uses_best_current_view_only_for_admin(self):
+        now = timezone.now()
+        primary = LiveCamera.objects.create(
+            name="Principal", desired="running", received_at=now, result_at=now, image_seq=1, result_seq=1
+        )
+        second, third = [MonitorCamera.objects.create(slot=slot, active=True, revision=1) for slot in (2, 3)]
+
+        def count():
+            return self.client.get(reverse("monitor_metrics")).json()["live"]["visible_vehicles"]
+
+        def publish(camera, kinds, age=0):
+            boxes = [{"kind": kind} for kind in kinds.split()]
+            publish_frame(camera, (1, time.time() - age, b"frame"), boxes)
+
+        with tempfile.TemporaryDirectory() as tmp, override_settings(LIVE_CACHE_ROOT=Path(tmp)):
+            self.assertIsNone(count())
+            path = image_path(primary.generation, 1).with_suffix(".json")
+            path.write_text(
+                json.dumps(
+                    dict(
+                        generation=primary.generation,
+                        sequence=1,
+                        captured_at=now.timestamp(),
+                        boxes=[{"kind": "car"}] * 3 + [{"kind": "person"}],
+                    )
+                ),
+                encoding="utf8",
+            )
+            self.assertEqual(count(), 3)
+            publish(second, "bus car truck person")
+            publish(third, "motorcycle car car")
+            self.assertEqual(count(), 3)
+            primary.desired = "stopped"
+            primary.save()
+            publish(third, "car")
+            self.assertEqual(count(), 3)
+            publish(second, "car car car", age=5)
+            self.assertEqual(count(), 1)
+            publish(second, "truck truck")
+            second.revision += 1
+            second.save()
+            publish(third, "person")
+            self.assertEqual(count(), 0)
+            publish(third, "")
+            self.assertEqual(count(), 0)
+            third.active = False
+            third.save()
+            self.assertIsNone(count())
+            self.client.force_login(self.guard)
+            self.assertNotIn("visible_vehicles", self.client.get(reverse("monitor_metrics")).json()["live"])
 
     def test_validation_permissions_and_conflicts(self):
         self.assertEqual(self.control(2, endpoint="https://example.org/video").status_code, 400)

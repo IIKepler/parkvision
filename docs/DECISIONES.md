@@ -165,3 +165,7 @@ RF-013-22 amplía la detección a los cuatro canales. El supervisor mantiene una
 Por solicitud del usuario, el supervisor en vivo admite un servidor ONNX independiente. El modo predeterminado sigue usando los pesos locales. El equipo de captura conserva acceso a la red de cámaras y envía los fotogramas al servidor autenticado. La preparación y validación preceden a la elección y activación del proveedor.
 
 RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tramos de 12 s, pausa en segundo plano y respaldo individual. Se conservan las rutas JPEG y JSON y el supervisor de inferencia. Se usa HTTP incremental con la pasarela actual para evitar una solicitud por imagen.
+
+## 16-12-2026 · RF-013-25 · Vistas del mismo recinto
+
+Las cámaras cubren la maqueta completa. Por elección del usuario, se conserva el mayor conteo reciente por cámara. Sumar duplicaría vehículos. Si cada vista oculta un vehículo distinto, el máximo puede subestimar el total. Un falso positivo puede elevarlo. La métrica es independiente de las plazas ocupadas.

@@ -87,13 +87,21 @@
     const fragment = document.createDocumentFragment();
     const live = data.live.camera;
     const hasZones = live && live.total > 0;
-    fragment.append(cards([
+    const indicators = cards([
       ['Libres', hasZones ? live.free : null, 'free'],
       ['Ocupadas', hasZones ? live.occupied : null, 'occupied'],
       ['Sin observación', hasZones ? live.unknown : null, 'unknown'],
       ['Alertas pendientes', data.pending_total, 'alerts'],
       ['Visitas en curso', data.visits_open, 'visits']
-    ]));
+    ]);
+    if (data.administration) {
+      const card = node('article', undefined, 'dashboard-kpi vehicles');
+      card.append(node('span', 'Vehículos visibles'), node('strong', value(data.live.visible_vehicles)),
+        node('small', data.live.visible_vehicles == null ? 'Sin observación' : 'Máximo por cámara'));
+      indicators.classList.add('with-vehicles');
+      indicators.prepend(card);
+    }
+    fragment.append(indicators);
     const grid = node('div', undefined, 'dashboard-overview');
     grid.append(distribution(live));
     const cameras = panel('Cámaras');
@@ -154,6 +162,12 @@
       status.textContent = 'Actualizado ' + new Date(data.queried_at).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit'});
     } catch (_) {
       root.dataset.stale = 'true';
+      const vehicles = content.querySelector('.dashboard-kpi.vehicles');
+      if (vehicles) {
+        vehicles.querySelector('strong').textContent = '—';
+        vehicles.querySelector('small').textContent = 'Sin conexión';
+        signature = '';
+      }
       status.textContent = 'Sin conexión · valores sin actualizar';
     } finally { clearTimeout(timeout); busy = false; }
   }

@@ -113,6 +113,10 @@ def main():
                     page.get_by_role("button", name="Ingresar al panel").click()
                     data = copy.deepcopy(snapshots[role])
                     data["visits_open"] = 3
+                    prefix = []
+                    if role == "admin":
+                        data["live"]["visible_vehicles"] = 3
+                        prefix = ["3"]
 
                     def metrics(route):
                         route.fulfill(json=data)
@@ -121,7 +125,7 @@ def main():
                     page.goto(base + "/")
                     expect(page.locator(".occupancy-center strong")).to_have_text("50%")
                     expect(page.locator(".dashboard-kpis").first.locator("strong")).to_have_text(
-                        ["1", "1", "1", "0", "3"]
+                        prefix + ["1", "1", "1", "0", "3"]
                     )
                     expect(page.get_by_role("heading", name="Administración", exact=True)).to_have_count(
                         1 if role == "admin" else 0
@@ -149,13 +153,13 @@ def main():
                     page.reload()
                     expect(page.locator(".occupancy-center strong")).to_have_text("—")
                     expect(page.locator(".dashboard-kpis").first.locator("strong")).to_have_text(
-                        ["0", "0", "3", "0", "3"]
+                        prefix + ["0", "0", "3", "0", "3"]
                     )
                     data["live"]["camera"] = None
                     page.reload()
                     expect(page.get_by_text("Sin cámaras configuradas", exact=True)).to_be_visible()
                     expect(page.locator(".dashboard-kpis").first.locator("strong")).to_have_text(
-                        ["—", "—", "—", "0", "3"]
+                        prefix + ["—", "—", "—", "0", "3"]
                     )
                     page.unroute("**/monitoreo/metricas/", metrics)
                     page.route("**/monitoreo/metricas/", lambda route: route.fulfill(status=503, body=""))

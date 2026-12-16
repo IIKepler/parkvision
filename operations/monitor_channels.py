@@ -45,7 +45,8 @@ def publish_frame(camera, packet, boxes=None):
     os.replace(temp, path)
 
 
-def read_frame(camera, analyzed, previous=None):
+def read_frame(camera, analyzed, previous=None, *, metadata_only=False):
+    """Dashboard requests validate the same header but skip the image body."""
     try:
         with frame_path(camera.slot, analyzed).open("rb") as stream:
             revision, captured = HEADER.unpack(stream.read(HEADER.size))
@@ -61,6 +62,14 @@ def read_frame(camera, analyzed, previous=None):
                 metadata = stream.read(size)
                 if len(metadata) != size:
                     return None
+                if metadata_only:
+                    remaining = os.fstat(stream.fileno()).st_size - stream.tell()
+                    if not 0 < remaining <= MAX_JPEG:
+                        return None
+                    try:
+                        return json.loads(metadata)
+                    except ValueError:
+                        return None
             jpeg = stream.read(MAX_JPEG + 1)
             if not 0 < len(jpeg) <= MAX_JPEG:
                 return None

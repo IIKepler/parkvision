@@ -308,3 +308,5 @@ RF-013-10 → T-013-16: dashboard_metrics.html, dashboard.css, monitor_metrics.j
 | RF-013-23 | T-013-29 | inference_service, operations.remote_inference, live_transport y live_worker | Comparación CPU, test_runlocal y recorrido con la API en check_three_camera_ui | 248 detecciones coincidentes en 128 imágenes y recuperación con cuatro señales de prueba. [Evidencia](../specs/013-operacion-vivo/validation.md) |
 
 RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tramos de 12 s, pausa en segundo plano y respaldo individual. Se conservan las rutas JPEG y JSON y el supervisor de inferencia. Código en operations/live_stream.py, live_views.py, monitor_channels.py y static/js/live_stream.js, live_monitor.js y monitor_channels.js. Pruebas en operations/tests/test_live_stream.py y scripts/check_three_camera_ui.py.
+
+RF-013-25 / T-013-31 · Inicio de administración. Máximo de vehículos por vista vigente en operations/live_state.py y monitor_channels.py. Presentación en static/js/monitor_metrics.js. Pruebas en test_monitor_channels.py y scripts/check_dashboard_ui.py.

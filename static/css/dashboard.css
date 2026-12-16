@@ -6,6 +6,9 @@
 .dashboard-kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px;min-width:0;border-top:3px solid var(--primary)}
 .dashboard-kpi>span{font-size:15px;color:var(--muted);font-weight:600}
 .dashboard-kpi>strong{display:block;margin-top:12px;font-size:36px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+@media(min-width:1101px){.dashboard-kpis.with-vehicles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dashboard-kpi.vehicles small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.dashboard-kpi.vehicles{overflow-wrap:anywhere}
 .dashboard-kpi.free{border-top-color:var(--chart-free)}
 .dashboard-kpi.occupied{border-top-color:var(--chart-occupied)}
 .dashboard-kpi.unknown{border-top-color:var(--chart-unknown)}

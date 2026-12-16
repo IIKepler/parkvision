@@ -148,3 +148,7 @@ Por solicitud del 10-12-2026, el supervisor en vivo podrá enviar el JPEG del tu
 
 ## RF-013-24 · Tráfico del mosaico
 Conservar la caducidad, asociación imagen/detecciones, permisos y ritmo de video al reducir solicitudes. Pausar el transporte en pestañas ocultas y recuperar tras cortes.
+
+## RF-013-25 · Vehículos visibles en la maqueta
+
+En Inicio, solo administración ve el máximo de vehículos de una vista vigente entre cámaras que cubren toda la maqueta. Para tres vistas con 3, 3 y 3 se muestran 3. Con 2, 3 y 1 se muestran 3. Excluir personas y señales vencidas o detenidas. Mostrar cero ante una observación vacía y un guion si faltan observaciones. Explicar que es una estimación por vista, sin identificar vehículos entre cámaras.
