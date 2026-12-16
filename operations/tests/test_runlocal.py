@@ -24,7 +24,7 @@ class ProcessorLockTests(SimpleTestCase):
             cursor.execute.assert_called_once_with("SELECT pg_try_advisory_lock(%s)", [runlocal.LOCK_ID])
 
 
-@override_settings(LOCAL_HTTP=True)
+@override_settings(LOCAL_HTTP=True, LIVE_INFERENCE="local")
 class RunLocalTests(SimpleTestCase):
     def setUp(self):
         self.command = runlocal.Command(stdout=StringIO())
@@ -66,6 +66,16 @@ class RunLocalTests(SimpleTestCase):
         self.subprocess.Popen.assert_called_once()
         self.assertIn("uvicorn", self.subprocess.Popen.call_args.args[0])
         self.stop_child.assert_called_once_with(self.worker)
+
+    @override_settings(LIVE_INFERENCE="browser")
+    @patch("operations.browser_inference.asset_path")
+    def test_browser_has_no_server_model_process(self, asset):
+        asset.return_value.is_file.return_value = True
+        self.command.handle(port=8000)
+        calls = self.subprocess.Popen.call_args_list
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0].args[0][-1], "monitor_live_camera")
+        self.assertIn("uvicorn", calls[1].args[0])
 
     @override_settings(LIVE_INFERENCE="remote")
     def test_remote_starts_live_without_local_weights(self):

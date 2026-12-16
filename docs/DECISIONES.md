@@ -169,3 +169,7 @@ RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tram
 ## 16-12-2026 · RF-013-25 · Vistas del mismo recinto
 
 Las cámaras cubren la maqueta completa. Por elección del usuario, se conserva el mayor conteo reciente por cámara. Sumar duplicaría vehículos. Si cada vista oculta un vehículo distinto, el máximo puede subestimar el total. Un falso positivo puede elevarlo. La métrica es independiente de las plazas ocupadas.
+
+## 16-12-2026 · RF-013-26 · Inferencia en navegador
+
+El usuario eligió una sola pestaña visible para procesar las señales, sin conmutación automática al servidor. Activación local primero. La fase en AWS queda pendiente por decisión de mantener apagado el laboratorio. Se prioriza descargar cómputo del servidor con el costo de depender de un navegador activo y enviar imágenes para inferencia.

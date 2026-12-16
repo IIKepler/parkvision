@@ -1,5 +1,9 @@
 # Estado y punto de continuación
 
+## 16-12-2026 · RF-013-26 · YOLO en navegador
+
+Modo browser activo localmente. [Instalación, límites y paso a AWS](YOLO_NAVEGADOR.md). Edge verificado con WebGPU y WebAssembly en tres canales de prueba. Despliegue EC2 pendiente, laboratorio apagado.
+
 ## 16-12-2026 · RF-013-25
 
 Inicio de administración muestra Vehículos visibles con el máximo vigente por cámara. Pruebas sintéticas aprobadas. Pendiente ensayo con los tres ángulos reales de la maqueta.

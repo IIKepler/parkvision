@@ -62,3 +62,5 @@ RF-013-23. Mantener la captura y el reparto de turnos en el supervisor. Permitir
 RF-013-24. Ofrecer respuestas privadas de duración limitada sobre HTTP, con reconexión y respaldo por consultas individuales. Conservar los endpoints existentes y el supervisor.
 
 RF-013-25. Reutilizar las métricas de Inicio y los metadatos de los resultados recientes. Validar revisión y caducidad sin enviar imágenes ni abrir transmisiones. Mantener la ocupación de plazas separada.
+
+RF-013-26. Ejecutar ONNX Runtime Web en un trabajador del navegador con recursos propios. Entregar solo imágenes vigentes con identificadores de un solo uso y validar las respuestas. Compartir resultados mediante la ruta actual de publicación. Probar relevo de pestaña y ausencia de observación.

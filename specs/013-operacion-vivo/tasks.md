@@ -110,3 +110,5 @@ RF-013-23. Exportar y empaquetar YOLO26s, integrar el cliente de inferencia en v
 T-013-30 · RF-013-24. Medir GET, imágenes distintas y detecciones con cuatro fuentes, validar caducidad y desconexión independiente.
 
 T-013-31 · RF-013-25. Calcular el máximo vigente para administración, mostrarlo con su criterio y verificar duplicados, pérdida de señal, cero y permisos.
+
+T-013-32 · RF-013-26. Preparar runtime web y modelo privado, implementar despacho y cliente, comprobar detección real en navegador y regresión de otros modos.

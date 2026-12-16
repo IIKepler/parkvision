@@ -68,7 +68,7 @@ El primer comando genera `.env` con secretos aleatorios a partir de [`.env.examp
 | `POSTGRES_HOST`, `POSTGRES_PORT` | `127.0.0.1` y `55432` para esta instalación portátil. |
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Base, rol y clave de PostgreSQL. El acceso web usa cuentas independientes. |
 | `PARKVISION_TIME_ZONE` | `America/Santiago` para el horario del recinto. |
-| `PARKVISION_LIVE_INFERENCE` | `local` para YOLO en el equipo o `remote` para ONNX. |
+| `PARKVISION_LIVE_INFERENCE` | `browser` para el navegador, `local` para el proceso Python o `remote` para la API ONNX. |
 | `PARKVISION_VISION_DEVICE` | `auto` por defecto. Usa `cpu` para forzar el procesador. |
 
 Si ya administras PostgreSQL, crea una base y un rol con permisos para aplicar las migraciones en su esquema. Configura los valores `POSTGRES_*` correspondientes en `.env` y omite todos los comandos de `portable_postgres.py`.
@@ -110,6 +110,10 @@ Para salir, pulsa **Ctrl+C** en esa terminal. Cuando vuelva el indicador de Powe
 4. Comprueba que la imagen cambia y que los recuadros y conteos corresponden a cada señal. Para probar la independencia entre cámaras, desconecta una secundaria y verifica que las demás sigan actualizándose.
 
 El equipo que ejecuta el procesador debe poder acceder al video. Mantén los puertos de las cámaras dentro de la red privada. Una plaza **Sin observación** carece de una lectura vigente y no se debe contar como libre. Consulta el [mosaico en vivo](docs/MONITOREO_MOSAICO_VIVO.md), el [mapa de plazas](docs/MAPA_ESTACIONAMIENTO.md) y las [visitas operativas](docs/VISITAS_OPERATIVAS.md).
+
+## Procesar las cámaras en el navegador
+
+Para ejecutar YOLO en una pestaña visible del panel, sigue la [guía de ONNX Runtime Web](docs/YOLO_NAVEGADOR.md). Este modo sustituye la inferencia del servidor para el video en vivo. Requiere el archivo ONNX y los recursos web antes de iniciar. Si se cierran u ocultan todas las pestañas, las observaciones caducan.
 
 ## Configurar ONNX
 

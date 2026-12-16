@@ -252,6 +252,9 @@ class SharedInference:
         self.busy = self.ready = False
         self.last_slot = 0
         self.request_id = 0
+        from .browser_inference import BrowserQueue
+
+        self.browser = BrowserQueue() if settings.LIVE_INFERENCE == "browser" else None
         self.remote = settings.LIVE_INFERENCE == "remote"
         self.remote_retry_at = 0.0
         self.last_request = self.next_attempt = 0.0
@@ -267,6 +270,8 @@ class SharedInference:
             self.pending = None
 
     def stop(self):
+        if self.browser and self.browser.token:
+            self.browser.clear()
         if self.process is not None:
             stop_process(self.process)
             for channel in (self.requests, self.results):
@@ -283,6 +288,14 @@ class SharedInference:
         now = time.monotonic()
         if not enabled:
             self.stop()
+            return ""
+        if self.browser:
+            if self.busy:
+                done, boxes = self.browser.poll()
+                if done:
+                    self.complete(boxes)
+            if not self.busy:
+                self.dispatch(now)
             return ""
         if self.process is None:
             if now < self.next_attempt:
@@ -321,24 +334,33 @@ class SharedInference:
         elif self.busy and token == self.request_id:
             if boxes == "unavailable":
                 self.remote_retry_at = now + 1
-            elif self.pending and boxes is not None:
-                slot, camera, packet = self.pending
-                if slot == 1:
-                    publish(camera, packet, boxes)
-                else:
-                    try:
-                        publish_frame(camera, packet, boxes)
-                    except PermissionError:
-                        pass  # Retry with the next frame after a Windows reader releases the cache.
-            self.busy = False
-            self.pending = None
+                boxes = None
+            self.complete(boxes)
         if not self.ready:
             if self.remote:
                 return "Preparando el cliente ONNX. Imagen disponible sin detección vigente."
             return "Preparando el modelo local. Imagen disponible sin detección vigente."
         if now < self.remote_retry_at:
             return "Servicio ONNX no disponible. Reintentando."
-        if not self.busy and now - self.last_request >= MIN_FRAME_INTERVAL:
+        if not self.busy:
+            self.dispatch(now)
+        return ""
+
+    def complete(self, boxes):
+        if self.pending and boxes is not None:
+            slot, camera, packet = self.pending
+            if slot == 1:
+                publish(camera, packet, boxes)
+            else:
+                try:
+                    publish_frame(camera, packet, boxes)
+                except PermissionError:
+                    pass  # Retry with the next frame after a Windows reader releases the cache.
+        self.busy = False
+        self.pending = None
+
+    def dispatch(self, now):
+        if now - self.last_request >= MIN_FRAME_INTERVAL:
             # Start just after the last served slot, even when Camera 1 is idle.
             slot_count = 1 + len(SLOTS)
             for offset in range(slot_count):
@@ -350,12 +372,14 @@ class SharedInference:
                 if not fresh(datetime.fromtimestamp(packet[1], utc.utc), timezone.now()):
                     continue
                 self.request_id += 1
-                self.requests.put_nowait((self.request_id, packet[2]))
+                if self.browser:
+                    self.browser.submit(packet)
+                else:
+                    self.requests.put_nowait((self.request_id, packet[2]))
                 self.pending = slot, camera, packet
                 self.busy = True
                 self.last_request, self.last_slot = now, slot
                 break
-        return ""
 
 
 class MonitorCaptures:

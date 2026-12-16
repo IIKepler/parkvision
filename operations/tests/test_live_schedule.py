@@ -14,6 +14,7 @@ from operations import live_worker
 from operations.models import Installation, LiveCamera, LiveSession
 
 
+@override_settings(LIVE_INFERENCE="local")
 class LiveScheduleTests(TestCase):
     def test_busy_four_camera_rotation_drops_changed_source_and_uses_latest_frame(self):
         context = Mock()

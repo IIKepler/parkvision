@@ -152,3 +152,7 @@ Conservar la caducidad, asociación imagen/detecciones, permisos y ritmo de vide
 ## RF-013-25 · Vehículos visibles en la maqueta
 
 En Inicio, solo administración ve el máximo de vehículos de una vista vigente entre cámaras que cubren toda la maqueta. Para tres vistas con 3, 3 y 3 se muestran 3. Con 2, 3 y 1 se muestran 3. Excluir personas y señales vencidas o detenidas. Mostrar cero ante una observación vacía y un guion si faltan observaciones. Explicar que es una estimación por vista, sin identificar vehículos entre cámaras.
+
+## RF-013-26 · YOLO en el navegador
+
+En modo navegador una pestaña autorizada y visible procesa el modelo ONNX para las cámaras en vivo. El servidor conserva captura, validación de resultados, plazas y persistencia. Sin navegador disponible caducan las observaciones. Conservar los modos local y remoto como opciones explícitas.

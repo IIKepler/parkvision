@@ -85,7 +85,12 @@ class Command(BaseCommand):
             children.append((name, process))
 
         try:
-            if not online and local_weights:
+            if settings.LIVE_INFERENCE == "browser":
+                from operations.browser_inference import ASSETS, asset_path
+
+                if not all(asset_path(name).is_file() for name in (*ASSETS, "yolo26s.onnx")):
+                    raise CommandError("Faltan recursos ONNX del navegador. Consulta docs/YOLO_NAVEGADOR.md.")
+            elif not online and local_weights:
                 launch("YOLO", ["manage.py", "analyze_videos"])
             elif online:
                 self.stdout.write("Se reutiliza el procesador YOLO que ya está activo.")

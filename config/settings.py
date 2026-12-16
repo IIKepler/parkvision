@@ -112,8 +112,10 @@ VISION_DEVICE = os.getenv("PARKVISION_VISION_DEVICE", "auto")
 LIVE_INFERENCE = os.getenv("PARKVISION_LIVE_INFERENCE", "local")
 ONNX_URL = os.getenv("PARKVISION_ONNX_URL", "")
 ONNX_TOKEN = os.getenv("PARKVISION_ONNX_TOKEN", "")
-if LIVE_INFERENCE not in ("local", "remote"):
-    raise ImproperlyConfigured("PARKVISION_LIVE_INFERENCE debe ser local o remote.")
+BROWSER_MODEL = Path(os.getenv("PARKVISION_BROWSER_MODEL", BASE_DIR / "runtime/models/yolo26s.onnx"))
+BROWSER_ORT = BASE_DIR / "operations/browser-ort/node_modules/onnxruntime-web/dist"
+if LIVE_INFERENCE not in ("local", "remote", "browser"):
+    raise ImproperlyConfigured("PARKVISION_LIVE_INFERENCE debe ser local, remote o browser.")
 if LIVE_INFERENCE == "remote":
     from operations.remote_inference import validate_remote
 

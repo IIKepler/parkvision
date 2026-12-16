@@ -310,3 +310,5 @@ RF-013-10 → T-013-16: dashboard_metrics.html, dashboard.css, monitor_metrics.j
 RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tramos de 12 s, pausa en segundo plano y respaldo individual. Se conservan las rutas JPEG y JSON y el supervisor de inferencia. Código en operations/live_stream.py, live_views.py, monitor_channels.py y static/js/live_stream.js, live_monitor.js y monitor_channels.js. Pruebas en operations/tests/test_live_stream.py y scripts/check_three_camera_ui.py.
 
 RF-013-25 / T-013-31 · Inicio de administración. Máximo de vehículos por vista vigente en operations/live_state.py y monitor_channels.py. Presentación en static/js/monitor_metrics.js. Pruebas en test_monitor_channels.py y scripts/check_dashboard_ui.py.
+
+RF-013-26 / T-013-32 · Inferencia en una pestaña. operations/browser_inference.py, operations/detector.mjs, operations/live_worker.py y static/js/browser_engine.js. Verificación en operations/tests/test_browser_inference.py y scripts/check_browser_inference.py. Guía en [YOLO en el navegador](YOLO_NAVEGADOR.md).

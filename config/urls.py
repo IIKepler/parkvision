@@ -3,6 +3,7 @@ from django.urls import path
 from accounts import views as accounts
 from operations import (
     analysis,
+    browser_inference,
     live_map,
     live_views,
     monitor_channels,
@@ -18,6 +19,8 @@ from operations import (
 )
 
 urlpatterns = [
+    path("motor/turno/", browser_inference.exchange, name="browser_exchange"),
+    path("motor/<str:name>", browser_inference.asset, name="browser_asset"),
     path("plazas/", live_views.plazas, name="live_plazas"),
     path("monitoreo/plano/estado/", live_map.state, name="live_map_state"),
     path("monitoreo/plano/guardar/", live_map.save, name="live_map_save"),

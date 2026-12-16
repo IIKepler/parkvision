@@ -151,3 +151,7 @@ RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tram
 ## RF-013-25 / T-013-31 · 16-12-2026
 
 33 pruebas aprobadas en PostgreSQL temporal (test_monitor_channels y test_monitor_increment). Con 3 vehículos por vista se obtienen 3. Se verificaron personas, revisión, caducidad, cero, desconexión y permisos. check_dashboard_ui.py aprobó 16 capturas sintéticas en Edge con dos roles, dos temas y cuatro anchos. Pendiente validación física.
+
+## RF-013-26 / T-013-32 · 16-12-2026
+
+53 pruebas en PostgreSQL temporal aprobadas, incluidas dos ejecuciones de Edge con YOLO26s ONNX de 640 px sobre bus.jpg en tres canales simulados. WebGPU y WebAssembly detectaron un bus y cuatro personas. El indicador administrativo mostró un vehículo y caducó la observación tras salir. Verificadas exclusión entre solicitantes, entrega del turno, validación y recursos protegidos. Pruebas en condiciones de laboratorio local. Quedan pendientes cámaras reales, transferencia, latencia y activación de EC2.

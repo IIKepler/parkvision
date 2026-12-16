@@ -50,6 +50,10 @@
     {% include 'partials/account.html' %}
     {% include 'partials/notifications.html' %}
     <main id="main" class="main-content">
+      {% if browser_inference and user.is_authenticated %}
+        <small data-browser-engine="{% url 'browser_exchange' %}" data-worker="{% url 'browser_asset' 'detector.mjs' %}" data-token="{{ csrf_token }}" role="status">Comprobando análisis en el navegador…</small>
+        <script src="{% static 'js/browser_engine.js' %}" defer></script>
+      {% endif %}
       {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
       {% block content %}{% endblock %}
     </main>

@@ -15,6 +15,7 @@ logs
 wheelhouse
 test-results
 node_modules
+**/node_modules
 *.log
 *.sqlite3
 *.dump

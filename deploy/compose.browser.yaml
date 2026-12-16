@@ -1,0 +1,23 @@
+# Apply after compose.ec2.yaml and compose.vercel.yaml.
+x-browser: &browser
+  PARKVISION_LIVE_INFERENCE: browser
+  PARKVISION_BROWSER_MODEL: /opt/parkvision/yolo26s.onnx
+
+x-weights: &weights
+  type: bind
+  source: ${PARKVISION_ONNX_MODEL_FILE:-../inference_service/yolo26s.onnx}
+  target: /opt/parkvision/yolo26s.onnx
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  web:
+    environment: *browser
+    volumes: [*weights]
+  vercel-web:
+    environment: *browser
+    volumes: [*weights]
+  live:
+    environment:
+      PARKVISION_LIVE_INFERENCE: browser

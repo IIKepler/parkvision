@@ -23,3 +23,7 @@ Para diagnosticar, consulta `systemctl list-timers parkvision-origin.timer` y `s
 - Para pausar, usa `sudo systemctl disable --now parkvision-update.timer` y espera a que termine cualquier actualización en curso.
 - Si existe `~/parkvision/delivery/failed`, revisa el registro. Publica una corrección o, tras resolver la causa, renombra el archivo y ejecuta `sudo systemctl start parkvision-update.service`. Reactiva el temporizador con `sudo systemctl enable --now parkvision-update.timer`.
 - Al retirar la instancia, revoca la clave ParkVision EC2 read only en GitHub.
+
+## Inferencia en el navegador
+
+El [procedimiento de activación y retorno](../../docs/YOLO_NAVEGADOR.md) requiere actualizar este script en EC2 e instalar compose.browser.yaml tras publicar la imagen que incluye ONNX Runtime Web. Sin ese archivo permanece el modo anterior.

@@ -12,7 +12,13 @@ ref=refs/heads/main
 app=parkvision-ec2
 det=inference_service-detector
 docker_cmd() { sudo -n docker "$@"; }
-web() { (cd "$root/app" && docker_cmd compose -f compose.ec2.yaml -f compose.vercel.yaml "$@"); }
+compose_files=(-f compose.ec2.yaml -f compose.vercel.yaml)
+browser=no
+if [[ -f "$root/app/compose.browser.yaml" ]]; then
+    browser=yes
+    compose_files+=(-f compose.browser.yaml)
+fi
+web() { (cd "$root/app" && docker_cmd compose "${compose_files[@]}" "$@"); }
 detector() { (cd "$root/inference_service" && docker_cmd compose "$@"); }
 start() {
     if [[ "$change_detector" == yes ]]; then
@@ -20,6 +26,11 @@ start() {
     fi
     web up -d --no-build --no-deps --wait --wait-timeout 150 web vercel-web live || return 1
     curl -fsS --max-time 8 -H 'Host: parkvisionia.vercel.app' -H 'X-Forwarded-Proto: https' http://127.0.0.1:18002/acceso/ >/dev/null || return 1
+    if [[ "$browser" == yes ]]; then
+        web exec -T vercel-web python manage.py shell --verbosity 0 -c \
+            'from operations.browser_inference import ASSETS, asset_path, check_mode; check_mode(); assert all(asset_path(n).is_file() for n in (*ASSETS,"yolo26s.onnx"))' || return 1
+        return 0
+    fi
     curl -fsS --max-time 8 http://127.0.0.1:8091/health | grep -q '"ready":true'
 }
 restore() {
@@ -55,6 +66,7 @@ if [[ -n "$previous" ]]; then
     fi
     if repo diff --quiet "$previous" "$sha" -- inference_service; then change_detector=no; fi
 fi
+if [[ "$browser" == yes ]]; then change_detector=no; fi
 echo "Preparando $sha"
 work=$(mktemp -d "$root/delivery/build.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
