@@ -111,6 +111,14 @@ Para salir, pulsa **Ctrl+C** en esa terminal. Cuando vuelva el indicador de Powe
 
 El equipo que ejecuta el procesador debe poder acceder al video. Mantén los puertos de las cámaras dentro de la red privada. Una plaza **Sin observación** carece de una lectura vigente y no se debe contar como libre. Consulta el [mosaico en vivo](docs/MONITOREO_MOSAICO_VIVO.md), el [mapa de plazas](docs/MAPA_ESTACIONAMIENTO.md) y las [visitas operativas](docs/VISITAS_OPERATIVAS.md).
 
+### Celular en vertical
+
+En **Monitoreo**, desconecta la cámara. Con una cuenta de administración marca **Vertical**. Para la primera cámara abre **Configurar cámara**, pulsa **Guardar conexión** y vuelve a conectar y activar el análisis. En las cámaras adicionales se guarda al pulsar **Conectar cámara**.
+
+La imagen apaisada gira hacia la derecha antes del análisis. Una toma vertical normal se conserva. Si queda invertida, cambia la orientación de la app del teléfono. Configura esto antes de dibujar zonas. Para cambiar la orientación de la primera cámara con zonas habilitadas, deshabilítalas y vuelve a calibrarlas antes de usarlas.
+
+Al actualizar una instalación anterior aplica la migración `operations.0021_camera_vertical` con `python manage.py migrate` y reinicia el procesador y el servidor web. Las cámaras existentes conservan su orientación original hasta que actives la casilla.
+
 ## Procesar las cámaras en el navegador
 
 Para ejecutar YOLO en una pestaña visible del panel, sigue la [guía de ONNX Runtime Web](docs/YOLO_NAVEGADOR.md). Este modo sustituye la inferencia del servidor para el video en vivo. Requiere el archivo ONNX y los recursos web antes de iniciar. Si se cierran u ocultan todas las pestañas, las observaciones caducan.

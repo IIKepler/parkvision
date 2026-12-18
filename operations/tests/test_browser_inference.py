@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import time
@@ -6,6 +7,8 @@ from django.test import TestCase, override_settings
 
 from accounts.models import User
 from operations.browser_inference import BrowserQueue
+from operations.models import MonitorCamera
+from operations.monitor_channels import publish_frame
 
 
 @override_settings(
@@ -39,6 +42,35 @@ class BrowserQueueTests(TestCase):
         with override_settings(LIVE_INFERENCE="remote"):
             self.assertEqual(self.send().status_code, 404)
             self.assertEqual(self.client.get("/motor/detector.mjs").status_code, 404)
+
+    def test_only_engine_tab_reuses_exact_jpeg(self):
+        self.client.force_login(self.user)
+        channel = MonitorCamera.objects.create(slot=2, active=True, revision=1)
+        packet = (1, time(), b"jpeg" * 14500)
+        self.queue.submit(packet)
+        delivery = self.send(mosaic=True)
+        publish_frame(channel, packet, [])
+
+        def read(tab):
+            result = self.client.get(
+                "/monitoreo/vivo/canal/2/imagen/?analysis=1&stream=once", HTTP_X_MOSAIC_TAB=tab
+            )
+            line, body = result.content.split(b"\n", 1)
+            _, status, headers, size = json.loads(line)
+            self.assertEqual(status, 200)
+            self.assertEqual(size, len(body))
+            return headers, body
+
+        headers, body = read("a" * 32)
+        self.assertEqual(headers["X-Mosaic-Frame"], delivery["X-Mosaic-Frame"])
+        self.assertEqual(body, b"[]")
+        for other in ("", "b" * 32):
+            self.assertEqual(read(other)[1], b"[]" + packet[2])
+        publish_frame(channel, (2, time(), b"different"), [])
+        self.assertEqual(read("a" * 32)[1], b"[]different")
+        self.send(release=True)
+        publish_frame(channel, packet, [])
+        self.assertEqual(read("a" * 32)[1], b"[]" + packet[2])
 
     def test_single_owner_and_relay(self):
         self.client.force_login(self.user)

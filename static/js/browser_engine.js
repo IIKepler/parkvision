@@ -2,11 +2,39 @@
   const label = document.querySelector('[data-browser-engine]');
   if (!label) return;
   const tab = Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('');
+  const mosaic = !!document.querySelector('[data-live-monitor]');
+  const frames = new Map();
+  let bytes = 0, retryAt = 0;
+  if (mosaic) window.mosaicFrames = {
+    headers: () => performance.now() >= retryAt ? {'X-Mosaic-Tab':tab} : {},
+    get(key) {
+      const blob = frames.get(key);
+      if (blob) return blob;
+      // Reopen this stream without references after eviction or a session change.
+      retryAt = performance.now() + 12000;
+      throw Error('Recuperando imagen de la cámara…');
+    }
+  };
+  function remember(key, jpeg) {
+    if (frames.has(key)) {
+      const existing = frames.get(key);
+      frames.delete(key);
+      frames.set(key,existing);
+      return;
+    }
+    frames.set(key,new Blob([jpeg],{type:'image/jpeg'}));
+    bytes += jpeg.byteLength;
+    while (frames.size > 12 || bytes > 16*1024*1024) {
+      const oldest = frames.keys().next().value;
+      bytes -= frames.get(oldest).size;
+      frames.delete(oldest);
+    }
+  }
   let worker, ready = false, timer, version = 0, reply, owned = false, lastFrame = 0, busy = false;
   const status = text => { if (label.textContent !== text) label.textContent = text; };
   const send = payload => fetch(label.dataset.browserEngine, {
     method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken':label.dataset.token},
-    body:JSON.stringify({tab, ...payload}), redirect:'error', cache:'no-store',
+    body:JSON.stringify({tab, mosaic, ...payload}), redirect:'error', cache:'no-store',
     keepalive:!!payload.release, signal:AbortSignal.timeout(8000)
   });
   function later(ms) {
@@ -15,6 +43,8 @@
   }
   function stop() {
     version++;
+    frames.clear();
+    bytes = 0;
     clearTimeout(timer);
     worker?.terminate();
     worker = reply = null;
@@ -79,6 +109,8 @@
         const jpeg = await res.arrayBuffer();
         if (seq !== version) return;
         if (!ticket) throw Error();
+        const ref = res.headers.get('X-Mosaic-Frame');
+        if (mosaic && ref) remember(ref,jpeg);
         worker.postMessage({ticket,jpeg},[jpeg]);
         timer = setTimeout(fail,10000);
       } else later(100);

@@ -419,7 +419,7 @@ class MonitorCaptures:
                 if camera:
                     frames = self.context.Queue(maxsize=1)
                     process = self.context.Process(
-                        target=capture, args=(camera.endpoint, frames), daemon=True
+                        target=capture, args=(camera.endpoint, frames, 0, camera.vertical), daemon=True
                     )
                     process.start()
                     self.channels[slot] = camera, process, frames
@@ -485,7 +485,7 @@ def run(resume=False):
                 if key:
                     frames = context.Queue(maxsize=1)
                     capture_process = context.Process(
-                        target=capture, args=(camera.endpoint, frames, camera.image_seq), daemon=True
+                        target=capture, args=(camera.endpoint, frames, camera.image_seq, camera.vertical), daemon=True
                     )
                     capture_process.start()
             running = bool(key and camera.desired == "running")

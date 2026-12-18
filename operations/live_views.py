@@ -17,6 +17,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from accounts.models import User
 from accounts.permissions import administrator_required
 
+from .browser_inference import shared_frame
 from .live_state import fresh, gap, image_path, payload, preview_path, preview_payload, zone_snapshot
 from .live_stream import stream
 from .live_transport import MAX_JPEG, camera_input, validate_endpoint
@@ -72,7 +73,9 @@ def monitor(request):
             else:
                 try:
                     endpoint = camera_input(request.POST.get("endpoint"))
-                    if (camera and camera.endpoint == endpoint) or any(c.endpoint == endpoint for c in channels):
+                    if (camera and camera.endpoint == endpoint) or any(
+                        c.endpoint == endpoint for c in channels
+                    ):
                         raise ValueError("Esta dirección ya está configurada en otra cámara.")
                 except ValueError as exc:
                     error, status = str(exc), 400
@@ -81,8 +84,11 @@ def monitor(request):
                         LiveCamera.objects.create(id=1, name="Cámara 1", endpoint=endpoint)
                     else:
                         MonitorCamera.objects.create(slot=slot, endpoint=endpoint)
-                    AuditEvent.objects.create(actor=actor, action=AuditEvent.Action.LIVE_CHANGED,
-                                              details={"action": "add", "monitor_slot": slot})
+                    AuditEvent.objects.create(
+                        actor=actor,
+                        action=AuditEvent.Action.LIVE_CHANGED,
+                        details={"action": "add", "monitor_slot": slot},
+                    )
                     return redirect("live_monitor")
     else:
         camera, channels, slot = monitor_inventory(request.user)
@@ -154,7 +160,7 @@ def state(request):
             if marker == previous and now < heartbeat:
                 return None, delay
             previous, heartbeat = marker, now + (0.5 if active else 1)
-            result = state_data(camera, True, after)
+            result = state_data(camera, True, after, request=request)
             if result["frame"]:
                 after = result["frame"]["key"]
             return JsonResponse(result), delay
@@ -164,7 +170,7 @@ def state(request):
     return JsonResponse(state_data(camera, request.GET.get("with_frame") == "1", request.GET.get("after")))
 
 
-def state_data(camera, with_frame, after):
+def state_data(camera, with_frame, after, *, request=None):
     data = payload(camera) if camera else None
     response = {"camera": data}
     if with_frame:
@@ -187,7 +193,12 @@ def state_data(camera, with_frame, after):
                         with path.open("rb") as stream:
                             jpeg = stream.read(MAX_JPEG + 1)
                         if 0 < len(jpeg) <= MAX_JPEG:
-                            response["frame"] = {"key": key, "jpeg": base64.b64encode(jpeg).decode("ascii")}
+                            ref = shared_frame(request, jpeg) if request and kind == "analysis" else None
+                            response["frame"] = (
+                                {"key": key, "ref": ref}
+                                if ref
+                                else {"key": key, "jpeg": base64.b64encode(jpeg).decode("ascii")}
+                            )
                 except OSError:
                     pass
     return response
@@ -277,6 +288,14 @@ def control(request):
                 if not name or len(name) > 120 or type(data.get("enabled")) is not bool:
                     raise ValueError("Nombre o habilitación inválidos.")
                 camera.endpoint = camera_input(data.get("endpoint"))
+                vertical = data.get("vertical", camera.vertical)
+                if type(vertical) is not bool:
+                    raise ValueError("Orientación inválida.")
+                if vertical != camera.vertical and camera.zones.filter(is_enabled=True).exists():
+                    raise ValueError(
+                        "Deshabilita las zonas activas antes de cambiar la orientación y vuelve a calibrarlas."
+                    )
+                camera.vertical = vertical
                 camera.name, camera.is_enabled = name, data["enabled"]
                 camera.revision += 1
                 camera.generation += 1

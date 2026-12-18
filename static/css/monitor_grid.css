@@ -42,6 +42,7 @@
 .live-camera-add .form-stack { width: min(20rem, 100%); margin-bottom: 0; }
 .live-camera-add [role=alert] { margin: 0; color: var(--danger); }
 .live-camera-card:only-child .live-stage { max-height: 50vh; }
+.live-camera-card .live-stage.is-portrait { aspect-ratio: 9 / 16; max-height: 60vh; }
 .live-camera-grid:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 767px) {
   .live-camera-grid:has(> :nth-child(4)) { grid-template-columns: 1fr; }

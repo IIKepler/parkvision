@@ -2,6 +2,7 @@
 
 import base64
 import http.client
+import io
 import ipaddress
 import multiprocessing
 import os
@@ -75,7 +76,24 @@ def latest_put(channel, value):
             pass
 
 
-def capture(endpoint, channel, initial_sequence=0):
+def portrait_jpeg(jpeg):
+    """Normalize a validated landscape JPEG once, before preview and analysis diverge."""
+    from PIL import Image, ImageOps
+
+    with Image.open(io.BytesIO(jpeg)) as source:
+        if source.height >= source.width and source.getexif().get(274, 1) == 1:
+            return jpeg
+        image = ImageOps.exif_transpose(source)
+        if image.width > image.height:
+            image = image.transpose(Image.Transpose.ROTATE_270)
+        output = io.BytesIO()
+        image.save(output, format="JPEG", quality=90)
+        if output.tell() > MAX_JPEG:
+            raise ValueError("Imagen vertical demasiado grande")
+        return output.getvalue()
+
+
+def capture(endpoint, channel, initial_sequence=0, vertical=False):
     """Literal host, no redirects/proxy; replace queued frames, reconnect with bounded delay."""
     validate_endpoint(endpoint)
     url = urlsplit(endpoint)
@@ -119,7 +137,10 @@ def capture(endpoint, channel, initial_sequence=0):
                     if not jpeg_valid(jpeg):
                         raise ValueError("Imagen inválida")
                     sequence += 1
-                    latest_put(channel, (sequence, datetime.now(timezone.utc).timestamp(), jpeg))
+                    captured = datetime.now(timezone.utc).timestamp()
+                    if vertical:
+                        jpeg = portrait_jpeg(jpeg)
+                    latest_put(channel, (sequence, captured, jpeg))
         except Exception:
             # Never publish server responses, credentials or endpoint paths as errors.
             latest_put(channel, (0, datetime.now(timezone.utc).timestamp(), None))

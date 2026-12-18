@@ -64,3 +64,7 @@ RF-013-24. Ofrecer respuestas privadas de duración limitada sobre HTTP, con rec
 RF-013-25. Reutilizar las métricas de Inicio y los metadatos de los resultados recientes. Validar revisión y caducidad sin enviar imágenes ni abrir transmisiones. Mantener la ocupación de plazas separada.
 
 RF-013-26. Ejecutar ONNX Runtime Web en un trabajador del navegador con recursos propios. Entregar solo imágenes vigentes con identificadores de un solo uso y validar las respuestas. Compartir resultados mediante la ruta actual de publicación. Probar relevo de pestaña y ausencia de observación.
+
+RF-013-27. Compartir en memoria de la pestaña el JPEG del motor con los dos lectores del mosaico. Usar huella del contenido y concesión de la sesión. Comprobar compatibilidad con entrega completa y sin modificar la programación de captura.
+
+RF-013-28. Guardar una casilla Vertical por fuente y aplicarla en el proceso de captura antes de publicar. Bloquear cambios con zonas activas para evitar alterar su calibración.

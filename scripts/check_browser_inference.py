@@ -33,7 +33,10 @@ class BrowserDetectorTest(StaticLiveServerTestCase):
     def test_browser(self):
         self.check_engine(False)
 
-    def check_engine(self, cpu):
+    def test_mosaic(self):
+        self.check_engine(False, mosaic=True)
+
+    def check_engine(self, cpu, mosaic=False):
         import traceback
 
         from django.core.signals import got_request_exception
@@ -83,22 +86,45 @@ class BrowserDetectorTest(StaticLiveServerTestCase):
                             window.Worker = class extends NativeWorker {
                                 constructor(url, options) {
                                     super(url.endsWith('/detector.mjs') ? url+'?cpu=1' : url, options);
+                                    this.addEventListener('message', ({data}) => {
+                                        if (data.boxes) window.timings.push([Math.round(performance.now()),data.boxes.length]);
+                                    });
                                 }
-                            };""")
+                            };
+                            window.timings = [];""")
                     page = ctx.new_page()
                     page.on("pageerror", lambda e: print("JS", str(e)[:240]))
                     page.on("console", lambda m: print(m.type, m.text[:240]) if m.type == "error" else None)
                     page.on("response", lambda r: print(r.status, r.url) if r.status >= 400 else None)
-                    page.goto(self.live_server_url)
+                    page.goto(self.live_server_url + ("/monitoreo/vivo/" if mosaic else ""))
+                    if mosaic:
+                        self.assertEqual(page.locator("input[name=vertical]").count(), 3)
+                        page.evaluate("""() => {
+                            window.hits = 0;
+                            window.shown = {ref:[], full:[]};
+                            const get = mosaicFrames.get.bind(mosaicFrames);
+                            mosaicFrames.get = key => {const blob = get(key); hits++; return blob;};
+                            new MutationObserver(() => {
+                                const img = document.querySelector('[data-live-image]');
+                                if (!img?.src || img.hidden) return;
+                                shown[img.src.startsWith('blob:') ? 'ref' : 'full'].push(performance.now());
+                            }).observe(document.querySelector('[data-live-image]').parentElement,{childList:true});
+                        }""")
                     start = time.monotonic()
                     n = 0
                     successful_frames = set()
                     last = ""
                     success = False
+                    recovering = False
                     while time.monotonic() - start < 65:
                         n += 1
                         for slot, c in enumerate([camera, *others], 1):
-                            queue.offer(slot, c, (n, time.time(), jpeg))
+                            # Distinct JPEG comments exercise the cache even on a static scene.
+                            frame = jpeg
+                            if mosaic:
+                                marker = b"\xff\xfe\x00\x06" + (4 * n + slot).to_bytes(4, "big")
+                                frame = jpeg[:2] + marker + jpeg[2:]
+                            queue.offer(slot, c, (n, time.time(), frame))
                         db.submit(queue.tick, True).result()
                         page.wait_for_timeout(45)
                         label = page.locator("[data-browser-engine]").inner_text()
@@ -112,6 +138,36 @@ class BrowserDetectorTest(StaticLiveServerTestCase):
                         if any(b["kind"] == "bus" for b in boxes) and all(
                             read_frame(c, True, metadata_only=True) for c in others
                         ):
+                            if mosaic:
+                                hits, visible = page.evaluate("""() => [hits,
+                                    document.querySelectorAll('[data-channel-image]:not([hidden])').length === 2 &&
+                                    document.querySelector('[data-live-image]').src.startsWith('blob:') &&
+                                    !document.querySelector('[data-live-image]').hidden]""")
+                                if visible:
+                                    successful_frames.add(camera.result_seq)
+                                if hits >= 12 and len(successful_frames) >= 3 and not recovering:
+                                    print(
+                                        "Mosaic hits, JPEG bytes, distinct primary, elapsed",
+                                        hits,
+                                        len(frame),
+                                        len(successful_frames),
+                                        time.monotonic() - start,
+                                        flush=True,
+                                    )
+                                    page.evaluate("""() => {
+                                        const get = mosaicFrames.get;
+                                        shown.full = [];
+                                        mosaicFrames.get = () => get('evicted');
+                                    }""")
+                                    recovering = True
+                                if recovering and page.evaluate("""() => shown.full.length >= 3 &&
+                                    document.querySelector('[data-live-image]').src.startsWith('data:image/jpeg') &&
+                                    document.querySelectorAll('[data-channel-image]:not([hidden])').length === 2
+                                """):
+                                    print("Primary display times (ms)", page.evaluate("shown"), flush=True)
+                                    success = True
+                                    break
+                                continue
                             if (
                                 page.locator(".vehicles strong").count()
                                 and page.locator(".vehicles strong").inner_text() == "1"
@@ -127,7 +183,13 @@ class BrowserDetectorTest(StaticLiveServerTestCase):
                                 success = True
                                 break
                     self.assertIsNone(queue.process)
-                    self.assertTrue(success, last)
+                    if cpu:
+                        print(
+                            "WASM completion times and box counts",
+                            page.evaluate("timings.slice(-10)"),
+                            flush=True,
+                        )
+                    self.assertIs(success, True, last)
                     self.assertFalse(errors)
                     if cpu:
                         self.assertIn("WebAssembly", last)

@@ -34,6 +34,36 @@ class MonitorChannelTests(TestCase):
     def frame(self, slot):
         return self.client.get(reverse("monitor_channel_frame", args=[slot]))
 
+    def test_vertical_is_independent_and_admin_only(self):
+        endpoint = "http://10.0.0.2:8080/video"
+        self.assertEqual(self.control(2, endpoint=endpoint, vertical="1").status_code, 200)
+        self.assertTrue(MonitorCamera.objects.get(slot=2).vertical)
+        self.assertEqual(self.control(2, 1, vertical="0").status_code, 400)
+        self.client.force_login(self.guard)
+        self.assertEqual(self.control(2, 1, vertical="0").status_code, 403)
+        self.assertEqual(self.control(2, 1, "stop").status_code, 200)
+        self.assertEqual(self.control(2, 2).status_code, 200)
+        self.assertTrue(MonitorCamera.objects.get(slot=2).vertical)
+        self.assertFalse(MonitorCamera(slot=3).vertical)
+
+    def test_portrait_preserves_upright_bytes_and_rotates_landscape_clockwise(self):
+        from io import BytesIO
+
+        from PIL import Image
+
+        from operations.live_transport import portrait_jpeg
+
+        image = Image.new("RGB", (120, 60), "black")
+        image.paste("white", (0, 0, 60, 60))
+        buf = BytesIO()
+        image.save(buf, "JPEG")
+        rotated = portrait_jpeg(buf.getvalue())
+        self.assertEqual(portrait_jpeg(rotated), rotated)
+        with Image.open(BytesIO(rotated)) as frame:
+            self.assertEqual(frame.size, (60, 120))
+            self.assertGreater(frame.getpixel((30, 20))[0], 240)
+            self.assertLess(frame.getpixel((30, 100))[0], 15)
+
     def test_configure_three_and_stop_one(self):
         primary = LiveCamera.objects.create(endpoint="http://10.0.0.1:8080/video", desired="running")
         for slot in (2, 3):

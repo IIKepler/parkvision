@@ -23,6 +23,7 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
     start.disabled = editing || state === 'active' || (!field && state === 'empty') || changedElsewhere;
     stop.disabled = editing || state !== 'active';
     if (field) field.readOnly = editing || state === 'active';
+    if (form.elements.vertical) form.elements.vertical.disabled = editing || state === 'active' || changedElsewhere;
   }
   function hide() {
     clearTimeout(expiry);
@@ -72,13 +73,16 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
           const payload = await response.blob();
           const metadataSize = Number(response.headers.get('X-Detection-Bytes'));
           const boxes = metadataSize ? JSON.parse(await payload.slice(0, metadataSize).text()) : null;
-          const picture = await createImageBitmap(payload.slice(metadataSize, payload.size, 'image/jpeg'));
+          const ref = response.headers.get('X-Mosaic-Frame');
+          const jpeg = ref ? window.mosaicFrames.get(ref) : payload.slice(metadataSize, payload.size, 'image/jpeg');
+          const picture = await createImageBitmap(jpeg);
           try {
             const remaining = Number(response.headers.get('X-Fresh-Ms')) - (performance.now() - sent);
             if (editing || controller.signal.aborted) return;
             if (remaining <= 0) continue;
             if (canvas.width !== picture.width) canvas.width = picture.width;
             if (canvas.height !== picture.height) canvas.height = picture.height;
+            canvas.parentElement.classList.toggle('is-portrait',picture.height > picture.width);
             const context = canvas.getContext('2d');
             context.drawImage(picture, 0, 0);
             if (boxes) drawDetections(context, boxes);
@@ -116,6 +120,7 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
     data.set('action', action);
     data.set('revision', revision);
     if (action === 'stop') data.delete('endpoint');
+    if (action === 'start' && form.elements.vertical) data.set('vertical',form.elements.vertical.checked?'1':'0');
     editing = true;
     clearTimeout(timer);
     reader?.abort();

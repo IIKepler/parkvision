@@ -38,6 +38,7 @@
       <form data-live-config class="form-stack">
         <label>Nombre <input name="name" maxlength="120" value="{{ camera.name|default:'Cámara 1' }}" required></label>
         <label>Dirección de la cámara <input name="endpoint" type="text" inputmode="url" maxlength="400" value="{{ camera.endpoint }}" placeholder="Ingresar IP de la cámara" spellcheck="false" required></label>
+        <label><input name="vertical" type="checkbox" {% if camera.vertical %}checked{% endif %}> Vertical</label>
         <label><input name="enabled" type="checkbox" {% if not camera or camera.is_enabled %}checked{% endif %}> Cámara habilitada</label>
         <button class="primary" type="submit">Guardar conexión</button>
       </form>
@@ -57,6 +58,7 @@
       {% csrf_token %}
       {% if user.is_administrator %}
       <label>Dirección de la cámara <input name="endpoint" maxlength="400" inputmode="url" value="{{ channel.endpoint }}" placeholder="Ingresar IP de la cámara" spellcheck="false" required></label>
+      <label><input name="vertical" type="checkbox" {% if channel.vertical %}checked{% endif %}> Vertical</label>
       {% endif %}
       <div class="button-row">
         <button type="submit" name="action" value="start" class="primary" disabled>Conectar cámara</button>

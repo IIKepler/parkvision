@@ -18,7 +18,8 @@ window.liveResponses = async function* (url, controller) {
   }
   watchdog();
   try {
-    const response = await fetch(target, {signal: controller.signal, cache:'no-store'});
+    const headers = window.mosaicFrames?.headers();
+    const response = await fetch(target, {signal: controller.signal, cache:'no-store', headers});
     if (!response.ok || response.redirected) throw Error('No se pudo consultar la cámara.');
     if (response.headers.get('Content-Type') !== 'application/x-parkvision') {
       yield [response, sent];

@@ -312,3 +312,7 @@ RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tram
 RF-013-25 / T-013-31 · Inicio de administración. Máximo de vehículos por vista vigente en operations/live_state.py y monitor_channels.py. Presentación en static/js/monitor_metrics.js. Pruebas en test_monitor_channels.py y scripts/check_dashboard_ui.py.
 
 RF-013-26 / T-013-32 · Inferencia en una pestaña. operations/browser_inference.py, operations/detector.mjs, operations/live_worker.py y static/js/browser_engine.js. Verificación en operations/tests/test_browser_inference.py y scripts/check_browser_inference.py. Guía en [YOLO en el navegador](YOLO_NAVEGADOR.md).
+
+RF-013-27 / T-013-33 · Reutilización de JPEG en el mosaico. `operations/browser_inference.py`, `operations/live_views.py`, `operations/monitor_channels.py` y los clientes de Monitoreo. [Pruebas](../specs/013-operacion-vivo/validation.md).
+
+RF-013-28 / T-013-34 · Casilla Vertical. Migración `0021_camera_vertical`, captura en `operations/live_transport.py` y formulario de Monitoreo. [Pruebas](../specs/013-operacion-vivo/validation.md).

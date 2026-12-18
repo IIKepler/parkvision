@@ -213,3 +213,5 @@ RF-013-22/T-013-28 implementado. Siete pruebas focalizadas aprobadas con cuatro 
 10-12-2026. El procesador en vivo admite el servicio ONNX opcional (RF-013-23/T-013-29). Se validaron el paquete nativo, la equivalencia CPU y el mosaico con servicios separados en el mismo equipo. Pendiente ensayo en servidor externo con cámaras físicas. Ver [validación](../specs/013-operacion-vivo/validation.md) y [guía del servidor](../inference_service/README.md).
 
 RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tramos de 12 s, pausa en segundo plano y respaldo individual. Se conservan las rutas JPEG y JSON y el supervisor de inferencia. Validado en local. Pendiente publicación y ensayo en la nube.
+
+RF-013-27 y RF-013-28 implementados en local con reutilización de fotogramas y casilla Vertical. Falta medir transferencia y fluidez con celulares físicos. AWS quedó apagado. [Validación](../specs/013-operacion-vivo/validation.md).

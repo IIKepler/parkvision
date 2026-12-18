@@ -173,3 +173,5 @@ Las cámaras cubren la maqueta completa. Por elección del usuario, se conserva 
 ## 16-12-2026 · RF-013-26 · Inferencia en navegador
 
 El usuario eligió una sola pestaña visible para procesar las señales, sin conmutación automática al servidor. Activación local primero. La fase en AWS queda pendiente por decisión de mantener apagado el laboratorio. Se prioriza descargar cómputo del servidor con el costo de depender de un navegador activo y enviar imágenes para inferencia.
+
+Para ahorrar tráfico sin reducir la resolución ni la frecuencia de análisis, el mosaico reutiliza la imagen exacta del turno en la pestaña que ejecuta YOLO. La otra pestaña recibe el JPEG completo. El usuario prefirió una sola casilla Vertical por cámara. Se aplica un giro a la derecha si la toma sigue apaisada después de leer la orientación del JPEG.

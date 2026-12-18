@@ -43,6 +43,20 @@ class LiveWorkflowTests(TestCase):
             content_type="application/json",
         )
 
+    def test_vertical_requires_admin_stopped_camera_and_recalibration(self):
+        fields = dict(action="configure", name="Entrada", endpoint=self.camera.endpoint, enabled=True)
+        self.client.force_login(self.guard)
+        self.assertEqual(self.control(**fields, vertical=True).status_code, 403)
+        self.client.force_login(self.admin)
+        self.assertEqual(self.control(**fields, vertical="false").status_code, 400)
+        self.assertEqual(self.control(**fields, vertical=True).status_code, 200)
+        self.camera.refresh_from_db()
+        self.assertTrue(self.camera.vertical)
+        LiveParkingZone.objects.create(camera=self.camera, name="A", vertices=[[0, 0], [0, 30], [30, 30]])
+        self.assertEqual(self.control(**fields, vertical=False).status_code, 400)
+        self.camera.refresh_from_db()
+        self.assertTrue(self.camera.vertical)
+
     def test_start_without_zones_and_ephemeral_person_vehicle_zero_and_stale(self):
         self.client.force_login(self.guard)
         self.assertEqual(self.control(action="start").status_code, 200)

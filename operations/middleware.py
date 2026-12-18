@@ -33,6 +33,10 @@ class PrivateResponseMiddleware:
         response["Content-Security-Policy"] = (
             "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         )
+        if getattr(request.resolver_match, "url_name", None) == "live_monitor":
+            response["Content-Security-Policy"] = response["Content-Security-Policy"].replace(
+                "img-src 'self' data:", "img-src 'self' data: blob:"
+            )
         if request.path == "/motor/detector.mjs":
             response["Content-Security-Policy"] = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'"
         response["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"

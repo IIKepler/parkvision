@@ -1,5 +1,6 @@
 """One short-lived browser lease for the private, single-supervisor frame queue."""
 
+import hashlib
 import json
 import os
 import re
@@ -112,6 +113,21 @@ class BrowserQueue:
         return True, data["boxes"]
 
 
+def shared_frame(request, jpeg):
+    """Only omit bytes the same authenticated engine tab has already received."""
+    tab = request.headers.get("X-Mosaic-Tab")
+    if not tab or settings.LIVE_INFERENCE != "browser":
+        return None
+    try:
+        state = json.loads((cache_dir() / "browser-lease").read_bytes())
+    except (OSError, ValueError):
+        return None
+    if state.get("owner") != f"{request.user.pk}-{tab}" or state.get("until", 0) <= time.time():
+        return None
+    digest = hashlib.sha256(jpeg).hexdigest()
+    return digest if digest in state.get("frames", []) else None
+
+
 @login_required
 @require_POST
 def exchange(request):
@@ -155,6 +171,8 @@ def exchange(request):
             write(directory / "browser-reply", json.dumps(dict(ticket=ticket, boxes=boxes)).encode())
             current["submitted"] = True
         state = dict(owner=owner, until=now + 5, ticket=ticket, submitted=current.get("submitted", False))
+        if valid and data.get("mosaic") is True:
+            state["frames"] = current.get("frames", [])
         write(lease, json.dumps(state).encode())
     if not data.get("ready"):
         return HttpResponse(status=202)
@@ -178,7 +196,13 @@ def exchange(request):
             return HttpResponse(status=409)
         state["ticket"] = token
         state["submitted"] = False
+        if data.get("mosaic") is True:
+            digest = hashlib.sha256(jpeg).hexdigest()
+            recent = [key for key in state.get("frames", []) if key != digest]
+            state["frames"] = recent[-11:] + [digest]
         write(lease, json.dumps(state).encode())
     response = HttpResponse(jpeg, content_type="image/jpeg")
+    if data.get("mosaic") is True:
+        response["X-Mosaic-Frame"] = digest
     response["X-Frame-Ticket"] = token
     return response

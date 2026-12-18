@@ -155,3 +155,9 @@ RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tram
 ## RF-013-26 / T-013-32 · 16-12-2026
 
 53 pruebas en PostgreSQL temporal aprobadas, incluidas dos ejecuciones de Edge con YOLO26s ONNX de 640 px sobre bus.jpg en tres canales simulados. WebGPU y WebAssembly detectaron un bus y cuatro personas. El indicador administrativo mostró un vehículo y caducó la observación tras salir. Verificadas exclusión entre solicitantes, entrega del turno, validación y recursos protegidos. Pruebas en condiciones de laboratorio local. Quedan pendientes cámaras reales, transferencia, latencia y activación de EC2.
+
+## RF-013-27 y RF-013-28 · Mosaico y orientación
+
+Pasaron 52 pruebas de PostgreSQL y Edge con WebGPU. Con tres fuentes simuladas, el mosaico reutilizó 12 JPEG de 137.427 bytes en unos 15 segundos desde su apertura. Se evitaron 1.649.124 bytes de JPEG repetidos, además de su codificación Base64 en la cámara principal. Se observó el bus en las tres vistas. Al simular la expulsión de la caché, la cámara principal volvió a recibir JPEG completos y las otras dos mantuvieron imagen visible. Quedan pendientes FPS, latencia y tráfico total con los tres teléfonos reales.
+
+Las pruebas de orientación comprueban dimensiones y sentido de giro, conservación del JPEG vertical, permisos, persistencia por cámara y protección de zonas activas. La migración 0021 añade dos campos con valor inicial desactivado. Se aplicó a la base local tras generar un respaldo y comprobar su índice con `pg_restore --list`. Los conteos de cámaras y zonas coincidieron antes y después. En pruebas separadas, el procesamiento forzado con WebAssembly cargó el modelo y procesó imágenes, pero no alcanzó el criterio de tres vistas vigentes durante el ensayo. Se conservó el umbral de vigencia.

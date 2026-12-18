@@ -112,3 +112,7 @@ T-013-30 · RF-013-24. Medir GET, imágenes distintas y detecciones con cuatro f
 T-013-31 · RF-013-25. Calcular el máximo vigente para administración, mostrarlo con su criterio y verificar duplicados, pérdida de señal, cero y permisos.
 
 T-013-32 · RF-013-26. Preparar runtime web y modelo privado, implementar despacho y cliente, comprobar detección real en navegador y regresión de otros modos.
+
+T-013-33 · RF-013-27. Sobre T-013-32, acordar referencias de imagen, integrar los lectores y medir tráfico con Edge y PostgreSQL locales.
+
+T-013-34 · RF-013-28. Sobre T-013-33, migración y casilla Vertical por fuente, normalización y pruebas de zonas.

@@ -156,3 +156,11 @@ En Inicio, solo administración ve el máximo de vehículos de una vista vigente
 ## RF-013-26 · YOLO en el navegador
 
 En modo navegador una pestaña autorizada y visible procesa el modelo ONNX para las cámaras en vivo. El servidor conserva captura, validación de resultados, plazas y persistencia. Sin navegador disponible caducan las observaciones. Conservar los modos local y remoto como opciones explícitas.
+
+## RF-013-27 · Reutilización de imágenes en Monitoreo
+
+La pestaña que analiza debe reutilizar el JPEG exacto en el mosaico y recibir solo metadatos cuando ya lo tiene. Mantener tiempos, calidad, turnos, revisión y caducidad. Otras sesiones y clientes sin caché reciben imagen completa. Validar tres canales con detección local, pérdida de caché y bytes transferidos.
+
+## RF-013-28 · Vertical por cámara
+
+Permitir a administración marcar Vertical por fuente detenida. Girar a la derecha solo las tomas apaisadas antes de mostrar y analizar. Conservar los JPEG verticales y el modo original por defecto. Validar persistencia, permisos, geometría y protección de zonas ya calibradas.

@@ -10,6 +10,7 @@ from django.db import transaction
 from django.http import Http404, HttpResponse, JsonResponse
 from django.views.decorators.http import require_GET, require_POST
 
+from .browser_inference import shared_frame
 from .live_state import FRESH_SECONDS, cache_dir
 from .live_stream import stream
 from .live_transport import MAX_JPEG, camera_input
@@ -106,6 +107,12 @@ def frame(request, slot):
                     float(response["X-Captured-At"]),
                     response.has_header("X-Detection-Bytes"),
                 )
+                if previous[2] and request.headers.get("X-Mosaic-Tab"):
+                    size = int(response["X-Detection-Bytes"])
+                    ref = shared_frame(request, response.content[size:])
+                    if ref:
+                        response["X-Mosaic-Frame"] = ref
+                        response.content = response.content[:size]
             return response, 0.15 if response["X-Camera-State"] == "active" else 1.5
 
         return stream(request, sample)
@@ -133,7 +140,7 @@ def control(request, slot):
     camera = MonitorCamera.objects.filter(slot=slot).first()
     revision = camera.revision if camera else 0
     action = request.POST.get("action")
-    if "endpoint" in request.POST and not request.user.is_administrator:
+    if ("endpoint" in request.POST or "vertical" in request.POST) and not request.user.is_administrator:
         return JsonResponse({"error": "Solo administración puede configurar la cámara."}, status=403)
     if str(revision) != request.POST.get("revision"):
         return JsonResponse(
@@ -143,6 +150,10 @@ def control(request, slot):
         return JsonResponse({"error": "Acción de cámara desconocida."}, status=400)
     if camera is None:
         camera = MonitorCamera(slot=slot)
+    if action == "start" and "vertical" in request.POST:
+        if request.POST["vertical"] not in ("0", "1") or camera.active:
+            return JsonResponse({"error": "Elige la orientación con la cámara detenida."}, status=400)
+        camera.vertical = request.POST["vertical"] == "1"
     if action == "start" and "endpoint" in request.POST:
         try:
             camera.endpoint = camera_input(request.POST["endpoint"])

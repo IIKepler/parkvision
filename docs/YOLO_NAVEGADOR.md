@@ -42,6 +42,12 @@ sudo docker compose -f compose.ec2.yaml -f compose.vercel.yaml -f compose.browse
 - La confianza en los resultados depende del dispositivo y del operador. La validación de formato, turnos y antigüedad no demuestra que un navegador modificado haya ejecutado el modelo honestamente. Usar estaciones y cuentas de confianza. Evitar decisiones automáticas de seguridad o cobro basadas solo en estas detecciones.
 - Revisar la [licencia de Ultralytics](https://www.ultralytics.com/license) antes de distribuir los pesos comercialmente. La exportación no cambia esa licencia. Consultar [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/deploy.html) y [su licencia](https://github.com/microsoft/onnxruntime/blob/main/LICENSE).
 
+## Reutilización en el mosaico
+
+En Monitoreo el motor conserva hasta 12 imágenes o 16 MiB en la memoria de la pestaña. El supervisor sigue validando los turnos y el servidor solo sustituye el JPEG analizado por su referencia SHA-256 si coincide con uno enviado a la pestaña que tiene la concesión vigente. La identidad de la imagen no sustituye la revisión, secuencia, vigencia ni las detecciones del turno. Se conservan las cajas y el plazo de tres segundos.
+
+Una imagen ausente provoca la reapertura de ese flujo con JPEG completos. Se dejan de pedir referencias durante 12 segundos. Otros espectadores siguen recibiendo imágenes completas. El ahorro depende de cuántos resultados se muestran en la pestaña que procesa. Inicio sin mosaico, vistas previas, descargas del modelo y espectadores adicionales siguen generando tráfico. Para medir el ahorro total se deben contar juntos el motor y el mosaico.
+
 ## Verificación reproducible
 
 La prueba de navegador requiere Edge, Playwright, PostgreSQL temporal, las dependencias del proyecto y la imagen de ejemplo `bus.jpg` instalada con Ultralytics en el entorno virtual de Windows. Desde la raíz se ejecuta con `.\.venv\Scripts\python.exe manage.py test scripts.check_browser_inference operations.tests.test_browser_inference`. Se inyecta el mismo JPEG en tres canales y se observa la respuesta del panel. No equivale a medir el desempeño de tres teléfonos físicos ni la precisión sobre una maqueta.

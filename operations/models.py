@@ -462,6 +462,7 @@ class LiveCamera(models.Model):
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     name = models.CharField(max_length=120, default="Cámara del celular")
     endpoint = models.CharField(max_length=400)
+    vertical = models.BooleanField(default=False)
     is_enabled = models.BooleanField(default=True)
     desired = models.CharField(
         max_length=12,
@@ -489,6 +490,7 @@ class MonitorCamera(models.Model):
     SLOTS = (2, 3, 4)
     slot = models.PositiveSmallIntegerField(primary_key=True)
     endpoint = models.CharField(max_length=400)
+    vertical = models.BooleanField(default=False)
     active = models.BooleanField(default=False)
     revision = models.PositiveIntegerField(default=1)
 

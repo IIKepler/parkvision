@@ -7,7 +7,18 @@
   const token=root.querySelector('[name=csrfmiddlewaretoken]').value;
   let initialized=false, bundledFrame=null, stateTimer=null, closed=false;
   let displayed=null, frameBusy=false, displayUntil=0;
-  function controls(){root.querySelectorAll('[data-live-action],form button[type=submit]').forEach(button=>{const action=button.dataset.liveAction;button.disabled=!initialized||commandBusy||(action==='stop'&&(!camera||camera.desired==='stopped'))||(action==='start'&&(!camera||!camera.enabled||!['stopped','probe'].includes(camera.desired)))||(action==='probe'&&(!camera||!camera.enabled||camera.desired!=='stopped'));});}
+  function controls(){
+    const locked=!initialized || commandBusy;
+    const vertical=root.querySelector('[name=vertical]');
+    if(vertical)vertical.disabled=locked || !!camera && camera.desired!=='stopped';
+    root.querySelectorAll('[data-live-action],form button[type=submit]').forEach(button=>{
+      const action=button.dataset.liveAction;
+      button.disabled=locked || (button.closest('[data-live-config]') && !!camera && camera.desired!=='stopped') ||
+        (action==='stop'&&(!camera||camera.desired==='stopped')) ||
+        (action==='start'&&(!camera||!camera.enabled||!['stopped','probe'].includes(camera.desired))) ||
+        (action==='probe'&&(!camera||!camera.enabled||camera.desired!=='stopped'));
+    });
+  }
   controls();
   const key=c=>`${c.generation}/${c.image_seq}`;
   const videoState=()=>camera?.desired==='running'&&camera.observed?camera:(camera?.preview||camera);
@@ -45,7 +56,8 @@
     const next=image.cloneNode(false);
     const url=snapshot.is_preview?root.dataset.previewUrl:root.dataset.imageUrl;
     next.dataset.frameKey=streamKey(snapshot);
-    next.src=root.dataset.bundledFrame?`data:image/jpeg;base64,${bundledFrame.jpeg}`:url.replace('/0/0/',`/${key(snapshot)}/`);
+    const localUrl=bundledFrame?.blob ? URL.createObjectURL(bundledFrame.blob) : null;
+    next.src=localUrl || (root.dataset.bundledFrame?`data:image/jpeg;base64,${bundledFrame.jpeg}`:url.replace('/0/0/',`/${key(snapshot)}/`));
     let decodeTimeout;
     try {
       await Promise.race([next.decode(),new Promise((_,reject)=>{decodeTimeout=setTimeout(()=>{next.src='';reject(Error('La imagen tardó demasiado.'));},Math.min(1500,snapshot.remaining_ms));})]);
@@ -54,10 +66,11 @@
       next.hidden=false;
       image.replaceWith(next);
       image=next;displayed=snapshot;displayUntil=expires;requested=streamKey(snapshot);
+      image.parentElement.classList.toggle('is-portrait',image.naturalHeight > image.naturalWidth);
       empty.hidden=true;draw();
     } catch (_) {
       // Retry the next frame while keeping the currently displayed fresh image.
-    } finally {clearTimeout(decodeTimeout);frameBusy=false;}
+    } finally {if(localUrl)URL.revokeObjectURL(localUrl);clearTimeout(decodeTimeout);frameBusy=false;}
   }
   let reader;
   async function refresh(){
@@ -73,7 +86,9 @@
         if(closed||commandBusy||controller.signal.aborted)return;
         const result=await response.json(),elapsed=performance.now()-sent;camera=result.camera;
         if(camera){for(const snapshot of [camera,camera.preview].filter(Boolean)){snapshot.remaining_ms=Math.max(0,snapshot.remaining_ms-elapsed);snapshot.image_fresh=snapshot.image_fresh&&snapshot.remaining_ms>0;}camera.observed=camera.observed&&camera.image_fresh;}
-        bundledFrame=result.frame||null;initialized=true;render();
+        bundledFrame=result.frame||null;
+        if(bundledFrame?.ref) bundledFrame.blob=window.mosaicFrames.get(bundledFrame.ref);
+        initialized=true;render();
       }
     }catch(e){if(commandBusy||closed||document.hidden)return;if(performance.now()>=displayUntil)hide();error.textContent=e.name==='AbortError'?'La cámara no responde. Reintentando…':e.message;}
     finally{reader=null;busy=false;scheduleRefresh(Math.max(0,(camera?.desired==='stopped'?1000:50)-(performance.now()-requestStarted)));}
@@ -81,7 +96,13 @@
   function scheduleRefresh(delay=50){clearTimeout(stateTimer);if(!closed)stateTimer=setTimeout(()=>{if(document.hidden)scheduleRefresh(250);else refresh();},delay);}
   async function send(data){if(commandBusy||!initialized)return;commandBusy=true;reader?.abort();controls();error.textContent='';try{const response=await fetch(root.dataset.controlUrl,{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':token},body:JSON.stringify({...data,generation:camera?.generation,revision:camera?.revision})});const result=await response.json();if(!response.ok)throw Error(result.error||'No se pudo completar la acción.');camera=result.camera;render();return true;}catch(e){error.textContent=e.message;return false;}finally{commandBusy=false;controls();scheduleRefresh(0);}}
   root.querySelectorAll('[data-live-action]').forEach(button=>button.addEventListener('click',()=>send({action:button.dataset.liveAction})));
-  const config=root.querySelector('[data-live-config]');config?.addEventListener('submit',async event=>{event.preventDefault();await send({action:'configure',name:config.elements.name.value,endpoint:config.elements.endpoint.value,enabled:config.elements.enabled.checked});});
+  const config=root.querySelector('[data-live-config]');
+  config?.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const fields=config.elements;
+    await send({action:'configure',name:fields.name.value,endpoint:fields.endpoint.value,
+      vertical:fields.vertical.checked,enabled:fields.enabled.checked});
+  });
   function updatePoints(){zoneForm.elements.vertices.value=JSON.stringify(points);draw();}
   zoneForm?.elements.vertices.addEventListener('input',()=>{try{const value=JSON.parse(zoneForm.elements.vertices.value);if(Array.isArray(value)&&value.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=100)))points=value;draw();}catch(_){}});
   canvas.addEventListener('click',event=>{if(!zoneForm||camera?.desired!=='probe'||image.hidden||points.length>=20)return;const rect=canvas.getBoundingClientRect(),ratio=Math.min(rect.width/image.naturalWidth,rect.height/image.naturalHeight),w=image.naturalWidth*ratio,h=image.naturalHeight*ratio,x=(event.clientX-rect.left-(rect.width-w)/2)*100/w,y=(event.clientY-rect.top-(rect.height-h)/2)*100/h;if(x>=0&&x<=100&&y>=0&&y<=100){points.push([Math.round(x*100)/100,Math.round(y*100)/100]);updatePoints();}});
