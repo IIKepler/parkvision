@@ -126,6 +126,7 @@ def plazas(request):
 @login_required
 @require_GET
 def state(request):
+    latest = request.GET.get("latest") == "1"
     if request.GET.get("stream") == "1" and request.GET.get("with_frame") == "1":
         after = request.GET.get("after")
         previous = None
@@ -144,7 +145,7 @@ def state(request):
                 and fresh(camera.result_at, timezone.now())
                 and fresh(camera.received_at, timezone.now())
             )
-            preview = preview_payload(camera) if active and not analyzing else None
+            preview = preview_payload(camera) if active and (latest or not analyzing) else None
             marker = camera and (
                 camera.generation,
                 camera.revision,
@@ -160,17 +161,25 @@ def state(request):
             if marker == previous and now < heartbeat:
                 return None, delay
             previous, heartbeat = marker, now + (0.5 if active else 1)
-            result = state_data(camera, True, after, request=request)
+            result = state_data(camera, True, after, request=request, latest=latest)
             if result["frame"]:
                 after = result["frame"]["key"]
             return JsonResponse(result), delay
 
         return stream(request, sample)
     camera = camera_for(request.user).first()
-    return JsonResponse(state_data(camera, request.GET.get("with_frame") == "1", request.GET.get("after")))
+    return JsonResponse(
+        state_data(
+            camera,
+            request.GET.get("with_frame") == "1",
+            request.GET.get("after"),
+            request=request,
+            latest=latest,
+        )
+    )
 
 
-def state_data(camera, with_frame, after, *, request=None):
+def state_data(camera, with_frame, after, *, request=None, latest=False):
     data = payload(camera) if camera else None
     response = {"camera": data}
     if with_frame:
@@ -179,6 +188,13 @@ def state_data(camera, with_frame, after, *, request=None):
             snapshot = (
                 data if data["desired"] == "running" and data["observed"] else data.get("preview") or data
             )
+            preview = data.get("preview")
+            if latest:
+                snapshot = (
+                    preview
+                    if preview and (not data["image_fresh"] or preview["image_seq"] >= data["image_seq"])
+                    else data
+                )
             kind = "preview" if snapshot.get("is_preview") else "analysis"
             key = f"{kind}:{snapshot['generation']}/{snapshot['image_seq']}"
             if snapshot["image_fresh"] and after != key:
@@ -193,7 +209,11 @@ def state_data(camera, with_frame, after, *, request=None):
                         with path.open("rb") as stream:
                             jpeg = stream.read(MAX_JPEG + 1)
                         if 0 < len(jpeg) <= MAX_JPEG:
-                            ref = shared_frame(request, jpeg) if request and kind == "analysis" else None
+                            ref = (
+                                shared_frame(request, jpeg)
+                                if request and (latest or kind == "analysis")
+                                else None
+                            )
                             response["frame"] = (
                                 {"key": key, "ref": ref}
                                 if ref

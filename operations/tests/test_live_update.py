@@ -34,6 +34,10 @@ class LiveUpdateTests(TestCase):
             self.assertEqual(data["frame"]["key"], "analysis:0/4")
             self.assertEqual(data["camera"]["boxes"], boxes)
             self.assertEqual(base64.b64decode(data["frame"]["jpeg"]), b"synthetic")
+            latest = self.client.get(self.url, {"with_frame": "1", "latest": "1"}).json()
+            self.assertEqual(latest["frame"]["key"], "preview:0/7")
+            self.assertEqual(base64.b64decode(latest["frame"]["jpeg"]), b"newer-transport")
+            self.assertEqual(latest["camera"]["boxes"], boxes)
             self.assertIn("no-store", response["Cache-Control"])
             self.assertIsNone(
                 self.client.get(self.url, {"with_frame": "1", "after": "analysis:0/4"}).json()["frame"]

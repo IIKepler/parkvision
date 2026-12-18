@@ -116,3 +116,5 @@ T-013-32 · RF-013-26. Preparar runtime web y modelo privado, implementar despac
 T-013-33 · RF-013-27. Sobre T-013-32, acordar referencias de imagen, integrar los lectores y medir tráfico con Edge y PostgreSQL locales.
 
 T-013-34 · RF-013-28. Sobre T-013-33, migración y casilla Vertical por fuente, normalización y pruebas de zonas.
+
+T-013-35 · RF-013-29. Sobre T-013-33, separar video y observaciones, verificar recuperación y medir la cadencia local con dos y tres canales.

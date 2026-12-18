@@ -44,6 +44,32 @@ class StreamTests(TransactionTestCase):
         self.assertEqual(json.loads(data), {"camera": None, "frame": None})
         await chunks.aclose()
 
+    def test_latest_capture_advances_and_results_can_update_without_a_jpeg(self):
+        self.client.force_login(self.guard)
+        camera = MonitorCamera.objects.create(slot=2, active=True, revision=1)
+        url = self.channel + "&latest=1"
+        with tempfile.TemporaryDirectory() as directory, override_settings(LIVE_CACHE_ROOT=Path(directory)):
+            now = time.time()
+            publish_frame(camera, (1, now - 0.2, b"analyzed"), boxes=[])
+            publish_frame(camera, (2, now - 0.1, b"latest"))
+            response = self.client.get(url)
+            chunks = iter(response.streaming_content)
+            self.addCleanup(response.close)
+            status, headers, data = unpack(next(chunks))
+            size = int(headers["X-Observation-Bytes"])
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(data[:size])["captured"], now - 0.2)
+            self.assertEqual(data[size:], b"latest")
+            publish_frame(camera, (2, now - 0.1, b"latest"), boxes=[])
+            _, headers, data = unpack(next(chunks))
+            self.assertEqual(headers["X-Video-Unchanged"], "1")
+            self.assertEqual(json.loads(data)["captured"], now - 0.1)
+            publish_frame(camera, (3, now, b"newest"))
+            _, headers, data = unpack(next(chunks))
+            self.assertNotIn("X-Video-Unchanged", headers)
+            self.assertEqual(data[int(headers["X-Observation-Bytes"]) :], b"newest")
+            response.close()
+
     def test_binary_payload_metadata_and_stop(self):
         self.client.force_login(self.guard)
         camera = MonitorCamera.objects.create(slot=2, active=True, revision=1)

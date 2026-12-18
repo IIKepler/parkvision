@@ -164,3 +164,7 @@ La pestaña que analiza debe reutilizar el JPEG exacto en el mosaico y recibir s
 ## RF-013-28 · Vertical por cámara
 
 Permitir a administración marcar Vertical por fuente detenida. Girar a la derecha solo las tomas apaisadas antes de mostrar y analizar. Conservar los JPEG verticales y el modo original por defecto. Validar persistencia, permisos, geometría y protección de zonas ya calibradas.
+
+## RF-013-29 · Video independiente del análisis
+
+En Monitoreo se muestra la captura vigente más reciente aunque YOLO siga analizando. Conservar una captura pendiente por cámara, actualizar conteos con la observación vigente y dibujar cajas solo en su imagen. Mantener permisos, caducidad y reutilización de JPEG cuando coincida. Verificar dos y tres canales en local con inferencia más lenta que la captura.

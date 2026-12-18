@@ -10,12 +10,12 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
   const error = card.querySelector('[data-channel-error]');
   // Only viewers that decode the detection bundle request it. The base URL serves a JPEG.
   const frameUrl = new URL(card.dataset.frameUrl, document.baseURI);
-  frameUrl.searchParams.set('analysis', '1');
+  frameUrl.searchParams.set('latest', '1');
   let state = 'empty';
   let revision = card.dataset.revision;
   let editing = false;
   let changedElsewhere = false;
-  let timer, expiry, reader;
+  let timer, expiry, observationExpiry, reader;
   let closed = false;
   let lastCapture = 0;
 
@@ -27,14 +27,26 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
   }
   function hide() {
     clearTimeout(expiry);
+    clearTimeout(observationExpiry);
     canvas.hidden = true;
     empty.hidden = false;
     counts.textContent = 'Sin observación de detecciones';
     lastCapture = 0;
   }
-  function drawDetections(context, boxes) {
+  function showObservation(observation, sent) {
+    clearTimeout(observationExpiry);
+    const remaining = observation ? observation.remaining_ms - (performance.now() - sent) : 0;
+    if (remaining <= 0) {
+      counts.textContent = 'Sin observación de detecciones';
+      return false;
+    }
+    const boxes = observation.boxes;
     const people = boxes.filter(box => box.kind === 'person').length;
     counts.textContent = `Personas: ${people} · Vehículos: ${boxes.length - people}`;
+    observationExpiry = setTimeout(() => { counts.textContent = 'Sin observación de detecciones'; }, remaining);
+    return true;
+  }
+  function drawDetections(context, boxes) {
     context.lineWidth = Math.max(2, canvas.width / 450);
     const fontSize = Math.max(14, Math.round(canvas.width / 50));
     context.font = `bold ${fontSize}px sans-serif`;
@@ -71,8 +83,13 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
           const captured = Number(response.headers.get('X-Captured-At'));
           if (captured < lastCapture) continue;
           const payload = await response.blob();
-          const metadataSize = Number(response.headers.get('X-Detection-Bytes'));
-          const boxes = metadataSize ? JSON.parse(await payload.slice(0, metadataSize).text()) : null;
+          const metadataSize = Number(response.headers.get('X-Observation-Bytes'));
+          const observation = JSON.parse(await payload.slice(0, metadataSize).text());
+          if (editing || controller.signal.aborted) return;
+          if (response.headers.has('X-Video-Unchanged')) {
+            showObservation(observation, sent);
+            continue;
+          }
           const ref = response.headers.get('X-Mosaic-Frame');
           const jpeg = ref ? window.mosaicFrames.get(ref) : payload.slice(metadataSize, payload.size, 'image/jpeg');
           const picture = await createImageBitmap(jpeg);
@@ -85,9 +102,11 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
             canvas.parentElement.classList.toggle('is-portrait',picture.height > picture.width);
             const context = canvas.getContext('2d');
             context.drawImage(picture, 0, 0);
-            if (boxes) drawDetections(context, boxes);
-            else counts.textContent = 'Esperando análisis';
+            if (showObservation(observation, sent) && observation.captured === captured) {
+              drawDetections(context, observation.boxes);
+            }
             lastCapture = captured;
+            canvas.dataset.capturedAt = String(captured);
             canvas.hidden = false;
             empty.hidden = true;
             status.textContent = 'En vivo';
@@ -100,8 +119,7 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
       }
     } catch {
       if (!editing && !closed && !document.hidden) {
-        hide();
-        status.textContent = 'Sin conexión';
+        if (!lastCapture) status.textContent = 'Sin conexión';
       }
     } finally {
       reader = null;
@@ -157,6 +175,7 @@ for (const card of document.querySelectorAll('[data-monitor-channel]')) {
     closed = true;
     clearTimeout(timer);
     clearTimeout(expiry);
+    clearTimeout(observationExpiry);
     reader?.abort();
   });
 }

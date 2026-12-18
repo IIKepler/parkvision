@@ -62,7 +62,7 @@ def asset(request, name):
 
 
 def write(path, value):
-    temp = path.with_suffix(".tmp")
+    temp = path.with_name(path.name + ".tmp")
     temp.write_bytes(value)
     # Windows briefly denies replacement while the other process reads the old file.
     for attempt in range(6):

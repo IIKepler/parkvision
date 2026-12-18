@@ -11,9 +11,9 @@ from playwright.sync_api import sync_playwright
 
 from accounts.models import User
 from operations.live_state import payload
-from operations.live_worker import SharedInference
+from operations.live_worker import SharedInference, publish_preview
 from operations.models import Installation, LiveCamera, LiveSession, MonitorCamera
-from operations.monitor_channels import read_frame
+from operations.monitor_channels import publish_frame, read_frame
 
 
 @override_settings(
@@ -36,7 +36,13 @@ class BrowserDetectorTest(StaticLiveServerTestCase):
     def test_mosaic(self):
         self.check_engine(False, mosaic=True)
 
-    def check_engine(self, cpu, mosaic=False):
+    def test_latest_three_cameras(self):
+        self.check_engine(False, latest=3)
+
+    def test_latest_two_cameras(self):
+        self.check_engine(False, latest=2)
+
+    def check_engine(self, cpu, mosaic=False, latest=0):
         import traceback
 
         from django.core.signals import got_request_exception
@@ -55,7 +61,10 @@ class BrowserDetectorTest(StaticLiveServerTestCase):
             self.client.force_login(user)
             camera = LiveCamera.objects.create(name="Principal", desired="running", generation=1)
             LiveSession.objects.create(camera=camera, generation=1, created_by=user, zones=[])
-            others = [MonitorCamera.objects.create(slot=i, active=True, revision=1) for i in (2, 3)]
+            others = [
+                MonitorCamera.objects.create(slot=i, active=True, revision=1)
+                for i in range(2, (latest or 3) + 1)
+            ]
             jpeg = (settings.BASE_DIR / ".venv/Lib/site-packages/ultralytics/assets/bus.jpg").read_bytes()
             queue = SharedInference(None)
             from concurrent.futures import ThreadPoolExecutor
@@ -96,7 +105,11 @@ class BrowserDetectorTest(StaticLiveServerTestCase):
                     page.on("pageerror", lambda e: print("JS", str(e)[:240]))
                     page.on("console", lambda m: print(m.type, m.text[:240]) if m.type == "error" else None)
                     page.on("response", lambda r: print(r.status, r.url) if r.status >= 400 else None)
-                    page.goto(self.live_server_url + ("/monitoreo/vivo/" if mosaic else ""))
+                    page.goto(self.live_server_url + ("/monitoreo/vivo/" if mosaic or latest else ""))
+                    if latest:
+                        self.check_independent_video(page, db, queue, [camera, *others], jpeg)
+                        browser.close()
+                        return
                     if mosaic:
                         self.assertEqual(page.locator("input[name=vertical]").count(), 3)
                         page.evaluate("""() => {
@@ -197,3 +210,61 @@ class BrowserDetectorTest(StaticLiveServerTestCase):
             queue.stop()
             time.sleep(3.1)
             self.assertFalse(payload(camera)["observed"])
+
+    def check_independent_video(self, page, db, queue, cameras, jpeg):
+        page.evaluate("""() => {
+            window.painted = {};
+            const record = () => {
+                const elements = document.querySelectorAll('[data-live-image], [data-channel-image]');
+                elements.forEach((element, index) => {
+                    const key = element.dataset.frameKey || element.dataset.capturedAt;
+                    if (key && !element.hidden) (painted[index] ??= new Set()).add(key);
+                });
+            };
+            new MutationObserver(record).observe(document.querySelector('.live-camera-grid'), {
+                childList:true, attributes:true, subtree:true,
+                attributeFilter:['data-captured-at','data-frame-key','hidden']
+            });
+        }""")
+        start = time.monotonic()
+        seq = 0
+        paused_at = None
+        outcome = None
+        try:
+            while time.monotonic() - start < 60:
+                seq += 1
+                captured = time.time()
+                for slot, camera in enumerate(cameras, 1):
+                    marker = b"\xff\xfe\x00\x06" + (4 * seq + slot).to_bytes(4, "big")
+                    packet = (seq, captured, jpeg[:2] + marker + jpeg[2:])
+                    publisher = publish_preview if slot == 1 else publish_frame
+                    db.submit(publisher, camera, packet).result()
+                    if paused_at is None:
+                        queue.offer(slot, camera, packet)
+                if paused_at is None:
+                    db.submit(queue.tick, True).result()
+                    counters = page.locator("[data-live-counts], [data-channel-counts]").all_text_contents()
+                    if len(counters) == len(cameras) and all("Vehículos: 1" in value for value in counters):
+                        page.evaluate("window.painted = {}")
+                        paused_at = time.monotonic()
+                page.wait_for_timeout(95)
+                if paused_at is not None and time.monotonic() - paused_at >= 4:
+                    outcome = page.evaluate("Object.values(painted).map(values => values.size)")
+                    counters = page.locator("[data-live-counts], [data-channel-counts]").all_text_contents()
+                    self.assertTrue(all("Sin observación" in value for value in counters), counters)
+                    self.assertEqual(len(outcome), len(cameras), outcome)
+                    self.assertGreaterEqual(min(outcome), 16, outcome)
+                    print(
+                        "Independent video",
+                        len(cameras),
+                        "channels",
+                        outcome,
+                        "distinct frames in",
+                        round(time.monotonic() - paused_at, 2),
+                        "s",
+                        flush=True,
+                    )
+                    break
+            self.assertIsNotNone(outcome, "The real detector did not report results on every channel.")
+        finally:
+            queue.stop()

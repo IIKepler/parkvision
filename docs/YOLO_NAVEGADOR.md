@@ -48,6 +48,10 @@ En Monitoreo el motor conserva hasta 12 imágenes o 16 MiB en la memoria de la p
 
 Una imagen ausente provoca la reapertura de ese flujo con JPEG completos. Se dejan de pedir referencias durante 12 segundos. Otros espectadores siguen recibiendo imágenes completas. El ahorro depende de cuántos resultados se muestran en la pestaña que procesa. Inicio sin mosaico, vistas previas, descargas del modelo y espectadores adicionales siguen generando tráfico. Para medir el ahorro total se deben contar juntos el motor y el mosaico.
 
+El mosaico muestra la captura vigente más reciente mientras YOLO trabaja. El conteo se actualiza con la última observación y caduca por separado. Las cajas se limitan a la imagen exacta que las originó. Por eso pueden verse con menos frecuencia que los conteos cuando el video va más rápido que el modelo.
+
+El supervisor conserva como máximo un fotograma pendiente por cámara para analizar. La cadencia de captura determina parte del tráfico. Mostrar más imágenes por segundo puede aumentar la transferencia aunque la resolución y el ritmo de inferencia se mantengan.
+
 ## Verificación reproducible
 
 La prueba de navegador requiere Edge, Playwright, PostgreSQL temporal, las dependencias del proyecto y la imagen de ejemplo `bus.jpg` instalada con Ultralytics en el entorno virtual de Windows. Desde la raíz se ejecuta con `.\.venv\Scripts\python.exe manage.py test scripts.check_browser_inference operations.tests.test_browser_inference`. Se inyecta el mismo JPEG en tres canales y se observa la respuesta del panel. No equivale a medir el desempeño de tres teléfonos físicos ni la precisión sobre una maqueta.

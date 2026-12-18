@@ -215,3 +215,5 @@ RF-013-22/T-013-28 implementado. Siete pruebas focalizadas aprobadas con cuatro 
 RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tramos de 12 s, pausa en segundo plano y respaldo individual. Se conservan las rutas JPEG y JSON y el supervisor de inferencia. Validado en local. Pendiente publicación y ensayo en la nube.
 
 RF-013-27 y RF-013-28 implementados en local con reutilización de fotogramas y casilla Vertical. Falta medir transferencia y fluidez con celulares físicos. AWS quedó apagado. [Validación](../specs/013-operacion-vivo/validation.md).
+
+RF-013-29 / T-013-35 implementado localmente. El mosaico actualiza video y detecciones a ritmos independientes. Verificado con dos y tres canales simulados en Edge y PostgreSQL. Pendiente medir con teléfonos físicos. [Validación](../specs/013-operacion-vivo/validation.md).
