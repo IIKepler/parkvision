@@ -1,5 +1,6 @@
 from urllib.parse import urlencode
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -32,6 +33,7 @@ def dashboard(request):
     context = {
         "title": "Resumen general" if admin else "Mi puesto de supervisión",
         "nav": "dashboard",
+        "maqueta_map": settings.MAQUETA_MAP,
         "updated_at": timezone.now(),
         "recent_events": own_events[:5],
         "video_count": VideoSource.objects.filter(is_enabled=True).count(),

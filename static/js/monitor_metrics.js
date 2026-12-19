@@ -83,18 +83,21 @@
   }
   function render(data) {
     const live = data.live.camera;
+    const occupancy = data.live.occupancy || live;
     const liveDisplay = live && [live.name, live.status, live.total, live.free, live.occupied, live.unknown,
       live.coverage, live.occupancy];
-    const next = JSON.stringify([liveDisplay, data.live.channels, data.live.visible_vehicles, data.pending,
+    const occupancyDisplay = occupancy && [occupancy.total, occupancy.free, occupancy.occupied,
+      occupancy.unknown, occupancy.coverage, occupancy.occupancy];
+    const next = JSON.stringify([liveDisplay, occupancyDisplay, data.live.channels, data.live.visible_vehicles, data.pending,
       data.visits_open, data.cameras, data.administration]);
     if (next === signature) return;
     signature = next;
     const fragment = document.createDocumentFragment();
-    const hasZones = live && live.total > 0;
+    const hasZones = occupancy && occupancy.total > 0;
     const indicators = cards([
-      ['Libres', hasZones ? live.free : null, 'free'],
-      ['Ocupadas', hasZones ? live.occupied : null, 'occupied'],
-      ['Sin observación', hasZones ? live.unknown : null, 'unknown'],
+      ['Libres', hasZones ? occupancy.free : null, 'free'],
+      ['Ocupadas', hasZones ? occupancy.occupied : null, 'occupied'],
+      ['Sin observación', hasZones ? occupancy.unknown : null, 'unknown'],
       ['Alertas pendientes', data.pending_total, 'alerts'],
       ['Visitas en curso', data.visits_open, 'visits']
     ]);
@@ -107,7 +110,7 @@
     }
     fragment.append(indicators);
     const grid = node('div', undefined, 'dashboard-overview');
-    grid.append(distribution(live));
+    grid.append(distribution(occupancy));
     const cameras = panel('Cámaras');
     if (live) cameras.append(cameraCard(live));
     for (const channel of data.live.channels || []) {
@@ -164,6 +167,9 @@
     if (!current || stopped) return;
     const now = performance.now();
     const live = {...current.live};
+    if (live.occupancy && (disconnected || now >= occupancyUntil)) {
+      live.occupancy = {...live.occupancy, free:0, occupied:0, unknown:live.occupancy.total, coverage:0, occupancy:null};
+    }
     if (live.camera && (disconnected || now >= occupancyUntil)) {
       live.camera = {...live.camera, free:0, occupied:0, unknown:live.camera.total,
         coverage: live.camera.total ? 0 : null, occupancy:null};
@@ -188,7 +194,7 @@
       const data = await response.json();
       if (stopped) return;
       current = data;
-      occupancyUntil = sent + (data.live.camera?.observation_ms ?? Infinity);
+      occupancyUntil = sent + (data.live.occupancy?.observation_ms ?? data.live.camera?.observation_ms ?? Infinity);
       vehiclesUntil = sent + (data.live.vehicles_ms ?? Infinity);
       updateLive();
       root.dataset.stale = 'false';

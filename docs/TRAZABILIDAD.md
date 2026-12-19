@@ -320,3 +320,5 @@ RF-013-28 / T-013-34 · Casilla Vertical. Migración `0021_camera_vertical`, cap
 RF-013-29 / T-013-35 · Video independiente de YOLO en Monitoreo. Selección y observación en `operations/live_views.py` y `operations/monitor_channels.py`. Presentación en `static/js/live_monitor.js` y `static/js/monitor_channels.js`. [Pruebas](../specs/013-operacion-vivo/validation.md).
 
 RF-013-30 / T-013-36 · Estado de cámaras y caducidad en Inicio. `operations/live_state.py`, `operations/monitor_channels.py` y `static/js/monitor_metrics.js`. Las pruebas de roles y transiciones están en [la validación de operación en vivo](../specs/013-operacion-vivo/validation.md).
+
+RF-013-31 / T-013-37 · Plano numerado de la maqueta. Geometría y asociación por código en `operations/maqueta_map.py`, vista en `templates/operations/maqueta_map.svg.html`, estados en `operations/live_map.py` y pruebas en `operations/tests/test_live_map.py` y `scripts/check_maqueta_ui.py`. [Validación](../specs/013-operacion-vivo/validation.md).

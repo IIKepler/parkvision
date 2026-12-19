@@ -4,3 +4,6 @@
 .map-slot[role=button]{touch-action:none;cursor:grab}.map-slot[role=button]:active{cursor:grabbing}.map-editor-help{font-size:14px;color:var(--muted);margin-top:10px}.map-edit-fields label{display:flex;flex-direction:column;gap:6px}
 .map-toolbar,[data-map-form] .button-row{display:flex;gap:12px;flex-wrap:wrap}.map-toolbar{margin-block:12px}[data-map-form]{display:grid;gap:16px;max-width:760px;margin-block:16px}[data-map-form] label{display:flex;flex-direction:column;gap:6px}[data-map-form] input,[data-map-form] select{width:100%;min-height:44px;padding:10px 12px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px}[data-map-editor] summary{font-size:16px;padding-block:10px}[data-map-editor-status]:empty{display:none}
 .map-vertex{touch-action:none;cursor:crosshair;outline:none}.map-vertex:focus circle:last-child{stroke:#ffce62;stroke-width:4px}
+
+.live-map-maqueta .parking-map{width:min(100%,500px);min-width:0;margin-inline:auto}
+.live-map-maqueta.map-expanded .parking-map{width:min(100%,680px)}

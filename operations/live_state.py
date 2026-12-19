@@ -233,6 +233,7 @@ def visible_vehicles(observations):
 
 
 def overview(user):
+    from .maqueta_map import maqueta_slots
     from .models import MonitorCamera
     from .monitor_channels import read_frame
     from .monitor_metrics import counts
@@ -255,6 +256,12 @@ def overview(user):
             **counts(list(data["states"].values())),
         )
         observations.append((data["boxes"], data["remaining_ms"]))
+    if settings.MAQUETA_MAP:
+        slots = maqueta_slots(data["zones"], data["states"]) if camera else maqueta_slots([], {})
+        result["occupancy"] = dict(
+            **counts([slot["state"] for slot in slots]),
+            observation_ms=data["remaining_ms"] if camera and data["observed"] else 0,
+        )
     for channel in MonitorCamera.objects.order_by("slot"):
         observation = read_frame(channel, True, observation=True) if channel.active else None
         if observation is not None:

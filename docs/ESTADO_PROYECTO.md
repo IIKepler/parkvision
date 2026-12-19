@@ -219,3 +219,5 @@ RF-013-27 y RF-013-28 implementados en local con reutilización de fotogramas y 
 RF-013-29 / T-013-35 implementado localmente. El mosaico actualiza video y detecciones a ritmos independientes. Verificado con dos y tres canales simulados en Edge y PostgreSQL. Pendiente medir con teléfonos físicos. [Validación](../specs/013-operacion-vivo/validation.md).
 
 RF-013-30 / T-013-36 implementado y verificado en local. Inicio muestra todas las cámaras configuradas y descarta métricas vencidas. Falta comprobar el recorrido con los dos teléfonos y la maqueta. Reportes se retoma después de validar Inicio.
+
+RF-013-31 / T-013-37 activado localmente. El mapa reproduce la maqueta impresa con los códigos A01–A07 y B01–B05. La observación física queda pendiente de calibrar las plazas y probar la señal.

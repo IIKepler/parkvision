@@ -3,6 +3,7 @@
 import json
 import math
 
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models import Q
@@ -13,6 +14,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from .live_state import payload
 from .live_views import camera_for
+from .maqueta_map import maqueta_slots
 from .models import AuditEvent, Installation, LiveMapPlacement, LiveParkingZone
 
 
@@ -136,9 +138,12 @@ def validate_vertices(vertices):
 def state(request):
     camera = camera_for(request.user).first()
     data = payload(camera) if camera else dict(zones=[], states={}, observed=False, remaining_ms=0)
-    slots = placements(camera, data["zones"])
-    for slot in slots:
-        slot["state"] = data["states"].get(str(slot["id"]), "unknown")
+    if settings.MAQUETA_MAP and request.GET.get("layout") != "editable":
+        slots = maqueta_slots(data["zones"], data["states"])
+    else:
+        slots = placements(camera, data["zones"])
+        for slot in slots:
+            slot["state"] = data["states"].get(str(slot["id"]), "unknown")
     remaining = (
         max(0, int((3 - (timezone.now() - camera.result_at).total_seconds()) * 1000))
         if camera and camera.result_at

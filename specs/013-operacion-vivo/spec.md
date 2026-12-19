@@ -172,3 +172,7 @@ En Monitoreo se muestra la captura vigente más reciente aunque YOLO siga analiz
 ## RF-013-30 · Vigencia y estado de las cámaras en Inicio
 
 Inicio muestra todas las cámaras configuradas y distingue señal, análisis y desconexión. Las métricas en vivo caducan incluso cuando la consulta queda pendiente. La pérdida de señal conserva las plazas sin observación y muestra el contador de vehículos vacío. Mantener los permisos actuales y verificar recuperación sin recargar.
+
+## RF-013-31 · Plano de la maqueta
+
+Con el plano de maqueta activado, Inicio y Plazas reproducen los dos lados, la circulación, la entrada y la salida del plano impreso. Se muestran exactamente A01–A07 y B01–B05. Las observaciones se asocian por nombre único de plaza calibrada y caducan como en el plano anterior. El plano conserva la edición y los datos de la distribución general.

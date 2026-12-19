@@ -169,3 +169,7 @@ Edge con WebGPU y YOLO26s ONNX detectó el bus de la imagen de prueba en todos l
 ## RF-013-30 · Inicio con varias cámaras y pérdida de conexión
 
 Pasaron 60 pruebas en PostgreSQL temporal para canales, métricas, mapa y visitas. Edge comprobó ambos roles en cuatro tamaños y dos temas. Con datos sintéticos se comprobó que ocupación y vehículos caducan mientras la pestaña sigue abierta, que una respuesta HTTP 503 limpia las observaciones y que el panel vuelve a mostrarlas sin recargar al recuperar la consulta. AWS y los teléfonos físicos quedaron fuera de esta comprobación.
+
+## RF-013-31 · Maqueta numerada
+
+Pasaron 50 pruebas locales de PostgreSQL y Edge. Se verificaron los 12 códigos, cinco plazas del lado B, siete del lado A, tipos especiales, conteos sin cámara y asociación con observaciones de zonas de código único. Los códigos duplicados y datos vencidos se mostraron sin observación. Edge verificó ambos roles, el plano en Inicio y Plazas y el regreso al editor anterior. En la instalación local se confirmaron 12 plazas sin observación. La prueba no utilizó celulares ni AWS.

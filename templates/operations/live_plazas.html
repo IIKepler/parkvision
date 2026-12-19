@@ -2,6 +2,12 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/live_map.css' %}">{% endblock %}
 {% block content %}
 <header class="page-heading"><h1>Plazas</h1></header>
+{% if maqueta_map %}
+<p><a class="secondary" href="?layout=editable">Abrir editor de plazas</a></p>
+{% include 'operations/live_map.html' %}
+{% else %}
+{% if maqueta_available %}<p><a class="secondary" href="{% url 'live_plazas' %}">Volver al plano de la maqueta</a></p>{% endif %}
 {% include 'operations/live_map.html' with map_editable=True %}
+{% endif %}
 {% endblock %}
 {% block extra_js %}<script src="{% static 'js/live_map.js' %}" defer></script>{% endblock %}

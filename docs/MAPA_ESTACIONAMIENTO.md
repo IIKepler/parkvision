@@ -36,6 +36,12 @@ Ampliar plano aumenta la vista disponible; en móvil permite desplazamiento hori
 
 Cámaras y Zonas se retiraron del menú lateral; sus funciones de cámara/plazas vivas están en Monitoreo. Los enlaces históricos siguen disponibles. Sin fuentes MP4, /zonas/ y /zonas/nueva/ llevan a la configuración viva; editar una zona histórica conserva su ruta. No se borran contornos ni evidencias.
 
+## Plano de la maqueta de 12 plazas
+
+La opción local `PARKVISION_MAQUETA_MAP=true` muestra en Inicio y Plazas el plano impreso. A01–A07 están a la izquierda y B01–B05 a la derecha. A01 es de visita y A07 y B01 son accesibles. En Plazas, **Abrir editor de plazas** conserva el acceso a la distribución editable anterior.
+
+El plano muestra la ocupación de una plaza cuando existe una única zona de cámara con el mismo código y una observación vigente. Por ejemplo, el código A03 en el plano usa el estado de la zona calibrada A03. Las plazas pendientes de calibración, con códigos ambiguos o sin señal quedan **Sin observación**. Activar la vista conserva los contornos, nombres y registros ya guardados. Desactivar la opción y reiniciar el servidor recupera la vista general en Inicio.
+
 ## Alcance y límites
 
 Es un esquema local determinista, inspirado en la referencia del usuario, no un levantamiento físico ni una imagen satelital. Las posiciones sugeridas y el pasillo son ilustrativos; administración debe ajustarlos. La perspectiva de una sola imagen no reconstruye medidas reales. No se estiman distancias, áreas de cobertura de cámaras ni vehículos bajo zonas ocultas. No hay calibración automática ni detección nueva de líneas de plazas.

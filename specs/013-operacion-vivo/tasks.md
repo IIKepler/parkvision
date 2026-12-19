@@ -120,3 +120,5 @@ T-013-34 · RF-013-28. Sobre T-013-33, migración y casilla Vertical por fuente,
 T-013-35 · RF-013-29. Sobre T-013-33, separar video y observaciones, verificar recuperación y medir la cadencia local con dos y tres canales.
 
 T-013-36 · RF-013-30. Corregir vigencia y cobertura de cámaras en Inicio. Verificar ambos roles con PostgreSQL y las transiciones de red en Edge.
+
+T-013-37 · RF-013-31. Implementar la vista de maqueta, comprobar los códigos y estados en PostgreSQL y verificar el plano en Edge antes de activarlo en local.

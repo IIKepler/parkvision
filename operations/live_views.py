@@ -4,6 +4,7 @@ import time
 from datetime import datetime
 from datetime import timezone as utc
 
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -119,6 +120,8 @@ def plazas(request):
         dict(
             title="Plazas",
             nav="plazas",
+            maqueta_available=settings.MAQUETA_MAP,
+            maqueta_map=settings.MAQUETA_MAP and request.GET.get("layout") != "editable",
         ),
     )
 

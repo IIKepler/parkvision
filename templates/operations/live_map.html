@@ -1,5 +1,5 @@
-<section class="live-map-panel" data-live-map data-url="{% url 'live_map_state' %}" data-save-url="{% url 'live_map_save' %}" aria-labelledby="live-map-title">
-<header><h2 id="live-map-title">Mapa del estacionamiento</h2><small>Plano esquemático</small></header>
+<section class="live-map-panel{% if maqueta_map %} live-map-maqueta{% endif %}" data-live-map{% if maqueta_map %} data-maqueta-map{% endif %} data-url="{% url 'live_map_state' %}{% if map_editable %}?layout=editable{% endif %}" data-save-url="{% url 'live_map_save' %}" aria-labelledby="live-map-title">
+<header><h2 id="live-map-title">Mapa del estacionamiento</h2><small>{% if maqueta_map %}Maqueta{% else %}Plano esquemático{% endif %}</small></header>
 <div class="map-legend" aria-label="Estado de plazas"><span class="map-free">Libre <b data-map-free>0</b></span><span class="map-occupied">Ocupada <b data-map-occupied>0</b></span><span class="map-unknown">Sin observación <b data-map-unknown>0</b></span></div>
 <div class="map-toolbar"><button type="button" class="secondary" data-map-expand aria-pressed="false">Ampliar plano</button>
 {% if map_editable and user.is_administrator %}
@@ -9,12 +9,16 @@
 <p class="map-editor-help">Selecciona una plaza. Arrastra sus vértices para ajustar la forma o el interior para moverla.</p>
 {% endif %}
 <div class="map-viewport" tabindex="0" role="region" aria-label="Vista desplazable del plano">
+{% if maqueta_map %}
+{% include 'operations/maqueta_map.svg.html' %}
+{% else %}
 <svg class="parking-map" data-map-svg viewBox="0 0 1000 600" role="group" aria-label="Plano de plazas configuradas">
 <defs><pattern id="parking-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs>
 <rect x="0" y="0" width="1000" height="600" rx="12" fill="#29343f"/><rect width="1000" height="600" fill="url(#parking-grid)"/>
 <path d="M35 300H965" stroke="#97a7b6" stroke-dasharray="18 18" opacity=".5"/>
 <text x="500" y="325" text-anchor="middle" fill="#b1bdc8" font-size="12" letter-spacing="4">CIRCULACIÓN</text>
 <g data-map-slots></g></svg>
+{% endif %}
 </div>
 <p data-map-status role="status">Cargando plano…</p>
 <div class="map-kind-legend"><span>Amarillo: visitas</span><span>Azul: accesibles</span></div>

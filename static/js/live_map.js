@@ -3,6 +3,7 @@
   const root = document.querySelector("[data-live-map]"); if (!root) return;
   const group = root.querySelector("[data-map-slots]"), status = root.querySelector("[data-map-status]");
   const form = root.querySelector("[data-map-form]"), colors = {free: "#49c59b", occupied: "#ed7788", unknown: "#b0bac7"};
+  const maqueta = root.hasAttribute("data-maqueta-map");
   const editorStatus = root.querySelector('[data-map-editor-status]');
   const labels = {free: "Libre", occupied: "Ocupada", unknown: "Sin observación"};
   let slots = [], until = 0, selected = null, dirty = false, signature = "", saving = false, drag = null, currentLoad = null, draftVertices = [];
@@ -92,6 +93,37 @@
       });
     });
   }
+  function drawMaquetaSlot(slot) {
+    const kind = slot.accessible ? "ACCESIBLE" : slot.visitor ? "VISITA" : "";
+    const accent = slot.accessible ? "#bce5e8" : slot.visitor ? "#ffdb79" : "#eff5f3";
+    const base = slot.accessible ? "#37555d" : slot.visitor ? "#514d3c" : "#455159";
+    const name = `${slot.name}: ${labels[slot.state]}${kind ? ', ' + kind.toLowerCase() : ''}`;
+    const g = svg("g", {class:"map-slot", tabindex:"0", role:"img", "aria-label":name,
+      transform:`translate(${slot.x} ${slot.y})`}, group);
+    svg("title", {}, g, name);
+    const bounds = {width:slot.width, height:slot.height};
+    svg("rect", {...bounds, fill:base}, g);
+    svg("rect", {...bounds, class:"map-space", fill:colors[slot.state], "fill-opacity":slot.state === "unknown" ? 0 : .24,
+      stroke:slot.state === "unknown" ? accent : colors[slot.state], "stroke-width":.62}, g);
+    const center = slot.width / 2;
+    svg("text", {x:center, y:13, fill:accent, "text-anchor":"middle", "font-size":7.5, "font-weight":700}, g, slot.name);
+    if (kind) svg("text", {x:center, y:21, fill:accent, "text-anchor":"middle", "font-size":4, "font-weight":700}, g, kind);
+    if (slot.state !== "unknown") {
+      svg("text", {x:center, y:35, fill:colors[slot.state], "text-anchor":"middle", "font-size":5.5, "font-weight":700},
+        g, labels[slot.state].toUpperCase());
+    } else if (slot.accessible) {
+      const icon = svg("g", {transform:`translate(${center} 35)`, fill:"none", stroke:accent,
+        "stroke-width":.85, "stroke-linecap":"round"}, g);
+      svg("circle", {cx:-1, cy:1, r:3.6}, icon);
+      svg("circle", {cy:-6, r:1.25, fill:accent, stroke:"none"}, icon);
+      svg("path", {d:"M0 -3.8l.8 4H4l2 3.5"}, icon);
+    } else if (slot.visitor) {
+      for (let i=0; i<7; i++) {
+        const x=8+11*i, y=slot.height-6;
+        svg("path", {d:`M${x} ${y}l5 -5`, stroke:accent, "stroke-width":.7}, g);
+      }
+    }
+  }
   function draw() {
     const fresh = performance.now() < until;
     const shown = selected?.id === null ? [...slots, selected] : slots;
@@ -100,6 +132,10 @@
     group.replaceChildren(); const counts = {free: 0, occupied: 0, unknown: 0};
     for (const original of view) {
       if (original.id !== null) counts[original.state]++;
+      if (maqueta) {
+        drawMaquetaSlot(original);
+        continue;
+      }
       const slot = selected && sameId(selected.id, original.id) ? {...original, ...draft()} : original;
       if (![slot.x, slot.y, slot.width, slot.height, slot.angle].every(Number.isFinite)) continue;
       const x = slot.x * 10, y = slot.y * 6, w = slot.width * 10, h = slot.height * 10;

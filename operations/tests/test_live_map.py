@@ -88,6 +88,29 @@ class LiveMapTests(TestCase):
         self.assertTrue(all(s["state"] == "unknown" for s in data["slots"]))
         self.assertFalse(data["observed"])
 
+    @override_settings(MAQUETA_MAP=True)
+    def test_maqueta_matches_unique_names_and_preserves_editable_layout(self):
+        url = reverse("live_map_state")
+        names = [f"A{i:02d}" for i in range(1, 8)] + [f"B{i:02d}" for i in range(1, 6)]
+        slots = self.client.get(url).json()["slots"]
+        self.assertEqual([slot["name"] for slot in slots], names)
+        self.assertEqual([slot["state"] for slot in slots[:3]], ["free", "occupied", "unknown"])
+        self.assertTrue(all(slot["state"] == "unknown" for slot in slots[3:]))
+        self.assertEqual([slot["name"] for slot in slots if slot["visitor"]], ["A01"])
+        self.assertEqual([slot["name"] for slot in slots if slot["accessible"]], ["A07", "B01"])
+        self.assertEqual(
+            self.client.get(reverse("monitor_metrics")).json()["live"]["occupancy"]["unknown"], 10
+        )
+        self.assertEqual(len(self.client.get(url, {"layout": "editable"}).json()["slots"]), 3)
+        self.assertFalse(LiveMapPlacement.objects.exists())
+        self.session.zones = [*self.session.zones, dict(self.session.zones[0], id=99)]
+        self.session.save(update_fields=["zones"])
+        self.assertEqual(self.client.get(url).json()["slots"][0]["state"], "unknown")
+        self.camera.result_at = timezone.now() - timedelta(seconds=4)
+        self.camera.save()
+        self.client.force_login(self.guard)
+        self.assertTrue(all(slot["state"] == "unknown" for slot in self.client.get(url).json()["slots"]))
+
     def test_adjustment_keeps_active_geometry_session_and_stay(self):
         now = timezone.now()
         stay = LiveStay.objects.create(

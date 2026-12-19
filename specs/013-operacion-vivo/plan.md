@@ -72,3 +72,5 @@ RF-013-28. Guardar una casilla Vertical por fuente y aplicarla en el proceso de 
 RF-013-29. Seleccionar la captura más reciente en los lectores del mosaico. Enviar los resultados como metadatos independientes y conservar el contrato anterior para otros lectores.
 
 RF-013-30. Añadir estado y vigencia desde el resumen existente, sin abrir video desde la consulta de métricas. Caducar ocupación y vehículos por separado en el navegador.
+
+RF-013-31. Activar la vista de maqueta mediante configuración local. Servir las doce plazas con geometría del plano impreso y reutilizar los estados vigentes de las zonas con el mismo código. Conservar la distribución editable.
