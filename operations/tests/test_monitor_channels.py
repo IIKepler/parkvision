@@ -136,6 +136,28 @@ class MonitorChannelTests(TestCase):
             self.client.force_login(self.guard)
             self.assertNotIn("visible_vehicles", self.client.get(reverse("monitor_metrics")).json()["live"])
 
+    def test_dashboard_lists_channels_without_exposing_endpoints(self):
+        second = MonitorCamera.objects.create(slot=2, active=True, endpoint="http://10.0.0.2:8080/video")
+        MonitorCamera.objects.create(slot=3, active=False, endpoint="http://10.0.0.3:8080/video")
+        with tempfile.TemporaryDirectory() as tmp, override_settings(LIVE_CACHE_ROOT=Path(tmp)):
+            publish_frame(second, (1, time.time(), b"frame"))
+            self.client.force_login(self.guard)
+            live = self.client.get(reverse("monitor_metrics")).json()["live"]
+            self.assertIsNone(live["camera"])
+            self.assertEqual(
+                live["channels"],
+                [
+                    {"slot": 2, "name": "Cámara 2", "status": "En vivo · sin análisis reciente"},
+                    {"slot": 3, "name": "Cámara 3", "status": "Desconectada"},
+                ],
+            )
+            self.assertNotIn("visible_vehicles", live)
+            publish_frame(second, (1, time.time(), b"frame"), [])
+            self.assertEqual(
+                self.client.get(reverse("monitor_metrics")).json()["live"]["channels"][0]["status"],
+                "En vivo · con análisis",
+            )
+
     def test_validation_permissions_and_conflicts(self):
         self.assertEqual(self.control(2, endpoint="https://example.org/video").status_code, 400)
         self.assertEqual(self.control(5, endpoint="10.0.0.5").status_code, 404)

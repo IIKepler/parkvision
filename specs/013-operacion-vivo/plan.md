@@ -70,3 +70,5 @@ RF-013-27. Compartir en memoria de la pestaña el JPEG del motor con los dos lec
 RF-013-28. Guardar una casilla Vertical por fuente y aplicarla en el proceso de captura antes de publicar. Bloquear cambios con zonas activas para evitar alterar su calibración.
 
 RF-013-29. Seleccionar la captura más reciente en los lectores del mosaico. Enviar los resultados como metadatos independientes y conservar el contrato anterior para otros lectores.
+
+RF-013-30. Añadir estado y vigencia desde el resumen existente, sin abrir video desde la consulta de métricas. Caducar ocupación y vehículos por separado en el navegador.

@@ -73,7 +73,10 @@ def main():
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         base = f"http://127.0.0.1:{port}"
-        env = dict(os.environ, POSTGRES_DB=connection.settings_dict["NAME"], PARKVISION_LOCAL_HTTP="true")
+        # Serve the source assets under test even when a prior collectstatic exists.
+        env = dict(
+            os.environ, POSTGRES_DB=connection.settings_dict["NAME"], PARKVISION_LOCAL_HTTP="true", DJANGO_DEBUG="true"
+        )
         with (output / "server.log").open("w", encoding="utf8") as log:
             server = subprocess.Popen(
                 [
@@ -113,9 +116,14 @@ def main():
                     page.get_by_role("button", name="Ingresar al panel").click()
                     data = copy.deepcopy(snapshots[role])
                     data["visits_open"] = 3
+                    data["live"]["camera"]["observation_ms"] = None
+                    data["live"]["channels"] = [
+                        {"slot": 2, "name": "Cámara 2", "status": "En vivo · sin análisis reciente"},
+                    ]
                     prefix = []
                     if role == "admin":
                         data["live"]["visible_vehicles"] = 3
+                        data["live"]["vehicles_ms"] = None
                         prefix = ["3"]
 
                     def metrics(route):
@@ -124,6 +132,7 @@ def main():
                     page.route("**/monitoreo/metricas/", metrics)
                     page.goto(base + "/")
                     expect(page.locator(".occupancy-center strong")).to_have_text("50%")
+                    expect(page.get_by_role("heading", name="Cámara 2", exact=True)).to_be_visible()
                     expect(page.locator(".dashboard-kpis").first.locator("strong")).to_have_text(
                         prefix + ["1", "1", "1", "0", "3"]
                     )
@@ -149,6 +158,29 @@ def main():
                             page.screenshot(path=output / (name + ".png"), full_page=True)
                             report["screens"].append(name)
                     current = data["live"]["camera"]
+                    current["observation_ms"] = 600
+                    if role == "admin":
+                        data["live"]["vehicles_ms"] = 600
+                    expect(page.locator(".occupancy-center strong")).to_have_text("—", timeout=4000)
+                    if role == "admin":
+                        expect(page.locator(".vehicles strong")).to_have_text("—")
+                    current["observation_ms"] = None
+                    if role == "admin":
+                        data["live"]["vehicles_ms"] = None
+                    expect(page.locator(".occupancy-center strong")).to_have_text("50%", timeout=4000)
+                    page.unroute("**/monitoreo/metricas/", metrics)
+
+                    def failure(route):
+                        route.fulfill(status=503, body="")
+
+                    page.route("**/monitoreo/metricas/", failure)
+                    expect(page.locator("[data-metrics-status]")).to_contain_text("Sin conexión")
+                    expect(page.locator(".occupancy-center strong")).to_have_text("—")
+                    if role == "admin":
+                        expect(page.locator(".vehicles strong")).to_have_text("—")
+                    page.unroute("**/monitoreo/metricas/", failure)
+                    page.route("**/monitoreo/metricas/", metrics)
+                    expect(page.locator(".occupancy-center strong")).to_have_text("50%", timeout=4000)
                     current.update(free=0, occupied=0, unknown=3, occupancy=None, coverage=0)
                     page.reload()
                     expect(page.locator(".occupancy-center strong")).to_have_text("—")
@@ -156,6 +188,7 @@ def main():
                         prefix + ["0", "0", "3", "0", "3"]
                     )
                     data["live"]["camera"] = None
+                    data["live"]["channels"] = []
                     page.reload()
                     expect(page.get_by_text("Sin cámaras configuradas", exact=True)).to_be_visible()
                     expect(page.locator(".dashboard-kpis").first.locator("strong")).to_have_text(

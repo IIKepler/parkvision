@@ -165,3 +165,7 @@ Las pruebas de orientación comprueban dimensiones y sentido de giro, conservaci
 ## RF-013-29 · Video con dos y tres canales
 
 Edge con WebGPU y YOLO26s ONNX detectó el bus de la imagen de prueba en todos los canales. Luego se pausó la publicación de resultados durante 4,11 s con las capturas activas. Con dos canales se mostraron 23 y 37 imágenes diferentes. Con tres canales se mostraron 23, 36 y 36. Se verificó que los conteos vencidos desaparecieran mientras seguía el video. Las pruebas de protocolo validan que el resultado pueda llegar sin reenviar el JPEG actual. Son mediciones de fuentes simuladas en este PC, sin medición de RAM ni de FPS de celulares físicos.
+
+## RF-013-30 · Inicio con varias cámaras y pérdida de conexión
+
+Pasaron 60 pruebas en PostgreSQL temporal para canales, métricas, mapa y visitas. Edge comprobó ambos roles en cuatro tamaños y dos temas. Con datos sintéticos se comprobó que ocupación y vehículos caducan mientras la pestaña sigue abierta, que una respuesta HTTP 503 limpia las observaciones y que el panel vuelve a mostrarlas sin recargar al recuperar la consulta. AWS y los teléfonos físicos quedaron fuera de esta comprobación.

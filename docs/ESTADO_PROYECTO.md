@@ -217,3 +217,5 @@ RF-013-24 / T-013-30 · 15-12-2026. Mosaico con HTTP privado por cámara en tram
 RF-013-27 y RF-013-28 implementados en local con reutilización de fotogramas y casilla Vertical. Falta medir transferencia y fluidez con celulares físicos. AWS quedó apagado. [Validación](../specs/013-operacion-vivo/validation.md).
 
 RF-013-29 / T-013-35 implementado localmente. El mosaico actualiza video y detecciones a ritmos independientes. Verificado con dos y tres canales simulados en Edge y PostgreSQL. Pendiente medir con teléfonos físicos. [Validación](../specs/013-operacion-vivo/validation.md).
+
+RF-013-30 / T-013-36 implementado y verificado en local. Inicio muestra todas las cámaras configuradas y descarta métricas vencidas. Falta comprobar el recorrido con los dos teléfonos y la maqueta. Reportes se retoma después de validar Inicio.

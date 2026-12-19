@@ -222,31 +222,27 @@ def observe(session, boxes, now):
     check_expiries(session, now)
 
 
-def visible_vehicles(primary_boxes):
+def visible_vehicles(observations):
     """Each view covers the whole site. Never add counts across angles."""
-    from .models import MonitorCamera
-    from .monitor_channels import read_frame
-
-    def observations():
-        yield primary_boxes
-        for channel in MonitorCamera.objects.filter(active=True, slot__in=MonitorCamera.SLOTS):
-            yield read_frame(channel, True, metadata_only=True)
-
     counts = []
-    for boxes in observations():
+    for boxes, remaining in observations:
         if isinstance(boxes, list) and all(isinstance(b, dict) and "kind" in b for b in boxes):
-            counts.append(sum(b["kind"] in ("car", "truck", "bus", "motorcycle") for b in boxes))
-    return max(counts, default=None)
+            count = sum(b["kind"] in ("car", "truck", "bus", "motorcycle") for b in boxes)
+            counts.append((count, remaining))
+    return max(counts, default=(None, 0))
 
 
 def overview(user):
+    from .models import MonitorCamera
+    from .monitor_channels import read_frame
     from .monitor_metrics import counts
 
     camera = LiveCamera.objects.filter(is_enabled=True).first()
     alerts = LiveExpiry.objects.filter(acknowledged_at=None)
     if not user.is_administrator:
         alerts = alerts.filter(stay__session__camera__is_enabled=True, stay__zone__is_enabled=True)
-    result = {"camera": None, "pending": alerts.count()}
+    result = {"camera": None, "channels": [], "pending": alerts.count()}
+    observations = []
     if camera:
         data = payload(camera)
         result["camera"] = dict(
@@ -255,8 +251,22 @@ def overview(user):
             origin="live",
             status=data["status"],
             received_at=data["received_at"],
+            observation_ms=data["remaining_ms"] if data["observed"] else 0,
             **counts(list(data["states"].values())),
         )
+        observations.append((data["boxes"], data["remaining_ms"]))
+    for channel in MonitorCamera.objects.order_by("slot"):
+        observation = read_frame(channel, True, observation=True) if channel.active else None
+        if observation is not None:
+            status = "En vivo · con análisis"
+            observations.append((observation["boxes"], observation["remaining_ms"]))
+        elif not channel.active:
+            status = "Desconectada"
+        elif read_frame(channel, False, signal=True):
+            status = "En vivo · sin análisis reciente"
+        else:
+            status = "Sin señal"
+        result["channels"].append(dict(slot=channel.slot, name=f"Cámara {channel.slot}", status=status))
     if user.is_administrator:
-        result["visible_vehicles"] = visible_vehicles(data["boxes"] if camera else None)
+        result["visible_vehicles"], result["vehicles_ms"] = visible_vehicles(observations)
     return result

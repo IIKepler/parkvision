@@ -318,3 +318,5 @@ RF-013-27 / T-013-33 · Reutilización de JPEG en el mosaico. `operations/browse
 RF-013-28 / T-013-34 · Casilla Vertical. Migración `0021_camera_vertical`, captura en `operations/live_transport.py` y formulario de Monitoreo. [Pruebas](../specs/013-operacion-vivo/validation.md).
 
 RF-013-29 / T-013-35 · Video independiente de YOLO en Monitoreo. Selección y observación en `operations/live_views.py` y `operations/monitor_channels.py`. Presentación en `static/js/live_monitor.js` y `static/js/monitor_channels.js`. [Pruebas](../specs/013-operacion-vivo/validation.md).
+
+RF-013-30 / T-013-36 · Estado de cámaras y caducidad en Inicio. `operations/live_state.py`, `operations/monitor_channels.py` y `static/js/monitor_metrics.js`. Las pruebas de roles y transiciones están en [la validación de operación en vivo](../specs/013-operacion-vivo/validation.md).

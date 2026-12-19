@@ -168,3 +168,7 @@ Permitir a administración marcar Vertical por fuente detenida. Girar a la derec
 ## RF-013-29 · Video independiente del análisis
 
 En Monitoreo se muestra la captura vigente más reciente aunque YOLO siga analizando. Conservar una captura pendiente por cámara, actualizar conteos con la observación vigente y dibujar cajas solo en su imagen. Mantener permisos, caducidad y reutilización de JPEG cuando coincida. Verificar dos y tres canales en local con inferencia más lenta que la captura.
+
+## RF-013-30 · Vigencia y estado de las cámaras en Inicio
+
+Inicio muestra todas las cámaras configuradas y distingue señal, análisis y desconexión. Las métricas en vivo caducan incluso cuando la consulta queda pendiente. La pérdida de señal conserva las plazas sin observación y muestra el contador de vehículos vacío. Mantener los permisos actuales y verificar recuperación sin recargar.

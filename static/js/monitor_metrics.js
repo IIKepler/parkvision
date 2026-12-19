@@ -4,6 +4,7 @@
   const content = root.querySelector('[data-metrics-content]');
   const status = root.querySelector('[data-metrics-status]');
   let busy = false, stopped = false, signature = '';
+  let current, occupancyUntil = Infinity, vehiclesUntil = Infinity, expiry;
   const node = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text !== undefined) el.textContent = text;
@@ -81,11 +82,14 @@
     return box;
   }
   function render(data) {
-    const next = JSON.stringify([data.live, data.pending, data.visits_open, data.cameras, data.administration]);
+    const live = data.live.camera;
+    const liveDisplay = live && [live.name, live.status, live.total, live.free, live.occupied, live.unknown,
+      live.coverage, live.occupancy];
+    const next = JSON.stringify([liveDisplay, data.live.channels, data.live.visible_vehicles, data.pending,
+      data.visits_open, data.cameras, data.administration]);
     if (next === signature) return;
     signature = next;
     const fragment = document.createDocumentFragment();
-    const live = data.live.camera;
     const hasZones = live && live.total > 0;
     const indicators = cards([
       ['Libres', hasZones ? live.free : null, 'free'],
@@ -106,7 +110,14 @@
     grid.append(distribution(live));
     const cameras = panel('Cámaras');
     if (live) cameras.append(cameraCard(live));
-    else cameras.append(node('p', 'Sin cámaras configuradas', 'dashboard-empty'));
+    for (const channel of data.live.channels || []) {
+      const card = node('article', undefined, 'dashboard-camera');
+      const heading = node('div', undefined, 'camera-metric-heading');
+      heading.append(node('h3', channel.name), node('span', channel.status, 'camera-status'));
+      card.append(heading);
+      cameras.append(card);
+    }
+    if (!live && !data.live.channels?.length) cameras.append(node('p', 'Sin cámaras configuradas', 'dashboard-empty'));
     grid.append(cameras);
     fragment.append(grid);
     const alertPanel = panel('Avisos');
@@ -148,31 +159,53 @@
     }
     content.replaceChildren(fragment);
   }
+  function updateLive(disconnected = false) {
+    clearTimeout(expiry);
+    if (!current || stopped) return;
+    const now = performance.now();
+    const live = {...current.live};
+    if (live.camera && (disconnected || now >= occupancyUntil)) {
+      live.camera = {...live.camera, free:0, occupied:0, unknown:live.camera.total,
+        coverage: live.camera.total ? 0 : null, occupancy:null};
+      if (disconnected) live.camera.status = 'Sin conexión';
+    }
+    if (disconnected || now >= vehiclesUntil) live.visible_vehicles = null;
+    if (disconnected) live.channels = live.channels?.map(channel => ({...channel, status:'Sin conexión'}));
+    render({...current, live});
+    const next = Math.min(occupancyUntil > now ? occupancyUntil : Infinity,
+      vehiclesUntil > now ? vehiclesUntil : Infinity);
+    if (!disconnected && Number.isFinite(next)) expiry = setTimeout(updateLive, next - now);
+  }
   async function refresh() {
     if (stopped || busy || document.hidden) return;
     busy = true;
+    const sent = performance.now();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
     try {
       const response = await fetch(root.dataset.metricsUrl, {cache:'no-store', signal:controller.signal});
       if (!response.ok || response.redirected) throw Error();
       const data = await response.json();
-      render(data);
+      if (stopped) return;
+      current = data;
+      occupancyUntil = sent + (data.live.camera?.observation_ms ?? Infinity);
+      vehiclesUntil = sent + (data.live.vehicles_ms ?? Infinity);
+      updateLive();
       root.dataset.stale = 'false';
       status.textContent = 'Actualizado ' + new Date(data.queried_at).toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit'});
     } catch (_) {
       root.dataset.stale = 'true';
-      const vehicles = content.querySelector('.dashboard-kpi.vehicles');
-      if (vehicles) {
-        vehicles.querySelector('strong').textContent = '—';
-        vehicles.querySelector('small').textContent = 'Sin conexión';
-        signature = '';
-      }
+      updateLive(true);
       status.textContent = 'Sin conexión · valores sin actualizar';
     } finally { clearTimeout(timeout); busy = false; }
   }
   refresh();
   const timer = setInterval(refresh, 2000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-  addEventListener('pagehide', () => { stopped = true; clearInterval(timer); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      updateLive(root.dataset.stale === 'true');
+      refresh();
+    }
+  });
+  addEventListener('pagehide', () => { stopped = true; clearInterval(timer); clearTimeout(expiry); });
 })();
